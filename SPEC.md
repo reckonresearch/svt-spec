@@ -292,8 +292,6 @@ Weights are *open* when anyone can obtain them. The Meter states in the registry
 
 A Meter cannot run closed weights itself, so they have no reference score. Only the Grade's threshold applies to them. A strong closed model can therefore be cut back to its threshold unseen.
 
-A Seller may not pay for any of this (Article V, Section 1). Who does is open: see [DECISIONS](docs/DECISIONS.md), D26.
-
 The public suites have fewer than 1,000 items each in some cases, so the sealed pool (R-10.3) extends them.
 
 **R-6.7** Served Tokens MUST NOT be netted, averaged or ranked across Grades. `[VI.1 · meter, venue, administrator · computed]`
@@ -323,6 +321,10 @@ Qualification is open, so its wording can be public, and it must be, so that two
 Without this, a Deployment one point short of a threshold could try until chance let it in: about one try in four succeeds.
 
 **R-6.14** While a Seller is suspended for gaming or for an unrestored bond, its Affiliates MUST NOT register a Deployment in that Grade, and the Meter MUST NOT register one for them. `[IV.2; VII.6 · seller, meter · declared]`
+
+**R-6.15** The Buyer that asks for a qualification, its reference run or a Reference Rating MUST bear the cost, or several Buyers in shares, until the charter body is seated. From then on the charter body MUST pay for the first one of a Deployment in each floor version out of its dues, and MUST choose the Meter by lot among those certified for it. A Seller or its Affiliate MUST NOT pay, repay or choose. The fee MUST be agreed before the run and MUST NOT depend on the result. `[V.1; XIII.1; XIII.3 · seller, buyer, meter, administrator · declared]`
+
+The result is public, so one test serves every later Buyer ([DECISIONS](docs/DECISIONS.md), D37).
 
 The registry and the code know a Seller by its identifier. Whether two identifiers belong to one owner is a fact that no record shows.
 
@@ -690,7 +692,7 @@ A replaced Deployment is not failed for probes it was never there to answer. A w
 
 Probes run under the contracts of consenting Buyers. Each is settled like any other request there, and the Meter repays the Buyer its cost. The Buyer passes on the Seller's signed records of the probes, which the Meter compares with what it received.
 
-Article V, Section 1 bars a Meter from buying the capacity it measures. This text reads that as capacity for use or resale, and not as the cost of the test itself, because Article IV, Section 1 tells Sellers to admit probes and someone must pay for them. The reading is open for comment ([DECISIONS](docs/DECISIONS.md), D26).
+Article V, Section 1 bars a Meter from buying the capacity it measures. Capacity there means capacity acquired to use, hold or resell. It does not mean the cost of a test, because Article IV, Section 1 tells Sellers to admit probes, and a probe marked as free is not unmarked. The Meter holds no contract with the Seller and repays no more than the Buyer was charged ([DECISIONS](docs/DECISIONS.md), D26).
 
 Sampling settings are not in any record, so probes use the offer's defaults. Publishing retired items keeps the suite public and every past score reproducible.
 
@@ -884,6 +886,8 @@ Capacity rented by time, on which the Buyer runs its own model, may be priced by
 
 **R-15.1** Every offer of rented capacity MUST carry a Reference Rating: Served Tokens per unit-hour for every model on the panel at both shapes, at the ceilings of Table A.2 for one Service Class. An offer carries one rating for the interactive class and one for the batch class. Each score is the highest found over a sweep of offered loads, each held for at least 10 minutes. A rating with a missing cell or other limits MUST NOT be published. `[II.5 · seller, venue · computed]`
 
+A rating prices a unit-hour in output: the hourly price over the rating, over the share of the hour it is kept busy. A dearer unit can be the cheaper one, and stops being so when it stands idle. The panel is also not the Buyer's own workload, and the gap between the two is a risk that stays with the Buyer. An independent index publisher makes both points ([Babbage Research](https://www.babbageindex.com/research/gpu-hour-wrong-unit), 2026).
+
 **R-15.2** A rating MUST name the unit it rates, which is whatever the listing rents by the hour: a device, a slice or a system. It MUST state the accelerators in that unit, the Assurance Level, precision, serving system and load behind each score, and the Meter that measured it. `[II.5; VI.5 · seller, meter · schema]`
 
 Some silicon is built for many slow streams and some for few fast ones. Two ratings show both, so neither design is judged on the other's ground alone.
@@ -996,7 +1000,9 @@ The interface test is exact because it is arithmetic. The live test has a tolera
 
 **R-18.4** Every change to a Meter's measurement parameters, and every other change to the policy of a Meter or the Administrator, MUST be an entry in that party's hash-chained log. Each entry holds the SHA-256 of the one before it. The party publishes the latest hash, and opens the log to every auditor and member. `[X.4; XI.4 · meter, administrator · computed]`
 
-**R-18.5** Every entry MUST name at least two approvers, and no change takes effect without both. The approvers are different people, and an automated agent is not one. A change made by an automated agent needs them too. `[XI.4 · meter, administrator · computed]`
+**R-18.5** Every entry MUST name at least two approvers with their organizations, and no change takes effect without both. The approvers are different people, and an automated agent is not one. Where the change can alter a count, a verdict, a refund, a cost or an Index print, at least one approver MUST come from outside the organization whose log it is. Each entry states whether it can. `[XI.4 · meter, administrator · computed and declared]`
+
+Changes to probes, scoring, tolerances, clocks, keys and harness code count as able to alter a result, and so does any change where it is in doubt. The outside approver holds no interest in a Seller that the Meter measures. It may be a member of the charter body, an auditor or a researcher ([DECISIONS](docs/DECISIONS.md), D28).
 
 **R-18.6** A Meter MUST be re-verified every 12 months by an audit chosen at random, and whenever the Oversight Committee selects it. `[X.5 · meter · declared]`
 
@@ -1251,6 +1257,7 @@ Tier 1 is primary material from the party that sets the rule or makes the claim.
 | 1 | [Azure OpenAI pricing](https://azure.microsoft.com/en-gb/pricing/details/azure-openai/); [OpenAI API pricing](https://developers.openai.com/api/docs/pricing) | 24-hour batch window; 2-hour background window |
 | 1 | [Meta, Llama 3.3 model card](https://build.nvidia.com/meta/llama-3_3-70b-instruct.md); [DeepSeek-V3.2 report](https://arxiv.org/pdf/2512.02556) | Grade anchors |
 | 1 | Universal Declaration of Human Rights, npm `udhr` 6.0.0 | Language bands |
+| 2 | [Babbage Research, The GPU Hour Is the Wrong Unit of Compute](https://www.babbageindex.com/research/gpu-hour-wrong-unit), October 3, 2026. The publisher sells compute price indices | Use and limits of a rating in Section 15 |
 | 2 | [CoIn, Sun et al.](https://arxiv.org/pdf/2505.13778) | Reasoning Token commitment |
 | 2 | [TOPLOC, ICML 2025](https://proceedings.mlr.press/v267/ong25a.html) | Evidence for A2 |
 | 2 | [DistServe, OSDI 2024](https://arxiv.org/pdf/2401.09670) | Goodput definition and 90% goal |

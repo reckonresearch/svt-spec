@@ -30283,6 +30283,11 @@
       "evidence": "https://example.org/evidence/R-6.14"
      },
      {
+      "id": "R-6.15",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.15"
+     },
+     {
       "id": "R-8.6",
       "met": true,
       "evidence": "https://example.org/evidence/R-8.6"
@@ -34566,6 +34571,11 @@
       "evidence": "https://example.org/evidence/R-6.14"
      },
      {
+      "id": "R-6.15",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.15"
+     },
+     {
       "id": "R-8.6",
       "met": true,
       "evidence": "https://example.org/evidence/R-8.6"
@@ -34997,6 +35007,11 @@
       "evidence": "https://example.org/evidence/R-6.14"
      },
      {
+      "id": "R-6.15",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.15"
+     },
+     {
       "id": "R-8.6",
       "met": true,
       "evidence": "https://example.org/evidence/R-8.6"
@@ -35138,6 +35153,11 @@
       "evidence": "https://example.org/evidence/R-6.14"
      },
      {
+      "id": "R-6.15",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.15"
+     },
+     {
       "id": "R-8.6",
       "met": true,
       "evidence": "https://example.org/evidence/R-8.6"
@@ -35186,6 +35206,11 @@
       "id": "R-11.4",
       "met": true,
       "evidence": "https://example.org/evidence/R-11.4"
+     },
+     {
+      "id": "R-18.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-18.5"
      },
      {
       "id": "R-18.6",
@@ -37149,6 +37174,11 @@
       "id": "R-6.14",
       "met": true,
       "evidence": "https://example.org/evidence/R-6.14"
+     },
+     {
+      "id": "R-6.15",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.15"
      },
      {
       "id": "R-8.6",
@@ -39603,6 +39633,11 @@
       "id": "R-6.14",
       "met": true,
       "evidence": "https://example.org/evidence/R-6.14"
+     },
+     {
+      "id": "R-6.15",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.15"
      },
      {
       "id": "R-8.6",

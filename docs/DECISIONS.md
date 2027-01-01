@@ -132,9 +132,17 @@ The Constitution sets when the duty to disclose begins. It does not forbid discl
 
 ## D26. A Meter pays for its tests through consenting Buyers
 
-**Reading of the Constitution, open for comment.** Article V, Section 1 says no Meter Operator shall "buy" the capacity it measures. Article IV, Section 1 tells Sellers to admit unmarked probes. A probe costs something, and a probe marked as free is marked. v1.0 reads "capacity" as capacity for use or resale. The Meter holds no contract with the Seller. It repays the Buyer whose account carried the probe. Probe tokens never enter the Index. **It should be confirmed in comment on the Constitution.**
+**Decided by the interim steward, January 1, 2027. Open for comment until March 6, 2027.** Article V, Section 1 says no Meter Operator shall "sell, buy or broker the capacity it measures". Article IV, Section 1 tells Sellers to admit unmarked probes. A probe costs something, and a probe marked as free is marked.
 
-Qualification, the reference run and a Reference Rating cost money too, and there is no Buyer's account to repay. The same section bars payment from a Seller. That leaves the Buyers who choose the Meter, or the charter body's dues (Article XIII, Section 1). **v1.0 does not choose, and asks for comment.**
+*Capacity* means capacity acquired to use, hold or resell. It does not mean the cost of a test. The three verbs of the Article name a trader's acts, and its heading is Independence. The harm it bars is a Meter with a position in what it grades. A probe leaves no such position: it is spent when it is answered.
+
+| Option | Fidelity 35 | Independence 30 | Works on day one 20 | Small entrants 15 | Total |
+| --- | --- | --- | --- | --- | --- |
+| "Buy" covers probes too | Fails: no unmarked probe could then exist | | | | Out |
+| The Meter buys probes in its own name | 2 | 2 | 5 | 4 | 58 |
+| The Meter repays a consenting Buyer, at cost (chosen) | 5 | 5 | 4 | 4 | 93 |
+
+The limits that keep it narrow: the Meter holds no contract with the Seller, repays no more than the Buyer was charged, and resells nothing. Probe tokens never enter the Index. The criteria are in D37.
 
 ## D27. A broken answer carries no input charge
 
@@ -142,7 +150,15 @@ Qualification, the reference run and a Reference Rating cost money too, and ther
 
 ## D28. "More than one party" approves a change
 
-**Reading of the Constitution, open for comment.** Article XI, Section 4 wants approval "by more than one party". v1.0 asks for two different people and does not ask that they work for different organizations. The log is open to every member, who can see who approved what.
+**Decided by the interim steward, January 1, 2027. Open for comment until March 6, 2027.** Article XI, Section 4 wants approval "by more than one party". An earlier draft asked for two people and let both work for the Meter. One employer can direct both, so for the changes that matter that is one party.
+
+| Option | Fidelity 35 | Independence 30 | Works on day one 20 | Small entrants 15 | Total |
+| --- | --- | --- | --- | --- | --- |
+| Two people, any organization | 3 | 2 | 5 | 5 | 68 |
+| Two organizations for every change | 5 | 5 | 2 | 1 | 76 |
+| Two people, and one from outside where a result can change (chosen) | 5 | 5 | 4 | 3 | 90 |
+
+An office rule needs two people. A change to a probe, a tolerance or the harness needs an outsider, because it can move money. R-18.5 states the line, and the log shows who stood on which side of it.
 
 ## D29. One way to ask and score each suite
 
@@ -232,3 +248,28 @@ The paper proposes a fixed floor with settlement for delivered work above it (Se
 [The Oversight Tax](https://www.sidney.fyi/papers/01-the-oversight-tax-positioning.pdf) measures what a model spends directing others. The figure is quoted in Section 11 as a caution. It comes from 11 small tasks, one harness and one provider, and the author builds the software it measures.
 
 The two papers' runtime for agents, its budget ledger, loop breaker and security gate, is outside the scope of a unit of account.
+
+## D37. How an open reading is decided, and who pays for qualification
+
+**Criteria.** Where the Constitution leaves a reading open, each option is scored from 0 to 5 on four criteria. An option that contradicts an Article is out, whatever its score. The weights and scores are the steward's judgment.
+
+| Criterion | Weight | Question |
+| --- | --- | --- |
+| Fidelity | 35 | Does it fit the words of the Article, its heading and its neighbors? |
+| Independence | 30 | Does it keep the result out of reach of anyone who gains by it? |
+| Works on day one | 20 | Can it run before the charter body is seated? |
+| Small entrants | 15 | Can a small Meter, Seller or Buyer meet it? |
+
+The total is the sum of weight times score, over 5.
+
+**Who pays for qualification, the reference run and a Reference Rating.** Decided by the interim steward, January 1, 2027. Open for comment until March 6, 2027.
+
+| Option | Fidelity | Independence | Works on day one | Small entrants | Total |
+| --- | --- | --- | --- | --- | --- |
+| The Seller pays the Meter | Fails: Article V, Section 1 | | | | Out |
+| The Seller pays the charter body, which pays the Meter | 2 | 3 | 0 | 2 | 38 |
+| The Buyer that asks pays, always | 5 | 4 | 5 | 3 | 88 |
+| The charter body pays from dues, always | 5 | 5 | 0 | 5 | 80 |
+| The Buyer until the body is seated, then the body from dues (chosen) | 5 | 5 | 5 | 4 | 97 |
+
+A Seller's fee that passes through the charter body is still a Seller's money paid for a measurement, and rating agencies show where that leads. Dues are equal within a class and do not follow results (Article XIII, Sections 1 and 3). The lot keeps a Seller from shopping for a lenient Meter. Only the first test of a Deployment in each floor version is paid from dues, so nobody can empty the fund by asking again. What it costs: the first Buyer pays for a result that later Buyers read for free. Sharing the fee softens that, and it ends when the body is seated.

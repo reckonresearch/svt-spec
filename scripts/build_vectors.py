@@ -1246,6 +1246,10 @@ def settle_report(cert: str) -> dict[str, Any]:
     return {"report": sign(report, KEYS["meter-m"]), "key_list": key_list(), "register": ["CERT-0001"]}
 
 
+ALICE, BOB, CAROL = ({"name": n, "organization": o} for n, o in (("alice", "meter-m"), ("bob", "university-u"), ("carol", "charter-body")))
+DANA, ERIN = ({"name": n, "organization": "administrator-a"} for n in ("dana", "erin"))
+
+
 def s18() -> None:
     add("R-18.1", "A Meter off the register cannot settle", "settleable", settle_report("REFERENCE-UNCERTIFIED"), refuse("not on the public register"))
     b = bundle(request("r1", GOOD), request("r2", [(1101, 50)], tokens_in=0))
@@ -1256,17 +1260,19 @@ def s18() -> None:
     for n, ppm, want in ((10010, 1000, True), (10011, 1000, False), (9990, 1000, True), (10020, 2000, True), (9979, 2000, False)):
         kind = "acceptance" if ppm == 1000 else "maintenance"
         add("R-18.3", f"{n} against 10,000 at {kind} tolerance", "within_tolerance", {"count": n, "reference": 10000, "tolerance_ppm": ppm}, want)
-    log = append([], DAY0, "transit_allowance_ns", "500000000", "1000000000", ["alice", "bob"])
-    log = append(log, DAY1, "probe_set_version", "2027.1-a", "2027.1-b", ["alice", "carol"])
+    log = append([], DAY0, "transit_allowance_ns", "500000000", "1000000000", [ALICE, BOB], True)
+    log = append(log, DAY1, "probe_set_version", "2027.1-a", "2027.1-b", [ALICE, CAROL], True)
     add("R-18.4", "An unbroken chain", "parameter_log", {"log": log, "head": digest(log[-1])}, "ok")
     bad = copy.deepcopy(log)
     bad[0]["new"] = "2000000000"
     add("R-18.4", "An altered entry breaks the chain", "parameter_log", {"log": bad, "head": digest(log[-1])}, refuse("altered"))
     add("R-18.4", "A dropped last entry misses the published head", "parameter_log", {"log": log[:1], "head": digest(log[-1])}, refuse("published head"))
-    solo = append([], DAY0, "probe_rate_ppm", "10000", "5000", ["agent-7", "agent-7"])
+    solo = append([], DAY0, "probe_rate_ppm", "10000", "5000", [ALICE, {**ALICE, "organization": "charter-body"}], True)
     add("R-18.5", "One approver named twice is one approver", "parameter_log", {"log": solo, "head": digest(solo[-1])}, refuse("fewer than two"))
-    policy = append([], DAY0, "administrator.complaints_process", "v1", "v2", ["dana", "erin"])
+    policy = append([], DAY0, "administrator.complaints_process", "v1", "v2", [DANA, ERIN], False)
     add("R-18.4", "A policy change by the Administrator is logged the same way", "parameter_log", {"log": policy, "head": digest(policy[-1])}, "ok")
+    inside = append([], DAY0, "probe_rate_ppm", "10000", "5000", [ALICE, {"name": "frank", "organization": "meter-m"}], True)
+    add("R-18.5", "Two people of one Meter cannot change what alters a result", "parameter_log", {"log": inside, "head": digest(inside[-1])}, refuse("outside the organization"))
     p = probe()
     add("R-18.7", "A probe result without its registration is refused", "validate", {k: v for k, v in p.items() if k != "preregistration"}, refuse("preregistration"))
     add("R-18.7", "A probe result without its probe set version is refused", "validate", {k: v for k, v in p.items() if k != "probe_set_version"},

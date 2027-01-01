@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/hero.svg" alt="The Served Token Specification, version 1.0. How to count, sign, reconcile and price one unit of delivered AI output. Public comment to March 6, 2027." width="100%"></p>
+<p align="center"><img src="assets/hero.svg" alt="The Served Token Specification, version 1.0. The unit of account for AI compute, defined to the token and settled to the cent. Public comment to March 6, 2027." width="100%"></p>
 
 <p align="center">
 <a href="https://github.com/reckonresearch/svt-spec/actions/workflows/verify.yml"><img src="https://github.com/reckonresearch/svt-spec/actions/workflows/verify.yml/badge.svg" alt="Verify"></a>
@@ -9,11 +9,22 @@
 <img src="https://img.shields.io/badge/code-Apache--2.0-257de0" alt="Code: Apache-2.0">
 </p>
 
-<p align="center"><a href="SPEC.md">Read the Specification</a> · <a href="#count-a-log">Try it</a> · <a href="SPEC.md#appendix-a-parameters">Parameters</a> · <a href="docs/TRACEABILITY.md">Traceability</a> · <a href="docs/DECISIONS.md">Decisions</a> · <a href="#comment">Comment</a> · <a href="#limits">Limits</a></p>
+<p align="center"><a href="SPEC.md">Read the Specification</a> · <a href="#count-a-log">Try it</a> · <a href="SPEC.md#appendix-a-parameters">Parameters</a> · <a href="docs/TRACEABILITY.md">Traceability</a> · <a href="docs/DECISIONS.md">Decisions</a> · <a href="#comment">Comment</a> · <a href="#scope-and-status">Scope and status</a></p>
 
-**A served token is one output token, delivered to the buyer, from a qualified deployment, within its deadline.** This repository makes that sentence something two strangers can compute and agree on.
+**Every market that lasted was built on a unit. Power has the kilowatt-hour. Freight has the container. AI compute has the served token.**
 
-[The Compute Constitution](https://github.com/reckonresearch/compute-constitution) says what buyers, sellers and meters owe each other. It leaves the technical detail to a Specification. This is that Specification: the record formats, the clock rules, the grades, the weights, the settlement arithmetic, and code that runs all of it.
+**One served token is one output token, delivered to the buyer, from a qualified deployment, within its deadline.** If it is late, undelivered or below its grade, it is not billed.
+
+This Specification turns that sentence into a measurement. It defines the record each side signs, the clock that times it, the grade that qualifies it, the arithmetic that settles it and the evidence that decides a dispute. Two strangers who hold the same records compute the same count, the same refund and the same cost, to the last digit. The code that proves it is here.
+
+| | |
+| --- | --- |
+| **The law** | [The Compute Constitution](https://github.com/reckonresearch/compute-constitution) sets what buyers, sellers and meters owe one another |
+| **The measure** | [This Specification](SPEC.md) makes those duties computable, rule by rule |
+| **The proof** | [Conformance vectors](vectors) test every computed rule, and [the reference implementation](svt) passes them all |
+| **The custodian** | Reckon Research wrote the unit and maintains it in public, as interim steward, until the Steering Group takes its seat |
+
+Compute is becoming the most important input in the world economy. What it is measured in will decide who can compare it, finance it and trust it. That measure belongs to the whole market, so it is open: any party may adopt it without signing, paying or asking.
 
 ## How a token is counted
 
@@ -54,7 +65,7 @@ svt count examples/tiny
 
 ![Reconciliation timeline. The buyer signs the request; the seller stamps arrival and each token, then signs its record; the buyer countersigns it; the meter reconciles both logs and its probes. Within 0.1 percent the seller's count governs, beyond it unmarked probes decide. Unserved tokens are refunded from the bond.](assets/reconciliation-timeline.svg)
 
-The meter reads counts and times. It never reads a prompt or an output, and a record that carries either, or a hash of either, does not validate.
+The meter reads counts and times. It never reads a prompt or an output. A record that carries either, or a hash of either, does not validate.
 
 ## What a quality claim rests on
 
@@ -76,25 +87,29 @@ svt vectors            # every conformance vector
 pip install ".[dev]" && pytest
 ```
 
-Each numbered rule names the Article it implements and has at least one vector ([TRACEABILITY](docs/TRACEABILITY.md)). `python scripts/mutate.py` changes the reference code one operator or number at a time and lists every change that no vector notices. Expected results are worked out by hand in [`scripts/build_vectors.py`](scripts/build_vectors.py), with the arithmetic beside them. If your implementation reads the text and gets a different answer, the text is at fault: please [report it](#comment).
+Each numbered rule names the Article it implements and has at least one vector ([TRACEABILITY](docs/TRACEABILITY.md)). `python scripts/mutate.py` changes the reference code one operator or number at a time and lists every change that no vector notices. Expected results are worked out by hand in [`scripts/build_vectors.py`](scripts/build_vectors.py), with the arithmetic beside them. Build your own from the text alone. If it prints a different report, [tell us](#comment): a standard has one reading, and we will make it so.
 
 ## Comment
 
-The comment period runs through **March 6, 2027**. Every comment gets a written, published answer.
+Standards are made by those who show up. The comment period runs through **March 6, 2027**, and every comment gets a written, published answer.
 
 1. **[Open an issue](https://github.com/reckonresearch/svt-spec/issues/new?template=comment.yml)** and name the rule or parameter.
 2. Or email **sidney@reckonresearch.com**. Emailed comments are posted here as issues, named unless the sender asks otherwise.
 
 See [COMMENTING.md](COMMENTING.md).
 
-## Limits
+## Scope and status
 
-- **It binds no one yet.** The Constitution is a draft, and this text takes effect only through contracts after it is ratified.
-- **No meter is certified.** The reference implementation computes. It does not measure live traffic. The harness that does is due January 12, 2027.
-- **The provisional numbers are proposals.** The input weights come from list prices, and the Grade thresholds from published scores. Neither has been tested in settlement.
-- **Probes find large faults.** At the minimum sample they miss a score less than 3.8 to 4.7 points below the grade's threshold, and a drop of less than 4.1 to 5.4 points from the undamaged model. Whether sealed test items can pass for live traffic is the question the pilot study answers.
-- **A loss that strikes one buyer and no probe cannot be proved.** Probes decide when the two logs disagree, and a buyer's receipt is credited up to twice the loss they saw. Where there are no probes, a seller cannot prove delivery ([D17](docs/DECISIONS.md)).
-- **The author has an interest.** Reckon Research wrote this text and operates a meter (Constitution, Article V, Section 9).
+A measure earns trust by stating exactly what it covers.
+
+| | In force at v1.0 |
+| --- | --- |
+| **Effect** | Public comment draft. It binds the parties to a contract that adopts it once the Constitution is ratified, and no one before then |
+| **Certification** | Opens with the measurement harness, due January 12, 2027. No meter is certified yet. The reference implementation computes, and does not measure live traffic |
+| **Proposed values** | Input weights rest on list prices and Grade thresholds on published scores. Settlement has not yet tested either |
+| **Resolution of the probes** | At the minimum sample, a score is flagged from 3.8 to 4.7 points below the grade's threshold, or a drop of 4.1 to 5.4 points from the undamaged model. Smaller ones need more items. The pilot study answers whether sealed items pass for live traffic |
+| **Limit of proof** | A loss that strikes one buyer and no probe cannot be proved. A buyer's receipt is credited up to twice the loss the probes saw. Without probes, a seller cannot prove delivery ([D17](docs/DECISIONS.md)) |
+| **Interest** | Reckon Research wrote this text and operates a meter (Constitution, Article V, Section 9) |
 
 ## Repository
 
@@ -120,6 +135,7 @@ See [CITATION.cff](CITATION.cff).
 
 - [The Compute Constitution](https://github.com/reckonresearch/compute-constitution), which governs this Specification.
 - [The Missing Meter](https://themissingmeter.org) ([PDF](https://themissingmeter.org/downloads/The_Missing_Meter.pdf)), whose Appendix A is the first draft of the unit. [DECISIONS](docs/DECISIONS.md), D33, lists what was kept, changed and left out.
+- [The GPU Hour Is the Wrong Unit of Compute](https://www.babbageindex.com/research/gpu-hour-wrong-unit) (Babbage Research, October 2026), which argues from an index publisher's side for a denominator of work that meets a quality threshold and a deadline.
 - [The Mismatch Tax](https://www.sidney.fyi/papers/the-mismatch-tax.pdf), on which the accounting of loss in Section 13 is based.
 - [The Denominator Problem](https://www.sidney.fyi/papers/the-denominator-problem.pdf), [The Oversight Tax](https://www.sidney.fyi/papers/01-the-oversight-tax-positioning.pdf) and [The Meter and the Brake](https://www.sidney.fyi/papers/02-reckon-methodology-and-results.pdf), which set no rule here. [DECISIONS](docs/DECISIONS.md), D36, says where they agree with this text and where they differ.
 

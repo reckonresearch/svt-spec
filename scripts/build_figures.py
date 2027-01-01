@@ -1,4 +1,4 @@
-"""Build every figure in assets/. Same palette, mark and hand-drawn SVG as compute-constitution.
+"""Build every figure in assets/. Same palette and hand-drawn SVG as compute-constitution, with a mark of its own: a token.
 
 Numbers come from svt/params.json and from the worked example, so a figure cannot drift from the
 text. Run: python scripts/build_figures.py
@@ -44,21 +44,39 @@ def line(x1, y1, x2, y2, stroke=QUIET, width=1.5, arrow=False, dash="") -> str:
     return f'<path d="M{x1} {y1}L{x2} {y2}" stroke="{stroke}" stroke-width="{width}"{a}{d} fill="none"/>\n'
 
 
-def mark(cx, cy, scale=1.0) -> str:
-    """The Constitution's portico: pediment, four columns, two steps, one blue seal."""
-    cols = "".join(f'<path d="M{x} -20L{x} 40"/>' for x in (-45, -15, 15, 45))
-    return (f'<g transform="translate({cx} {cy}) scale({scale})" fill="none" stroke="{INK}" stroke-width="10" stroke-linecap="round" '
-            f'stroke-linejoin="round"><path d="M-68 -32L0 -70L68 -32Z"/><path d="M-72 -20L72 -20"/>{cols}<path d="M-72 52L72 52"/>'
-            f'<path d="M-84 66L84 66"/><circle cy="-45" r="7.5" fill="{BLUE}" stroke="none"/></g>\n')
+# "svt" in Inter ExtraBold (SIL Open Font License) as outlines, 100 units to the em, centered on x = 0, so that it looks the same everywhere.
+LETTERS = ("M-49.9 1C-35 1 -24.3 -6.2 -24.3 -17.4C-24.3 -25.3 -29.5 -30.1 -40.4 -32.2L-50.8 -34.1C-55.5 -35.1 -57 -36.8 -57 -39C-57 -41.7 -53.8 -43.6 -49.7 -43.6C-45.1 -43.6 -41.9 -41.4 -40.9 -37.7L-25.9 -40.1C-27.8 -49.5 -36.3 -55.3 -50 -55.3C-64.6 -55.3 -74 -48.8 -74 -37.9C-74 -29.6 -68.6 -24.3 -57.8 -22.2L-48.3 -20.4C-43.8 -19.4 -41.6 -18 -41.6 -15.5C-41.6 -12.7 -44.5 -10.9 -49.3 -10.9C-55.1 -10.9 -58.2 -13.4 -59.5 -18.1L-75.3 -15.6C-73.4 -5.2 -63.9 1 -49.9 1ZM-0.3 0H19.4L39.3 -54.6H21.5L13.5 -27.9C12 -22.9 10.9 -18 9.8 -12.7C8.7 -18 7.5 -23 6 -27.9L-2.1 -54.6H-20.1ZM75.4 -54.6H65.6V-67.6H48.5V-54.6H41.3V-41.9H48.5V-15.2C48.5 -4.8 54.6 0.8 66.2 0.8C69.4 0.8 73 0.4 76.9 -0.6L74.7 -13C73.7 -12.8 71.1 -12.5 69.9 -12.5C66.8 -12.5 65.6 -13.8 65.6 -16.7V-41.9H75.4Z")
+X_HEIGHT = 54.6
+
+
+def token(cx, cy, r) -> str:
+    """The mark: one token, with a reeded edge and the unit's symbol on its face."""
+    k = r * 0.0079
+    return (f'<g transform="translate({cx} {cy})"><circle r="{r}" fill="{BLUE}"/>'
+            f'<circle r="{r * 0.93:.2f}" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="{r * 0.075:.2f}" stroke-dasharray="{r * 0.0487:.3f} {r * 0.0487:.3f}"/>'
+            f'<circle r="{r * 0.8:.2f}" fill="{BG}"/><circle r="{r * 0.72:.2f}" fill="none" stroke="{BLUE}" stroke-width="{r * 0.025:.2f}"/>'
+            f'<path transform="translate(0 {X_HEIGHT * k / 2:.2f}) scale({k:.4f})" fill="#ffffff" d="{LETTERS}"/></g>\n')
+
+
+def icon() -> str:
+    label = "The Served Token mark: a token with the letters svt"
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="{label}">\n'
+            f'<title>{label}</title>\n{token(128, 128, 124)}</svg>\n')
+
+
+def social() -> str:
+    b = token(250, 320, 170) + t(480, 262, "The Served Token", 76, weight=700) + t(480, 326, "The unit of account for AI compute", 38)
+    b += t(480, 384, "Specification, schemas, reference code and test vectors", 27, QUIET) + t(480, 450, "Reckon Research", 27, BLUE, 700)
+    return svg(1280, 640, "The Served Token. The unit of account for AI compute.", b)
 
 
 def hero() -> str:
-    b = mark(130, 134) + t(240, 100, "The Served Token Specification", 52, weight=700)
-    b += t(240, 146, "How to count, sign, reconcile and price one unit of delivered AI output", 24)
+    b = token(130, 130, 84) + t(240, 100, "The Served Token Specification", 52, weight=700)
+    b += t(240, 146, "The unit of account for AI compute, defined to the token and settled to the cent", 24)
     b += t(240, 186, "Two signed logs and a probe log in. The same count, refund and cost out, for anyone.", 18, QUIET)
     b += rect(240, 208, 330, 34, BLUE, BLUE, 17) + t(405, 231, "v1.0 · public comment to March 6, 2027", 16, "#ffffff", 600, "middle")
-    return svg(1200, 260, "The Served Token Specification, version 1.0. How to count, sign, reconcile and price one unit of delivered AI "
-               "output. Public comment to March 6, 2027.", b)
+    return svg(1200, 260, "The Served Token Specification, version 1.0. The unit of account for AI compute, defined to the token and "
+               "settled to the cent. Public comment to March 6, 2027.", b)
 
 
 def decision_flow() -> str:
@@ -133,7 +151,7 @@ def ladder() -> str:
 
 def main() -> None:
     OUT.mkdir(exist_ok=True)
-    for name, fn in (("hero", hero), ("decision-flow", decision_flow), ("reconciliation-timeline", timeline), ("assurance-ladder", ladder)):
+    for name, fn in (("icon", icon), ("social-preview", social), ("hero", hero), ("decision-flow", decision_flow), ("reconciliation-timeline", timeline), ("assurance-ladder", ladder)):
         (OUT / f"{name}.svg").write_text(fn(), "utf-8")
         print(f"assets/{name}.svg")
 

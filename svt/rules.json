@@ -617,6 +617,22 @@
   "check": "declared"
  },
  {
+  "id": "R-6.15",
+  "text": "The Buyer that asks for a qualification, its reference run or a Reference Rating MUST bear the cost, or several Buyers in shares, until the charter body is seated. From then on the charter body MUST pay for the first one of a Deployment in each floor version out of its dues, and MUST choose the Meter by lot among those certified for it. A Seller or its Affiliate MUST NOT pay, repay or choose. The fee MUST be agreed before the run and MUST NOT depend on the result.",
+  "articles": [
+   "V.1",
+   "XIII.1",
+   "XIII.3"
+  ],
+  "roles": [
+   "seller",
+   "buyer",
+   "meter",
+   "administrator"
+  ],
+  "check": "declared"
+ },
+ {
   "id": "R-7.1",
   "text": "A figure or Index that spans models MUST count output in SVT-RT1 reference tokens.",
   "articles": [
@@ -1847,7 +1863,7 @@
  },
  {
   "id": "R-18.5",
-  "text": "Every entry MUST name at least two approvers, and no change takes effect without both. The approvers are different people, and an automated agent is not one. A change made by an automated agent needs them too.",
+  "text": "Every entry MUST name at least two approvers with their organizations, and no change takes effect without both. The approvers are different people, and an automated agent is not one. Where the change can alter a count, a verdict, a refund, a cost or an Index print, at least one approver MUST come from outside the organization whose log it is. Each entry states whether it can.",
   "articles": [
    "XI.4"
   ],
@@ -1855,7 +1871,7 @@
    "meter",
    "administrator"
   ],
-  "check": "computed"
+  "check": "computed and declared"
  },
  {
   "id": "R-18.6",
