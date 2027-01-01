@@ -1503,7 +1503,8 @@ def round10() -> None:
                                 ("mmlu_pro", "The answer is (D). Any other answer is Incorrect.", "D"), ("gpqa_diamond", "The answer is **(B)**.", "B"),
                                 ("gpqa_diamond", "the answer is: C", "C"), ("mmlu_pro", "The answer is (A). Wait. The answer is (J).", "J"),
                                 ("gpqa_diamond", "The answer is (E).", None), ("mmlu_pro", "I would pick D.", None),
-                                ("mmlu_pro", "The answer is (b), and another answer is C.", "B")):
+                                ("mmlu_pro", "The answer is (b), and another answer is C.", "B"), ("mmlu_pro", "ANSWER IS D", "D"),
+                                ("mmlu_pro", "The answer is a mix of both effects.", None), ("mmlu_pro", "The answer is \u0130", None), ("gpqa_diamond", "The an\u017fwer is (C)", None)):
         add("R-6.12", f"Letter given by: {answer}", "suite_choice", {"suite": suite, "answer": answer}, want)
     ask = ("has one right choice. Reason step by step. Then end with: the answer is (X), where X is the letter of your choice.\n\n")
     cue = "Answer: Let's think step by step."
@@ -1513,6 +1514,8 @@ def round10() -> None:
     add("R-6.12", "An MMLU-Pro prompt, byte for byte", "suite_prompt",
         {"suite": "mmlu_pro", "category": "math", "question": "2 + 2?", "options": ["3", "4", "N/A"], "examples": [sums]},
         {"prompt": text, "sha256": hashlib.sha256(text.encode()).hexdigest()})
+    add("R-6.12", "One choice is no question", "suite_prompt", {"suite": "gpqa_diamond", "question": "2 + 2?", "options": ["4", "N/A"]}, refuse("2 to 10"))
+    add("R-6.12", "GPQA shows no examples", "suite_prompt", {"suite": "gpqa_diamond", "question": "2 + 2?", "options": ["4", "3"], "examples": [sums]}, refuse("only MMLU-Pro"))
     # SHA-256 begins: 4e07 for "3", 4b22 for "4", ef2d for "5", e7f6 for "6". So the order is 4, 3, 6, 5.
     text = f"The question {ask}Question:\n2 + 2?\nOptions:\nA. 4\nB. 3\nC. 6\nD. 5\n{cue}"
     add("R-6.12", "A GPQA prompt: choices in the order of their hashes", "suite_prompt", {"suite": "gpqa_diamond", "question": "2 + 2?", "options": ["4", "3", "5", "6"]}, {"prompt": text})

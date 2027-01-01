@@ -7348,6 +7348,58 @@
   },
   {
    "id": "V-6.12-i",
+   "title": "Letter given by: ANSWER IS D",
+   "rules": [
+    "R-6.12"
+   ],
+   "op": "suite_choice",
+   "input": {
+    "suite": "mmlu_pro",
+    "answer": "ANSWER IS D"
+   },
+   "expect": "D"
+  },
+  {
+   "id": "V-6.12-j",
+   "title": "Letter given by: The answer is a mix of both effects.",
+   "rules": [
+    "R-6.12"
+   ],
+   "op": "suite_choice",
+   "input": {
+    "suite": "mmlu_pro",
+    "answer": "The answer is a mix of both effects."
+   },
+   "expect": null
+  },
+  {
+   "id": "V-6.12-k",
+   "title": "Letter given by: The answer is İ",
+   "rules": [
+    "R-6.12"
+   ],
+   "op": "suite_choice",
+   "input": {
+    "suite": "mmlu_pro",
+    "answer": "The answer is İ"
+   },
+   "expect": null
+  },
+  {
+   "id": "V-6.12-l",
+   "title": "Letter given by: The anſwer is (C)",
+   "rules": [
+    "R-6.12"
+   ],
+   "op": "suite_choice",
+   "input": {
+    "suite": "gpqa_diamond",
+    "answer": "The anſwer is (C)"
+   },
+   "expect": null
+  },
+  {
+   "id": "V-6.12-m",
    "title": "An MMLU-Pro prompt, byte for byte",
    "rules": [
     "R-6.12"
@@ -7380,7 +7432,58 @@
    }
   },
   {
-   "id": "V-6.12-j",
+   "id": "V-6.12-n",
+   "title": "One choice is no question",
+   "rules": [
+    "R-6.12"
+   ],
+   "op": "suite_prompt",
+   "input": {
+    "suite": "gpqa_diamond",
+    "question": "2 + 2?",
+    "options": [
+     "4",
+     "N/A"
+    ]
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "2 to 10"
+   }
+  },
+  {
+   "id": "V-6.12-o",
+   "title": "GPQA shows no examples",
+   "rules": [
+    "R-6.12"
+   ],
+   "op": "suite_prompt",
+   "input": {
+    "suite": "gpqa_diamond",
+    "question": "2 + 2?",
+    "options": [
+     "4",
+     "3"
+    ],
+    "examples": [
+     {
+      "question": "1 + 1?",
+      "options": [
+       "1",
+       "2",
+       "N/A"
+      ],
+      "cot_content": "A: Let's think step by step. One and one make two. The answer is (B)."
+     }
+    ]
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "only MMLU-Pro"
+   }
+  },
+  {
+   "id": "V-6.12-p",
    "title": "A GPQA prompt: choices in the order of their hashes",
    "rules": [
     "R-6.12"

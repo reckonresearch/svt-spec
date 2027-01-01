@@ -17,8 +17,9 @@ ASK = ("has one right choice. Reason step by step. Then end with: the answer is 
        "where X is the letter of your choice.")
 CUE = "Answer: Let's think step by step."
 # A letter counts only when nothing that could continue a word follows it: "answer is Correct" gives no C.
-_BOXED = re.compile(r"answer is:?[ *_]*\(([A-J])\)", re.IGNORECASE)
-_BARE = re.compile(r"answer is:?[ *_]*([A-J])(?![A-Za-z0-9'’])", re.IGNORECASE)
+# No flag is used, because engines disagree on what "ignore case" means outside A to Z.
+_BOXED = re.compile(r"(?:[Aa]nswer is|ANSWER IS):?[ *_]*\(([A-Ja-j])\)")
+_BARE = re.compile(r"(?:[Aa]nswer is|ANSWER IS):?[ *_]*([A-J])(?![A-Za-z0-9'’])")
 
 
 def _item(question: str, options: list[str]) -> str:
@@ -28,7 +29,7 @@ def _item(question: str, options: list[str]) -> str:
 def _checked(suite: str, options: list[str]) -> list[str]:
     kept = [o for o in options if o != "N/A"]  # MMLU-Pro pads short lists with this text
     if suite not in CHOICES or not 2 <= len(kept) <= CHOICES[suite]:
-        raise SvtError("an item needs a known suite and 2 to 10 choices, or 4 for GPQA Diamond")
+        raise SvtError("an item needs a known suite and 2 to 10 choices, or 2 to 4 for GPQA Diamond")
     if suite == "gpqa_diamond":  # the file lists the right answer first, so the order is taken from the text itself
         kept = sorted(kept, key=lambda o: hashlib.sha256(o.encode()).hexdigest())
     return kept
@@ -37,6 +38,8 @@ def _checked(suite: str, options: list[str]) -> list[str]:
 def prompt(suite: str, question: str, options: list[str], category: str | None = None,
            examples: list[dict[str, Any]] | None = None) -> str:
     """The user message for one multiple-choice item."""
+    if suite != "mmlu_pro" and examples:
+        raise SvtError("only MMLU-Pro shows examples")
     about = f"Each question about {category} " if suite == "mmlu_pro" else "The question "
     shown = []
     for e in examples or []:

@@ -247,7 +247,7 @@ Each suite is asked and scored in one way. This manifest is part of the floor ve
 | **Order of choices** | As in the file | By the SHA-256 of each choice's text, as in the file, in UTF-8 | |
 | **Passed when** | The letter given is the right one | The letter given is the right one | Every instruction in the item is followed: prompt-level strict |
 
-*The template* is the text below, with single line feeds and nothing after the last full stop. A GPQA prompt opens with `The question has one right choice.` and shows no examples. A choice that reads `N/A` is dropped and the rest are lettered from A. `{worked}` is the example's `cot_content` without its opening `A: Let's think step by step.` and without outer white space.
+*The template* is the text below, with single line feeds and nothing after the last full stop. A GPQA prompt opens with `The question has one right choice.` and shows no examples. A choice that reads `N/A` is dropped and the rest are lettered from A. At least two must be left, and at most ten, or four on GPQA. `{worked}` is the example's `cot_content` without its opening `A: Let's think step by step.` and without outer white space.
 
 ```
 Each question about {category} has one right choice. Reason step by step. Then end with: the answer is (X), where X is the letter of your choice.
@@ -267,7 +267,7 @@ B. {choice}
 Answer: Let's think step by step.
 ```
 
-*The letter given* is the last match of `answer is:?[ *_]*\(([A-J])\)`. With no match it is the last match of `answer is:?[ *_]*([A-J])(?![A-Za-z0-9'’])`. Case is ignored. With neither, or a letter past D on GPQA, the item is not passed.
+*The letter given* is the last match of `(?:[Aa]nswer is|ANSWER IS):?[ *_]*\(([A-Ja-j])\)`, as a capital. With no match it is the last match of `(?:[Aa]nswer is|ANSWER IS):?[ *_]*([A-J])(?![A-Za-z0-9'’])`. With neither, or a letter past D on GPQA, the item is not passed.
 
 *The IFEval check* is `test_instruction_following_strict` in `evaluation_lib.py` at the same commit (SHA-256 `35decc06000718487f44d7deafa6d3f48a8ec0886281edf40162c0265b7d248c`), which calls `instructions.py` (`60e086f5342a03ce8e18b64bbcccf86308f523c08aa826707a562150a52f3edf`). It runs with `langdetect` 1.0.9 and `DetectorFactory.seed = 0`, set again before each item, and with `nltk` 3.8.1. Without the seed, that detector can judge one answer two ways.
 
