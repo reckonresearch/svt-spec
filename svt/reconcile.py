@@ -179,6 +179,27 @@ def check_record(rec: dict[str, Any], terms: dict[str, Any], keys: dict[str, Any
         raise SvtError("arrival time is too far from the time the Buyer signed the request")
 
 
+def usable_keys(keys: dict[str, Any], terms: dict[str, Any]) -> tuple[dict[str, Any], int]:
+    """The key list without its faulty entries, and how many those are. One party's bad key must not stop another's refund."""
+    if not isinstance(keys, dict) or not isinstance(keys.get("keys"), list):
+        raise SvtError("there is no key list")
+    validate({**keys, "keys": []}, "svt.key-list")
+    if keys["spec_version"] != terms["price_label"]["spec_version"]:
+        raise SvtError("svt.key-list follows another version of the Specification than the contract")
+    if parse(keys["issued_at"]) > parse(terms["settled_at"]):
+        raise SvtError("the key list is from after the settlement")
+    good, bad = [], 0
+    for k in {digest(x): x for x in keys["keys"]}.values():
+        try:
+            validate({**keys, "keys": [k]}, "svt.key-list")
+            check_key_list({"keys": [k]})
+            good.append(k)
+        except SvtError:
+            bad += 1
+    names = Counter(k["key_id"] for k in good)
+    return {**keys, "keys": [k for k in good if names[k["key_id"]] == 1]}, bad + sum(n for n in names.values() if n > 1)
+
+
 def closes_at(terms: dict[str, Any]) -> int:
     """R-9.18: the first moment at which a period may be settled."""
     longest = terms["price_label"]["limits"].get("window_ns", P["interactive_close_s"] * NS)
@@ -259,20 +280,26 @@ def _notices(terms: dict[str, Any], notice_log: list[dict[str, Any]], keys: dict
             verify(n, keys, role="seller", owner=terms["seller_id"])
             if parse(n["issued_at"]) > parse(terms["settled_at"]):
                 raise SvtError("a notice from after the settlement")
-            parse(n["effective_at"])
+            try:
+                parse(n["effective_at"])
+            except (SvtError, KeyError, TypeError, AttributeError):
+                n = {**n, "effective_at": n["issued_at"]}  # a change is admitted and its date is not: it starts at once
             good.append(n)
         except (SvtError, KeyError, TypeError, AttributeError):  # the last three: a member is missing or of the wrong kind
             bad += 1
     return good, bad
 
 
-def _deployment_ends(terms: dict[str, Any], notices: list[dict[str, Any]]) -> set[int]:
-    """When the label's Deployment ended: at a Material Change, or as an entry ran out that no other entry continues."""
-    label = terms["price_label"]
+def _deployment_ends(terms: dict[str, Any], notices: list[dict[str, Any]], grade: str, floor: str) -> set[int]:
+    """When the label's Deployment ended in this Grade and floor version.
+
+    That is at a Material Change, or as an entry ran out that no other entry continues.
+    """
+    deployment = terms["price_label"]["deployment_id"]
     entries = [(parse(e["qualified_from"]), parse(e["qualified_until"])) for e in terms["registry"]
-               if all(e[k] == label[k] for k in ("deployment_id", "grade", "floor_version"))]
+               if (e["deployment_id"], e["grade"], e["floor_version"]) == (deployment, grade, floor)]
     return ({until for _, until in entries if not any(a <= until < b for a, b in entries)}
-            | {parse(n["effective_at"]) for n in notices if n["from_deployment_id"] == label["deployment_id"]})
+            | {parse(n["effective_at"]) for n in notices if n["from_deployment_id"] == deployment})
 
 
 def _without_reference(pr: dict[str, Any]) -> dict[str, Any]:
@@ -287,11 +314,14 @@ def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[
     faulty result is ignored and reported. It stays in the log, whose digest is in the report.
     """
     label, out, skipped, unusable = terms["price_label"], [], 0, 0
-    ends = _deployment_ends(terms, notices)
-    weights = {label["deployment_id"]: label["open_weights"]}
-    for e in terms["registry"]:  # the Meters' word, and open if any of them says so
-        mine = [x["open_weights"] for x in terms["registry"] if x["deployment_id"] == e["deployment_id"]]
-        weights[e["deployment_id"]] = any(mine)
+
+    def open_weights(pr: dict[str, Any]) -> bool | None:
+        """What the registry said as the window opened. None when it said nothing."""
+        at = parse(pr["window"]["start"])
+        said = [e["open_weights"] for e in terms["registry"] if e["deployment_id"] == pr["deployment_id"]
+                and parse(e["qualified_from"]) <= at < parse(e["qualified_until"])]
+        return any(said) if said else None
+
     for pr in _distinct(probe_log):
         version = pr.get("spec_version")
         if (pr.get("type") == "svt.probe-result" and isinstance(version, str) and version != label["spec_version"]
@@ -304,7 +334,7 @@ def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[
             check_result(pr)
             if parse(pr["issued_at"]) > parse(terms["settled_at"]):
                 raise SvtError("a probe result was not out when the period was settled")
-            if weights.get(pr["deployment_id"]) and any(x["reference_passed"] is None for x in pr["scores"].values()):
+            if open_weights(pr) and any(x["reference_passed"] is None for x in pr["scores"].values()):
                 raise SvtError("a probe result on open weights has no reference score")
         except SvtError:
             unusable += 1
@@ -313,25 +343,28 @@ def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[
             continue
         opened, closed = parse(pr["window"]["start"]), parse(pr["window"]["end"])
         same_floor = pr["grade"] == label["grade"] and pr["floor_version"] == label["floor_version"]
-        judged = pr if weights.get(pr["deployment_id"], True) else _without_reference(pr)
+        judged = _without_reference(pr) if open_weights(pr) is False else pr
         found = verdict(judged) if same_floor else "insufficient"
         own = pr["deployment_id"] == label["deployment_id"]
-        if own and found != "fail":  # it says nothing for what came after its Deployment. A failure stands whole.
-            closed = min([closed, *(t for t in ends if opened < t)])
+        until = closed
+        if own and found != "fail":  # a pass says nothing for what came after its Deployment. All else stands whole.
+            until = min([closed, *(t for t in _deployment_ends(terms, notices, pr["grade"], pr["floor_version"]) if opened < t)])
         logged, got = pr["delivery"]["tokens_logged"], pr["delivery"]["tokens_received"]
         heard = sound(pr)  # only such probes speak for delivery and time
         apart = heard and not within_tolerance(logged, got)
-        out.append({"start": opened, "end": closed, "doc": judged, "own": own,
+        out.append({"start": opened, "end": closed, "until": until, "doc": judged, "own": own,
                     "heard": heard, "verdict": found,
                     "loss": Fraction(logged - got, logged) if apart and got < logged else Fraction(0),
                     "unlogged": (Fraction(got - logged, logged) if logged else Fraction(1)) if apart and got > logged else Fraction(0)})
     return out, skipped, unusable
 
 
-def _ban_ends(s: dict[str, Any]) -> int:
-    """One for gaming lasts the Schedule's 12 months at least, whatever shorter date was published."""
-    until = parse(s["to"])
-    return max(until, months_later(parse(s["from"]), P["gaming_loss_months"])) if s["reason"] == "gaming" else until
+def _covers(s: dict[str, Any], at: int) -> bool:
+    """Is this suspension in force? One for gaming lasts the Schedule's 12 months, whatever end was published."""
+    start = parse(s["from"])
+    if s["reason"] == "gaming":
+        return start <= at < months_later(start, P["gaming_loss_months"])
+    return start <= at and (s["to"] is None or at < parse(s["to"]))
 
 
 def _is_qualified(terms: dict[str, Any], windows: list[dict[str, Any]], changes: list[int], at: int) -> bool:
@@ -343,7 +376,7 @@ def _is_qualified(terms: dict[str, Any], windows: list[dict[str, Any]], changes:
             continue
         began = parse(entry["qualified_from"])
         # Requalifying lifts a suspension for a failed audit. One for gaming or an unrestored bond runs to its end.
-        if any(parse(s["from"]) <= at and (s["to"] is None or at < _ban_ends(s))
+        if any(_covers(s, at)
                and (s["reason"] != "failed_audit" or began <= parse(s["from"])) for s in bans):
             continue
         if (not any(w["verdict"] == "fail" and began <= w["end"] <= at for w in windows)
@@ -356,13 +389,12 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
          probe_log: list[dict[str, Any]], notice_log: list[dict[str, Any]], keys: dict[str, Any]) -> Settlement:
     """Steps 1 to 3: validate every document, pair the logs, and apply Section 2 three times."""
     validate(terms, "svt.settlement-terms")
-    validate(keys, "svt.key-list")
     label = terms["price_label"]
-    verify(label, keys, role="seller", owner=terms["seller_id"])
     if label["spec_version"] != SPEC_VERSION:
         raise SvtError(f"the contract follows version {label['spec_version']}, and this implementation settles {SPEC_VERSION}")
+    keys, bad_keys = usable_keys(keys, terms)
+    verify(label, keys, role="seller", owner=terms["seller_id"])
     check_label(label)
-    check_key_list(keys)
     if parse(terms["period"]["start"]) >= parse(terms["period"]["end"]):
         raise SvtError("the period is empty")
     if parse(label["issued_at"]) > parse(terms["period"]["start"]):
@@ -371,9 +403,12 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
         raise SvtError("the period was settled before its last request could finish")
     if label["seller_id"] != terms["seller_id"]:
         raise SvtError("the label belongs to another Seller")
-    for doc in (terms, keys):
-        if doc["spec_version"] != label["spec_version"]:
-            raise SvtError(f"{doc['type']} follows another version of the Specification than the contract")
+    if terms["spec_version"] != label["spec_version"]:
+        raise SvtError("svt.settlement-terms follows another version of the Specification than the contract")
+    if any(e["seller_id"] != terms["seller_id"] for e in terms["registry"]):
+        raise SvtError("the terms hold a registry entry of another Seller")
+    if any(s["to"] is not None and parse(s["to"]) <= parse(s["from"]) for e in terms["registry"] for s in e["suspensions"]):
+        raise SvtError("a suspension ends before it begins")
     longest = P["registry_entry_days"] * 86400 * NS
     if any(not 0 < parse(e["qualified_until"]) - parse(e["qualified_from"]) <= longest for e in terms["registry"]):
         raise SvtError(f"a registry entry lasts for no time, or for longer than {P['registry_entry_days']} days")
@@ -395,6 +430,8 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
     if any((d["delivery"]["tokens_received"] - d["delivery"]["tokens_recounted"]) * PPM
            > P["recount_tolerance_ppm"] * d["delivery"]["tokens_recounted"] for d in now):
         out.find("TOKEN_COUNT_INFLATED", "", "the Seller states more tokens than its published tokenizer gives for the same text")
+    if bad_keys:
+        out.find("KEY_UNUSABLE", "", "the key list holds an entry that cannot be used, and was ignored")
     if faulty:
         out.find("MATERIAL_CHANGE_UNUSABLE", "", "the notice log holds a document that cannot be read or was not signed by this Seller")
     if unusable:
@@ -497,8 +534,8 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
     if any(not r.probed for r in usable):
         out.find("NO_PROBE_EVIDENCE", "", "no sound probe window holds some requests")
     graded = [w for w in own if w["verdict"] != "insufficient"]  # a test without a verdict says nothing either way
-    covered = bool(usable) and all(any(w["start"] <= r.received_at < w["end"] for w in graded) for r in usable)
-    near_any = [w["doc"] for w in graded if any(w["start"] <= r.received_at < w["end"] for r in usable)]
+    covered = bool(usable) and all(any(w["start"] <= r.received_at < w["until"] for w in graded) for r in usable)
+    near_any = [w["doc"] for w in graded if any(w["start"] <= r.received_at < w["until"] for r in usable)]
     out.levels = supported_levels(near_any if covered else [], label)
     if usable and label["assurance_level"] not in out.levels:
         out.find("ASSURANCE_NOT_SUPPORTED", "", f"label claims {label['assurance_level']}, evidence supports {sorted(out.levels)}")

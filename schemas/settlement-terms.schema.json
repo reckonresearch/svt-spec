@@ -62,6 +62,7 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
+          "seller_id",
           "deployment_id",
           "deployment",
           "grade",
@@ -72,6 +73,10 @@
           "suspensions"
         ],
         "properties": {
+          "seller_id": {
+            "type": "string",
+            "minLength": 1
+          },
           "deployment_id": {
             "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/deployment_id"
           },

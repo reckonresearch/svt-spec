@@ -13,7 +13,7 @@ from .errors import SvtError
 from .numbers import fmt, wilson
 from .params import MULTIPLIERS, PPM, P
 from .provenance import weakest
-from .reconcile import Request, governing_side, load, owed, times_for, totals
+from .reconcile import Request, governing_side, load, owed, times_for, totals, usable_keys
 from .schema import validate
 from .served import SERVED, classify, ttft_limit
 from .sign import verify
@@ -147,11 +147,11 @@ def figure(declaration: dict[str, Any], terms: dict[str, Any], seller_log: list[
     """Compute a complete cost-of-useful-work figure from the logs and a declaration made beforehand."""
     validate(declaration, "svt.figure-declaration")
     validate(terms, "svt.settlement-terms")
-    validate(keys, "svt.key-list")
+    usable, _ = usable_keys(keys, terms)
     if task_results is not None:
         validate(task_results, "svt.task-results")
     parties = {(terms["seller_id"], "seller"), (terms["buyer_id"], "buyer"), (terms["meter"]["operator_id"], "meter")}
-    _signed_by_party(declaration, keys, parties)
+    _signed_by_party(declaration, usable, parties)
     start, end = parse(terms["period"]["start"]), parse(terms["period"]["end"])
     if parse(declaration["issued_at"]) >= start:
         raise SvtError("the scope must be declared before the window of measurement opens")
@@ -166,7 +166,7 @@ def figure(declaration: dict[str, Any], terms: dict[str, Any], seller_log: list[
     label, mid = terms["price_label"], (start + end) // 2
     tasks = None
     if task_results is not None:
-        _signed_by_party(task_results, keys, parties)
+        _signed_by_party(task_results, usable, parties)
         tasks = task_results["results"]
         if parse(task_results["issued_at"]) < end:
             raise SvtError("task results were signed before the window closed")

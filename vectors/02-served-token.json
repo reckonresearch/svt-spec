@@ -519,6 +519,7 @@
      },
      "registry": [
       {
+       "seller_id": "seller-a",
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "deployment": {
         "model": "example-70b",
@@ -835,6 +836,7 @@
      },
      "registry": [
       {
+       "seller_id": "seller-a",
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "deployment": {
         "model": "example-70b",
@@ -1146,6 +1148,7 @@
      },
      "registry": [
       {
+       "seller_id": "seller-a",
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "deployment": {
         "model": "example-70b",
@@ -1456,6 +1459,7 @@
      },
      "registry": [
       {
+       "seller_id": "seller-a",
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "deployment": {
         "model": "example-70b",
@@ -1773,6 +1777,7 @@
      },
      "registry": [
       {
+       "seller_id": "seller-a",
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "deployment": {
         "model": "example-70b",
@@ -2344,6 +2349,7 @@
      },
      "registry": [
       {
+       "seller_id": "seller-a",
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "deployment": {
         "model": "example-70b",
@@ -2361,6 +2367,7 @@
        "suspensions": []
       },
       {
+       "seller_id": "seller-a",
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "deployment": {
         "model": "example-70b",
@@ -3043,6 +3050,7 @@
      },
      "registry": [
       {
+       "seller_id": "seller-a",
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "deployment": {
         "model": "example-70b",
@@ -3410,6 +3418,7 @@
      },
      "registry": [
       {
+       "seller_id": "seller-a",
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "deployment": {
         "model": "example-70b",

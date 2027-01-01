@@ -628,6 +628,7 @@
       },
       "registry": [
        {
+        "seller_id": "seller-a",
         "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
         "deployment": {
          "model": "example-70b",
@@ -1030,6 +1031,7 @@
       },
       "registry": [
        {
+        "seller_id": "seller-a",
         "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
         "deployment": {
          "model": "example-70b",
@@ -1724,6 +1726,7 @@
      },
      "registry": [
       {
+       "seller_id": "seller-a",
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "deployment": {
         "model": "example-70b",
@@ -1952,7 +1955,7 @@
   },
   {
    "id": "V-3.6-g",
-   "title": "Inside a notice it makes the notice unusable, and the rest settles",
+   "title": "A notice for another Deployment with such a date changes nothing here",
    "rules": [
     "R-3.6",
     "R-1.3"
@@ -2034,6 +2037,7 @@
      },
      "registry": [
       {
+       "seller_id": "seller-a",
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "deployment": {
         "model": "example-70b",
@@ -2287,9 +2291,7 @@
     "counts": {
      "governing": 100
     },
-    "codes": [
-     "MATERIAL_CHANGE_UNUSABLE"
-    ]
+    "codes": []
    }
   },
   {
@@ -2501,6 +2503,7 @@
      },
      "registry": [
       {
+       "seller_id": "seller-a",
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "deployment": {
         "model": "example-70b",
@@ -2815,6 +2818,7 @@
      },
      "registry": [
       {
+       "seller_id": "seller-a",
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "deployment": {
         "model": "example-70b",

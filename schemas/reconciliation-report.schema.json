@@ -327,6 +327,7 @@
               "MATERIAL_CHANGE_UNUSABLE",
               "PROBE_RESULT_LEFT_OUT",
               "PROBE_RESULT_UNUSABLE",
+              "KEY_UNUSABLE",
               "REASONING_AUDIT_FAILED",
               "RECEIPT_CONTRADICTS_RECORD",
               "RECORD_DIGEST_MISMATCH",

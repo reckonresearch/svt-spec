@@ -31,7 +31,7 @@
       "A1"
      ],
      "inputs": {
-      "terms": "42f126b57b237d0a66a8dc39f65c5d0227d74863009c8bea3933d20b3bb02b15",
+      "terms": "f020c1ca4a50d0547414122dd58ef066476aa9f8b04ba34ddf0a81d39285efb0",
       "seller_log": "3947ee84ebc9cdfff9a78254cb7a5129309ceedf20dd0c401bdf4b59b3bb0e40",
       "buyer_log": "01632fa467e18deb0bff4f0073462001808297e2f9bb81fc2897c2fe47b1d6f3",
       "probe_log": "c1a1e348e57b4d875fcc3e123a3fb615508dbaa9a898ba8d70683b680eb217a9",
@@ -86,7 +86,7 @@
      "signature": {
       "alg": "Ed25519",
       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-      "value": "cqzLKaLEo90wYZaIamS64ghl3YWhooBBksFB5Bc72JAWbyqeWx2t2DIhJ95bP27oOfhuAiVgfzQ0tFhRGboEAw"
+      "value": "zrWb0efSmGE_EjxqVIN67PUF-v2s5g5z56DyZTRMgqUG65UB3v0y3yt9XEk4rlT9X5OI16KNY8DU9uqXijacBw"
      }
     },
     "key_list": {
@@ -222,6 +222,7 @@
      },
      "registry": [
       {
+       "seller_id": "seller-a",
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "deployment": {
         "model": "example-70b",
@@ -546,7 +547,7 @@
     },
     "currency": "USD",
     "inputs": {
-     "terms": "42f126b57b237d0a66a8dc39f65c5d0227d74863009c8bea3933d20b3bb02b15",
+     "terms": "f020c1ca4a50d0547414122dd58ef066476aa9f8b04ba34ddf0a81d39285efb0",
      "seller_log": "6ee51deb8883dafeb10909e17dc8a4bac1db4dbeda4d060025befb49f91f7f8a",
      "buyer_log": "a8263e8af08c20a3c8af973a3208166e1e567ad44b8970a570b8e13b6a03a050",
      "probe_log": "c1a1e348e57b4d875fcc3e123a3fb615508dbaa9a898ba8d70683b680eb217a9",
@@ -602,7 +603,7 @@
      }
     ],
     "findings": [],
-    "report_digest": "bf9305b9722b96179d7fed0113be956da566ac4bf352f936d52419f75fe70561"
+    "report_digest": "d528af6ef259dc9f6dab186e43f8970a384f0ed68563c0fcc494c9011791b65c"
    }
   },
   {
@@ -688,6 +689,7 @@
      },
      "registry": [
       {
+       "seller_id": "seller-a",
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "deployment": {
         "model": "example-70b",
@@ -987,7 +989,7 @@
     }
    },
    "expect": {
-    "report_digest": "bf9305b9722b96179d7fed0113be956da566ac4bf352f936d52419f75fe70561"
+    "report_digest": "d528af6ef259dc9f6dab186e43f8970a384f0ed68563c0fcc494c9011791b65c"
    }
   },
   {
