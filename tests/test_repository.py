@@ -86,6 +86,12 @@ def test_every_schema_is_exercised():
     assert set(types()) <= seen
 
 
+def test_a_line_separator_inside_a_string_does_not_end_the_line(tmp_path):
+    f = tmp_path / "log.jsonl"
+    f.write_bytes('{"tag":"a\u2028b"}\n{broken\n'.encode())
+    assert cli.read_jsonl(f, skip_bad=True) == [{"tag": "a\u2028b"}]
+
+
 def test_cli_output_validates_and_repeats(capsys):
     outputs = []
     for command in ("reconcile", "cuw"):

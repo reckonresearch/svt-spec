@@ -56,11 +56,15 @@ def check_incident(report: dict[str, Any]) -> None:
 
 
 def check_key_list(keys: dict[str, Any]) -> None:
+    if len({k["key_id"] for k in keys["keys"]}) != len(keys["keys"]):
+        raise SvtError("a key is listed twice")
     for k in keys["keys"]:
         if not 0 < parse(k["not_after"]) - parse(k["not_before"]) <= P["key_lifetime_days"] * DAY:
-            raise SvtError(f"key {k['key_id']} is valid for longer than {P['key_lifetime_days']} days")
+            raise SvtError(f"key {k['key_id']} is valid for no time, or for longer than {P['key_lifetime_days']} days")
         if (k["revoked_at"] is None) != (k["invalid_from"] is None):
             raise SvtError(f"key {k['key_id']}: a revocation states both revoked_at and invalid_from")
+        if k["proof"] is not None and k["invalid_from"] is None:
+            raise SvtError(f"key {k['key_id']}: a proof needs the moment it proves")
         if k["revoked_at"] is not None and parse(k["invalid_from"]) > parse(k["revoked_at"]):
             raise SvtError(f"key {k['key_id']}: invalid_from may not follow revoked_at")
 

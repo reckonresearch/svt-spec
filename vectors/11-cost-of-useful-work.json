@@ -5160,6 +5160,590 @@
   },
   {
    "id": "V-11.3-f",
+   "title": "A declaration signed by no party to the contract is refused",
+   "rules": [
+    "R-11.3"
+   ],
+   "op": "cuw",
+   "input": {
+    "bundle": {
+     "terms": {
+      "type": "svt.settlement-terms",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "contract_id": "contract-1",
+      "seller_id": "seller-a",
+      "buyer_id": "buyer-b",
+      "period": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "settled_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "price_label": {
+       "type": "svt.price-label",
+       "spec_version": "1.0.0",
+       "issued_at": "2027-01-05T00:00:00.000000000Z",
+       "offer_id": "offer-1",
+       "seller_id": "seller-a",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "deployment": {
+        "model": "example-70b",
+        "version": "2026-11",
+        "precision": "fp8",
+        "tokenizer": "example-tok-1",
+        "serving_system": "example-serve 1.4",
+        "silicon_class": "accelerator-class-x"
+       },
+       "service_class": "interactive",
+       "limits": {
+        "ttft_base_ns": 1000000000,
+        "ttft_per_input_token_ns": 100000,
+        "tpot_ns": 50000000
+       },
+       "grade": "G2",
+       "floor_version": "2027.1",
+       "assurance_level": "A1",
+       "currency": "USD",
+       "price_per_msvt": "20.000000",
+       "reservation_fee": "0.000000",
+       "reservation": null,
+       "open_weights": true,
+       "weights_sha256": "abababababababababababababababababababababababababababababababab",
+       "reasoning_price_per_million": "10.000000",
+       "input_weights": [
+        {
+         "band": "C1",
+         "max_input_tokens": 200000,
+         "input_ppm": 170000,
+         "cached_ppm": 17000
+        },
+        {
+         "band": "C2",
+         "max_input_tokens": null,
+         "input_ppm": 340000,
+         "cached_ppm": 34000
+        }
+       ],
+       "cache_policy": {
+        "minimum_prefix_tokens": 1024,
+        "lifetime_s": 300
+       },
+       "fallback_index": null,
+       "plain_language": "You pay $20 for each million tokens that arrive on time and at grade G2. Late or low-quality tokens are free.",
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+        "value": "5qvZ1w1wqomR4arCecGkRqBiY9rFdeUhh5pGPxPTse4LSEa7km2MyG6-GwqyFM5bxm2cVEXnjXSpY2dWm6I7AA"
+       }
+      },
+      "registry": [
+       {
+        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+        "deployment": {
+         "model": "example-70b",
+         "version": "2026-11",
+         "precision": "fp8",
+         "tokenizer": "example-tok-1",
+         "serving_system": "example-serve 1.4",
+         "silicon_class": "accelerator-class-x"
+        },
+        "grade": "G2",
+        "floor_version": "2027.1",
+        "qualified_from": "2027-01-05T00:00:00.000000000Z",
+        "qualified_until": "2028-01-05T00:00:00.000000000Z",
+        "suspensions": []
+       }
+      ],
+      "charges_prepaid": true,
+      "amount_charged": null,
+      "bond_balance": "10000.000000",
+      "prior_periods": [],
+      "material_changes": []
+     },
+     "seller_log": [
+      {
+       "type": "svt.token-record",
+       "issued_at": "2027-01-12T06:01:00.000000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r1",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "interactive",
+       "received_at": "2027-01-12T06:00:00.000000000Z",
+       "clock": {
+        "source": "PTP",
+        "uncertainty_ns": 1000000
+       },
+       "input_tokens": 0,
+       "cached_input_tokens": 0,
+       "output_tokens": 100,
+       "deliveries": [
+        {
+         "at": "2027-01-12T06:00:00.400000000Z",
+         "tokens": 1
+        },
+        {
+         "at": "2027-01-12T06:00:00.440000000Z",
+         "tokens": 99
+        }
+       ],
+       "finished": "stop",
+       "reasoning": null,
+       "retry_of": null,
+       "authorization": {
+        "type": "svt.request-authorization",
+        "issued_at": "2027-01-12T05:59:59.980000000Z",
+        "clock": {
+         "source": "NTP",
+         "uncertainty_ns": 1000000
+        },
+        "tag": "chat",
+        "spec_version": "1.0.0",
+        "request_id": "r1",
+        "contract_id": "contract-1",
+        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+        "service_class": "interactive",
+        "input_tokens": 0,
+        "language_band": "english",
+        "signature": {
+         "alg": "Ed25519",
+         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+         "value": "VEqdAepXqIgRLyoBF2JWp0t0ls1nEoq8CSBqfluLOCrdVA8AIO1Lfxn-DAcIaDJr5x2XJtj18DddY-AEJyceBw"
+        }
+       },
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+        "value": "ZRJ_FdhPLQ3DKixqFFige2v1Wp3zTxu-7kd3EukQp_ejlExZ1lydQUhpPicRnTIuvSLQPRHInUXijein8r34Bg"
+       }
+      },
+      {
+       "type": "svt.token-record",
+       "issued_at": "2027-01-12T06:01:00.000000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r2",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "interactive",
+       "received_at": "2027-01-12T06:00:00.000000000Z",
+       "clock": {
+        "source": "PTP",
+        "uncertainty_ns": 1000000
+       },
+       "input_tokens": 0,
+       "cached_input_tokens": 0,
+       "output_tokens": 100,
+       "deliveries": [
+        {
+         "at": "2027-01-12T06:00:00.400000000Z",
+         "tokens": 1
+        },
+        {
+         "at": "2027-01-12T06:00:00.440000000Z",
+         "tokens": 99
+        }
+       ],
+       "finished": "stop",
+       "reasoning": null,
+       "retry_of": null,
+       "authorization": {
+        "type": "svt.request-authorization",
+        "issued_at": "2027-01-12T05:59:59.980000000Z",
+        "clock": {
+         "source": "NTP",
+         "uncertainty_ns": 1000000
+        },
+        "tag": "search",
+        "spec_version": "1.0.0",
+        "request_id": "r2",
+        "contract_id": "contract-1",
+        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+        "service_class": "interactive",
+        "input_tokens": 0,
+        "language_band": "english",
+        "signature": {
+         "alg": "Ed25519",
+         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+         "value": "DKp_ETtDccxA4DasiodXj-D0z8gWGngyHuLy4TzQAjn6m5vtOhVZm5A5c9liXd93mjtUjUQveO9uZWcbdxrHCA"
+        }
+       },
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+        "value": "qQ4K4xXJIg7snZsNM3oMemj3F-Iv9k5B_-JF7_Kzh1pMcK7rGN4b6MysVKxJbnbBNp9SCOdZQ5WvZFBtVMjAAQ"
+       }
+      },
+      {
+       "type": "svt.token-record",
+       "issued_at": "2027-01-12T18:01:00.000000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r3",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "interactive",
+       "received_at": "2027-01-12T18:00:00.000000000Z",
+       "clock": {
+        "source": "PTP",
+        "uncertainty_ns": 1000000
+       },
+       "input_tokens": 0,
+       "cached_input_tokens": 0,
+       "output_tokens": 100,
+       "deliveries": [
+        {
+         "at": "2027-01-12T18:00:00.400000000Z",
+         "tokens": 1
+        },
+        {
+         "at": "2027-01-12T18:00:00.440000000Z",
+         "tokens": 99
+        }
+       ],
+       "finished": "stop",
+       "reasoning": null,
+       "retry_of": null,
+       "authorization": {
+        "type": "svt.request-authorization",
+        "issued_at": "2027-01-12T17:59:59.980000000Z",
+        "clock": {
+         "source": "NTP",
+         "uncertainty_ns": 1000000
+        },
+        "tag": "chat",
+        "spec_version": "1.0.0",
+        "request_id": "r3",
+        "contract_id": "contract-1",
+        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+        "service_class": "interactive",
+        "input_tokens": 0,
+        "language_band": "english",
+        "signature": {
+         "alg": "Ed25519",
+         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+         "value": "8279W0D5mKeXUcOi-jkBmTzlD9IL_THtogyxtwSTVHEJcxFpi1o_wZC-hNgCBA2VFUow_wDMT360_Toy0qHrDA"
+        }
+       },
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+        "value": "9xRAe39poJ9zwRgirQu22-H-m4CAD8rtSSH2YVHcDKv1lbngkW0ieI-XTLiP_esv97d8GbmJeF_6ngKOHljBBA"
+       }
+      },
+      {
+       "type": "svt.token-record",
+       "issued_at": "2027-01-12T18:01:00.000000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r4",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "interactive",
+       "received_at": "2027-01-12T18:00:00.000000000Z",
+       "clock": {
+        "source": "PTP",
+        "uncertainty_ns": 1000000
+       },
+       "input_tokens": 0,
+       "cached_input_tokens": 0,
+       "output_tokens": 100,
+       "deliveries": [
+        {
+         "at": "2027-01-12T18:00:01.200000000Z",
+         "tokens": 1
+        },
+        {
+         "at": "2027-01-12T18:00:01.240000000Z",
+         "tokens": 99
+        }
+       ],
+       "finished": "stop",
+       "reasoning": null,
+       "retry_of": "r3",
+       "authorization": {
+        "type": "svt.request-authorization",
+        "issued_at": "2027-01-12T17:59:59.980000000Z",
+        "clock": {
+         "source": "NTP",
+         "uncertainty_ns": 1000000
+        },
+        "tag": "search",
+        "spec_version": "1.0.0",
+        "request_id": "r4",
+        "contract_id": "contract-1",
+        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+        "service_class": "interactive",
+        "input_tokens": 0,
+        "language_band": "english",
+        "signature": {
+         "alg": "Ed25519",
+         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+         "value": "Snm9deWaPsIS-Cz8ALUcWGh-EnuHJuznuwLDyZLg1xgVgF8HmIYESsGHe-v3PWlAZiSUvm8oCZnr4pS4P7wYBA"
+        }
+       },
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+        "value": "l5RQyB0ZnaulEkOBk2qrghzN5YbFXl1c96YoPQ9du_PscD07_ZQ484Nd_kNOfWcTg-Ht4YtKvG5H4kAMx7uEAQ"
+       }
+      }
+     ],
+     "buyer_log": [
+      {
+       "type": "svt.countersignature",
+       "issued_at": "2027-01-12T06:01:30.000000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r1",
+       "contract_id": "contract-1",
+       "record_digest": "c54a90df55ba3eb6cd46e26c6b8de1ef4c963041c3141fc82555bbb3b3f9a9f7",
+       "receipts": [
+        {
+         "at": "2027-01-12T06:00:00.440000000Z",
+         "tokens": 1
+        },
+        {
+         "at": "2027-01-12T06:00:00.480000000Z",
+         "tokens": 99
+        }
+       ],
+       "clock": {
+        "source": "NTP",
+        "uncertainty_ns": 1000000
+       },
+       "expected_cached_input_tokens": null,
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "UAz-vxXUnhqm7q5tYiCZ-R0sz7YFzsoovRzO7m86yXdwR_efWjtBw5SceIw6cbIvOwz7OBeTNF6W7n4JbPI0CA"
+       }
+      },
+      {
+       "type": "svt.countersignature",
+       "issued_at": "2027-01-12T06:01:30.000000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r2",
+       "contract_id": "contract-1",
+       "record_digest": "06e37de49271faf9744e06fa1514eda52447a80399376029251d3aea48c0fbbb",
+       "receipts": [
+        {
+         "at": "2027-01-12T06:00:00.440000000Z",
+         "tokens": 1
+        },
+        {
+         "at": "2027-01-12T06:00:00.480000000Z",
+         "tokens": 99
+        }
+       ],
+       "clock": {
+        "source": "NTP",
+        "uncertainty_ns": 1000000
+       },
+       "expected_cached_input_tokens": null,
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "uAH6RKeX8pxQ8HYPWRpcQWAgRArNZ9RCGZcB2ZDwpF2U2US3SHvA-gRskT-vugJOI2ZBTnL1ICiYmkOPvBY5Bw"
+       }
+      },
+      {
+       "type": "svt.countersignature",
+       "issued_at": "2027-01-12T18:01:30.000000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r3",
+       "contract_id": "contract-1",
+       "record_digest": "43667e2357e4a1f70280bcf0eeeb729a3df5e00f9afccafe056fe769b9e276c8",
+       "receipts": [
+        {
+         "at": "2027-01-12T18:00:00.440000000Z",
+         "tokens": 1
+        },
+        {
+         "at": "2027-01-12T18:00:00.480000000Z",
+         "tokens": 99
+        }
+       ],
+       "clock": {
+        "source": "NTP",
+        "uncertainty_ns": 1000000
+       },
+       "expected_cached_input_tokens": null,
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "qINfQJDhCIY_I-2_Y0Q-eMFgTBr-9fJ5mjdc0fPjEIJJbpkgbHNDV05ys11Bluz62iaKT3EVx6DesNx4aEBFDA"
+       }
+      },
+      {
+       "type": "svt.countersignature",
+       "issued_at": "2027-01-12T18:01:30.000000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r4",
+       "contract_id": "contract-1",
+       "record_digest": "c54eeb23f6d19feda401bbd0964fcbe0461a9c0f1e288f4c0c2ad151655ce21a",
+       "receipts": [
+        {
+         "at": "2027-01-12T18:00:01.240000000Z",
+         "tokens": 1
+        },
+        {
+         "at": "2027-01-12T18:00:01.280000000Z",
+         "tokens": 99
+        }
+       ],
+       "clock": {
+        "source": "NTP",
+        "uncertainty_ns": 1000000
+       },
+       "expected_cached_input_tokens": null,
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "ltE2kyb2IlfeZBLcwt1IgcILdthycraW680djZ3xcenHAZqbAvjfePkwGolci5GRYSoA5vfUjk3ksbLJrthjCg"
+       }
+      }
+     ],
+     "probe_log": [
+      {
+       "type": "svt.probe-result",
+       "spec_version": "1.0.0",
+       "issued_at": "2027-01-14T00:00:00.000000000Z",
+       "meter": {
+        "operator_id": "meter-m",
+        "certificate": "REFERENCE-UNCERTIFIED"
+       },
+       "seller_id": "seller-a",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "grade": "G2",
+       "floor_version": "2027.1",
+       "probe_set_version": "2027.1-a",
+       "window": {
+        "start": "2027-01-12T00:00:00.000000000Z",
+        "end": "2027-01-13T00:00:00.000000000Z"
+       },
+       "probes_sent": 3000,
+       "requests_observed": 200000,
+       "scores": {
+        "mmlu_pro": {
+         "tested": 1000,
+         "passed": 700,
+         "reference_passed": 700
+        },
+        "gpqa_diamond": {
+         "tested": 1000,
+         "passed": 500,
+         "reference_passed": 500
+        },
+        "ifeval": {
+         "tested": 1000,
+         "passed": 900,
+         "reference_passed": 900
+        }
+       },
+       "cache_findings": [],
+       "reasoning_audits": [],
+       "timing_bias_ns": 0,
+       "delivery": {
+        "tokens_logged": 100000,
+        "tokens_received": 100000
+       },
+       "blind_test": {
+        "correct": 1000,
+        "samples": 2000
+       },
+       "integrity": null,
+       "preregistration": "https://example.org/prereg/1",
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+        "value": "4eBP9Bbuv55JsQjCETj4RsMzWLXFV6krPj79bBE-1rYI68OQxPucpnDhpz6qE_p42OqLnBWuObVfXrL51fxNDw"
+       }
+      }
+     ],
+     "keys": {
+      "type": "svt.key-list",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-12T00:00:00.000000000Z",
+      "keys": [
+       {
+        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+        "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+        "owner": "seller-a",
+        "role": "seller",
+        "not_before": "2027-01-01T00:00:00.000000000Z",
+        "not_after": "2028-01-01T00:00:00.000000000Z",
+        "revoked_at": null,
+        "invalid_from": null,
+        "proof": null
+       },
+       {
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+        "owner": "buyer-b",
+        "role": "buyer",
+        "not_before": "2027-01-01T00:00:00.000000000Z",
+        "not_after": "2028-01-01T00:00:00.000000000Z",
+        "revoked_at": null,
+        "invalid_from": null,
+        "proof": null
+       },
+       {
+        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+        "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+        "owner": "meter-m",
+        "role": "meter",
+        "not_before": "2027-01-01T00:00:00.000000000Z",
+        "not_after": "2028-01-01T00:00:00.000000000Z",
+        "revoked_at": null,
+        "invalid_from": null,
+        "proof": null
+       },
+       {
+        "key_id": "ed25519:891eb57e1a0ba93a16e948a5e25f36935fbb9b97afeec15d391f0537d6b27ed2",
+        "public_key": "TUg4KG5xarqyRxcSqkG-aWAABzjnwMV8_tDLqrBNsfU",
+        "owner": "stranger",
+        "role": "buyer",
+        "not_before": "2027-01-01T00:00:00.000000000Z",
+        "not_after": "2028-01-01T00:00:00.000000000Z",
+        "revoked_at": null,
+        "invalid_from": null,
+        "proof": null
+       }
+      ]
+     }
+    },
+    "declaration": {
+     "type": "svt.figure-declaration",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-11T00:00:00.000000000Z",
+     "contract_id": "contract-1",
+     "scope": "all traffic on contract-1",
+     "groups": [
+      "chat",
+      "search"
+     ],
+     "workload": "synthetic chat, 100 output tokens",
+     "offered_load": "4 requests in 24 hours",
+     "spend_basis": "billed",
+     "fixed_spend": "0.001000",
+     "input_provenance": [
+      "simulated"
+     ],
+     "signature": {
+      "alg": "Ed25519",
+      "key_id": "ed25519:891eb57e1a0ba93a16e948a5e25f36935fbb9b97afeec15d391f0537d6b27ed2",
+      "value": "-nlofliI9zhth8KZ5BfURpD_GecoSqRH_wZmMud6nc7VSOA0p1MRQkhMwvWSXh53iiwdS_dYQH9Qm7fFjgLyAQ"
+     }
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "no party"
+   }
+  },
+  {
+   "id": "V-11.3-g",
    "title": "With no request there is no figure",
    "rules": [
     "R-11.3"
@@ -5391,7 +5975,7 @@
    }
   },
   {
-   "id": "V-11.3-g",
+   "id": "V-11.3-h",
    "title": "Task results that leave out a request are refused",
    "rules": [
     "R-11.3"
@@ -7092,6 +7676,780 @@
   },
   {
    "id": "V-11.5-c",
+   "title": "When every token was served the lower bound is exact",
+   "rules": [
+    "R-11.5"
+   ],
+   "op": "cuw",
+   "input": {
+    "bundle": {
+     "terms": {
+      "type": "svt.settlement-terms",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "contract_id": "contract-1",
+      "seller_id": "seller-a",
+      "buyer_id": "buyer-b",
+      "period": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "settled_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "price_label": {
+       "type": "svt.price-label",
+       "spec_version": "1.0.0",
+       "issued_at": "2027-01-05T00:00:00.000000000Z",
+       "offer_id": "offer-1",
+       "seller_id": "seller-a",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "deployment": {
+        "model": "example-70b",
+        "version": "2026-11",
+        "precision": "fp8",
+        "tokenizer": "example-tok-1",
+        "serving_system": "example-serve 1.4",
+        "silicon_class": "accelerator-class-x"
+       },
+       "service_class": "interactive",
+       "limits": {
+        "ttft_base_ns": 1000000000,
+        "ttft_per_input_token_ns": 100000,
+        "tpot_ns": 50000000
+       },
+       "grade": "G2",
+       "floor_version": "2027.1",
+       "assurance_level": "A1",
+       "currency": "USD",
+       "price_per_msvt": "3.333333",
+       "reservation_fee": "0.000000",
+       "reservation": null,
+       "open_weights": true,
+       "weights_sha256": "abababababababababababababababababababababababababababababababab",
+       "reasoning_price_per_million": "10.000000",
+       "input_weights": [
+        {
+         "band": "C1",
+         "max_input_tokens": 200000,
+         "input_ppm": 170000,
+         "cached_ppm": 17000
+        },
+        {
+         "band": "C2",
+         "max_input_tokens": null,
+         "input_ppm": 340000,
+         "cached_ppm": 34000
+        }
+       ],
+       "cache_policy": {
+        "minimum_prefix_tokens": 1024,
+        "lifetime_s": 300
+       },
+       "fallback_index": null,
+       "plain_language": "You pay $20 for each million tokens that arrive on time and at grade G2. Late or low-quality tokens are free.",
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+        "value": "2BBEDDgQs9dGhtfKP3F-vuktVCSlh6EZkSjIOzb2b4A_L4SvZWOumuPRTVhlXjNNokeCcowXuQEKS0kXlRAvBw"
+       }
+      },
+      "registry": [
+       {
+        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+        "deployment": {
+         "model": "example-70b",
+         "version": "2026-11",
+         "precision": "fp8",
+         "tokenizer": "example-tok-1",
+         "serving_system": "example-serve 1.4",
+         "silicon_class": "accelerator-class-x"
+        },
+        "grade": "G2",
+        "floor_version": "2027.1",
+        "qualified_from": "2027-01-05T00:00:00.000000000Z",
+        "qualified_until": "2028-01-05T00:00:00.000000000Z",
+        "suspensions": []
+       }
+      ],
+      "charges_prepaid": true,
+      "amount_charged": null,
+      "bond_balance": "10000.000000",
+      "prior_periods": [],
+      "material_changes": []
+     },
+     "seller_log": [
+      {
+       "type": "svt.token-record",
+       "issued_at": "2027-01-12T06:01:00.000000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r0",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "interactive",
+       "received_at": "2027-01-12T06:00:00.000000000Z",
+       "clock": {
+        "source": "PTP",
+        "uncertainty_ns": 1000000
+       },
+       "input_tokens": 100,
+       "cached_input_tokens": 0,
+       "output_tokens": 34,
+       "deliveries": [
+        {
+         "at": "2027-01-12T06:00:00.500000000Z",
+         "tokens": 34
+        }
+       ],
+       "finished": "stop",
+       "reasoning": null,
+       "retry_of": null,
+       "authorization": {
+        "type": "svt.request-authorization",
+        "issued_at": "2027-01-12T05:59:59.980000000Z",
+        "clock": {
+         "source": "NTP",
+         "uncertainty_ns": 1000000
+        },
+        "tag": null,
+        "spec_version": "1.0.0",
+        "request_id": "r0",
+        "contract_id": "contract-1",
+        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+        "service_class": "interactive",
+        "input_tokens": 100,
+        "language_band": "english",
+        "signature": {
+         "alg": "Ed25519",
+         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+         "value": "nluHmnTQVZbooSya237tLV1ZxeDBvhj8VqAC1eSHAOmCfg-E6EIm3DgU7sryl__NqwAyp_hHslJRAQAnOFT2BQ"
+        }
+       },
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+        "value": "m4BcJVqTl7_d6H2Eg5PtXSdqXqvyAZYsmrXn0xQ3AJFhBB93m0NSKKZ2AMiXfyN3UGbnkbmyKPsTgm0paSPbBQ"
+       }
+      },
+      {
+       "type": "svt.token-record",
+       "issued_at": "2027-01-12T06:01:00.000000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r1",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "interactive",
+       "received_at": "2027-01-12T06:00:00.000000000Z",
+       "clock": {
+        "source": "PTP",
+        "uncertainty_ns": 1000000
+       },
+       "input_tokens": 100,
+       "cached_input_tokens": 0,
+       "output_tokens": 34,
+       "deliveries": [
+        {
+         "at": "2027-01-12T06:00:00.500000000Z",
+         "tokens": 34
+        }
+       ],
+       "finished": "stop",
+       "reasoning": null,
+       "retry_of": null,
+       "authorization": {
+        "type": "svt.request-authorization",
+        "issued_at": "2027-01-12T05:59:59.980000000Z",
+        "clock": {
+         "source": "NTP",
+         "uncertainty_ns": 1000000
+        },
+        "tag": null,
+        "spec_version": "1.0.0",
+        "request_id": "r1",
+        "contract_id": "contract-1",
+        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+        "service_class": "interactive",
+        "input_tokens": 100,
+        "language_band": "english",
+        "signature": {
+         "alg": "Ed25519",
+         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+         "value": "kT8Sue0hFePolL0eS6LV9mwxbDunss_8FAubNninN61qMPolLB9Yt6GbSkQrbERDeTPLTth4FlG8sAcVb-BzDw"
+        }
+       },
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+        "value": "eAsZTtHf5oENcqOesd3h9nhVTUyNlznLDbUkvGZ0sEKHjL2PB0HIR5GsWKl8qWK5DVklR-cKE-d_kQdBd8zPCw"
+       }
+      },
+      {
+       "type": "svt.token-record",
+       "issued_at": "2027-01-12T06:01:00.000000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r2",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "interactive",
+       "received_at": "2027-01-12T06:00:00.000000000Z",
+       "clock": {
+        "source": "PTP",
+        "uncertainty_ns": 1000000
+       },
+       "input_tokens": 100,
+       "cached_input_tokens": 0,
+       "output_tokens": 34,
+       "deliveries": [
+        {
+         "at": "2027-01-12T06:00:00.500000000Z",
+         "tokens": 34
+        }
+       ],
+       "finished": "stop",
+       "reasoning": null,
+       "retry_of": null,
+       "authorization": {
+        "type": "svt.request-authorization",
+        "issued_at": "2027-01-12T05:59:59.980000000Z",
+        "clock": {
+         "source": "NTP",
+         "uncertainty_ns": 1000000
+        },
+        "tag": null,
+        "spec_version": "1.0.0",
+        "request_id": "r2",
+        "contract_id": "contract-1",
+        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+        "service_class": "interactive",
+        "input_tokens": 100,
+        "language_band": "english",
+        "signature": {
+         "alg": "Ed25519",
+         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+         "value": "2zbYWn52mzDglQDJoA1n1Bc-B8GbD2P-OuM3LVXxLof_o3f-xhtP6w5qiiKHuHgHqoElWnVyG_8tdfCWreqEDA"
+        }
+       },
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+        "value": "KFJNKyBhm6mOWe4LD3DuUl31Do5IL_3YNtvk2Lv29srlldltuOdBliP0K8U-pQu7CE9BX5gsUYgK3HWUYYzYAg"
+       }
+      },
+      {
+       "type": "svt.token-record",
+       "issued_at": "2027-01-12T06:01:00.000000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r3",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "interactive",
+       "received_at": "2027-01-12T06:00:00.000000000Z",
+       "clock": {
+        "source": "PTP",
+        "uncertainty_ns": 1000000
+       },
+       "input_tokens": 100,
+       "cached_input_tokens": 0,
+       "output_tokens": 34,
+       "deliveries": [
+        {
+         "at": "2027-01-12T06:00:00.500000000Z",
+         "tokens": 34
+        }
+       ],
+       "finished": "stop",
+       "reasoning": null,
+       "retry_of": null,
+       "authorization": {
+        "type": "svt.request-authorization",
+        "issued_at": "2027-01-12T05:59:59.980000000Z",
+        "clock": {
+         "source": "NTP",
+         "uncertainty_ns": 1000000
+        },
+        "tag": null,
+        "spec_version": "1.0.0",
+        "request_id": "r3",
+        "contract_id": "contract-1",
+        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+        "service_class": "interactive",
+        "input_tokens": 100,
+        "language_band": "english",
+        "signature": {
+         "alg": "Ed25519",
+         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+         "value": "aF4xFwgigBEo4GHYqTlGnJrmqSZK3662YrqX9ybt7t99e_wgagDx_eOlIEivyOGQMxp4xvwrpnBij2UuifZuCQ"
+        }
+       },
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+        "value": "5rHjuS8T2rfFTzzCBkkPrugXYxSKHieslwoMJpXNzLdjVM39QjRg3X84QKXoMswsIkEuA6VxRjfOt3IKO2l2Ag"
+       }
+      },
+      {
+       "type": "svt.token-record",
+       "issued_at": "2027-01-12T06:01:00.000000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r4",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "interactive",
+       "received_at": "2027-01-12T06:00:00.000000000Z",
+       "clock": {
+        "source": "PTP",
+        "uncertainty_ns": 1000000
+       },
+       "input_tokens": 100,
+       "cached_input_tokens": 0,
+       "output_tokens": 34,
+       "deliveries": [
+        {
+         "at": "2027-01-12T06:00:00.500000000Z",
+         "tokens": 34
+        }
+       ],
+       "finished": "stop",
+       "reasoning": null,
+       "retry_of": null,
+       "authorization": {
+        "type": "svt.request-authorization",
+        "issued_at": "2027-01-12T05:59:59.980000000Z",
+        "clock": {
+         "source": "NTP",
+         "uncertainty_ns": 1000000
+        },
+        "tag": null,
+        "spec_version": "1.0.0",
+        "request_id": "r4",
+        "contract_id": "contract-1",
+        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+        "service_class": "interactive",
+        "input_tokens": 100,
+        "language_band": "english",
+        "signature": {
+         "alg": "Ed25519",
+         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+         "value": "Qbl2694iLleDIu-fLo-wVpER0jpnri6ljnZvKXSOGgS-xf_eqQrr2iOdGl2PfJep4DDOWmHoMh9FrQT81OUgDw"
+        }
+       },
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+        "value": "ULTkZFZCcc5-7UXR532UDFOSsuNC_932EJzVRCEsvvqOEl9Dux5Bh8MeEE7hcGl8mNMD6rMeiETajQYZ1EfPAA"
+       }
+      },
+      {
+       "type": "svt.token-record",
+       "issued_at": "2027-01-12T06:01:00.000000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r5",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "interactive",
+       "received_at": "2027-01-12T06:00:00.000000000Z",
+       "clock": {
+        "source": "PTP",
+        "uncertainty_ns": 1000000
+       },
+       "input_tokens": 100,
+       "cached_input_tokens": 0,
+       "output_tokens": 34,
+       "deliveries": [
+        {
+         "at": "2027-01-12T06:00:00.500000000Z",
+         "tokens": 34
+        }
+       ],
+       "finished": "stop",
+       "reasoning": null,
+       "retry_of": null,
+       "authorization": {
+        "type": "svt.request-authorization",
+        "issued_at": "2027-01-12T05:59:59.980000000Z",
+        "clock": {
+         "source": "NTP",
+         "uncertainty_ns": 1000000
+        },
+        "tag": null,
+        "spec_version": "1.0.0",
+        "request_id": "r5",
+        "contract_id": "contract-1",
+        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+        "service_class": "interactive",
+        "input_tokens": 100,
+        "language_band": "english",
+        "signature": {
+         "alg": "Ed25519",
+         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+         "value": "mF-NuIdlYr3Zww6FJzViTVDom65Tq0_usWM5ZK4IuIiDNQoFmWAxpA8GF5XY_OjsbZU1yoIa0_Eott8nqvAjCw"
+        }
+       },
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+        "value": "peBs_oTiiIFns9iMf_JGoVxgHp3KxEYilfWV9wJK7CvzFrYDOA_rQh57eSWOVflWAMXah8xWPjq-W3m4po-UAg"
+       }
+      },
+      {
+       "type": "svt.token-record",
+       "issued_at": "2027-01-12T06:01:00.000000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r6",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "interactive",
+       "received_at": "2027-01-12T06:00:00.000000000Z",
+       "clock": {
+        "source": "PTP",
+        "uncertainty_ns": 1000000
+       },
+       "input_tokens": 100,
+       "cached_input_tokens": 0,
+       "output_tokens": 34,
+       "deliveries": [
+        {
+         "at": "2027-01-12T06:00:00.500000000Z",
+         "tokens": 34
+        }
+       ],
+       "finished": "stop",
+       "reasoning": null,
+       "retry_of": null,
+       "authorization": {
+        "type": "svt.request-authorization",
+        "issued_at": "2027-01-12T05:59:59.980000000Z",
+        "clock": {
+         "source": "NTP",
+         "uncertainty_ns": 1000000
+        },
+        "tag": null,
+        "spec_version": "1.0.0",
+        "request_id": "r6",
+        "contract_id": "contract-1",
+        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+        "service_class": "interactive",
+        "input_tokens": 100,
+        "language_band": "english",
+        "signature": {
+         "alg": "Ed25519",
+         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+         "value": "omPLhI8Wgv2tvj9_GXaSyFqmfDuJO4VEMVZW68COMdb4RED5kwib4CVEvcg7BuR23xMn-h2Am4x2s99muXW8BA"
+        }
+       },
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+        "value": "Z5tv0F7lSNml4ei_GEMo_rw7YjEAOsxuqxFy-QpNrBHQOPvCCAR5GsEV5Kvk5M8wkdboWxpHW7KUDAQHe2uoCA"
+       }
+      }
+     ],
+     "buyer_log": [
+      {
+       "type": "svt.countersignature",
+       "issued_at": "2027-01-12T06:01:30.000000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r0",
+       "contract_id": "contract-1",
+       "record_digest": "877643499111aaf699490ce09064d4f1b8fe0af1bb7c42d51eb7ee32cbfff8e4",
+       "receipts": [
+        {
+         "at": "2027-01-12T06:00:00.540000000Z",
+         "tokens": 34
+        }
+       ],
+       "clock": {
+        "source": "NTP",
+        "uncertainty_ns": 1000000
+       },
+       "expected_cached_input_tokens": null,
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "gTiLPs5WcBU0e3ywsceVUQBHCVoRVd8VnIZIra2TMHt-9-6KcodG0O2ACKDsz2k_-zIO5fQnyixjZ6Dc6k5wAA"
+       }
+      },
+      {
+       "type": "svt.countersignature",
+       "issued_at": "2027-01-12T06:01:30.000000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r1",
+       "contract_id": "contract-1",
+       "record_digest": "f3b9ff602318fef517fa53b48b696e0f81c9a4ed1ab2901c45c6f866f034bc03",
+       "receipts": [
+        {
+         "at": "2027-01-12T06:00:00.540000000Z",
+         "tokens": 34
+        }
+       ],
+       "clock": {
+        "source": "NTP",
+        "uncertainty_ns": 1000000
+       },
+       "expected_cached_input_tokens": null,
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "Fexq38X5VjqatFig927CKcfN7QfUSS8IT17NfqvuLKhD4u46Pq4maaJPQ2-hRM07_H2iHm4ACfdtBR2bj2fADQ"
+       }
+      },
+      {
+       "type": "svt.countersignature",
+       "issued_at": "2027-01-12T06:01:30.000000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r2",
+       "contract_id": "contract-1",
+       "record_digest": "84dc2b9563e231989d0d7e0897534a95cba69774214f8e8d164eb4035e61fd4d",
+       "receipts": [
+        {
+         "at": "2027-01-12T06:00:00.540000000Z",
+         "tokens": 34
+        }
+       ],
+       "clock": {
+        "source": "NTP",
+        "uncertainty_ns": 1000000
+       },
+       "expected_cached_input_tokens": null,
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "zEpBJZ3j2FWmMZ8zzhzOlwcToQ03PzrY85-xEmhsDKNPpVxTUrnRlkFxy-Sk-zT44jDvbGP3kgcYAEWdO96NBQ"
+       }
+      },
+      {
+       "type": "svt.countersignature",
+       "issued_at": "2027-01-12T06:01:30.000000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r3",
+       "contract_id": "contract-1",
+       "record_digest": "be98960e2db109ccff582adb01f9600f48445dd4a8e1dfa581b9e381230103e4",
+       "receipts": [
+        {
+         "at": "2027-01-12T06:00:00.540000000Z",
+         "tokens": 34
+        }
+       ],
+       "clock": {
+        "source": "NTP",
+        "uncertainty_ns": 1000000
+       },
+       "expected_cached_input_tokens": null,
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "8hCx2SfdGp_d0ED2bGN6jK78B8efUgIC96EkNaDV8HBq_RYltaB3rnL-dtVg5GyxbFmebnk5carqVfud_yonCA"
+       }
+      },
+      {
+       "type": "svt.countersignature",
+       "issued_at": "2027-01-12T06:01:30.000000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r4",
+       "contract_id": "contract-1",
+       "record_digest": "6218dfb79a6d9c78731cd35fb1aae24da0e344d76c587a2f524b3cd33cef7b04",
+       "receipts": [
+        {
+         "at": "2027-01-12T06:00:00.540000000Z",
+         "tokens": 34
+        }
+       ],
+       "clock": {
+        "source": "NTP",
+        "uncertainty_ns": 1000000
+       },
+       "expected_cached_input_tokens": null,
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "TH_NRyPsaI_Uz0eb5EIXZUXNNyo3XtdAYjXjTm4kNHa03OePmQdPUTUrCEPLElHNQroy5eDi4-8bSl3c7qyDCw"
+       }
+      },
+      {
+       "type": "svt.countersignature",
+       "issued_at": "2027-01-12T06:01:30.000000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r5",
+       "contract_id": "contract-1",
+       "record_digest": "9999605f8325035dfe15978566f678f6be8c9cf07f16aacab7a99102a5d6c194",
+       "receipts": [
+        {
+         "at": "2027-01-12T06:00:00.540000000Z",
+         "tokens": 34
+        }
+       ],
+       "clock": {
+        "source": "NTP",
+        "uncertainty_ns": 1000000
+       },
+       "expected_cached_input_tokens": null,
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "hqlnHVJBBSaxslWIhdzH_Q3LoRJs1sVojkPGNu82WL2J9SOYz5bWJwzkrL1mXfspXxmmuMaCyBjdAavWP0dWDA"
+       }
+      },
+      {
+       "type": "svt.countersignature",
+       "issued_at": "2027-01-12T06:01:30.000000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r6",
+       "contract_id": "contract-1",
+       "record_digest": "63c7de120069b35d385f5a05e682482270a52b3ccb64ef27cb6cb159b47ca1d2",
+       "receipts": [
+        {
+         "at": "2027-01-12T06:00:00.540000000Z",
+         "tokens": 34
+        }
+       ],
+       "clock": {
+        "source": "NTP",
+        "uncertainty_ns": 1000000
+       },
+       "expected_cached_input_tokens": null,
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "yrMJ6uoNzDJrDhlI6xe0e0xaPg2pJ7aLn6bDNX_SEhWHxfzYnYypVcUpabQm54nmGvzUpq_VdJBUgGZ2q4j2Ag"
+       }
+      }
+     ],
+     "probe_log": [
+      {
+       "type": "svt.probe-result",
+       "spec_version": "1.0.0",
+       "issued_at": "2027-01-14T00:00:00.000000000Z",
+       "meter": {
+        "operator_id": "meter-m",
+        "certificate": "REFERENCE-UNCERTIFIED"
+       },
+       "seller_id": "seller-a",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "grade": "G2",
+       "floor_version": "2027.1",
+       "probe_set_version": "2027.1-a",
+       "window": {
+        "start": "2027-01-12T00:00:00.000000000Z",
+        "end": "2027-01-13T00:00:00.000000000Z"
+       },
+       "probes_sent": 3000,
+       "requests_observed": 200000,
+       "scores": {
+        "mmlu_pro": {
+         "tested": 1000,
+         "passed": 700,
+         "reference_passed": 700
+        },
+        "gpqa_diamond": {
+         "tested": 1000,
+         "passed": 500,
+         "reference_passed": 500
+        },
+        "ifeval": {
+         "tested": 1000,
+         "passed": 900,
+         "reference_passed": 900
+        }
+       },
+       "cache_findings": [],
+       "reasoning_audits": [],
+       "timing_bias_ns": 0,
+       "delivery": {
+        "tokens_logged": 100000,
+        "tokens_received": 100000
+       },
+       "blind_test": {
+        "correct": 1000,
+        "samples": 2000
+       },
+       "integrity": null,
+       "preregistration": "https://example.org/prereg/1",
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+        "value": "4eBP9Bbuv55JsQjCETj4RsMzWLXFV6krPj79bBE-1rYI68OQxPucpnDhpz6qE_p42OqLnBWuObVfXrL51fxNDw"
+       }
+      }
+     ],
+     "keys": {
+      "type": "svt.key-list",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-12T00:00:00.000000000Z",
+      "keys": [
+       {
+        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+        "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+        "owner": "seller-a",
+        "role": "seller",
+        "not_before": "2027-01-01T00:00:00.000000000Z",
+        "not_after": "2028-01-01T00:00:00.000000000Z",
+        "revoked_at": null,
+        "invalid_from": null,
+        "proof": null
+       },
+       {
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+        "owner": "buyer-b",
+        "role": "buyer",
+        "not_before": "2027-01-01T00:00:00.000000000Z",
+        "not_after": "2028-01-01T00:00:00.000000000Z",
+        "revoked_at": null,
+        "invalid_from": null,
+        "proof": null
+       },
+       {
+        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+        "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+        "owner": "meter-m",
+        "role": "meter",
+        "not_before": "2027-01-01T00:00:00.000000000Z",
+        "not_after": "2028-01-01T00:00:00.000000000Z",
+        "revoked_at": null,
+        "invalid_from": null,
+        "proof": null
+       }
+      ]
+     }
+    },
+    "declaration": {
+     "type": "svt.figure-declaration",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-11T00:00:00.000000000Z",
+     "contract_id": "contract-1",
+     "scope": "all traffic on contract-1",
+     "groups": [],
+     "workload": "synthetic chat, 100 output tokens",
+     "offered_load": "4 requests in 24 hours",
+     "spend_basis": "billed",
+     "fixed_spend": "0.000000",
+     "input_provenance": [
+      "simulated"
+     ],
+     "signature": {
+      "alg": "Ed25519",
+      "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+      "value": "RcW-Cp8U3sRmuv60Z_JCW_Umw2uP6CNTocpMJx6NvCbrU-S6PuNLNa5Sk0cyytq8i0JWnrRlCPTSC0s3QrPMBw"
+     }
+    }
+   },
+   "expect": {
+    "results": {
+     "aggregate": {
+      "per_served_token": {
+       "cost": "5.000000",
+       "interval": {
+        "lower": "5.000000"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "V-11.5-d",
    "title": "On the settled basis spend moves with compliance, so a pure token price has no spread",
    "rules": [
     "R-11.5",

@@ -9,11 +9,23 @@ from typing import Any
 from . import SPEC_VERSION
 from .canonical import digest
 from .errors import SignatureError, SvtError
+from .notices import check_key_list
 from .numbers import fmt
 from .params import PPM, P
-from .probes import supported_levels, verdict
+from .probes import check_result, supported_levels, verdict
 from .schema import validate
-from .served import EXCLUDED, OUTCOMES, SERVED, Context, check_label, classify, expand, input_equivalents_ppm, qualified
+from .served import (
+    EXCLUDED,
+    OUTCOMES,
+    SERVED,
+    Context,
+    check_label,
+    classify,
+    deployment_id,
+    expand,
+    input_equivalents_ppm,
+    qualified,
+)
 from .sign import verify
 from .timeutil import parse
 
@@ -66,9 +78,21 @@ def within_tolerance(a: int, b: int, ppm: int | None = None) -> bool:
     return abs(a - b) * PPM <= limit * max(a, b)
 
 
+def _digests(log: list[Any]) -> list[tuple[str, dict[str, Any]]]:
+    """Each line with its digest. A line that is no JSON object, or has no canonical form, is dropped."""
+    out = []
+    for doc in log:
+        try:
+            if isinstance(doc, dict):
+                out.append((digest(doc), doc))
+        except SvtError:
+            continue
+    return sorted(out, key=lambda x: x[0])
+
+
 def log_digest(log: list[dict[str, Any]]) -> str:
-    """Digest of a log as a set of documents, so the order of its lines cannot matter."""
-    return digest(sorted(digest(d) for d in log))
+    """Digest of a log, so that the order of its lines cannot matter."""
+    return digest([d for d, _ in _digests(log)])
 
 
 def one_sided(periods: list[dict[str, int]]) -> bool:
@@ -140,8 +164,8 @@ def check_receipt(receipt: dict[str, Any], terms: dict[str, Any], keys: dict[str
     validate(receipt)
     verify(receipt, keys, role="buyer", owner=terms["buyer_id"])
     _check_clock(receipt)
-    if receipt["contract_id"] != terms["contract_id"]:
-        raise SvtError("countersignature belongs to another contract")
+    if sum(c["tokens"] for c in receipt["receipts"]) > P["max_output_tokens"]:
+        raise SvtError("countersignature holds more tokens than a request may have")
     times = [parse(c["at"]) for c in receipt["receipts"]]
     if times != sorted(times):
         raise SvtError("countersignature timestamps run backwards")
@@ -159,12 +183,7 @@ def _authorized(rec: dict[str, Any], terms: dict[str, Any], keys: dict[str, Any]
 
 def _distinct(log: list[dict[str, Any]]) -> list[dict[str, Any]]:
     """Exact copies count once. Order of digest, so the order of lines cannot matter."""
-    docs: dict[str, dict[str, Any]] = {}
-    for doc in log:
-        if not isinstance(doc, dict):
-            raise SvtError("a log holds one JSON object per line")
-        docs[digest(doc)] = doc
-    return [docs[d] for d in sorted(docs)]
+    return list(dict(_digests(log)).values())
 
 
 def _time(doc: dict[str, Any], name: str) -> int | None:
@@ -191,7 +210,7 @@ def _excluded(rid: str, docs: list[dict[str, Any]], terms: dict[str, Any]) -> Re
     claimed, gross = 0, Fraction(0)
     for doc in docs:
         counts = [doc.get(k) for k in ("output_tokens", "input_tokens", "cached_input_tokens")]
-        readable = all(type(c) is int and c >= 0 for c in counts) and _readable_reasoning(doc)
+        readable = all(type(c) is int and c >= 0 for c in counts) and counts[0] <= P["max_output_tokens"] and _readable_reasoning(doc)
         if readable:  # else it states no claim
             gross += charge(doc, None, terms["price_label"])
             claimed += doc["output_tokens"]
@@ -204,6 +223,7 @@ def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[
     for pr in _distinct(probe_log):
         validate(pr)
         verify(pr, keys, role="meter", owner=pr["meter"]["operator_id"])
+        check_result(pr)
         if pr["seller_id"] != terms["seller_id"]:
             continue
         same_floor = pr["grade"] == label["grade"] and pr["floor_version"] == label["floor_version"]
@@ -211,7 +231,7 @@ def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[
         apart = not within_tolerance(logged, got)
         out.append({"start": parse(pr["window"]["start"]), "end": parse(pr["window"]["end"]), "doc": pr,
                     "own": pr["deployment_id"] == label["deployment_id"],
-                    "verdict": verdict(pr) if same_floor else "insufficient",
+                    "same_floor": same_floor, "verdict": verdict(pr) if same_floor else "insufficient",
                     "loss": Fraction(logged - got, logged) if apart and got < logged else Fraction(0),
                     "unlogged": (Fraction(got - logged, logged) if logged else Fraction(1)) if apart and got > logged else Fraction(0)})
     return out
@@ -241,9 +261,18 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
     label = terms["price_label"]
     verify(label, keys, role="seller", owner=terms["seller_id"])
     check_label(label)
+    check_key_list(keys)
+    if parse(terms["period"]["start"]) >= parse(terms["period"]["end"]):
+        raise SvtError("the period is empty")
+    if label["seller_id"] != terms["seller_id"]:
+        raise SvtError("the label belongs to another Seller")
+    if any(e["deployment_id"] != deployment_id(e["deployment"]) for e in terms["registry"]):
+        raise SvtError("a registry entry's identifier is not the hash of its six fields")
     changes, late = [], False
     for notice in terms["material_changes"]:
         verify(notice, keys, role="seller", owner=terms["seller_id"])
+        if notice["seller_id"] != terms["seller_id"]:
+            raise SvtError("a Material Change notice names another Seller")
         if notice["from_deployment_id"] == label["deployment_id"]:
             changes.append(parse(notice["effective_at"]))
             late = late or parse(notice["issued_at"]) >= changes[-1]
@@ -336,8 +365,9 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
             out.find("RECEIPT_CONTRADICTS_RECORD", r.request_id, "probes do not bear out the Buyer's receipt")
     if any(not r.probed for r in usable):
         out.find("NO_PROBE_EVIDENCE", "", "some requests arrived outside every probe window")
-    covered = bool(usable) and all(r.probed for r in usable)
-    near_any = [w["doc"] for w in own if any(w["start"] <= r.received_at < w["end"] for r in usable)]
+    graded = [w for w in own if w["same_floor"]]  # a test for another Grade says nothing about this one
+    covered = bool(usable) and all(any(w["start"] <= r.received_at < w["end"] for w in graded) for r in usable)
+    near_any = [w["doc"] for w in graded if any(w["start"] <= r.received_at < w["end"] for r in usable)]
     out.levels = supported_levels(near_any if covered else [], label)
     if usable and label["assurance_level"] not in out.levels:
         out.find("ASSURANCE_NOT_SUPPORTED", "", f"label claims {label['assurance_level']}, evidence supports {sorted(out.levels)}")

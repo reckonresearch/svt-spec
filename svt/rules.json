@@ -95,7 +95,7 @@
  },
  {
   "id": "R-2.2",
-  "text": "(D1) A Deployment MUST count as qualified at the moment a request arrived only if some entry in the public registry lists its identifier with the label's Grade and floor version, the moment lies in `[qualified_from, qualified_until)`, no published suspension covers it, and neither a Material Change (R-6.4) nor a failed window (R-6.11) has ended the entry.",
+  "text": "(D1) A Deployment MUST count as qualified at the moment a request arrived only if some entry in the public registry lists its identifier with the label's Grade and floor version, the moment lies in `[qualified_from, qualified_until)`, no suspension covers it (R-6.11), and neither a Material Change (R-6.4) nor a failed window (R-6.11) has ended the entry.",
   "articles": [
    "II.1",
    "IV.1",
@@ -245,7 +245,7 @@
  },
  {
   "id": "R-3.6",
-  "text": "Every timestamp MUST be RFC 3339 in UTC with the suffix `Z` and exactly nine fractional digits. Second 60 is not valid.",
+  "text": "Every timestamp MUST be a real date and time in RFC 3339 form, in UTC with the suffix `Z` and exactly nine fractional digits. Second 60 is not valid.",
   "articles": [
    "VII.3"
   ],
@@ -270,7 +270,7 @@
  },
  {
   "id": "R-3.8",
-  "text": "Every record and countersignature MUST declare its clock source and uncertainty. One whose uncertainty exceeds the limit in Table A.2 MUST NOT be used in settlement.",
+  "text": "Every record, request authorization and countersignature MUST declare its clock source and uncertainty. One whose uncertainty exceeds the limit in Table A.2 MUST NOT be used in settlement, and a record falls with its authorization.",
   "articles": [
    "VII.3"
   ],
@@ -614,7 +614,7 @@
  },
  {
   "id": "R-8.1",
-  "text": "When a document is hashed or signed, it MUST be in the canonical form of RFC 8785 (JCS). Integers above 2^53 - 1 and all money amounts MUST be strings.",
+  "text": "When a document is hashed or signed, it MUST be in the canonical form of RFC 8785 (JCS). Integers above 2^53 - 1 and all money amounts MUST be strings. A number with no fractional part is an integer however it is written: `10`, `10.0` and `1e1` are one value.",
   "articles": [
    "V.5"
   ],
@@ -628,7 +628,7 @@
  },
  {
   "id": "R-8.2",
-  "text": "A signature MUST be Ed25519 over the canonical bytes of the document without its `signature` member. It names its key as `ed25519:` followed by the SHA-256 of the raw public key.",
+  "text": "A signature MUST be Ed25519 over the canonical bytes of the document without its `signature` member. It names its key as `ed25519:` followed by the SHA-256 of the raw public key. Signature values and public keys are unpadded base64url (RFC 4648, Section 5) with unused bits zero. Any other spelling is invalid.",
   "articles": [
    "IV.1",
    "XI.1"
@@ -1237,7 +1237,7 @@
  },
  {
   "id": "R-11.8",
-  "text": "The window MUST be split at its midpoint by request arrival. A request that arrives at the midpoint is in the second half, and one with no readable arrival in the first. Spend not tied to a request is split equally, because it accrues with time. The window MUST be marked transient when the costs of its halves differ by more than 10% of the cost of the whole, or when either half has no cost.",
+  "text": "The window MUST be split at its midpoint, rounded down to a nanosecond, by request arrival. A request that arrives at the midpoint is in the second half, and one with no readable arrival in the first. Spend not tied to a request is split equally, because it accrues with time. The window MUST be marked transient when the costs of its halves differ by more than 10% of the cost of the whole, or when either half has no cost.",
   "articles": [
    "II.10"
   ],
@@ -1601,7 +1601,7 @@
  },
  {
   "id": "R-18.2",
-  "text": "A Meter MUST expose the reference harness interface: a command that takes a bundle and prints the report as canonical JSON. Apart from `meter`, `issued_at` and `signature`, its bytes MUST equal the reference implementation's. Appendix C defines every member.",
+  "text": "A Meter MUST expose the reference harness interface: a command that takes a bundle and prints the report as canonical JSON. A `.jsonl` file holds one document per line, and only a line feed ends a line. Apart from `meter`, `issued_at` and `signature`, its bytes MUST equal the reference implementation's. Appendix C defines every member.",
   "articles": [
    "V.5",
    "X.2"

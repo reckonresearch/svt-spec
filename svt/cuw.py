@@ -132,12 +132,23 @@ def _result(rows: list[Row], fixed: Fraction, basis: str, label: dict[str, Any],
             "per_served_token": tokens, "per_compliant_task": tasks}
 
 
+def _signed_by_party(doc: dict[str, Any], keys: dict[str, Any], parties: set[tuple[str, str]]) -> None:
+    """The Seller, the Buyer or the Meter of this settlement may sign. No one else on the key list may."""
+    verify(doc, keys)
+    signer = next(k for k in keys["keys"] if k["key_id"] == doc["signature"]["key_id"])
+    if (signer["owner"], signer["role"]) not in parties:
+        raise SvtError("signed by a key of no party to this settlement")
+
+
 def figure(declaration: dict[str, Any], terms: dict[str, Any], seller_log: list[dict[str, Any]],
            buyer_log: list[dict[str, Any]], probe_log: list[dict[str, Any]], keys: dict[str, Any],
            task_results: dict[str, Any] | None = None) -> dict[str, Any]:
     """Compute a complete cost-of-useful-work figure from the logs and a declaration made beforehand."""
     validate(declaration)
-    verify(declaration, keys)
+    validate(terms)
+    validate(keys)
+    parties = {(terms["seller_id"], "seller"), (terms["buyer_id"], "buyer"), (terms["meter"]["operator_id"], "meter")}
+    _signed_by_party(declaration, keys, parties)
     start, end = parse(terms["period"]["start"]), parse(terms["period"]["end"])
     if parse(declaration["issued_at"]) >= start:
         raise SvtError("the scope must be declared before the window of measurement opens")
@@ -151,7 +162,7 @@ def figure(declaration: dict[str, Any], terms: dict[str, Any], seller_log: list[
     tasks = None
     if task_results is not None:
         validate(task_results)
-        verify(task_results, keys)
+        _signed_by_party(task_results, keys, parties)
         tasks = task_results["results"]
         if task_results["contract_id"] != terms["contract_id"] or set(tasks) != {r.request_id for r in s.requests}:
             raise SvtError("task results must cover every request in the window, and no other")

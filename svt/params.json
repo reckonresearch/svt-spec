@@ -262,6 +262,16 @@
    "tier": 3
   },
   {
+   "id": "max_output_tokens",
+   "value": 1000000,
+   "unit": "output tokens",
+   "article": "V.5",
+   "parameter": "Most output tokens one record may claim, or one countersignature hold",
+   "rationale": "Without a limit, one false number could exhaust any implementation that looks at each token. Longer work is sent as several requests. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
    "id": "bias_floor_ns",
    "value": 1000000,
    "unit": "ns (1 ms)",

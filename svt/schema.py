@@ -4,16 +4,34 @@ from __future__ import annotations
 import functools
 import json
 import pathlib
+import re
+from collections.abc import Iterator
 from typing import Any
 
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, ValidationError
+from jsonschema.validators import extend
 from referencing import Registry, Resource
 
 from .errors import SvtError
+from .timeutil import parse
 
 DIR = pathlib.Path(__file__).resolve().parent.parent / "schemas"
 if not DIR.exists():  # installed as a wheel: schemas ship inside the package
     DIR = pathlib.Path(__file__).resolve().parent / "schemas"
+
+
+def _pattern(_: Any, pattern: str, value: Any, __: Any) -> Iterator[ValidationError]:
+    """JSON Schema uses ECMA-262, where $ is the end of the string. In Python it also matches before a final newline."""
+    if isinstance(value, str) and not re.search(pattern.removesuffix("$") + r"\Z", value):
+        yield ValidationError(f"{value!r} does not match {pattern!r}")
+    elif isinstance(value, str) and pattern.endswith(r"\.[0-9]{9}Z$"):
+        try:
+            parse(value)
+        except SvtError as exc:
+            yield ValidationError(str(exc))
+
+
+Validator = extend(Draft202012Validator, {"pattern": _pattern})
 
 
 @functools.cache
@@ -30,9 +48,9 @@ def types() -> list[str]:
 def validate(doc: Any) -> None:
     schemas, registry = _all()
     kind = doc.get("type") if isinstance(doc, dict) else None
-    if kind not in schemas:
+    if not isinstance(kind, str) or kind not in schemas:
         raise SvtError(f"unknown document type {kind!r}; expected one of {', '.join(sorted(schemas))}")
-    errors = sorted(Draft202012Validator(schemas[kind], registry=registry).iter_errors(doc),
+    errors = sorted(Validator(schemas[kind], registry=registry).iter_errors(doc),
                     key=lambda e: list(map(str, e.absolute_path)))
     if errors:
         e = errors[0]

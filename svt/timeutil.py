@@ -6,14 +6,14 @@ import re
 
 from .errors import SvtError
 
-_RE = re.compile(r"^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d)\.(\d{9})Z$", re.ASCII)
+_RE = re.compile(r"(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d)\.(\d{9})Z", re.ASCII)
 _EPOCH = dt.datetime(1970, 1, 1)  # naive on purpose: every value here is UTC
 NS = 1_000_000_000
 
 
 def parse(ts: str) -> int:
     """Nanoseconds since 1970-01-01T00:00:00Z. Integers only: floats lose nanoseconds."""
-    m = _RE.match(ts)
+    m = _RE.fullmatch(ts)
     if not m:
         raise SvtError(f"timestamp {ts!r} is not RFC 3339 UTC with nine fractional digits")
     *parts, frac = m.groups()

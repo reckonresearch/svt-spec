@@ -100,9 +100,17 @@ def _reject_constant(name: str) -> None:
     raise CanonicalError(f"{name} is not a JSON number")
 
 
+def _float(text: str) -> float | int:
+    """10.0 and 1e1 are the integer 10: JSON Schema and RFC 8785 treat all three spellings alike."""
+    x = float(text)
+    return int(x) if x.is_integer() and abs(x) <= MAX_SAFE_INTEGER else x
+
+
 def loads(text: str | bytes) -> Any:
     """Parse JSON, rejecting duplicate keys and non-finite numbers."""
     try:
-        return json.loads(text, object_pairs_hook=_no_duplicates, parse_constant=_reject_constant)
-    except json.JSONDecodeError as exc:
+        return json.loads(text, object_pairs_hook=_no_duplicates, parse_constant=_reject_constant, parse_float=_float)
+    except CanonicalError:
+        raise
+    except (ValueError, RecursionError) as exc:  # bad JSON, bad UTF-8, thousands of digits, deep nesting
         raise CanonicalError(f"not valid JSON: {exc}") from exc

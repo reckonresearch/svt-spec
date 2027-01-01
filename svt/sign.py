@@ -73,7 +73,8 @@ def verify(doc: dict[str, Any], key_list: dict[str, Any], role: str | None = Non
     since = entry["invalid_from"] if entry["proof"] is not None else entry["revoked_at"]
     if since is not None and issued >= parse(since):
         raise SignatureError("key was revoked as of this document's issue time")
+    value = unb64(sig["value"])
     try:
-        Ed25519PublicKey.from_public_bytes(raw).verify(unb64(sig["value"]), _payload(doc))
+        Ed25519PublicKey.from_public_bytes(raw).verify(value, _payload(doc))
     except (InvalidSignature, ValueError) as exc:
         raise SignatureError("signature does not match the document") from exc

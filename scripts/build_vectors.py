@@ -101,13 +101,13 @@ def chunks(base: str, parts: list[tuple[float, int]]) -> list[dict[str, Any]]:
 def request(rid: str, sent: list[tuple[float, int]], *, got: list[tuple[float, int]] | str | None = "same",
             claimed: int | None = None, base: str = "2027-01-12T06:00:00.000000000Z", tokens_in: int = 1000,
             cached: int = 0, expected: int | None = None, reasoning: int = 0, authorized: bool = True,
-            uncertainty: int = MS, signer: str = "seller-a", cls: str = "interactive", dep: str = DID,
+            uncertainty: int = MS, auth_uncertainty: int = MS, signer: str = "seller-a", cls: str = "interactive", dep: str = DID,
             retry_of: str | None = None, transit_ms: float = 40, tag: str | None = None, signed_ms: float = -20,
             ) -> tuple[dict[str, Any], dict[str, Any] | None]:
     """A signed Seller record, and the countersignature unless got is None."""
     common = {"spec_version": V, "request_id": rid, "contract_id": "contract-1"}
     auth = sign({"type": "svt.request-authorization", "issued_at": at(base, signed_ms),
-                 "clock": {"source": "NTP", "uncertainty_ns": MS}, "tag": tag, **common, "deployment_id": dep,
+                 "clock": {"source": "NTP", "uncertainty_ns": auth_uncertainty}, "tag": tag, **common, "deployment_id": dep,
                  "service_class": cls, "input_tokens": tokens_in, "language_band": "english"}, KEYS["buyer-b"]) if authorized else None
     root = hashlib.sha256(f"reasoning-{rid}".encode()).hexdigest()
     rec = sign({"type": "svt.token-record", "issued_at": at(base, 60_000), **common, "deployment_id": dep,
@@ -224,6 +224,7 @@ def s3() -> None:
         label(limits={"ttft_base_ns": 2000 * MS, "ttft_per_input_token_ns": 425_000, "tpot_ns": 200 * MS}), "ok")
     add("R-3.1", "A label looser than its class is refused", "check_label", label(limits={**LIMITS, "tpot_ns": 200 * MS + 1}),
         refuse("looser than the class ceiling"))
+    add("R-3.1", "A label on a floor version nobody defined is refused", "check_label", label(floor_version="2031.1"), refuse("floor version"), "R-6.8")
     add("R-3.1", "A first-token limit that ignores prompt length is refused", "check_label", label(limits={**LIMITS, "ttft_per_input_token_ns": 0}),
         refuse("must grow with declared prompt length"))
     add("R-3.1", "An interactive label without its limits is refused", "check_label", label(limits={"window_ns": 1}),
@@ -254,9 +255,13 @@ def s3() -> None:
         refuse("received_at"))
     add("R-3.6", "Second 60 is refused", "validate", {**rec, "received_at": "2027-01-12T06:00:60.000000000Z"},
         refuse("received_at"))
+    add("R-3.6", "February 30 is refused", "validate", {**rec, "received_at": "2027-02-30T06:00:00.000000000Z"}, refuse("received_at"))
+    add("R-3.6", "A line feed after the Z is refused", "validate", {**rec, "received_at": T + "\n"}, refuse("received_at"))
     add("R-3.8", "A clock uncertain by more than 10 ms cannot be used", "reconcile",
         bundle(request("r1", GOOD, uncertainty=10 * MS + 1)),
         {"counts": {"governing": 0}, "refund": "0.005400", "codes": ["SELLER_RECORD_INVALID"]})
+    add("R-3.8", "The same limit holds for the Buyer's signed request", "reconcile", bundle(request("r1", GOOD, auth_uncertainty=10 * MS + 1)),
+        {"counts": {"governing": 0}, "codes": ["SELLER_RECORD_INVALID"]})
     add("R-3.9", "A print names one service class", "validate", {**index_print(), "service_class": ["interactive", "batch"]},
         refuse("service_class"))
 
@@ -451,10 +456,16 @@ def s8() -> None:
         {"json": '{"\\ufb33":1,"\\ud83d\\ude00":2,"\\u20ac":3,"1":4}'},
         {"canonical": '{"1":4,"\u20ac":3,"\U0001f600":2,"\ufb33":1}'})
     add("R-8.1", "An integer above 2^53 - 1 is refused", "canonicalize", {"json": '{"n":9007199254740992}'}, refuse("exceeds 2^53 - 1"))
+    add("R-8.1", "10, 10.0 and 1e1 are one integer", "canonicalize", {"json": '{"a":10,"b":10.0,"c":1e1}'}, {"canonical": '{"a":10,"b":10,"c":10}'})
     rec, cs = request("r1", GOOD)
     add("R-8.2", "A good signature verifies", "verify_signature", {"document": rec, "key_list": key_list(), "role": "seller"}, "ok")
     add("R-8.2", "Changing one count breaks it", "verify_signature",
         {"document": {**rec, "output_tokens": 101}, "key_list": key_list(), "role": "seller"}, refuse("does not match"))
+    sig = rec["signature"]["value"]
+    alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+    respelled = {**rec, "signature": {**rec["signature"], "value": sig[:-1] + alphabet[alphabet.index(sig[-1]) + 1]}}
+    add("R-8.2", "Another spelling of the same signature bytes is invalid", "verify_signature",
+        {"document": respelled, "key_list": key_list(), "role": "seller"}, refuse("canonical unpadded"))
     add("R-8.2", "A Buyer's key cannot sign for a Seller", "verify_signature", {"document": cs, "key_list": key_list(), "role": "seller"},
         refuse("belongs to a buyer"))
     add("R-8.3", "A request the Seller did not record is reported and not billed", "reconcile", bundle((rec, None), (rec, cs), request("r2", GOOD)) | {
@@ -527,6 +538,17 @@ def s9() -> None:
         {"counts": {"governing": 0}, "refund": "0.002340", "codes": ["SELLER_RECORD_INVALID"]})
     add("R-9.1", "Times that run backwards cannot be used", "reconcile", bundle(request("r1", [(540, 1), (500, 99)], got=[(580, 100)])),
         {"counts": {"governing": 0}, "codes": ["SELLER_RECORD_INVALID"]})
+    rec, cs = request("r1", GOOD)
+    add("R-9.1", "Lines that are no documents are dropped and do not stop the settlement", "reconcile",
+        {**(b := bundle((rec, cs))), "seller_log": ["not a document", rec, {**rec, "output_tokens": 2**53}], "buyer_log": [[1], cs]},
+        {"counts": {"governing": 100}, "codes": [], "inputs": {"seller_log": digest([digest(rec)]), "buyer_log": digest([digest(cs)])}}, "R-8.1")
+    add("R-9.1", "A countersignature with an unknown type is invalid, not fatal", "reconcile", {**b, "buyer_log": [{**cs, "type": []}]},
+        {"counts": {"governing": 100, "buyer": 0}, "codes": ["COUNTERSIGNATURE_INVALID"]})
+    add("R-9.1", "One with no readable time and no record stays in, and is invalid", "reconcile",
+        {**b, "seller_log": [], "buyer_log": [{k: v for k, v in cs.items() if k != "issued_at"}]}, {"codes": ["COUNTERSIGNATURE_INVALID"], "requests": []})
+    add("R-9.1", "A claim above 1,000,000 tokens is no claim", "reconcile", bundle(request("r1", GOOD, claimed=1_000_001)),
+        {"gross_charge": "0.000000", "codes": ["SELLER_RECORD_INVALID"], "requests": [{"claimed": 0}]}, "R-1.3")
+    add("R-9.1", "Terms with an empty period stop the settlement", "reconcile", bundle((rec, cs), period={"start": DAY1, "end": DAY0}), refuse("period is empty"))
     other = request("r1", GOOD, base="2027-01-13T00:00:00.000000000Z")
     add("R-9.1", "A request from another period is left for that period", "reconcile", bundle(other), {"gross_charge": "0.000000", "requests": [], "codes": []})
     add("R-9.1", "An unusable record from another period is left there too", "reconcile",
@@ -690,6 +712,10 @@ def s10() -> None:
     add("R-10.12", "Every window that holds a request must pass, not just one", "reconcile",
         bundle(request("r1", GOOD), probes=[probe(), probe(probes_sent=100, window={"start": DAY0, "end": NOON})]),
         {"assurance_supported": ["A0"], "codes": ["ASSURANCE_NOT_SUPPORTED"]})
+    add("R-10.6", "A window that tested another Grade neither supports nor blocks this one", "reconcile",
+        bundle(request("r1", GOOD), probes=[probe(), probe(grade="G3")]), {"counts": {"governing": 100}, "assurance_supported": ["A0", "A1"]}, "R-10.12")
+    add("R-10.6", "A result in which a part exceeds its whole stops the settlement", "reconcile",
+        bundle(request("r1", GOOD), probes=[probe((1001, 500, 900))]), refuse("impossible"))
     add("R-10.13", "Verified integrity cannot rest on A1", "assurance", claim("A1", [probe()], True), {"allowed": False})
     add("R-10.13", "It can rest on A2", "assurance", claim("A2", [probe(integrity=vc)], True), {"allowed": True})
 
@@ -748,6 +774,13 @@ def s11() -> None:
     add("R-11.3", "With nothing attempted, shared spend follows requests", "cuw",
         {"bundle": empty, "declaration": declaration("chat", fixed_spend="0.001000")},
         {"results": {"aggregate": {"spend": "0.001000"}, "by_scope": {"chat": {"spend": "0.000500"}, "other": {"spend": "0.000500"}}}})
+    signed_out = sign({k: v for k, v in decl.items() if k != "signature"}, KEYS["stranger"])
+    outsider = {**key_list(), "keys": [*key_list()["keys"], key_entry("stranger", "buyer")]}
+    add("R-11.3", "A declaration signed by no party to the contract is refused", "cuw",
+        {"bundle": {**four, "keys": outsider}, "declaration": signed_out}, refuse("no party"))
+    # 7 requests of 100 input and 34 output tokens at $3.333333 per million, all served. Each: 51 units. At p = 1 the lower bound is the cost itself:
+    # 51 x 3.333333 / 34 = 4.9999995, a tie that rounds to the even 5.000000.
+    tie = bundle(*(request(f"r{i}", [(500, 34)], tokens_in=100) for i in range(7)), lab=label(price_per_msvt="3.333333"))
     add("R-11.3", "With no request there is no figure", "cuw", {"bundle": bundle(), "declaration": declaration()}, refuse("no request"))
     add("R-11.3", "Task results that leave out a request are refused", "cuw",
         {"bundle": four, "declaration": decl, "task_results": task_results(r1=True, r2=True, r3=True)}, refuse("every request"))
@@ -760,6 +793,8 @@ def s11() -> None:
     add("R-11.5", "Unequal requests carry less information than their number", "cuw",
         {"bundle": uneven, "declaration": declaration()},
         {"results": {"aggregate": {"per_served_token": {"interval": {"trials": "1.600000"}}}}})
+    add("R-11.5", "When every token was served the lower bound is exact", "cuw", {"bundle": tie, "declaration": declaration()},
+        {"results": {"aggregate": {"per_served_token": {"cost": "5.000000", "interval": {"lower": "5.000000"}}}}})
     # Settled with no fixed fee: the Buyer pays $20 per million served at any compliance rate.
     plain = {"bundle": four, "declaration": declaration("chat", "search", spend_basis="settled")}
     add("R-11.5", "On the settled basis spend moves with compliance, so a pure token price has no spread", "cuw", plain,
@@ -1065,6 +1100,9 @@ def s20() -> None:
     kl = key_list()
     add("R-20.2", "Keys valid for 365 days", "check_key_list", kl, "ok")
     add("R-20.2", "A key valid for two years is refused", "check_key_list", key_list(seller_a={"not_after": "2029-01-01T00:00:00.000000000Z"}), refuse("366 days"))
+    twice = key_list()
+    twice["keys"].append(twice["keys"][0])
+    add("R-20.3", "A key listed twice is refused", "check_key_list", twice, refuse("listed twice"))
     gone = {"revoked_at": "2027-01-12T09:00:00.000000000Z", "invalid_from": "2027-01-12T05:00:00.000000000Z"}
     rec = request("r1", GOOD)[0]
     # Issued 06:01, after control was lost at 05:00 and before the theft was noticed at 09:00.

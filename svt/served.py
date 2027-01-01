@@ -11,7 +11,7 @@ from typing import Any
 
 from .canonical import digest
 from .errors import SvtError
-from .params import P, input_band
+from .params import FLOOR_VERSION, P, input_band
 from .timeutil import parse
 
 SERVED = "SERVED"
@@ -59,6 +59,8 @@ def check_label(label: dict[str, Any]) -> None:
     for name, ceiling in ceilings.items():
         if limits[name] > ceiling:
             raise SvtError(f"label limit {name}={limits[name]} is looser than the class ceiling {ceiling}")
+    if label["floor_version"] != FLOOR_VERSION:
+        raise SvtError(f"this version of the Specification defines floor version {FLOOR_VERSION} only")
     if label["input_weights"] != P["input_weights"]:
         raise SvtError("label input weights differ from the published weights; no venue sets its own")
     if label["deployment_id"] != deployment_id(label["deployment"]):
@@ -66,15 +68,10 @@ def check_label(label: dict[str, Any]) -> None:
 
 
 def qualified(entry: dict[str, Any], label: dict[str, Any], at: int) -> bool:
-    """Rule 1. The registry shows this Deployment qualified, for this Grade, at this moment."""
-    if entry["deployment_id"] != deployment_id(entry["deployment"]):
-        return False
+    """Does this registry entry cover the label's Grade and floor at this moment? Suspensions are judged apart."""
     if entry["grade"] != label["grade"] or entry["floor_version"] != label["floor_version"]:
         return False
-    if not parse(entry["qualified_from"]) <= at < parse(entry["qualified_until"]):
-        return False
-    return not any(parse(s["from"]) <= at and (s["to"] is None or at < parse(s["to"]))
-                   for s in entry["suspensions"])
+    return parse(entry["qualified_from"]) <= at < parse(entry["qualified_until"])
 
 
 @dataclass(frozen=True)

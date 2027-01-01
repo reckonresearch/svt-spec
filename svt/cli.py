@@ -19,14 +19,25 @@ def read_json(path: pathlib.Path) -> Any:
     return loads(path.read_bytes())
 
 
-def read_jsonl(path: pathlib.Path) -> list[Any]:
-    return [loads(line) for line in path.read_text("utf-8").splitlines() if line.strip()]
+def read_jsonl(path: pathlib.Path, skip_bad: bool = False) -> list[Any]:
+    """One document per line. Only a line feed ends a line: U+2028 may stand inside a string."""
+    out = []
+    for n, line in enumerate(path.read_bytes().split(b"\n"), 1):
+        if not line.strip():
+            continue
+        try:
+            out.append(loads(line))
+        except SvtError as exc:
+            if not skip_bad:
+                raise
+            print(f"svt: {path}:{n} is not a document and is left out: {exc}", file=sys.stderr)
+    return out
 
 
 def read_bundle(folder: str) -> dict[str, Any]:
     d = pathlib.Path(folder)
-    return {"terms": read_json(d / "terms.json"), "seller_log": read_jsonl(d / "seller.jsonl"),
-            "buyer_log": read_jsonl(d / "buyer.jsonl"), "probe_log": read_jsonl(d / "probes.jsonl"),
+    return {"terms": read_json(d / "terms.json"), "seller_log": read_jsonl(d / "seller.jsonl", skip_bad=True),
+            "buyer_log": read_jsonl(d / "buyer.jsonl", skip_bad=True), "probe_log": read_jsonl(d / "probes.jsonl"),
             "keys": read_json(d / "keys.json")}
 
 

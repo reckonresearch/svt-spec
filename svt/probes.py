@@ -8,6 +8,7 @@ from typing import Any
 from .errors import SvtError
 from .numbers import CTX, dec, fmt, wilson
 from .params import GRADES, PPM, SUITES, P
+from .timeutil import parse
 
 
 def floor_verdict(grade: str, scores: dict[str, dict[str, int]]) -> str:
@@ -35,6 +36,14 @@ def qualifies(grade: str, scores: dict[str, dict[str, int]]) -> bool:
 
 def probe_rate_ok(probes: int, requests: int) -> bool:
     return requests > 0 and probes * PPM >= requests * P["probe_rate_ppm"]
+
+
+def check_result(r: dict[str, Any]) -> None:
+    """Refuse a probe result whose numbers cannot all be true."""
+    b, s = r["blind_test"], r["scores"].values()
+    if (b["correct"] > b["samples"] or any(max(x["passed"], x["reference_passed"]) > x["tested"] for x in s)
+            or r["probes_sent"] > r["requests_observed"] or parse(r["window"]["start"]) >= parse(r["window"]["end"])):
+        raise SvtError("probe result is impossible: a part exceeds its whole, or the window is empty")
 
 
 def verdict(result: dict[str, Any]) -> str:
