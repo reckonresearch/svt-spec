@@ -50,9 +50,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -76,7 +79,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
       }
      },
      "registry": [
@@ -98,7 +101,7 @@
       }
      ],
      "charges_prepaid": true,
-     "bond_balance_usd": "10000.000000",
+     "bond_balance": "10000.000000",
      "prior_differences": []
     },
     "seller_log": [
@@ -140,16 +143,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:891eb57e1a0ba93a16e948a5e25f36935fbb9b97afeec15d391f0537d6b27ed2",
-       "value": "tZamOhftVoMbsm8vzGKHgvwPhTuoMEx5vc1wzQB2wIJ9InFTsD-k3iqItDCi2-e2FLQ_uNn3RpikalSk0UbrBw"
+       "value": "m4ZcOtz2bIfArZZGXuPG808pwljBAPRQDb2hPDHoMfT99LhB5NudvUOEuWGvqjV13Wj4iu_g70iz7BFKaL1xDw"
       }
      }
     ],
@@ -160,7 +164,7 @@
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
-      "record_digest": "c00478b8b19bc052f9e6d97153bf558e5306a6f8e2cc2e4e9038e7349fb673d0",
+      "record_digest": "e503a0b57afa6d4d7cd81635c147cf5506404a70943411feb73443e836894712",
       "receipts": [
        {
         "at": "2027-01-12T06:00:00.540000000Z",
@@ -179,11 +183,65 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "emu-P0gpnCBQP4KEQ7CfcfWIS0QaXtvCupJ2rR6Segux8MVYLWm8QOXkyDmIHjN2mzxpFR8SqAQwW9T5AZT6Cw"
+       "value": "nPL7MakxW3dzUm63X2-iQIp_h1uJ5RoK1ghiJCgLSDJuHvE3ALoNpnmwUZCOrustqFAQRB0ab04lm-prYvzcAg"
       }
      }
     ],
-    "probe_log": [],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "yfygRDAJN1ByJH7HtxLBPHOEIykH5FQ0JqaTR2fCh2aWF6MLUZY6x84g6JKV8hL8M6UPXA1nsYLpIjdDK7fFDg"
+      }
+     }
+    ],
     "keys": {
      "type": "svt.key-list",
      "spec_version": "1.0.0",
@@ -226,8 +284,8 @@
     "counts": {
      "governing": 0
     },
-    "gross_charge_usd": "0.005400",
-    "refund_usd": "0.005400",
+    "gross_charge": "0.005400",
+    "refund": "0.005400",
     "codes": [
      "SELLER_RECORD_INVALID"
     ]
@@ -281,9 +339,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -307,7 +368,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
       }
      },
      "registry": [
@@ -329,7 +390,7 @@
       }
      ],
      "charges_prepaid": true,
-     "bond_balance_usd": "10000.000000",
+     "bond_balance": "10000.000000",
      "prior_differences": []
     },
     "seller_log": [
@@ -371,16 +432,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "j-udjA7xMmcr0a_Z-W4Bj7tjy2TaJCNvW5lxGJLQDL9Tr_ctNksF-81MStwrJlODZnzzYGNaCDO6lu7JysNlCg"
+       "value": "DIYDilNdrbh-fpmz8gGwLo7QbqYw9HFRvVycfMsFdb7WEv64ymSmspHgFremE8Owj3WctsHShKNPKz-jMpe_Bg"
       }
      }
     ],
@@ -391,7 +453,7 @@
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
-      "record_digest": "0a438dcfeff4b55f0250bc918cd6d361c55e3ed28dc5001f2d65d802973aa822",
+      "record_digest": "8fba1455e3daefc829153fcfb04bed8e2cc18af78417cffaf4cd40c08ed57ff1",
       "receipts": [
        {
         "at": "2027-01-12T06:00:00.540000000Z",
@@ -410,11 +472,65 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "AmwLRy2CyMm07cnpRRPjzvv8tKCXsLZtz-V-UEzoS2iX21gyQb7DBZgTUnQAyL5l9DMJiXdzdTesNSC23P2eDg"
+       "value": "e3tWvLpBc-B_LrQ5a6GMCDFSOt6-iuku90Ebr8YuMzzQL--WwlcOAoFEJ158wFtDATlC5z5WN4N7GhcKUPlpCA"
       }
      }
     ],
-    "probe_log": [],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "yfygRDAJN1ByJH7HtxLBPHOEIykH5FQ0JqaTR2fCh2aWF6MLUZY6x84g6JKV8hL8M6UPXA1nsYLpIjdDK7fFDg"
+      }
+     }
+    ],
     "keys": {
      "type": "svt.key-list",
      "spec_version": "1.0.0",
@@ -510,9 +626,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -536,7 +655,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
       }
      },
      "registry": [
@@ -558,7 +677,7 @@
       }
      ],
      "charges_prepaid": true,
-     "bond_balance_usd": "10000.000000",
+     "bond_balance": "10000.000000",
      "prior_differences": []
     },
     "seller_log": [
@@ -600,16 +719,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "_bTyE8zCs27BT6SFuRwf_JFrsx7eEBbiGI5-78D9InFR2AaP6viNnxw79yEJVEkAAe8URbIIniPALUkDuBmfCw"
+       "value": "wvH3ZK5RxWGUlxSrPsBD-WKifoHIwlSqYNDqYUSKBV_x1f5aBOckE44Q2vqT3PWTFDYfWFG6e7KALHlTyR-KBQ"
       }
      }
     ],
@@ -620,7 +740,7 @@
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
-      "record_digest": "65fa89415cbafb79b7c52925cf5c583658943e7e5836477d8b88aba191165dbb",
+      "record_digest": "c5c983c766adf781515c0444b165b79936c8aea1c8ae104b22b21c9139e54c95",
       "receipts": [
        {
         "at": "2027-01-12T06:00:00.580000000Z",
@@ -635,11 +755,65 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "7njNKPVk_XrjqWCiV4d6J2N_wgnufhYRTfzuWUm0eM8710QUKWkUStWW9gSWzN4XV3V4FpcAkudoB5mZ5BB6Bw"
+       "value": "fAB9oHOVNZh6vjrP7aOPq9omGmnV9uN9jP2Hc_3ZdAVDe6N9a8BNLlAeqjEoxuUwS1xSgGLP0mkGm54aSaqkBw"
       }
      }
     ],
-    "probe_log": [],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "yfygRDAJN1ByJH7HtxLBPHOEIykH5FQ0JqaTR2fCh2aWF6MLUZY6x84g6JKV8hL8M6UPXA1nsYLpIjdDK7fFDg"
+      }
+     }
+    ],
     "keys": {
      "type": "svt.key-list",
      "spec_version": "1.0.0",
@@ -735,9 +909,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -761,7 +938,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
       }
      },
      "registry": [
@@ -783,7 +960,7 @@
       }
      ],
      "charges_prepaid": true,
-     "bond_balance_usd": "10000.000000",
+     "bond_balance": "10000.000000",
      "prior_differences": []
     },
     "seller_log": [
@@ -825,16 +1002,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "Ceki7N6tFKWe7_rfksifjSbXknrVnRbsCptyfsF9jwNPYDDo0CAd5gGWDGmsKZC7ON0qoVr4y9pwErgS-SRiBg"
+        "value": "JlaWKbSccXbximKdFBhaA3fO5L_cBQmuylokbMRQzuoZ8v6oGlrL3mYS_5OHzEq2ITWeCRV8PLSjMd9aTusXCg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "JA2qYga4D6lCPa2tCuFJx5CaSEsemowADFwJSBiy2SDviHUBdRxADRHj4taLO3TUBD-daC7FrhARE0tPD5JkDw"
+       "value": "24WiHXqo5Om17EtEdI6-zdwRsEC7ceztzYLR1fGjQUqgARxIDX_W29P3ZoHG_0baQtYfAHoPdr2fddW_LZQpBw"
       }
      }
     ],
@@ -845,7 +1023,7 @@
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
-      "record_digest": "dc1fde2d5328adfc9340966dfcce0d70ac9698ee8a1084f3fb2de890e8406892",
+      "record_digest": "12ab692bbf64293f14767614dc0960d490e1d7360384aa5f4d94a70784e8ea39",
       "receipts": [
        {
         "at": "2027-01-13T00:00:00.540000000Z",
@@ -864,11 +1042,65 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "9CekH5AtKWP1B7vJE_bsIQh8TthgZL85DYlJbOoOjZvgLPGDvaKzek8jn34nYigszHO4KkAIqw3MTnjCkuwYAg"
+       "value": "ToLaEJT6oNG260Z7E_xwDId_Z4ttxJxYAeRx4Jo-G3kENxhmOd6OpbM3fLsLgImmprvTr8X9AouByge6gxgvAQ"
       }
      }
     ],
-    "probe_log": [],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "yfygRDAJN1ByJH7HtxLBPHOEIykH5FQ0JqaTR2fCh2aWF6MLUZY6x84g6JKV8hL8M6UPXA1nsYLpIjdDK7fFDg"
+      }
+     }
+    ],
     "keys": {
      "type": "svt.key-list",
      "spec_version": "1.0.0",
@@ -908,10 +1140,293 @@
     }
    },
    "expect": {
-    "gross_charge_usd": "0.000000",
-    "codes": [
-     "OUTSIDE_PERIOD"
-    ]
+    "gross_charge": "0.000000",
+    "requests": [],
+    "codes": []
+   }
+  },
+  {
+   "id": "V-9.1-e",
+   "title": "An unusable record from another period is left there too",
+   "rules": [
+    "R-9.1"
+   ],
+   "op": "reconcile",
+   "input": {
+    "terms": {
+     "type": "svt.settlement-terms",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "contract_id": "contract-1",
+     "seller_id": "seller-a",
+     "buyer_id": "buyer-b",
+     "period": {
+      "start": "2027-01-12T00:00:00.000000000Z",
+      "end": "2027-01-13T00:00:00.000000000Z"
+     },
+     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "meter": {
+      "operator_id": "meter-m",
+      "certificate": "REFERENCE-UNCERTIFIED"
+     },
+     "price_label": {
+      "type": "svt.price-label",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-05T00:00:00.000000000Z",
+      "offer_id": "offer-1",
+      "seller_id": "seller-a",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "deployment": {
+       "model": "example-70b",
+       "version": "2026-11",
+       "precision": "fp8",
+       "tokenizer": "example-tok-1",
+       "serving_system": "example-serve 1.4",
+       "silicon_class": "accelerator-class-x"
+      },
+      "service_class": "interactive",
+      "limits": {
+       "ttft_base_ns": 1000000000,
+       "ttft_per_input_token_ns": 100000,
+       "tpot_ns": 50000000
+      },
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "assurance_level": "A1",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
+      "input_weights": [
+       {
+        "band": "C1",
+        "max_input_tokens": 200000,
+        "input_ppm": 170000,
+        "cached_ppm": 17000
+       },
+       {
+        "band": "C2",
+        "max_input_tokens": null,
+        "input_ppm": 340000,
+        "cached_ppm": 34000
+       }
+      ],
+      "cache_policy": {
+       "minimum_prefix_tokens": 1024,
+       "lifetime_s": 300
+      },
+      "fallback_index": null,
+      "plain_language": "You pay $20 for each million tokens that arrive on time and at grade G2. Late or low-quality tokens are free.",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
+      }
+     },
+     "registry": [
+      {
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "deployment": {
+        "model": "example-70b",
+        "version": "2026-11",
+        "precision": "fp8",
+        "tokenizer": "example-tok-1",
+        "serving_system": "example-serve 1.4",
+        "silicon_class": "accelerator-class-x"
+       },
+       "grade": "G2",
+       "floor_version": "2027.1",
+       "qualified_from": "2027-01-05T00:00:00.000000000Z",
+       "qualified_until": "2028-01-05T00:00:00.000000000Z",
+       "suspensions": []
+      }
+     ],
+     "charges_prepaid": true,
+     "bond_balance": "10000.000000",
+     "prior_differences": []
+    },
+    "seller_log": [
+     {
+      "type": "svt.token-record",
+      "issued_at": "2027-01-13T00:01:00.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "service_class": "interactive",
+      "received_at": "2027-01-13T00:00:00.000000000Z",
+      "clock": {
+       "source": "PTP",
+       "uncertainty_ns": 1000000
+      },
+      "input_tokens": 1000,
+      "cached_input_tokens": 0,
+      "output_tokens": 100,
+      "deliveries": [
+       {
+        "at": "2027-01-13T00:00:00.500000000Z",
+        "tokens": 1
+       },
+       {
+        "at": "2027-01-13T00:00:00.540000000Z",
+        "tokens": 99
+       }
+      ],
+      "finished": "stop",
+      "reasoning": null,
+      "retry_of": null,
+      "authorization": {
+       "type": "svt.request-authorization",
+       "issued_at": "2027-01-12T23:59:59.980000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r1",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "interactive",
+       "input_tokens": 1000,
+       "language_band": "english",
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "JlaWKbSccXbximKdFBhaA3fO5L_cBQmuylokbMRQzuoZ8v6oGlrL3mYS_5OHzEq2ITWeCRV8PLSjMd9aTusXCg"
+       }
+      },
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:891eb57e1a0ba93a16e948a5e25f36935fbb9b97afeec15d391f0537d6b27ed2",
+       "value": "RLLzF-XW9SDp-_mo4VTCONhXi1SyU1dEBDUOs-XP3b6GrBnMdCQZJUVroAXNf_nvi4lirCkSS-WSd92TOL3FCg"
+      }
+     }
+    ],
+    "buyer_log": [
+     {
+      "type": "svt.countersignature",
+      "issued_at": "2027-01-13T00:01:30.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "record_digest": "46ae80f726e10dfb1fb21a774d443e83b25233b64b339edc1fb6f27d597c7796",
+      "receipts": [
+       {
+        "at": "2027-01-13T00:00:00.540000000Z",
+        "tokens": 1
+       },
+       {
+        "at": "2027-01-13T00:00:00.580000000Z",
+        "tokens": 99
+       }
+      ],
+      "clock": {
+       "source": "NTP",
+       "uncertainty_ns": 1000000
+      },
+      "expected_cached_input_tokens": null,
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "value": "_0CqG92kuj9u8hnMFDEf6y4AGKSnfqxqL92Q4ZthSCty9ku5CuXhbZGnPLWalMZrUFQdT6Y6F3VHCut9j3EGBg"
+      }
+     }
+    ],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "yfygRDAJN1ByJH7HtxLBPHOEIykH5FQ0JqaTR2fCh2aWF6MLUZY6x84g6JKV8hL8M6UPXA1nsYLpIjdDK7fFDg"
+      }
+     }
+    ],
+    "keys": {
+     "type": "svt.key-list",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-12T00:00:00.000000000Z",
+     "keys": [
+      {
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+       "owner": "seller-a",
+       "role": "seller",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      },
+      {
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+       "owner": "buyer-b",
+       "role": "buyer",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      },
+      {
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+       "owner": "meter-m",
+       "role": "meter",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      }
+     ]
+    }
+   },
+   "expect": {
+    "gross_charge": "0.000000",
+    "requests": [],
+    "codes": []
    }
   },
   {
@@ -962,9 +1477,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -988,7 +1506,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
       }
      },
      "registry": [
@@ -1010,7 +1528,7 @@
       }
      ],
      "charges_prepaid": true,
-     "bond_balance_usd": "10000.000000",
+     "bond_balance": "10000.000000",
      "prior_differences": []
     },
     "seller_log": [
@@ -1052,16 +1570,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "uhs6cBJB3HOoMNrtPhGCAsECkdVd1QWSWbGkXKIUJP4mZ3h3AegpUMf30q2aZPjci0Fw44rvXyFGfbxnlFciDg"
+       "value": "WOj_pejQN46HHEYB5Fy3lpzwE2lj6_EbKKq6hXI5xKrMLLmiKuui7ycx0L1PrvbjyAPa9QJOfTI8oS55FTG2DQ"
       }
      }
     ],
@@ -1072,7 +1591,7 @@
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
-      "record_digest": "3c897907cd47d2a374b50366db256b2b7c9fd71b6a254ac1f72d86cdabb64e61",
+      "record_digest": "1d4c04469d8f5b1533a7c4c905752d63ef404606aaa905ec6cb487f08e928e21",
       "receipts": [
        {
         "at": "2027-01-12T06:00:00.540000000Z",
@@ -1091,11 +1610,65 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "WeeMRn8almo4qDCz_kPKhH5mWdWj5xzSvoiiO1anpcGbQM1Noetgv0dKzXOSZF8r3He0UQ94pP-8bt24aOUZAg"
+       "value": "7dWtKNxz5sNfOKuA6K4eGaLHTuhNFHfZBJg_V-uoRiHon3dsyAQZtYTH3bbUzY9kLIsXO2A-OBaDyphC1hs-Aw"
       }
      }
     ],
-    "probe_log": [],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "yfygRDAJN1ByJH7HtxLBPHOEIykH5FQ0JqaTR2fCh2aWF6MLUZY6x84g6JKV8hL8M6UPXA1nsYLpIjdDK7fFDg"
+      }
+     }
+    ],
     "keys": {
      "type": "svt.key-list",
      "spec_version": "1.0.0",
@@ -1143,7 +1716,7 @@
   },
   {
    "id": "V-9.3-a",
-   "title": "A backdated first token is caught by its arrival time",
+   "title": "A late arrival lowers the Buyer's count",
    "rules": [
     "R-9.3"
    ],
@@ -1189,9 +1762,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -1215,7 +1791,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
       }
      },
      "registry": [
@@ -1237,7 +1813,7 @@
       }
      ],
      "charges_prepaid": true,
-     "bond_balance_usd": "10000.000000",
+     "bond_balance": "10000.000000",
      "prior_differences": []
     },
     "seller_log": [
@@ -1275,16 +1851,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "uR2Qheogl1iGcsY_WAHU4-KYqyyD2RmCOZ6UVFrJ-cmIngM7pq9TcLOXaEY3c5G8tuHFU0iCFk_m8HwYL0yvCQ"
+       "value": "QVoozgAJllkQJcFHyq-f8zbyK7GUhS9cEYj61X7uZMi6y7fBOsW3uJp5gAO9MiycXkk5R-kf0zAxXZvmVSExAg"
       }
      }
     ],
@@ -1295,7 +1872,7 @@
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
-      "record_digest": "339a18d322273f8b6f8cb51b966ab092fd27d1adebb8c6159dc8cfe1493d4ed7",
+      "record_digest": "0a70480ad03db35a53318958840812a30f11314b8e0462a5d5009b687fe18a82",
       "receipts": [
        {
         "at": "2027-01-12T06:00:03.000000000Z",
@@ -1310,11 +1887,65 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "F0E_RHxYloaVAxa63F_rfl2ws_GyxgUNC8cgRXoI0zdk1quo_1YzFghHA6JczJYLziHktpAJc9IbLRhSpie5AQ"
+       "value": "wKTsGV9DQ39lkqG2ookK9gjbVRe5E8-oXE2DOpzvAKmY0EaR0ALYl3ydxfi1yY4y2KWRFAXslklnf9vqKJwjCQ"
       }
      }
     ],
-    "probe_log": [],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "yfygRDAJN1ByJH7HtxLBPHOEIykH5FQ0JqaTR2fCh2aWF6MLUZY6x84g6JKV8hL8M6UPXA1nsYLpIjdDK7fFDg"
+      }
+     }
+    ],
     "keys": {
      "type": "svt.key-list",
      "spec_version": "1.0.0",
@@ -1356,12 +1987,8 @@
    "expect": {
     "counts": {
      "seller": 100,
-     "buyer": 0,
-     "meter": 0,
-     "governing": 0
-    },
-    "reconstruction_cost_borne_by": "seller",
-    "refund_usd": "0.005400"
+     "buyer": 0
+    }
    }
   },
   {
@@ -1412,9 +2039,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -1438,7 +2068,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
       }
      },
      "registry": [
@@ -1460,7 +2090,7 @@
       }
      ],
      "charges_prepaid": true,
-     "bond_balance_usd": "10000.000000",
+     "bond_balance": "10000.000000",
      "prior_differences": []
     },
     "seller_log": [
@@ -1498,16 +2128,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "uR2Qheogl1iGcsY_WAHU4-KYqyyD2RmCOZ6UVFrJ-cmIngM7pq9TcLOXaEY3c5G8tuHFU0iCFk_m8HwYL0yvCQ"
+       "value": "QVoozgAJllkQJcFHyq-f8zbyK7GUhS9cEYj61X7uZMi6y7fBOsW3uJp5gAO9MiycXkk5R-kf0zAxXZvmVSExAg"
       }
      }
     ],
@@ -1518,7 +2149,7 @@
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
-      "record_digest": "339a18d322273f8b6f8cb51b966ab092fd27d1adebb8c6159dc8cfe1493d4ed7",
+      "record_digest": "0a70480ad03db35a53318958840812a30f11314b8e0462a5d5009b687fe18a82",
       "receipts": [
        {
         "at": "2027-01-12T06:00:01.902000000Z",
@@ -1533,11 +2164,65 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "3Iy2KuDKe7yXb1Rdw84NKt3Cg1dwfqSmWOtG17fao3ms8WQmNxG88uHH8fxyC_WgfycX1FGfWhagsHY6ZFuHDw"
+       "value": "PCdjsToAprisS9a-JQer6NazHIEXbG2iMuyNdwRvCuHQgQIGkixSwC9h8NXD4Lu-f6cV4fE2aDxWanMJJ1SDCw"
       }
      }
     ],
-    "probe_log": [],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "yfygRDAJN1ByJH7HtxLBPHOEIykH5FQ0JqaTR2fCh2aWF6MLUZY6x84g6JKV8hL8M6UPXA1nsYLpIjdDK7fFDg"
+      }
+     }
+    ],
     "keys": {
      "type": "svt.key-list",
      "spec_version": "1.0.0",
@@ -1580,6 +2265,990 @@
     "counts": {
      "seller": 100,
      "buyer": 100
+    }
+   }
+  },
+  {
+   "id": "V-9.3-c",
+   "title": "Backdating inside the allowance is caught by the bias that probes measured",
+   "rules": [
+    "R-9.3",
+    "R-9.6"
+   ],
+   "op": "reconcile",
+   "input": {
+    "terms": {
+     "type": "svt.settlement-terms",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "contract_id": "contract-1",
+     "seller_id": "seller-a",
+     "buyer_id": "buyer-b",
+     "period": {
+      "start": "2027-01-12T00:00:00.000000000Z",
+      "end": "2027-01-13T00:00:00.000000000Z"
+     },
+     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "meter": {
+      "operator_id": "meter-m",
+      "certificate": "REFERENCE-UNCERTIFIED"
+     },
+     "price_label": {
+      "type": "svt.price-label",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-05T00:00:00.000000000Z",
+      "offer_id": "offer-1",
+      "seller_id": "seller-a",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "deployment": {
+       "model": "example-70b",
+       "version": "2026-11",
+       "precision": "fp8",
+       "tokenizer": "example-tok-1",
+       "serving_system": "example-serve 1.4",
+       "silicon_class": "accelerator-class-x"
+      },
+      "service_class": "interactive",
+      "limits": {
+       "ttft_base_ns": 1000000000,
+       "ttft_per_input_token_ns": 100000,
+       "tpot_ns": 50000000
+      },
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "assurance_level": "A1",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
+      "input_weights": [
+       {
+        "band": "C1",
+        "max_input_tokens": 200000,
+        "input_ppm": 170000,
+        "cached_ppm": 17000
+       },
+       {
+        "band": "C2",
+        "max_input_tokens": null,
+        "input_ppm": 340000,
+        "cached_ppm": 34000
+       }
+      ],
+      "cache_policy": {
+       "minimum_prefix_tokens": 1024,
+       "lifetime_s": 300
+      },
+      "fallback_index": null,
+      "plain_language": "You pay $20 for each million tokens that arrive on time and at grade G2. Late or low-quality tokens are free.",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
+      }
+     },
+     "registry": [
+      {
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "deployment": {
+        "model": "example-70b",
+        "version": "2026-11",
+        "precision": "fp8",
+        "tokenizer": "example-tok-1",
+        "serving_system": "example-serve 1.4",
+        "silicon_class": "accelerator-class-x"
+       },
+       "grade": "G2",
+       "floor_version": "2027.1",
+       "qualified_from": "2027-01-05T00:00:00.000000000Z",
+       "qualified_until": "2028-01-05T00:00:00.000000000Z",
+       "suspensions": []
+      }
+     ],
+     "charges_prepaid": true,
+     "bond_balance": "10000.000000",
+     "prior_differences": []
+    },
+    "seller_log": [
+     {
+      "type": "svt.token-record",
+      "issued_at": "2027-01-12T06:01:00.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "service_class": "interactive",
+      "received_at": "2027-01-12T06:00:00.000000000Z",
+      "clock": {
+       "source": "PTP",
+       "uncertainty_ns": 1000000
+      },
+      "input_tokens": 1000,
+      "cached_input_tokens": 0,
+      "output_tokens": 100,
+      "deliveries": [
+       {
+        "at": "2027-01-12T06:00:00.500000000Z",
+        "tokens": 1
+       },
+       {
+        "at": "2027-01-12T06:00:00.540000000Z",
+        "tokens": 99
+       }
+      ],
+      "finished": "stop",
+      "reasoning": null,
+      "retry_of": null,
+      "authorization": {
+       "type": "svt.request-authorization",
+       "issued_at": "2027-01-12T05:59:59.980000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r1",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "interactive",
+       "input_tokens": 1000,
+       "language_band": "english",
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
+       }
+      },
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "vRFLSLZ_ygpUt0EtjePL2C48IZshvcKeTsaihH_3fvdDGfA-h3MuNsi3atiRF4mBizdGe_Q9nh17fWqOdv-JCQ"
+      }
+     }
+    ],
+    "buyer_log": [
+     {
+      "type": "svt.countersignature",
+      "issued_at": "2027-01-12T06:01:30.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "record_digest": "92d7e66b7c1487c78419e7974f41f5085d53f3d018dc98a36e8a1a884740f0e7",
+      "receipts": [
+       {
+        "at": "2027-01-12T06:00:00.540000000Z",
+        "tokens": 1
+       },
+       {
+        "at": "2027-01-12T06:00:00.580000000Z",
+        "tokens": 99
+       }
+      ],
+      "clock": {
+       "source": "NTP",
+       "uncertainty_ns": 1000000
+      },
+      "expected_cached_input_tokens": null,
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "value": "tjBp7JsNyMIVNLVQ8HbCvK8kTWCfyyDUWvXvluJjqyT1lO0-esNk3wjKiTbx2c48NqLJx8Qn1sd0r53SrIZJCw"
+      }
+     }
+    ],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 700000000,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "XS9539QNZ7XqAelNiU56gJEBh9GdTQ1INwYjpPz0Un9MioPqSxQ5ZLM7eiVerGVFJHdDnzzKsLVLeJSO_GvhCw"
+      }
+     }
+    ],
+    "keys": {
+     "type": "svt.key-list",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-12T00:00:00.000000000Z",
+     "keys": [
+      {
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+       "owner": "seller-a",
+       "role": "seller",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      },
+      {
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+       "owner": "buyer-b",
+       "role": "buyer",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      },
+      {
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+       "owner": "meter-m",
+       "role": "meter",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      }
+     ]
+    }
+   },
+   "expect": {
+    "counts": {
+     "seller": 100,
+     "buyer": 0,
+     "meter": 0,
+     "governing": 0
+    },
+    "outcomes": {
+     "LATE_FIRST_TOKEN": 100
+    },
+    "refund": "0.005400"
+   }
+  },
+  {
+   "id": "V-9.3-d",
+   "title": "A bias inside the Seller's declared uncertainty is not applied",
+   "rules": [
+    "R-9.3"
+   ],
+   "op": "reconcile",
+   "input": {
+    "terms": {
+     "type": "svt.settlement-terms",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "contract_id": "contract-1",
+     "seller_id": "seller-a",
+     "buyer_id": "buyer-b",
+     "period": {
+      "start": "2027-01-12T00:00:00.000000000Z",
+      "end": "2027-01-13T00:00:00.000000000Z"
+     },
+     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "meter": {
+      "operator_id": "meter-m",
+      "certificate": "REFERENCE-UNCERTIFIED"
+     },
+     "price_label": {
+      "type": "svt.price-label",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-05T00:00:00.000000000Z",
+      "offer_id": "offer-1",
+      "seller_id": "seller-a",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "deployment": {
+       "model": "example-70b",
+       "version": "2026-11",
+       "precision": "fp8",
+       "tokenizer": "example-tok-1",
+       "serving_system": "example-serve 1.4",
+       "silicon_class": "accelerator-class-x"
+      },
+      "service_class": "interactive",
+      "limits": {
+       "ttft_base_ns": 1000000000,
+       "ttft_per_input_token_ns": 100000,
+       "tpot_ns": 50000000
+      },
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "assurance_level": "A1",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
+      "input_weights": [
+       {
+        "band": "C1",
+        "max_input_tokens": 200000,
+        "input_ppm": 170000,
+        "cached_ppm": 17000
+       },
+       {
+        "band": "C2",
+        "max_input_tokens": null,
+        "input_ppm": 340000,
+        "cached_ppm": 34000
+       }
+      ],
+      "cache_policy": {
+       "minimum_prefix_tokens": 1024,
+       "lifetime_s": 300
+      },
+      "fallback_index": null,
+      "plain_language": "You pay $20 for each million tokens that arrive on time and at grade G2. Late or low-quality tokens are free.",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
+      }
+     },
+     "registry": [
+      {
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "deployment": {
+        "model": "example-70b",
+        "version": "2026-11",
+        "precision": "fp8",
+        "tokenizer": "example-tok-1",
+        "serving_system": "example-serve 1.4",
+        "silicon_class": "accelerator-class-x"
+       },
+       "grade": "G2",
+       "floor_version": "2027.1",
+       "qualified_from": "2027-01-05T00:00:00.000000000Z",
+       "qualified_until": "2028-01-05T00:00:00.000000000Z",
+       "suspensions": []
+      }
+     ],
+     "charges_prepaid": true,
+     "bond_balance": "10000.000000",
+     "prior_differences": []
+    },
+    "seller_log": [
+     {
+      "type": "svt.token-record",
+      "issued_at": "2027-01-12T06:01:00.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "service_class": "interactive",
+      "received_at": "2027-01-12T06:00:00.000000000Z",
+      "clock": {
+       "source": "PTP",
+       "uncertainty_ns": 5000000
+      },
+      "input_tokens": 1000,
+      "cached_input_tokens": 0,
+      "output_tokens": 100,
+      "deliveries": [
+       {
+        "at": "2027-01-12T06:00:01.100000000Z",
+        "tokens": 100
+       }
+      ],
+      "finished": "stop",
+      "reasoning": null,
+      "retry_of": null,
+      "authorization": {
+       "type": "svt.request-authorization",
+       "issued_at": "2027-01-12T05:59:59.980000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r1",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "interactive",
+       "input_tokens": 1000,
+       "language_band": "english",
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
+       }
+      },
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "6-dGXlV70PQiwLCgeFBd4rnceDSgOP6LbbleuW-6agpn41dUzbXi5OMzOGRq1FDInAmxQPrsDl0riA9uuUFEDQ"
+      }
+     }
+    ],
+    "buyer_log": [
+     {
+      "type": "svt.countersignature",
+      "issued_at": "2027-01-12T06:01:30.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "record_digest": "6ce31c2921382714d52e335ce4d5077596938dc5da341bbbcfe1df5998e0f0a7",
+      "receipts": [
+       {
+        "at": "2027-01-12T06:00:01.140000000Z",
+        "tokens": 100
+       }
+      ],
+      "clock": {
+       "source": "NTP",
+       "uncertainty_ns": 1000000
+      },
+      "expected_cached_input_tokens": null,
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "value": "mtSWFuXyhLoPSMx8udnvklYQzO6mqeQPSBrNzzngPRFBnEmfhLhqCaD70QHv5OCEtvplyZmOfCpqw-s_ONB6AQ"
+      }
+     }
+    ],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 5000000,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "oMJa3uauOyzAJCHP2wF9yHAF3jjh-lI-7o8l8lS0qlEai8Z0bDW0FG_qMyATOjhG2Z8a4K0XdMYJgnuh_dAZCQ"
+      }
+     }
+    ],
+    "keys": {
+     "type": "svt.key-list",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-12T00:00:00.000000000Z",
+     "keys": [
+      {
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+       "owner": "seller-a",
+       "role": "seller",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      },
+      {
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+       "owner": "buyer-b",
+       "role": "buyer",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      },
+      {
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+       "owner": "meter-m",
+       "role": "meter",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      }
+     ]
+    }
+   },
+   "expect": {
+    "counts": {
+     "governing": 100
+    }
+   }
+  },
+  {
+   "id": "V-9.3-e",
+   "title": "A bias applies only to requests inside its own window",
+   "rules": [
+    "R-9.3"
+   ],
+   "op": "reconcile",
+   "input": {
+    "terms": {
+     "type": "svt.settlement-terms",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "contract_id": "contract-1",
+     "seller_id": "seller-a",
+     "buyer_id": "buyer-b",
+     "period": {
+      "start": "2027-01-12T00:00:00.000000000Z",
+      "end": "2027-01-13T00:00:00.000000000Z"
+     },
+     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "meter": {
+      "operator_id": "meter-m",
+      "certificate": "REFERENCE-UNCERTIFIED"
+     },
+     "price_label": {
+      "type": "svt.price-label",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-05T00:00:00.000000000Z",
+      "offer_id": "offer-1",
+      "seller_id": "seller-a",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "deployment": {
+       "model": "example-70b",
+       "version": "2026-11",
+       "precision": "fp8",
+       "tokenizer": "example-tok-1",
+       "serving_system": "example-serve 1.4",
+       "silicon_class": "accelerator-class-x"
+      },
+      "service_class": "interactive",
+      "limits": {
+       "ttft_base_ns": 1000000000,
+       "ttft_per_input_token_ns": 100000,
+       "tpot_ns": 50000000
+      },
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "assurance_level": "A1",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
+      "input_weights": [
+       {
+        "band": "C1",
+        "max_input_tokens": 200000,
+        "input_ppm": 170000,
+        "cached_ppm": 17000
+       },
+       {
+        "band": "C2",
+        "max_input_tokens": null,
+        "input_ppm": 340000,
+        "cached_ppm": 34000
+       }
+      ],
+      "cache_policy": {
+       "minimum_prefix_tokens": 1024,
+       "lifetime_s": 300
+      },
+      "fallback_index": null,
+      "plain_language": "You pay $20 for each million tokens that arrive on time and at grade G2. Late or low-quality tokens are free.",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
+      }
+     },
+     "registry": [
+      {
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "deployment": {
+        "model": "example-70b",
+        "version": "2026-11",
+        "precision": "fp8",
+        "tokenizer": "example-tok-1",
+        "serving_system": "example-serve 1.4",
+        "silicon_class": "accelerator-class-x"
+       },
+       "grade": "G2",
+       "floor_version": "2027.1",
+       "qualified_from": "2027-01-05T00:00:00.000000000Z",
+       "qualified_until": "2028-01-05T00:00:00.000000000Z",
+       "suspensions": []
+      }
+     ],
+     "charges_prepaid": true,
+     "bond_balance": "10000.000000",
+     "prior_differences": []
+    },
+    "seller_log": [
+     {
+      "type": "svt.token-record",
+      "issued_at": "2027-01-12T06:01:00.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "service_class": "interactive",
+      "received_at": "2027-01-12T06:00:00.000000000Z",
+      "clock": {
+       "source": "PTP",
+       "uncertainty_ns": 1000000
+      },
+      "input_tokens": 1000,
+      "cached_input_tokens": 0,
+      "output_tokens": 100,
+      "deliveries": [
+       {
+        "at": "2027-01-12T06:00:00.500000000Z",
+        "tokens": 1
+       },
+       {
+        "at": "2027-01-12T06:00:00.540000000Z",
+        "tokens": 99
+       }
+      ],
+      "finished": "stop",
+      "reasoning": null,
+      "retry_of": null,
+      "authorization": {
+       "type": "svt.request-authorization",
+       "issued_at": "2027-01-12T05:59:59.980000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r1",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "interactive",
+       "input_tokens": 1000,
+       "language_band": "english",
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
+       }
+      },
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "vRFLSLZ_ygpUt0EtjePL2C48IZshvcKeTsaihH_3fvdDGfA-h3MuNsi3atiRF4mBizdGe_Q9nh17fWqOdv-JCQ"
+      }
+     },
+     {
+      "type": "svt.token-record",
+      "issued_at": "2027-01-12T12:01:00.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r2",
+      "contract_id": "contract-1",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "service_class": "interactive",
+      "received_at": "2027-01-12T12:00:00.000000000Z",
+      "clock": {
+       "source": "PTP",
+       "uncertainty_ns": 1000000
+      },
+      "input_tokens": 1000,
+      "cached_input_tokens": 0,
+      "output_tokens": 100,
+      "deliveries": [
+       {
+        "at": "2027-01-12T12:00:00.500000000Z",
+        "tokens": 1
+       },
+       {
+        "at": "2027-01-12T12:00:00.540000000Z",
+        "tokens": 99
+       }
+      ],
+      "finished": "stop",
+      "reasoning": null,
+      "retry_of": null,
+      "authorization": {
+       "type": "svt.request-authorization",
+       "issued_at": "2027-01-12T11:59:59.980000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r2",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "interactive",
+       "input_tokens": 1000,
+       "language_band": "english",
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "qHhmplUyYGA9uhl4lEEBp2GzJcfxGgdnH3aNd6k0gIKV9JyOaP6fQlJZkwmb3MICOurlfImRT27-BrvVNc13BQ"
+       }
+      },
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "cUs0zpn_0i3V8fWusXR1ZaIPXPj8qDiyuJQ8OYpkOxgJ6GpdelU3QfkGjz58Ny_sU9ZQ_2hRdd_6TX18EiA1Bw"
+      }
+     }
+    ],
+    "buyer_log": [
+     {
+      "type": "svt.countersignature",
+      "issued_at": "2027-01-12T06:01:30.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "record_digest": "92d7e66b7c1487c78419e7974f41f5085d53f3d018dc98a36e8a1a884740f0e7",
+      "receipts": [
+       {
+        "at": "2027-01-12T06:00:00.540000000Z",
+        "tokens": 1
+       },
+       {
+        "at": "2027-01-12T06:00:00.580000000Z",
+        "tokens": 99
+       }
+      ],
+      "clock": {
+       "source": "NTP",
+       "uncertainty_ns": 1000000
+      },
+      "expected_cached_input_tokens": null,
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "value": "tjBp7JsNyMIVNLVQ8HbCvK8kTWCfyyDUWvXvluJjqyT1lO0-esNk3wjKiTbx2c48NqLJx8Qn1sd0r53SrIZJCw"
+      }
+     },
+     {
+      "type": "svt.countersignature",
+      "issued_at": "2027-01-12T12:01:30.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r2",
+      "contract_id": "contract-1",
+      "record_digest": "acfefb95116284249424b15b5aae14f63e2555058520ecd59fb984cf1c6f9ead",
+      "receipts": [
+       {
+        "at": "2027-01-12T12:00:00.540000000Z",
+        "tokens": 1
+       },
+       {
+        "at": "2027-01-12T12:00:00.580000000Z",
+        "tokens": 99
+       }
+      ],
+      "clock": {
+       "source": "NTP",
+       "uncertainty_ns": 1000000
+      },
+      "expected_cached_input_tokens": null,
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "value": "K-Wi7WFqdao9hjonIqdmwjb1Ts1SJFKJofn4NC9D8eEy8DYwukSe8Rc4ZQMjxi85dCTuzhEMTb1BA2JnFFYIBg"
+      }
+     }
+    ],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-12T12:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 700000000,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "xDqLqNZfx65c7waEF-Fl8V3MACnw8TKqkStBIijP_8EJ6nnrdHopO0fZYQYLD9V5NComP9lpRlOKfRvzjlwECw"
+      }
+     },
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T12:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "UevtyR032BscAXzSN4H3UED9kMc7HWN51DYjLuGzcBabG6tCVtGpYEZ5dHbPTBX6i8pcj77oRtxdAL5HpJmDCQ"
+      }
+     }
+    ],
+    "keys": {
+     "type": "svt.key-list",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-12T00:00:00.000000000Z",
+     "keys": [
+      {
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+       "owner": "seller-a",
+       "role": "seller",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      },
+      {
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+       "owner": "buyer-b",
+       "role": "buyer",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      },
+      {
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+       "owner": "meter-m",
+       "role": "meter",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      }
+     ]
+    }
+   },
+   "expect": {
+    "counts": {
+     "governing": 100
     }
    }
   },
@@ -1631,9 +3300,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -1657,7 +3329,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
       }
      },
      "registry": [
@@ -1679,7 +3351,7 @@
       }
      ],
      "charges_prepaid": true,
-     "bond_balance_usd": "10000.000000",
+     "bond_balance": "10000.000000",
      "prior_differences": []
     },
     "seller_log": [
@@ -1721,16 +3393,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "c1GJibt-4UuEJSbjs-eF3Saiv61Hc0cF8W-rujCJLHf6Jfku2yD597LRVV119m8yvuVwqFgrMuN_clev9v28AA"
+       "value": "FcplJlrbpzPUhC9tRCdYI2JUpu6Uc23RWv1U7B_wxs462EwZZGrGhfnjMIhjTqs4hCSc4g3wsKX2D6RKxpu4AQ"
       }
      }
     ],
@@ -1741,7 +3414,7 @@
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
-      "record_digest": "ffeeaa233f6a8133502bfb2fd7a8ecf61c19253fb0fd08004639c762e83054e5",
+      "record_digest": "7a4ae9ba7ade32118437b9b1bbc1c0f76bb28a08cb0ccb25375df8b0a2ecb9e3",
       "receipts": [
        {
         "at": "2027-01-12T06:00:00.540000000Z",
@@ -1760,11 +3433,65 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "h8Ee2i_rCiygQrFio26VP5cYo16TE4h3itCLqF0p0ODZGgFm3dud8yxJvm2vyfV1Y7zkXb2RFQ27Sg58LbUVCg"
+       "value": "iey2dkP0vBtgfQGZ9u6wBy5iR-X48G5ZMi1YEOGN4ylc7Olz-xggYYySRBRVJrgX9QQMoPvq5JSBiupEM_lkBg"
       }
      }
     ],
-    "probe_log": [],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 99000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "CoyIMSO7LYtSkSbs1koBbZTECsqWxFCwEvjtCSLs1dvxspeSmjMWOBGWNVH6EN4Js3URFt7JNOGOjoKc365RBQ"
+      }
+     }
+    ],
     "keys": {
      "type": "svt.key-list",
      "spec_version": "1.0.0",
@@ -1812,7 +3539,7 @@
     "within_tolerance": true,
     "governing_record": "seller",
     "reconstruction_cost_borne_by": "none",
-    "refund_usd": "0.000000"
+    "refund": "0.000000"
    }
   },
   {
@@ -1863,9 +3590,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -1889,7 +3619,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
       }
      },
      "registry": [
@@ -1911,7 +3641,7 @@
       }
      ],
      "charges_prepaid": true,
-     "bond_balance_usd": "10000.000000",
+     "bond_balance": "10000.000000",
      "prior_differences": []
     },
     "seller_log": [
@@ -1953,16 +3683,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "7FQUn6sicDi1ICrsOBaYsMHhcxQ56f_dKju5Pkv-6_IUtmscnujKaJIzn7kHuBmLjCxDkfB9A4chX-G75BDfDg"
+       "value": "SJBUwguzSc0JSx5wdE77mkMGD3FV5GElBX4TW33Kh3RsuqCk98P0a-7L7AZTDmvYlQdQxKt8cpaJZJN5tD96BQ"
       }
      }
     ],
@@ -1973,7 +3704,7 @@
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
-      "record_digest": "cd318b9f7430ba0fe2ce612cf1eecf5664f84ddaf63103fb60e757cc05269d14",
+      "record_digest": "634a53935c784f365127f689ef9ff291d87bc36e4460d621f0d17105dcad25a2",
       "receipts": [
        {
         "at": "2027-01-12T06:00:00.540000000Z",
@@ -1992,11 +3723,65 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "wpVAQ6NtJxwaAXUAZflnH0HtlVqPUP67PsMca6Y33Dof6R79UCD8gl95e7Xm4up-xlYAi8kaUV6NxVHJY9EUDg"
+       "value": "l1voJR7PoUjcO3PpTWjp3NOh8cZB1EuSn0up0SvJjNur0kotLPGzdaA9KVNY9c3josalQtzFBKdm4mkg-XvzCA"
       }
      }
     ],
-    "probe_log": [],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "yfygRDAJN1ByJH7HtxLBPHOEIykH5FQ0JqaTR2fCh2aWF6MLUZY6x84g6JKV8hL8M6UPXA1nsYLpIjdDK7fFDg"
+      }
+     }
+    ],
     "keys": {
      "type": "svt.key-list",
      "spec_version": "1.0.0",
@@ -2042,12 +3827,12 @@
      "governing": 1998
     },
     "within_tolerance": true,
-    "additional_charge_usd": "0.000000"
+    "additional_charge": "0.000000"
    }
   },
   {
    "id": "V-9.5-a",
-   "title": "Excess of 3 in 2,000 is beyond tolerance: the reconstruction governs",
+   "title": "Excess of 3 in 2,000, and probes lost tokens too: the Buyer's evidence holds",
    "rules": [
     "R-9.5"
    ],
@@ -2093,9 +3878,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -2119,7 +3907,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
       }
      },
      "registry": [
@@ -2141,7 +3929,7 @@
       }
      ],
      "charges_prepaid": true,
-     "bond_balance_usd": "10000.000000",
+     "bond_balance": "10000.000000",
      "prior_differences": []
     },
     "seller_log": [
@@ -2183,16 +3971,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "c1GJibt-4UuEJSbjs-eF3Saiv61Hc0cF8W-rujCJLHf6Jfku2yD597LRVV119m8yvuVwqFgrMuN_clev9v28AA"
+       "value": "FcplJlrbpzPUhC9tRCdYI2JUpu6Uc23RWv1U7B_wxs462EwZZGrGhfnjMIhjTqs4hCSc4g3wsKX2D6RKxpu4AQ"
       }
      }
     ],
@@ -2203,7 +3992,7 @@
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
-      "record_digest": "ffeeaa233f6a8133502bfb2fd7a8ecf61c19253fb0fd08004639c762e83054e5",
+      "record_digest": "7a4ae9ba7ade32118437b9b1bbc1c0f76bb28a08cb0ccb25375df8b0a2ecb9e3",
       "receipts": [
        {
         "at": "2027-01-12T06:00:00.540000000Z",
@@ -2222,11 +4011,65 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "72N3LElnPOvNAFkcsT8ZpZbg0LSXAPL4x8dqp0tujkZ3w390qEGvxWjXuvSeQkhg0d5F_1T3vOTneUs7L9X3DQ"
+       "value": "7DHFn6jdRbnjhuxBIheZmEmA-dkU4Xr_xN6BXQ3TyCNS1A8Vo_LZqSrZiATEwPW11pjwXrAtQaq7umsc3ehhCg"
       }
      }
     ],
-    "probe_log": [],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 99000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "CoyIMSO7LYtSkSbs1koBbZTECsqWxFCwEvjtCSLs1dvxspeSmjMWOBGWNVH6EN4Js3URFt7JNOGOjoKc365RBQ"
+      }
+     }
+    ],
     "keys": {
      "type": "svt.key-list",
      "spec_version": "1.0.0",
@@ -2275,14 +4118,14 @@
     "within_tolerance": false,
     "governing_record": "meter",
     "reconstruction_cost_borne_by": "seller",
-    "gross_charge_usd": "0.043400",
-    "net_charge_usd": "0.043335",
-    "refund_usd": "0.000065"
+    "gross_charge": "0.043400",
+    "net_charge": "0.043335",
+    "refund": "0.000065"
    }
   },
   {
    "id": "V-9.5-b",
-   "title": "Deficiency of 10 in 2,000: the Buyer owes for what it received",
+   "title": "Deficiency of 10 in 2,000: the Buyer owes for what it signed for",
    "rules": [
     "R-9.5"
    ],
@@ -2328,9 +4171,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -2354,7 +4200,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
       }
      },
      "registry": [
@@ -2376,7 +4222,7 @@
       }
      ],
      "charges_prepaid": true,
-     "bond_balance_usd": "10000.000000",
+     "bond_balance": "10000.000000",
      "prior_differences": []
     },
     "seller_log": [
@@ -2418,16 +4264,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "YBu3Y6n2uKV1X31IkkhzNrEeNkK1t8L8-3UzsJbQC3mJw0ukWhPjmpHmH_-tBJulTRK38vVg0CPWiL49rZNvBQ"
+       "value": "pN9lSGo3VGvczpoqoHZqFCaxbfw3d9sPRQKzQqdJ5sAQCwQQTFUrVUdHnmMdScieCkmBB0cLbLLHxiNucohoAQ"
       }
      }
     ],
@@ -2438,7 +4285,7 @@
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
-      "record_digest": "1b6f31d82d4c69a019d1b6090c341edc58710a2f07cdf941d4da281404693bae",
+      "record_digest": "95add54b11b3875a5e5e0214c22c27c6d7d121f8add139ac63e6ad27f6d40e1f",
       "receipts": [
        {
         "at": "2027-01-12T06:00:00.540000000Z",
@@ -2457,11 +4304,65 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "uUGLC9Z_OzkTvppBzg8FNNScE9QZqApobapzWrsSk-TVKeTe0IlsDEj6WmmpfWKYrLuXq_ATd9gA6PccocKQCw"
+       "value": "t4nEHku2iXh_kgIv1v5Dium81QDHjLuHAKFRjv8Qz4F56XIZukBA_WkNI0DqODEFXupD4TWQizUx2UiEouMFAQ"
       }
      }
     ],
-    "probe_log": [],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "yfygRDAJN1ByJH7HtxLBPHOEIykH5FQ0JqaTR2fCh2aWF6MLUZY6x84g6JKV8hL8M6UPXA1nsYLpIjdDK7fFDg"
+      }
+     }
+    ],
     "keys": {
      "type": "svt.key-list",
      "spec_version": "1.0.0",
@@ -2508,13 +4409,13 @@
      "governing": 2000
     },
     "reconstruction_cost_borne_by": "seller",
-    "refund_usd": "0.000000",
-    "additional_charge_usd": "0.000200"
+    "refund": "0.000000",
+    "additional_charge": "0.000200"
    }
   },
   {
    "id": "V-9.6-a",
-   "title": "No countersignature, but the Buyer signed the request: the Seller's times stand",
+   "title": "A Buyer that signs an empty receipt, while every probe token arrived, still pays",
    "rules": [
     "R-9.6"
    ],
@@ -2560,9 +4461,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -2586,7 +4490,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
       }
      },
      "registry": [
@@ -2608,7 +4512,7 @@
       }
      ],
      "charges_prepaid": true,
-     "bond_balance_usd": "10000.000000",
+     "bond_balance": "10000.000000",
      "prior_differences": []
     },
     "seller_log": [
@@ -2650,21 +4554,96 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "MRzopuXyQLytz3a0CUfQNT_xUB8_xyZgWsl50z_UDg6dD71vuut-L0lzNgR83bX03_7I_4-h7fq4xtswpLp_Bg"
+       "value": "vRFLSLZ_ygpUt0EtjePL2C48IZshvcKeTsaihH_3fvdDGfA-h3MuNsi3atiRF4mBizdGe_Q9nh17fWqOdv-JCQ"
       }
      }
     ],
-    "buyer_log": [],
-    "probe_log": [],
+    "buyer_log": [
+     {
+      "type": "svt.countersignature",
+      "issued_at": "2027-01-12T06:01:30.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "record_digest": "92d7e66b7c1487c78419e7974f41f5085d53f3d018dc98a36e8a1a884740f0e7",
+      "receipts": [],
+      "clock": {
+       "source": "NTP",
+       "uncertainty_ns": 1000000
+      },
+      "expected_cached_input_tokens": null,
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "value": "CovpeE78NFJrsHoFyWmgyzEGq0eE8TAvGfujwUqRkHUzIY-xPyIbrLV0kmnWjpjSqKM6JK8B4MQg9wbc2I_8AQ"
+      }
+     }
+    ],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "yfygRDAJN1ByJH7HtxLBPHOEIykH5FQ0JqaTR2fCh2aWF6MLUZY6x84g6JKV8hL8M6UPXA1nsYLpIjdDK7fFDg"
+      }
+     }
+    ],
     "keys": {
      "type": "svt.key-list",
      "spec_version": "1.0.0",
@@ -2711,12 +4690,15 @@
      "governing": 100
     },
     "reconstruction_cost_borne_by": "buyer",
-    "refund_usd": "0.000000"
+    "refund": "0.000000",
+    "codes": [
+     "RECEIPT_CONTRADICTS_RECORD"
+    ]
    }
   },
   {
    "id": "V-9.6-b",
-   "title": "A timing bias that probes measured is added in reconstruction",
+   "title": "The same for a false late arrival, when probes show no bias",
    "rules": [
     "R-9.6"
    ],
@@ -2762,9 +4744,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -2788,7 +4773,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
       }
      },
      "registry": [
@@ -2810,7 +4795,7 @@
       }
      ],
      "charges_prepaid": true,
-     "bond_balance_usd": "10000.000000",
+     "bond_balance": "10000.000000",
      "prior_differences": []
     },
     "seller_log": [
@@ -2832,12 +4817,8 @@
       "output_tokens": 100,
       "deliveries": [
        {
-        "at": "2027-01-12T06:00:00.500000000Z",
-        "tokens": 1
-       },
-       {
-        "at": "2027-01-12T06:00:00.540000000Z",
-        "tokens": 99
+        "at": "2027-01-12T06:00:00.900000000Z",
+        "tokens": 100
        }
       ],
       "finished": "stop",
@@ -2852,66 +4833,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "MRzopuXyQLytz3a0CUfQNT_xUB8_xyZgWsl50z_UDg6dD71vuut-L0lzNgR83bX03_7I_4-h7fq4xtswpLp_Bg"
-      }
-     },
-     {
-      "type": "svt.token-record",
-      "issued_at": "2027-01-12T06:01:00.000000000Z",
-      "spec_version": "1.0.0",
-      "request_id": "r2",
-      "contract_id": "contract-1",
-      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
-      "service_class": "interactive",
-      "received_at": "2027-01-12T06:00:00.000000000Z",
-      "clock": {
-       "source": "PTP",
-       "uncertainty_ns": 1000000
-      },
-      "input_tokens": 1000,
-      "cached_input_tokens": 0,
-      "output_tokens": 100,
-      "deliveries": [
-       {
-        "at": "2027-01-12T06:00:00.500000000Z",
-        "tokens": 1
-       },
-       {
-        "at": "2027-01-12T06:00:00.540000000Z",
-        "tokens": 99
-       }
-      ],
-      "finished": "stop",
-      "reasoning": null,
-      "retry_of": null,
-      "authorization": {
-       "type": "svt.request-authorization",
-       "issued_at": "2027-01-12T05:59:59.980000000Z",
-       "spec_version": "1.0.0",
-       "request_id": "r2",
-       "contract_id": "contract-1",
-       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
-       "service_class": "interactive",
-       "input_tokens": 1000,
-       "signature": {
-        "alg": "Ed25519",
-        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "xhst2JNGIl3oS8P7wUJdKvJBPhDoH4aYENReLXwaScPO7_QHHBdoeQ2LYmMakV_w4jNGpMNAzaTD7M9QmlAkCA"
-       }
-      },
-      "signature": {
-       "alg": "Ed25519",
-       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "U3caoZj8J_dX1YDW_4K8LUZFQTrI1CcPqHmEcnxRwQUgMGjTB1swdbaQEvxII4PuJWogYNkpUXmg0PYIOjpTBw"
+       "value": "QVoozgAJllkQJcFHyq-f8zbyK7GUhS9cEYj61X7uZMi6y7fBOsW3uJp5gAO9MiycXkk5R-kf0zAxXZvmVSExAg"
       }
      }
     ],
@@ -2922,15 +4854,11 @@
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
-      "record_digest": "0a688ad0364b31077028bdddb637aaa697c80e4ad80e6678037a1eaa7883ea83",
+      "record_digest": "0a70480ad03db35a53318958840812a30f11314b8e0462a5d5009b687fe18a82",
       "receipts": [
        {
-        "at": "2027-01-12T06:00:00.540000000Z",
-        "tokens": 1
-       },
-       {
-        "at": "2027-01-12T06:00:00.580000000Z",
-        "tokens": 99
+        "at": "2027-01-12T06:00:03.000000000Z",
+        "tokens": 100
        }
       ],
       "clock": {
@@ -2941,7 +4869,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "9pEaPs-Jn7YPT7u30TJpW10Oy7Tt9d7RLFE1d8S-SD5yo9722PleVmCsG8mfAbcavPi2DP_8Jjo0LM3xzFZsAA"
+       "value": "wKTsGV9DQ39lkqG2ookK9gjbVRe5E8-oXE2DOpzvAKmY0EaR0ALYl3ydxfi1yY4y2KWRFAXslklnf9vqKJwjCQ"
       }
      }
     ],
@@ -2967,24 +4895,36 @@
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
-        "passed": 700
+        "passed": 700,
+        "reference_passed": 700
        },
        "gpqa_diamond": {
         "tested": 1000,
-        "passed": 500
+        "passed": 500,
+        "reference_passed": 500
        },
        "ifeval": {
         "tested": 1000,
-        "passed": 900
+        "passed": 900,
+        "reference_passed": 900
        }
       },
       "cache_findings": [],
-      "timing_bias_ns": 700000000,
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "BB11VCYKtWcoEe4gkTPTF-6B0wz2TRFa03jpmje71A8iFv_W2A1awtdiIMYrs_a48_VEh_sVJoMsFqe6RdPMAg"
+       "value": "yfygRDAJN1ByJH7HtxLBPHOEIykH5FQ0JqaTR2fCh2aWF6MLUZY6x84g6JKV8hL8M6UPXA1nsYLpIjdDK7fFDg"
       }
      }
     ],
@@ -3028,14 +4968,501 @@
    },
    "expect": {
     "counts": {
-     "seller": 200,
-     "buyer": 100,
+     "buyer": 0,
+     "meter": 100,
+     "governing": 100
+    },
+    "codes": [
+     "RECEIPT_CONTRADICTS_RECORD"
+    ]
+   }
+  },
+  {
+   "id": "V-9.6-c",
+   "title": "With no probe to judge by, the Seller has not shown delivery",
+   "rules": [
+    "R-9.6"
+   ],
+   "op": "reconcile",
+   "input": {
+    "terms": {
+     "type": "svt.settlement-terms",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "contract_id": "contract-1",
+     "seller_id": "seller-a",
+     "buyer_id": "buyer-b",
+     "period": {
+      "start": "2027-01-12T00:00:00.000000000Z",
+      "end": "2027-01-13T00:00:00.000000000Z"
+     },
+     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "meter": {
+      "operator_id": "meter-m",
+      "certificate": "REFERENCE-UNCERTIFIED"
+     },
+     "price_label": {
+      "type": "svt.price-label",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-05T00:00:00.000000000Z",
+      "offer_id": "offer-1",
+      "seller_id": "seller-a",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "deployment": {
+       "model": "example-70b",
+       "version": "2026-11",
+       "precision": "fp8",
+       "tokenizer": "example-tok-1",
+       "serving_system": "example-serve 1.4",
+       "silicon_class": "accelerator-class-x"
+      },
+      "service_class": "interactive",
+      "limits": {
+       "ttft_base_ns": 1000000000,
+       "ttft_per_input_token_ns": 100000,
+       "tpot_ns": 50000000
+      },
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "assurance_level": "A1",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
+      "input_weights": [
+       {
+        "band": "C1",
+        "max_input_tokens": 200000,
+        "input_ppm": 170000,
+        "cached_ppm": 17000
+       },
+       {
+        "band": "C2",
+        "max_input_tokens": null,
+        "input_ppm": 340000,
+        "cached_ppm": 34000
+       }
+      ],
+      "cache_policy": {
+       "minimum_prefix_tokens": 1024,
+       "lifetime_s": 300
+      },
+      "fallback_index": null,
+      "plain_language": "You pay $20 for each million tokens that arrive on time and at grade G2. Late or low-quality tokens are free.",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
+      }
+     },
+     "registry": [
+      {
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "deployment": {
+        "model": "example-70b",
+        "version": "2026-11",
+        "precision": "fp8",
+        "tokenizer": "example-tok-1",
+        "serving_system": "example-serve 1.4",
+        "silicon_class": "accelerator-class-x"
+       },
+       "grade": "G2",
+       "floor_version": "2027.1",
+       "qualified_from": "2027-01-05T00:00:00.000000000Z",
+       "qualified_until": "2028-01-05T00:00:00.000000000Z",
+       "suspensions": []
+      }
+     ],
+     "charges_prepaid": true,
+     "bond_balance": "10000.000000",
+     "prior_differences": []
+    },
+    "seller_log": [
+     {
+      "type": "svt.token-record",
+      "issued_at": "2027-01-12T06:01:00.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "service_class": "interactive",
+      "received_at": "2027-01-12T06:00:00.000000000Z",
+      "clock": {
+       "source": "PTP",
+       "uncertainty_ns": 1000000
+      },
+      "input_tokens": 1000,
+      "cached_input_tokens": 0,
+      "output_tokens": 100,
+      "deliveries": [
+       {
+        "at": "2027-01-12T06:00:00.500000000Z",
+        "tokens": 1
+       },
+       {
+        "at": "2027-01-12T06:00:00.540000000Z",
+        "tokens": 99
+       }
+      ],
+      "finished": "stop",
+      "reasoning": null,
+      "retry_of": null,
+      "authorization": {
+       "type": "svt.request-authorization",
+       "issued_at": "2027-01-12T05:59:59.980000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r1",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "interactive",
+       "input_tokens": 1000,
+       "language_band": "english",
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
+       }
+      },
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "vRFLSLZ_ygpUt0EtjePL2C48IZshvcKeTsaihH_3fvdDGfA-h3MuNsi3atiRF4mBizdGe_Q9nh17fWqOdv-JCQ"
+      }
+     }
+    ],
+    "buyer_log": [
+     {
+      "type": "svt.countersignature",
+      "issued_at": "2027-01-12T06:01:30.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "record_digest": "92d7e66b7c1487c78419e7974f41f5085d53f3d018dc98a36e8a1a884740f0e7",
+      "receipts": [],
+      "clock": {
+       "source": "NTP",
+       "uncertainty_ns": 1000000
+      },
+      "expected_cached_input_tokens": null,
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "value": "CovpeE78NFJrsHoFyWmgyzEGq0eE8TAvGfujwUqRkHUzIY-xPyIbrLV0kmnWjpjSqKM6JK8B4MQg9wbc2I_8AQ"
+      }
+     }
+    ],
+    "probe_log": [],
+    "keys": {
+     "type": "svt.key-list",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-12T00:00:00.000000000Z",
+     "keys": [
+      {
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+       "owner": "seller-a",
+       "role": "seller",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      },
+      {
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+       "owner": "buyer-b",
+       "role": "buyer",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      },
+      {
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+       "owner": "meter-m",
+       "role": "meter",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      }
+     ]
+    }
+   },
+   "expect": {
+    "counts": {
+     "seller": 100,
+     "buyer": 0,
      "meter": 0,
      "governing": 0
     },
-    "outcomes": {
-     "LATE_FIRST_TOKEN": 200
+    "codes": [
+     "ASSURANCE_NOT_SUPPORTED",
+     "NO_PROBE_EVIDENCE"
+    ]
+   }
+  },
+  {
+   "id": "V-9.6-d",
+   "title": "No countersignature, but the Buyer signed the request: the Seller's times stand",
+   "rules": [
+    "R-9.6"
+   ],
+   "op": "reconcile",
+   "input": {
+    "terms": {
+     "type": "svt.settlement-terms",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "contract_id": "contract-1",
+     "seller_id": "seller-a",
+     "buyer_id": "buyer-b",
+     "period": {
+      "start": "2027-01-12T00:00:00.000000000Z",
+      "end": "2027-01-13T00:00:00.000000000Z"
+     },
+     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "meter": {
+      "operator_id": "meter-m",
+      "certificate": "REFERENCE-UNCERTIFIED"
+     },
+     "price_label": {
+      "type": "svt.price-label",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-05T00:00:00.000000000Z",
+      "offer_id": "offer-1",
+      "seller_id": "seller-a",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "deployment": {
+       "model": "example-70b",
+       "version": "2026-11",
+       "precision": "fp8",
+       "tokenizer": "example-tok-1",
+       "serving_system": "example-serve 1.4",
+       "silicon_class": "accelerator-class-x"
+      },
+      "service_class": "interactive",
+      "limits": {
+       "ttft_base_ns": 1000000000,
+       "ttft_per_input_token_ns": 100000,
+       "tpot_ns": 50000000
+      },
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "assurance_level": "A1",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
+      "input_weights": [
+       {
+        "band": "C1",
+        "max_input_tokens": 200000,
+        "input_ppm": 170000,
+        "cached_ppm": 17000
+       },
+       {
+        "band": "C2",
+        "max_input_tokens": null,
+        "input_ppm": 340000,
+        "cached_ppm": 34000
+       }
+      ],
+      "cache_policy": {
+       "minimum_prefix_tokens": 1024,
+       "lifetime_s": 300
+      },
+      "fallback_index": null,
+      "plain_language": "You pay $20 for each million tokens that arrive on time and at grade G2. Late or low-quality tokens are free.",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
+      }
+     },
+     "registry": [
+      {
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "deployment": {
+        "model": "example-70b",
+        "version": "2026-11",
+        "precision": "fp8",
+        "tokenizer": "example-tok-1",
+        "serving_system": "example-serve 1.4",
+        "silicon_class": "accelerator-class-x"
+       },
+       "grade": "G2",
+       "floor_version": "2027.1",
+       "qualified_from": "2027-01-05T00:00:00.000000000Z",
+       "qualified_until": "2028-01-05T00:00:00.000000000Z",
+       "suspensions": []
+      }
+     ],
+     "charges_prepaid": true,
+     "bond_balance": "10000.000000",
+     "prior_differences": []
+    },
+    "seller_log": [
+     {
+      "type": "svt.token-record",
+      "issued_at": "2027-01-12T06:01:00.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "service_class": "interactive",
+      "received_at": "2027-01-12T06:00:00.000000000Z",
+      "clock": {
+       "source": "PTP",
+       "uncertainty_ns": 1000000
+      },
+      "input_tokens": 1000,
+      "cached_input_tokens": 0,
+      "output_tokens": 100,
+      "deliveries": [
+       {
+        "at": "2027-01-12T06:00:00.500000000Z",
+        "tokens": 1
+       },
+       {
+        "at": "2027-01-12T06:00:00.540000000Z",
+        "tokens": 99
+       }
+      ],
+      "finished": "stop",
+      "reasoning": null,
+      "retry_of": null,
+      "authorization": {
+       "type": "svt.request-authorization",
+       "issued_at": "2027-01-12T05:59:59.980000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r1",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "interactive",
+       "input_tokens": 1000,
+       "language_band": "english",
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
+       }
+      },
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "vRFLSLZ_ygpUt0EtjePL2C48IZshvcKeTsaihH_3fvdDGfA-h3MuNsi3atiRF4mBizdGe_Q9nh17fWqOdv-JCQ"
+      }
+     }
+    ],
+    "buyer_log": [],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "yfygRDAJN1ByJH7HtxLBPHOEIykH5FQ0JqaTR2fCh2aWF6MLUZY6x84g6JKV8hL8M6UPXA1nsYLpIjdDK7fFDg"
+      }
+     }
+    ],
+    "keys": {
+     "type": "svt.key-list",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-12T00:00:00.000000000Z",
+     "keys": [
+      {
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+       "owner": "seller-a",
+       "role": "seller",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      },
+      {
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+       "owner": "buyer-b",
+       "role": "buyer",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      },
+      {
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+       "owner": "meter-m",
+       "role": "meter",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      }
+     ]
     }
+   },
+   "expect": {
+    "counts": {
+     "seller": 100,
+     "buyer": 0,
+     "meter": 100,
+     "governing": 100
+    },
+    "reconstruction_cost_borne_by": "buyer",
+    "refund": "0.000000"
    }
   },
   {
@@ -3086,9 +5513,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -3112,7 +5542,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
       }
      },
      "registry": [
@@ -3134,7 +5564,7 @@
       }
      ],
      "charges_prepaid": true,
-     "bond_balance_usd": "10000.000000",
+     "bond_balance": "10000.000000",
      "prior_differences": []
     },
     "seller_log": [
@@ -3153,7 +5583,7 @@
       },
       "input_tokens": 1000,
       "cached_input_tokens": 0,
-      "output_tokens": 100,
+      "output_tokens": 200,
       "deliveries": [
        {
         "at": "2027-01-12T06:00:00.500000000Z",
@@ -3161,7 +5591,7 @@
        },
        {
         "at": "2027-01-12T06:00:00.540000000Z",
-        "tokens": 99
+        "tokens": 199
        }
       ],
       "finished": "stop",
@@ -3176,16 +5606,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "MRzopuXyQLytz3a0CUfQNT_xUB8_xyZgWsl50z_UDg6dD71vuut-L0lzNgR83bX03_7I_4-h7fq4xtswpLp_Bg"
+       "value": "o5h8DdIDfb9RTwv8v9jgMtB61-jb3dDTsjDoV4nsqGDjsSlYvY7fmjPcamaP53VNheeOxFlCh_Jq3ciA_OuoAw"
       }
      },
      {
@@ -3217,16 +5648,114 @@
       "finished": "stop",
       "reasoning": null,
       "retry_of": null,
-      "authorization": null,
+      "authorization": {
+       "type": "svt.request-authorization",
+       "issued_at": "2027-01-12T05:59:59.980000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r2",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "interactive",
+       "input_tokens": 1000,
+       "language_band": "english",
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "1O36hwEhnAcTDUGCg_U5hTyZ3CqtIIH8_CWMHSTWMH9N3HGB6YPcvGJgoi8pzBiN3QNPruicD27SEHuwe94wBg"
+       }
+      },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "6cPAKdfDI0HIZdFdbfUdQSraWgoHlB5toPl6md_jIM1aYe1ELuk9LEvq1ib3SSgne8L0y0KMB4FnbyWMZwppCQ"
+       "value": "nS50Mk7zqunXTA3x7poAnVVeF0rIFsiB_uqSPK4FXd7ItVDlc34gpQrDAm8o7wDEn1ZflzMHNJz5PHSPonLyAA"
       }
      }
     ],
-    "buyer_log": [],
-    "probe_log": [],
+    "buyer_log": [
+     {
+      "type": "svt.countersignature",
+      "issued_at": "2027-01-12T06:01:30.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "record_digest": "cb700cb44f7f987a58290c96a50c0b5f5a443844bbd52bb5467b9599fd052b7d",
+      "receipts": [
+       {
+        "at": "2027-01-12T06:00:00.540000000Z",
+        "tokens": 1
+       },
+       {
+        "at": "2027-01-12T06:00:00.580000000Z",
+        "tokens": 99
+       }
+      ],
+      "clock": {
+       "source": "NTP",
+       "uncertainty_ns": 1000000
+      },
+      "expected_cached_input_tokens": null,
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "value": "a9iejO44qjjaRlKSv5mgArGzEEkn2vAkYL31fl4WBIIkli3XJtCqVnylGtGJrc6Nh_44crREVPHClHUlRdGXBA"
+      }
+     }
+    ],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 99000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "CoyIMSO7LYtSkSbs1koBbZTECsqWxFCwEvjtCSLs1dvxspeSmjMWOBGWNVH6EN4Js3URFt7JNOGOjoKc365RBQ"
+      }
+     }
+    ],
     "keys": {
      "type": "svt.key-list",
      "spec_version": "1.0.0",
@@ -3267,9 +5796,9 @@
    },
    "expect": {
     "counts": {
-     "seller": 200,
-     "buyer": 0,
-     "meter": 100
+     "seller": 300,
+     "buyer": 100,
+     "meter": 200
     },
     "reconstruction_cost_borne_by": "split"
    }
@@ -3322,9 +5851,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -3348,7 +5880,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
       }
      },
      "registry": [
@@ -3370,7 +5902,7 @@
       }
      ],
      "charges_prepaid": true,
-     "bond_balance_usd": "10000.000000",
+     "bond_balance": "10000.000000",
      "prior_differences": []
     },
     "seller_log": [
@@ -3412,16 +5944,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "MRzopuXyQLytz3a0CUfQNT_xUB8_xyZgWsl50z_UDg6dD71vuut-L0lzNgR83bX03_7I_4-h7fq4xtswpLp_Bg"
+       "value": "vRFLSLZ_ygpUt0EtjePL2C48IZshvcKeTsaihH_3fvdDGfA-h3MuNsi3atiRF4mBizdGe_Q9nh17fWqOdv-JCQ"
       }
      },
      {
@@ -3462,16 +5995,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "xhst2JNGIl3oS8P7wUJdKvJBPhDoH4aYENReLXwaScPO7_QHHBdoeQ2LYmMakV_w4jNGpMNAzaTD7M9QmlAkCA"
+        "value": "1O36hwEhnAcTDUGCg_U5hTyZ3CqtIIH8_CWMHSTWMH9N3HGB6YPcvGJgoi8pzBiN3QNPruicD27SEHuwe94wBg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LMNNUQgWOPWPKnADfTwrMlS0ZHNgLYthW5cFvvxunAZ59ZOokSw20CI_acQxBGhburD4GzA7ZmeLX9dE_UnbAQ"
+       "value": "bfR9d30MFqBoW1weHGRoXDM55q82Z_Uvso6bGvyZ9uX0UVcluR5LQDRtlQqdgcmKYlLHuYjyjv7AilTMboezAA"
       }
      }
     ],
@@ -3482,7 +6016,7 @@
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
-      "record_digest": "0a688ad0364b31077028bdddb637aaa697c80e4ad80e6678037a1eaa7883ea83",
+      "record_digest": "92d7e66b7c1487c78419e7974f41f5085d53f3d018dc98a36e8a1a884740f0e7",
       "receipts": [
        {
         "at": "2027-01-12T06:00:00.540000000Z",
@@ -3501,7 +6035,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "Q5c2FayMLdaVQ7RY-XysRyyVg-bkyggJ_etU054aZCE7B5rR2M4sEPGa4sugIYWbvFS92tM0tR4JXgDaNlvzBA"
+       "value": "lM0-1K8HnKN9342sJgFilj1GP9tomJn9W9Tg2btTnZLhLr5ghY7oDS-n8hmwVt4vixz71nmUVUrt1Xhc1WcgAQ"
       }
      },
      {
@@ -3510,7 +6044,7 @@
       "spec_version": "1.0.0",
       "request_id": "r2",
       "contract_id": "contract-1",
-      "record_digest": "d89b8740d0b7b75bce4440fba6b99808b9d8e1e0d1c11257a05fd8cde1490a85",
+      "record_digest": "a97c6cab37d150ccd3f584fa3f6c5d28677f507481461e16af0da803030f45a2",
       "receipts": [
        {
         "at": "2027-01-12T06:00:00.540000000Z",
@@ -3529,11 +6063,65 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "815C-J767GJ90k3O8w8yUFmuqpgKOWufkA6hb_B3HQrWJ4kTP5xg_pmacvGElYnffAqAkhpM5RwIRLZRj1hzDQ"
+       "value": "g8DPyjnINfbuKgvUPVVqqfgWp_BWXyNlyKMRl_l9T5h87CpU2B1jLeGoV4_rXCPpa9pVSFgWmDqgSsNZgDjLAw"
       }
      }
     ],
-    "probe_log": [],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 99000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "CoyIMSO7LYtSkSbs1koBbZTECsqWxFCwEvjtCSLs1dvxspeSmjMWOBGWNVH6EN4Js3URFt7JNOGOjoKc365RBQ"
+      }
+     }
+    ],
     "keys": {
      "type": "svt.key-list",
      "spec_version": "1.0.0",
@@ -3578,8 +6166,8 @@
      "buyer": 250,
      "governing": 250
     },
-    "refund_usd": "0.002700",
-    "additional_charge_usd": "0.002000"
+    "refund": "0.002700",
+    "additional_charge": "0.002000"
    }
   },
   {
@@ -3630,9 +6218,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -3656,7 +6247,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
       }
      },
      "registry": [
@@ -3678,7 +6269,7 @@
       }
      ],
      "charges_prepaid": true,
-     "bond_balance_usd": "10000.000000",
+     "bond_balance": "10000.000000",
      "prior_differences": []
     },
     "seller_log": [
@@ -3716,16 +6307,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "GQ2sEzrIWfZaKop81qpXl199xJOo8n_XkcrZNQwsuqqZ84BMoctShrVU2z9YkxZAAtcCl-rHwv8Br_EVgbk3Aw"
+       "value": "aGEqe5DUtscGesI0FWkQ-_CUygICZa38arQRCnk94E3V4n122YVxVzj-wvrL5HJ-YGUfaS1ZbBTUG1EyH1eIDw"
       }
      }
     ],
@@ -3736,7 +6328,7 @@
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
-      "record_digest": "e79ff3efe34e3a07661f433b1f9d1bbc0fd46c9e1b4625c9641043359ee5dd94",
+      "record_digest": "240012b848edb5a4f8f0772c9a2bd2f8bc05400cf2a0c4428160c7d1bd9f6755",
       "receipts": [
        {
         "at": "2027-01-12T06:00:01.141000000Z",
@@ -3751,11 +6343,65 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "FXaPStVnx_m7u-QEHcYWHQsZPZq7xH8LUXlh9mEMSA_ocw5KP6kh-iRlTykINgIiuqm_4Z1ztLjlYCKSju82CA"
+       "value": "Gt4SEayRP0PIMfUOM7mCbhTurVKxAWnq3_Y9RIJm--6KBOSs5O42bdWsafVrYtcbtTu8B7k2MNwwBumjrzAsAg"
       }
      }
     ],
-    "probe_log": [],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "yfygRDAJN1ByJH7HtxLBPHOEIykH5FQ0JqaTR2fCh2aWF6MLUZY6x84g6JKV8hL8M6UPXA1nsYLpIjdDK7fFDg"
+      }
+     }
+    ],
     "keys": {
      "type": "svt.key-list",
      "spec_version": "1.0.0",
@@ -3795,8 +6441,8 @@
     }
    },
    "expect": {
-    "refund_from_bond_usd": "0.005400",
-    "refund_unfunded_usd": "0.000000"
+    "refund_from_bond": "0.005400",
+    "refund_unfunded": "0.000000"
    }
   },
   {
@@ -3847,9 +6493,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -3873,7 +6522,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
       }
      },
      "registry": [
@@ -3895,7 +6544,7 @@
       }
      ],
      "charges_prepaid": true,
-     "bond_balance_usd": "0.001000",
+     "bond_balance": "0.001000",
      "prior_differences": []
     },
     "seller_log": [
@@ -3933,16 +6582,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "GQ2sEzrIWfZaKop81qpXl199xJOo8n_XkcrZNQwsuqqZ84BMoctShrVU2z9YkxZAAtcCl-rHwv8Br_EVgbk3Aw"
+       "value": "aGEqe5DUtscGesI0FWkQ-_CUygICZa38arQRCnk94E3V4n122YVxVzj-wvrL5HJ-YGUfaS1ZbBTUG1EyH1eIDw"
       }
      }
     ],
@@ -3953,7 +6603,7 @@
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
-      "record_digest": "e79ff3efe34e3a07661f433b1f9d1bbc0fd46c9e1b4625c9641043359ee5dd94",
+      "record_digest": "240012b848edb5a4f8f0772c9a2bd2f8bc05400cf2a0c4428160c7d1bd9f6755",
       "receipts": [
        {
         "at": "2027-01-12T06:00:01.141000000Z",
@@ -3968,11 +6618,65 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "FXaPStVnx_m7u-QEHcYWHQsZPZq7xH8LUXlh9mEMSA_ocw5KP6kh-iRlTykINgIiuqm_4Z1ztLjlYCKSju82CA"
+       "value": "Gt4SEayRP0PIMfUOM7mCbhTurVKxAWnq3_Y9RIJm--6KBOSs5O42bdWsafVrYtcbtTu8B7k2MNwwBumjrzAsAg"
       }
      }
     ],
-    "probe_log": [],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "yfygRDAJN1ByJH7HtxLBPHOEIykH5FQ0JqaTR2fCh2aWF6MLUZY6x84g6JKV8hL8M6UPXA1nsYLpIjdDK7fFDg"
+      }
+     }
+    ],
     "keys": {
      "type": "svt.key-list",
      "spec_version": "1.0.0",
@@ -4012,9 +6716,9 @@
     }
    },
    "expect": {
-    "refund_usd": "0.005400",
-    "refund_from_bond_usd": "0.001000",
-    "refund_unfunded_usd": "0.004400"
+    "refund": "0.005400",
+    "refund_from_bond": "0.001000",
+    "refund_unfunded": "0.004400"
    }
   },
   {
@@ -4065,9 +6769,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -4091,7 +6798,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
       }
      },
      "registry": [
@@ -4113,7 +6820,7 @@
       }
      ],
      "charges_prepaid": false,
-     "bond_balance_usd": "10000.000000",
+     "bond_balance": "10000.000000",
      "prior_differences": []
     },
     "seller_log": [
@@ -4151,16 +6858,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "GQ2sEzrIWfZaKop81qpXl199xJOo8n_XkcrZNQwsuqqZ84BMoctShrVU2z9YkxZAAtcCl-rHwv8Br_EVgbk3Aw"
+       "value": "aGEqe5DUtscGesI0FWkQ-_CUygICZa38arQRCnk94E3V4n122YVxVzj-wvrL5HJ-YGUfaS1ZbBTUG1EyH1eIDw"
       }
      }
     ],
@@ -4171,7 +6879,7 @@
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
-      "record_digest": "e79ff3efe34e3a07661f433b1f9d1bbc0fd46c9e1b4625c9641043359ee5dd94",
+      "record_digest": "240012b848edb5a4f8f0772c9a2bd2f8bc05400cf2a0c4428160c7d1bd9f6755",
       "receipts": [
        {
         "at": "2027-01-12T06:00:01.141000000Z",
@@ -4186,11 +6894,65 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "FXaPStVnx_m7u-QEHcYWHQsZPZq7xH8LUXlh9mEMSA_ocw5KP6kh-iRlTykINgIiuqm_4Z1ztLjlYCKSju82CA"
+       "value": "Gt4SEayRP0PIMfUOM7mCbhTurVKxAWnq3_Y9RIJm--6KBOSs5O42bdWsafVrYtcbtTu8B7k2MNwwBumjrzAsAg"
       }
      }
     ],
-    "probe_log": [],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "yfygRDAJN1ByJH7HtxLBPHOEIykH5FQ0JqaTR2fCh2aWF6MLUZY6x84g6JKV8hL8M6UPXA1nsYLpIjdDK7fFDg"
+      }
+     }
+    ],
     "keys": {
      "type": "svt.key-list",
      "spec_version": "1.0.0",
@@ -4230,10 +6992,10 @@
     }
    },
    "expect": {
-    "refund_usd": "0.005400",
-    "net_charge_usd": "0.000000",
-    "refund_from_bond_usd": "0.000000",
-    "refund_unfunded_usd": "0.000000"
+    "refund": "0.005400",
+    "net_charge": "0.000000",
+    "refund_from_bond": "0.000000",
+    "refund_unfunded": "0.000000"
    }
   },
   {
@@ -4244,7 +7006,7 @@
    ],
    "op": "bond",
    "input": {
-    "trailing_90_day_billings_usd": "250000.000000"
+    "trailing_90_day_billings": "250000.000000"
    },
    "expect": "25000.000000"
   },
@@ -4256,7 +7018,7 @@
    ],
    "op": "bond",
    "input": {
-    "trailing_90_day_billings_usd": "40000.000000"
+    "trailing_90_day_billings": "40000.000000"
    },
    "expect": "10000.000000"
   },
@@ -4409,9 +7171,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -4435,7 +7200,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
       }
      },
      "registry": [
@@ -4457,7 +7222,7 @@
       }
      ],
      "charges_prepaid": true,
-     "bond_balance_usd": "10000.000000",
+     "bond_balance": "10000.000000",
      "prior_differences": [
       1,
       1,
@@ -4509,16 +7274,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "c1GJibt-4UuEJSbjs-eF3Saiv61Hc0cF8W-rujCJLHf6Jfku2yD597LRVV119m8yvuVwqFgrMuN_clev9v28AA"
+       "value": "FcplJlrbpzPUhC9tRCdYI2JUpu6Uc23RWv1U7B_wxs462EwZZGrGhfnjMIhjTqs4hCSc4g3wsKX2D6RKxpu4AQ"
       }
      }
     ],
@@ -4529,7 +7295,7 @@
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
-      "record_digest": "ffeeaa233f6a8133502bfb2fd7a8ecf61c19253fb0fd08004639c762e83054e5",
+      "record_digest": "7a4ae9ba7ade32118437b9b1bbc1c0f76bb28a08cb0ccb25375df8b0a2ecb9e3",
       "receipts": [
        {
         "at": "2027-01-12T06:00:00.540000000Z",
@@ -4548,11 +7314,65 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "3bGbLjD-B9j58kjCtU8dKrl8bYKehfIP6u5zmKk6tCasaUU-iKRBvSIDAj1--7ugZ2j3PzTtJgxrVVIxXKEcAw"
+       "value": "nfzUr0Zuu3xHbfEQOlg5NX3tb3qXd65npWbvqpHNDqiYK9mRki9vgAwxGrYkI9pk_LNIQ4heL9lgAm34O30qAA"
       }
      }
     ],
-    "probe_log": [],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 99000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "CoyIMSO7LYtSkSbs1koBbZTECsqWxFCwEvjtCSLs1dvxspeSmjMWOBGWNVH6EN4Js3URFt7JNOGOjoKc365RBQ"
+      }
+     }
+    ],
     "keys": {
      "type": "svt.key-list",
      "spec_version": "1.0.0",
@@ -4649,9 +7469,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -4675,7 +7498,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
       }
      },
      "registry": [
@@ -4697,7 +7520,7 @@
       }
      ],
      "charges_prepaid": true,
-     "bond_balance_usd": "10000.000000",
+     "bond_balance": "10000.000000",
      "prior_differences": [
       1,
       1,
@@ -4749,16 +7572,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "c1GJibt-4UuEJSbjs-eF3Saiv61Hc0cF8W-rujCJLHf6Jfku2yD597LRVV119m8yvuVwqFgrMuN_clev9v28AA"
+       "value": "FcplJlrbpzPUhC9tRCdYI2JUpu6Uc23RWv1U7B_wxs462EwZZGrGhfnjMIhjTqs4hCSc4g3wsKX2D6RKxpu4AQ"
       }
      }
     ],
@@ -4769,7 +7593,7 @@
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
-      "record_digest": "ffeeaa233f6a8133502bfb2fd7a8ecf61c19253fb0fd08004639c762e83054e5",
+      "record_digest": "7a4ae9ba7ade32118437b9b1bbc1c0f76bb28a08cb0ccb25375df8b0a2ecb9e3",
       "receipts": [
        {
         "at": "2027-01-12T06:00:00.540000000Z",
@@ -4788,11 +7612,65 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "3bGbLjD-B9j58kjCtU8dKrl8bYKehfIP6u5zmKk6tCasaUU-iKRBvSIDAj1--7ugZ2j3PzTtJgxrVVIxXKEcAw"
+       "value": "nfzUr0Zuu3xHbfEQOlg5NX3tb3qXd65npWbvqpHNDqiYK9mRki9vgAwxGrYkI9pk_LNIQ4heL9lgAm34O30qAA"
       }
      }
     ],
-    "probe_log": [],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 99000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "CoyIMSO7LYtSkSbs1koBbZTECsqWxFCwEvjtCSLs1dvxspeSmjMWOBGWNVH6EN4Js3URFt7JNOGOjoKc365RBQ"
+      }
+     }
+    ],
     "keys": {
      "type": "svt.key-list",
      "spec_version": "1.0.0",
@@ -4832,6 +7710,270 @@
     }
    },
    "expect": {
+    "codes": []
+   }
+  },
+  {
+   "id": "V-9.12-c",
+   "title": "Receipts the Buyer never sent do not count toward a run",
+   "rules": [
+    "R-9.12"
+   ],
+   "op": "reconcile",
+   "input": {
+    "terms": {
+     "type": "svt.settlement-terms",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "contract_id": "contract-1",
+     "seller_id": "seller-a",
+     "buyer_id": "buyer-b",
+     "period": {
+      "start": "2027-01-12T00:00:00.000000000Z",
+      "end": "2027-01-13T00:00:00.000000000Z"
+     },
+     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "meter": {
+      "operator_id": "meter-m",
+      "certificate": "REFERENCE-UNCERTIFIED"
+     },
+     "price_label": {
+      "type": "svt.price-label",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-05T00:00:00.000000000Z",
+      "offer_id": "offer-1",
+      "seller_id": "seller-a",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "deployment": {
+       "model": "example-70b",
+       "version": "2026-11",
+       "precision": "fp8",
+       "tokenizer": "example-tok-1",
+       "serving_system": "example-serve 1.4",
+       "silicon_class": "accelerator-class-x"
+      },
+      "service_class": "interactive",
+      "limits": {
+       "ttft_base_ns": 1000000000,
+       "ttft_per_input_token_ns": 100000,
+       "tpot_ns": 50000000
+      },
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "assurance_level": "A1",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
+      "input_weights": [
+       {
+        "band": "C1",
+        "max_input_tokens": 200000,
+        "input_ppm": 170000,
+        "cached_ppm": 17000
+       },
+       {
+        "band": "C2",
+        "max_input_tokens": null,
+        "input_ppm": 340000,
+        "cached_ppm": 34000
+       }
+      ],
+      "cache_policy": {
+       "minimum_prefix_tokens": 1024,
+       "lifetime_s": 300
+      },
+      "fallback_index": null,
+      "plain_language": "You pay $20 for each million tokens that arrive on time and at grade G2. Late or low-quality tokens are free.",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
+      }
+     },
+     "registry": [
+      {
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "deployment": {
+        "model": "example-70b",
+        "version": "2026-11",
+        "precision": "fp8",
+        "tokenizer": "example-tok-1",
+        "serving_system": "example-serve 1.4",
+        "silicon_class": "accelerator-class-x"
+       },
+       "grade": "G2",
+       "floor_version": "2027.1",
+       "qualified_from": "2027-01-05T00:00:00.000000000Z",
+       "qualified_until": "2028-01-05T00:00:00.000000000Z",
+       "suspensions": []
+      }
+     ],
+     "charges_prepaid": true,
+     "bond_balance": "10000.000000",
+     "prior_differences": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "seller_log": [
+     {
+      "type": "svt.token-record",
+      "issued_at": "2027-01-12T06:01:00.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "service_class": "interactive",
+      "received_at": "2027-01-12T06:00:00.000000000Z",
+      "clock": {
+       "source": "PTP",
+       "uncertainty_ns": 1000000
+      },
+      "input_tokens": 1000,
+      "cached_input_tokens": 0,
+      "output_tokens": 100,
+      "deliveries": [
+       {
+        "at": "2027-01-12T06:00:00.500000000Z",
+        "tokens": 1
+       },
+       {
+        "at": "2027-01-12T06:00:00.540000000Z",
+        "tokens": 99
+       }
+      ],
+      "finished": "stop",
+      "reasoning": null,
+      "retry_of": null,
+      "authorization": {
+       "type": "svt.request-authorization",
+       "issued_at": "2027-01-12T05:59:59.980000000Z",
+       "spec_version": "1.0.0",
+       "request_id": "r1",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "interactive",
+       "input_tokens": 1000,
+       "language_band": "english",
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
+       }
+      },
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "vRFLSLZ_ygpUt0EtjePL2C48IZshvcKeTsaihH_3fvdDGfA-h3MuNsi3atiRF4mBizdGe_Q9nh17fWqOdv-JCQ"
+      }
+     }
+    ],
+    "buyer_log": [],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "yfygRDAJN1ByJH7HtxLBPHOEIykH5FQ0JqaTR2fCh2aWF6MLUZY6x84g6JKV8hL8M6UPXA1nsYLpIjdDK7fFDg"
+      }
+     }
+    ],
+    "keys": {
+     "type": "svt.key-list",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-12T00:00:00.000000000Z",
+     "keys": [
+      {
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+       "owner": "seller-a",
+       "role": "seller",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      },
+      {
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+       "owner": "buyer-b",
+       "role": "buyer",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      },
+      {
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+       "owner": "meter-m",
+       "role": "meter",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      }
+     ]
+    }
+   },
+   "expect": {
+    "countersigned_difference": 0,
     "codes": []
    }
   },
@@ -4959,12 +8101,16 @@
      },
      "service_class": "interactive",
      "grade": "G2",
-     "assurance_level": "A1",
+     "assurance_claimed": "A1",
+     "assurance_supported": [
+      "A0",
+      "A1"
+     ],
      "inputs": {
-      "terms": "4bba7487c9ffe1332eae974e84314ae3a15360e49ea710f54b201f895dda8b4d",
-      "seller_log": "bb0b2e95bfbe04a7bea2fa53929d947c9fb6c0fd889440f14cbe695241ae08d2",
-      "buyer_log": "2821cf172ca596461b0abcf1bbcc3e7540d7c55b68788c8bbe65eb89243e0575",
-      "probe_log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "terms": "976ac9a9959346dfd751b0340605ab018353cbc5da6da7bb2299b70133783211",
+      "seller_log": "8ac15ef1ca00ddaa6368d1c5d9c0ab8ee42c2dff380f01e4df32772c5b55563d",
+      "buyer_log": "dc311b56447922732c9dd2a00258cdb43d76acda5cf3dd79be45f744de5fddd8",
+      "probe_log": "d629449eace37f1d04f259cfdf243f6361997c951ab61f683121d4d4078cd94b",
       "key_list": "edc5d95561eda4b6c6a382338f57a10215cd744432c023a5dc751a110c018878"
      },
      "counts": {
@@ -4973,12 +8119,14 @@
       "meter": 100,
       "governing": 100
      },
+     "countersigned_difference": 0,
      "within_tolerance": true,
      "tolerance_ppm": 1000,
      "governing_record": "seller",
      "reconstruction_cost_borne_by": "none",
      "outcomes": {
       "SERVED": 100,
+      "RECORD_EXCLUDED": 0,
       "UNQUALIFIED_DEPLOYMENT": 0,
       "BELOW_GRADE_FLOOR": 0,
       "LATE_FIRST_TOKEN": 0,
@@ -4987,12 +8135,13 @@
       "REASONING_BILLED_AS_SERVED": 0,
       "UNDELIVERED": 0
      },
-     "gross_charge_usd": "0.005400",
-     "net_charge_usd": "0.005400",
-     "refund_usd": "0.000000",
-     "additional_charge_usd": "0.000000",
-     "refund_from_bond_usd": "0.000000",
-     "refund_unfunded_usd": "0.000000",
+     "currency": "USD",
+     "gross_charge": "0.005400",
+     "net_charge": "0.005400",
+     "refund": "0.000000",
+     "additional_charge": "0.000000",
+     "refund_from_bond": "0.000000",
+     "refund_unfunded": "0.000000",
      "requests": [
       {
        "request_id": "r1",
@@ -5001,14 +8150,14 @@
        "buyer": 100,
        "meter": 100,
        "governing": 100,
-       "net_usd": "0.005400"
+       "net_charge": "0.005400"
       }
      ],
      "findings": [],
      "signature": {
       "alg": "Ed25519",
       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-      "value": "fpXwuQPFWkAZf5P-shjZ1dGQ5yJPCFVMgt4QI2Hvgv_aQUK7_Iy3FG_h04n-bboI2OsGy7dDXWtAmpEMRFWpBw"
+      "value": "HcvaShfJEBf3J2DcmWzZKSADt1AAqHtQRsHVknPr2LaZhW7KTzWOgGFWfFTP_g-DIPm62zM98fFMU7YiKNTUCg"
      }
     },
     "key_list": {
@@ -5077,12 +8226,16 @@
      },
      "service_class": "interactive",
      "grade": "G2",
-     "assurance_level": "A1",
+     "assurance_claimed": "A1",
+     "assurance_supported": [
+      "A0",
+      "A1"
+     ],
      "inputs": {
-      "terms": "4bba7487c9ffe1332eae974e84314ae3a15360e49ea710f54b201f895dda8b4d",
-      "seller_log": "bb0b2e95bfbe04a7bea2fa53929d947c9fb6c0fd889440f14cbe695241ae08d2",
-      "buyer_log": "2821cf172ca596461b0abcf1bbcc3e7540d7c55b68788c8bbe65eb89243e0575",
-      "probe_log": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "terms": "976ac9a9959346dfd751b0340605ab018353cbc5da6da7bb2299b70133783211",
+      "seller_log": "8ac15ef1ca00ddaa6368d1c5d9c0ab8ee42c2dff380f01e4df32772c5b55563d",
+      "buyer_log": "dc311b56447922732c9dd2a00258cdb43d76acda5cf3dd79be45f744de5fddd8",
+      "probe_log": "d629449eace37f1d04f259cfdf243f6361997c951ab61f683121d4d4078cd94b",
       "key_list": "edc5d95561eda4b6c6a382338f57a10215cd744432c023a5dc751a110c018878"
      },
      "counts": {
@@ -5091,12 +8244,14 @@
       "meter": 100,
       "governing": 100
      },
+     "countersigned_difference": 0,
      "within_tolerance": true,
      "tolerance_ppm": 1000,
      "governing_record": "seller",
      "reconstruction_cost_borne_by": "none",
      "outcomes": {
       "SERVED": 100,
+      "RECORD_EXCLUDED": 0,
       "UNQUALIFIED_DEPLOYMENT": 0,
       "BELOW_GRADE_FLOOR": 0,
       "LATE_FIRST_TOKEN": 0,
@@ -5105,12 +8260,13 @@
       "REASONING_BILLED_AS_SERVED": 0,
       "UNDELIVERED": 0
      },
-     "gross_charge_usd": "0.005400",
-     "net_charge_usd": "0.005400",
-     "refund_usd": "0.000001",
-     "additional_charge_usd": "0.000000",
-     "refund_from_bond_usd": "0.000000",
-     "refund_unfunded_usd": "0.000000",
+     "currency": "USD",
+     "gross_charge": "0.005400",
+     "net_charge": "0.005400",
+     "refund": "0.000001",
+     "additional_charge": "0.000000",
+     "refund_from_bond": "0.000000",
+     "refund_unfunded": "0.000000",
      "requests": [
       {
        "request_id": "r1",
@@ -5119,14 +8275,14 @@
        "buyer": 100,
        "meter": 100,
        "governing": 100,
-       "net_usd": "0.005400"
+       "net_charge": "0.005400"
       }
      ],
      "findings": [],
      "signature": {
       "alg": "Ed25519",
       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-      "value": "fpXwuQPFWkAZf5P-shjZ1dGQ5yJPCFVMgt4QI2Hvgv_aQUK7_Iy3FG_h04n-bboI2OsGy7dDXWtAmpEMRFWpBw"
+      "value": "HcvaShfJEBf3J2DcmWzZKSADt1AAqHtQRsHVknPr2LaZhW7KTzWOgGFWfFTP_g-DIPm62zM98fFMU7YiKNTUCg"
      }
     },
     "key_list": {

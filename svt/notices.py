@@ -7,7 +7,7 @@ from typing import Any
 
 from .errors import SvtError
 from .params import PPM, SUITES, P
-from .served import deployment_id
+from .served import DEPLOYMENT_FIELDS, deployment_id
 from .timeutil import NS, parse
 
 DAY = 86400 * NS
@@ -25,8 +25,15 @@ def floor_current(published: str, on: str) -> bool:
     return dt.date.fromisoformat(published) <= dt.date.fromisoformat(on) <= limit
 
 
-def is_material(before: dict[str, int], after: dict[str, int]) -> bool:
-    """Did a measured change move quality by 1% or latency by 5%, in either direction?"""
+PRESUMED = frozenset({*DEPLOYMENT_FIELDS, "weights", "kv_cache_precision", "draft_model", "chat_template", "output_parser",
+                      "sampling_defaults", "context_limit"})
+
+
+def is_material(changed: list[str], before: dict[str, int] | None, after: dict[str, int] | None) -> bool:
+    """R-6.3. A listed change is always material. Any other is, unless a before-and-after test clears it."""
+    if PRESUMED & set(changed) or before is None or after is None:
+        return True
+
     def moved(key: str, ppm: int) -> bool:
         return abs(after[key] - before[key]) * PPM >= before[key] * ppm
     return (any(moved(s, P["material_quality_ppm"]) for s in SUITES)

@@ -18,10 +18,13 @@
     "service_class",
     "assurance_level",
     "currency",
+    "conversion_source",
+    "counting_unit",
     "withheld",
     "price_usd_per_msvt",
     "price_usd_per_compliant_task",
     "task_panel",
+    "inputs",
     "inputs_used",
     "mix_by_volume",
     "samples_uri",
@@ -66,13 +69,21 @@
     "currency": {
       "const": "USD"
     },
+    "conversion_source": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Source of the exchange rates used, or `none`."
+    },
+    "counting_unit": {
+      "const": "SVT-RT1 reference tokens"
+    },
     "withheld": {
       "type": "boolean"
     },
     "price_usd_per_msvt": {
       "anyOf": [
         {
-          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd"
+          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money"
         },
         {
           "type": "null"
@@ -82,7 +93,7 @@
     "price_usd_per_compliant_task": {
       "anyOf": [
         {
-          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd"
+          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money"
         },
         {
           "type": "null"
@@ -99,6 +110,65 @@
           "type": "null"
         }
       ]
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tier",
+          "seller_group",
+          "buyer_group",
+          "served_tokens",
+          "tokenizer_factor",
+          "price_usd_per_msvt",
+          "meter_certificate",
+          "evidence_digest"
+        ],
+        "properties": {
+          "tier": {
+            "enum": [
+              "settled",
+              "executed",
+              "quote"
+            ]
+          },
+          "seller_group": {
+            "type": "string",
+            "minLength": 1
+          },
+          "buyer_group": {
+            "type": "string",
+            "minLength": 1
+          },
+          "served_tokens": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "tokenizer_factor": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
+          },
+          "price_usd_per_msvt": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money"
+          },
+          "meter_certificate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "evidence_digest": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/sha256"
+          }
+        }
+      }
     },
     "inputs_used": {
       "type": "integer",
@@ -179,10 +249,10 @@
       "else": {
         "properties": {
           "price_usd_per_msvt": {
-            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd"
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money"
           },
           "price_usd_per_compliant_task": {
-            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd"
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money"
           },
           "task_panel": {
             "type": "string",

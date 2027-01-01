@@ -107,18 +107,18 @@ def timeline() -> str:
     b += line(1000, 402, 1000, 452, arrow=True)
     for x, w, edge, head, l1, l2 in (
             (40, 360, GREEN, f"Within {tol:.1f}%", "The seller's count governs.", "Excess and deficiency alike."),
-            (420, 360, ORANGE, f"Beyond {tol:.1f}%", "The meter reconstructs, and that count", "governs. The party further off pays."),
+            (420, 360, ORANGE, f"Beyond {tol:.1f}%", "Unmarked probes decide which log holds.", "The party further off pays the cost."),
             (800, 360, BLUE, "Then, per request", "Unserved tokens are refunded from the", "bond, at the contract price, unasked.")):
         b += rect(x, 458, w, 106, PANEL, edge) + t(x + 20, 490, head, 19, weight=700) + t(x + 20, 518, l1, 16, QUIET) + t(x + 20, 542, l2, 16, QUIET)
     return svg(1200, 590, f"Reconciliation timeline. The buyer signs the request; the seller stamps arrival and each token; the seller signs its record; the buyer countersigns it; "
-               f"the meter reconciles both logs and its probes. Within {tol:.1f} percent the seller's count governs, beyond it the meter's "
-               "reconstruction. Unserved tokens are refunded from the bond.", b)
+               f"the meter reconciles both logs and its probes. Within {tol:.1f} percent the seller's count governs, beyond it "
+               "unmarked probes decide. Unserved tokens are refunded from the bond.", b)
 
 
 def ladder() -> str:
     rows = [("A3", "Attested", "A1, and an enclave report that matches the published weight hash", "Open and closed weights", True),
-            ("A2", "Verified", "A1, and verifiable computation against the reference weights", "Open weights only", True),
-            ("A1", "Probed", f"A pass on {P['probe_min_items']:,} or more items per suite, at a {P['probe_rate_ppm'] / 10_000:.0f}% probe rate, from a blind-tested set", "Any deployment", False),
+            ("A2", "Verified", f"A1, and {P['a2_min_samples']} outputs checked against the reference weights with no failure", "Open weights only", True),
+            ("A1", "Probed", f"Every window passes: {P['probe_min_items']:,} sealed items per suite, a {P['probe_rate_ppm'] / 10_000:.0f}% probe rate, a blind-tested set", "Any deployment", False),
             ("A0", "Declared", "Certified meter reconciled the records: counts and latency hold. Quality is the seller's word", "Any deployment", False)]
     b = t(40, 54, "Each level names the evidence it takes", 28, weight=700)
     b += t(40, 84, "A claim of verified integrity needs A2 or A3. A3 does not require A2. The Index prices each level apart.", 18, QUIET)

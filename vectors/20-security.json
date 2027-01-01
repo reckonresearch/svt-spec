@@ -244,16 +244,17 @@
       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
       "service_class": "interactive",
       "input_tokens": 1000,
+      "language_band": "english",
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+       "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
       }
      },
      "signature": {
       "alg": "Ed25519",
       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-      "value": "MRzopuXyQLytz3a0CUfQNT_xUB8_xyZgWsl50z_UDg6dD71vuut-L0lzNgR83bX03_7I_4-h7fq4xtswpLp_Bg"
+      "value": "vRFLSLZ_ygpUt0EtjePL2C48IZshvcKeTsaihH_3fvdDGfA-h3MuNsi3atiRF4mBizdGe_Q9nh17fWqOdv-JCQ"
      }
     },
     "key_list": {
@@ -346,16 +347,17 @@
       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
       "service_class": "interactive",
       "input_tokens": 1000,
+      "language_band": "english",
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+       "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
       }
      },
      "signature": {
       "alg": "Ed25519",
       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-      "value": "MRzopuXyQLytz3a0CUfQNT_xUB8_xyZgWsl50z_UDg6dD71vuut-L0lzNgR83bX03_7I_4-h7fq4xtswpLp_Bg"
+      "value": "vRFLSLZ_ygpUt0EtjePL2C48IZshvcKeTsaihH_3fvdDGfA-h3MuNsi3atiRF4mBizdGe_Q9nh17fWqOdv-JCQ"
      }
     },
     "key_list": {
@@ -445,16 +447,17 @@
       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
       "service_class": "interactive",
       "input_tokens": 1000,
+      "language_band": "english",
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+       "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
       }
      },
      "signature": {
       "alg": "Ed25519",
       "key_id": "ed25519:891eb57e1a0ba93a16e948a5e25f36935fbb9b97afeec15d391f0537d6b27ed2",
-      "value": "tZamOhftVoMbsm8vzGKHgvwPhTuoMEx5vc1wzQB2wIJ9InFTsD-k3iqItDCi2-e2FLQ_uNn3RpikalSk0UbrBw"
+      "value": "m4ZcOtz2bIfArZZGXuPG808pwljBAPRQDb2hPDHoMfT99LhB5NudvUOEuWGvqjV13Wj4iu_g70iz7BFKaL1xDw"
      }
     },
     "key_list": {

@@ -46,11 +46,11 @@ svt count examples/tiny
 - **chat-3** sent its second token 80 ms after the first, and it was due at 50 ms. The next three caught up.
 - **chat-4** delivered three tokens and billed five. Its record commits to one reasoning token, which explains one of the two. The other never arrived.
 
-`svt reconcile examples/tiny` then settles it: $0.001770 charged, $0.001062 owed, $0.000708 refunded from the bond. `svt cuw examples/tiny` gives the cost of useful work, and marks the window a transient. With `--json`, both print canonical JSON, so two implementations can be compared byte for byte.
+`svt reconcile examples/tiny` then settles it: $0.001770 charged, $0.001062 owed, $0.000708 refunded from the bond. `svt cuw examples/tiny` gives the cost of useful work with its interval, and marks the window a transient. With `--json`, both print canonical JSON, so two implementations can be compared byte for byte.
 
 ## How two logs become one number
 
-![Reconciliation timeline. The buyer signs the request; the seller stamps arrival and each token, then signs its record; the buyer countersigns it; the meter reconciles both logs and its probes. Within 0.1 percent the seller's count governs, beyond it the meter's reconstruction. Unserved tokens are refunded from the bond.](assets/reconciliation-timeline.svg)
+![Reconciliation timeline. The buyer signs the request; the seller stamps arrival and each token, then signs its record; the buyer countersigns it; the meter reconciles both logs and its probes. Within 0.1 percent the seller's count governs, beyond it unmarked probes decide. Unserved tokens are refunded from the bond.](assets/reconciliation-timeline.svg)
 
 The meter reads counts and times. It never reads a prompt or an output, and a record that carries either, or a hash of either, does not validate.
 
@@ -63,7 +63,7 @@ The meter reads counts and times. It never reads a prompt or an output, and a re
 | | Where | Status |
 | --- | --- | --- |
 | The token test, record formats, settlement arithmetic | Sections 2, 8, 9 | Normative in v1.0 |
-| Values the Constitution fixes: 95% intervals, 10% transients, 24-hour incident reports and 18 more | [Table A.1](SPEC.md#a1-values-the-constitution-fixes) | Used exactly as fixed |
+| Values the Constitution fixes: 95% intervals, 10% transients, 24-hour incident reports and 19 more | [Table A.1](SPEC.md#a1-values-the-constitution-fixes) | Used exactly as fixed |
 | Values this Specification proposes: latency ceilings, tolerances, weights, grade thresholds, probe rate, index minimum | [Table A.2](SPEC.md#a2-values-this-specification-proposes) | **Provisional, open for comment until March 6, 2027** |
 | Training and non-text units | Section 23 | Open |
 
@@ -90,7 +90,8 @@ See [COMMENTING.md](COMMENTING.md).
 - **It binds no one yet.** The Constitution is a draft, and this text takes effect only through contracts after it is ratified.
 - **No meter is certified.** The reference implementation computes. It does not measure live traffic. The harness that does is due January 12, 2027.
 - **The provisional numbers are proposals.** The input weights come from list prices, and the Grade thresholds from published scores. Neither has been tested in settlement.
-- **Probes find large faults.** At the minimum sample they miss a quality drop under about 3.8 points.
+- **Probes find large faults.** At the minimum sample they miss a quality drop under 3.5 to 4.7 points, depending on the grade threshold. Whether sealed test items can pass for live traffic is the question the pilot study answers.
+- **A loss that strikes one buyer and no probe cannot be proved.** Probes decide when the two logs disagree ([D17](docs/DECISIONS.md)).
 - **The author has an interest.** Reckon Research wrote this text and operates a meter (Constitution, Article V, Section 9).
 
 ## Repository

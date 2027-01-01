@@ -1,4 +1,4 @@
-"""Section 10: floor verdicts, the indistinguishability test and the gaming test."""
+"""Section 10: floor verdicts, blind and gaming tests, and the Assurance Levels they support."""
 from __future__ import annotations
 
 from decimal import Decimal
@@ -11,19 +11,40 @@ from .params import GRADES, PPM, SUITES, P
 
 
 def floor_verdict(grade: str, scores: dict[str, dict[str, int]]) -> str:
-    """`fail` only when the upper confidence bound on some suite lies below the Grade threshold."""
+    """`fail` when, on some suite, the score is provably below the floor.
+
+    The floor is the higher of the Grade's threshold and 99% of what the reference run scored on
+    the same items, so a strong model cannot be cut back to its Grade's threshold unseen.
+    """
     if any(scores[s]["tested"] < P["probe_min_items"] for s in SUITES):
         return "insufficient"
     for s in SUITES:
-        share = Fraction(scores[s]["passed"], scores[s]["tested"])
-        _, upper = wilson(share, scores[s]["tested"], Decimal(P["probe_z"]))
-        if upper < dec(Fraction(GRADES[grade][s], PPM)):
+        n = scores[s]["tested"]
+        _, upper = wilson(Fraction(scores[s]["passed"], n), n, Decimal(P["probe_z"]))
+        floor = max(Fraction(GRADES[grade][s], PPM), Fraction(scores[s]["reference_passed"] * P["fidelity_ppm"], n * PPM))
+        if upper < dec(floor):
             return "fail"
     return "pass"
 
 
+def qualifies(grade: str, scores: dict[str, dict[str, int]]) -> bool:
+    """R-6.6: every score meets the Grade's threshold, and nothing shows a loss against the reference."""
+    return (all(scores[s]["passed"] * PPM >= GRADES[grade][s] * scores[s]["tested"] for s in SUITES)
+            and floor_verdict(grade, scores) == "pass")
+
+
 def probe_rate_ok(probes: int, requests: int) -> bool:
     return requests > 0 and probes * PPM >= requests * P["probe_rate_ppm"]
+
+
+def verdict(result: dict[str, Any]) -> str:
+    """The verdict of one probe result. Below the probe rate, or from a set that failed R-10.4, it has none."""
+    if not probe_rate_ok(result["probes_sent"], result["requests_observed"]):
+        return "insufficient"
+    b = result["blind_test"]
+    if b["samples"] < P["blind_min_n"] or not blind_test(b["correct"], b["samples"])["indistinguishable"]:
+        return "insufficient"
+    return floor_verdict(result["grade"], result["scores"])
 
 
 def blind_test(correct: int, n: int) -> dict[str, Any]:
@@ -52,36 +73,31 @@ def gaming_run(probe: tuple[int, int], control: tuple[int, int]) -> dict[str, An
 
 
 def gaming_finding(runs: list[dict[str, Any]]) -> bool:
-    """A finding needs two independent consecutive runs, both flagged."""
-    return len(runs) >= 2 and runs[-1]["flagged"] and runs[-2]["flagged"]
+    """A finding needs consecutive independent runs, all flagged."""
+    need = P["gaming_runs"]
+    return len(runs) >= need and all(r["flagged"] for r in runs[-need:])
 
 
-LEVELS = ("A0", "A1", "A2", "A3")
+def supported_levels(results: list[dict[str, Any]], label: dict[str, Any]) -> set[str]:
+    """Assurance Levels that the probe results support, for traffic wholly inside their windows.
 
-
-def assurance_supported(evidence: dict[str, Any]) -> str | None:
-    """The highest Assurance Level the evidence supports (Section 10, table of evidence).
-
-    A2 and A3 both build on A1. A3 does not need A2, so closed weights can reach it.
+    Empty results leave A0: a certified Meter reconciled the records, and quality is declared.
     """
-    if not (evidence["records_reconciled"] and evidence["meter_certified"]):
-        return None
-    probed = (evidence["floor_verdict"] == "pass" and evidence["probe_rate_met"]
-              and evidence["indistinguishable"])
-    if not probed:
-        return "A0"
-    if evidence["attestation_valid"] and evidence["weights_hash_published"]:
-        return "A3"
-    if evidence["open_weights"] and evidence["verifiable_computation_passed"]:
-        return "A2"
-    return "A1"
+    levels = {"A0"}
+    if not results or any(verdict(r) != "pass" or r["grade"] != label["grade"]
+                          or r["floor_version"] != label["floor_version"] for r in results):
+        return levels
+    levels.add("A1")
+    checks = [r["integrity"] for r in results]
+    if label["open_weights"] and all(
+            c and c["kind"] == "verifiable-computation" and c["samples"] >= P["a2_min_samples"] and c["failures"] == 0 for c in checks):
+        levels.add("A2")
+    if label["weights_sha256"] and all(
+            c and c["kind"] == "attestation" and c["weights_sha256"] == label["weights_sha256"] for c in checks):
+        levels.add("A3")
+    return levels
 
 
-def claim_allowed(level: str, evidence: dict[str, Any], integrity: bool = False) -> bool:
-    """May a Seller claim `level`? `integrity` marks a claim of verified integrity, which needs A2."""
-    top = assurance_supported(evidence)
-    if top is None or LEVELS.index(level) > LEVELS.index(top):
-        return False
-    if level == "A2" and not (evidence["open_weights"] and evidence["verifiable_computation_passed"]):
-        return False
-    return not integrity or level in ("A2", "A3")
+def claim_allowed(level: str, levels: set[str], verified_integrity: bool = False) -> bool:
+    """May a party claim `level`? A claim of verified integrity needs A2 or A3."""
+    return level in levels and (not verified_integrity or level in ("A2", "A3"))

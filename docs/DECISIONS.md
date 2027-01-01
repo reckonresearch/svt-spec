@@ -27,7 +27,7 @@ Each entry says whether the choice follows from a **constraint** (the Constituti
 
 ## D5. The Buyer signs requests, not only receipts
 
-**Convention.** The Constitution requires a countersigned record. With receipts alone, a Buyer could withhold one to avoid paying, and a Seller could invent requests. A signed request closes both gaps with one more signature per request.
+**Convention.** The Constitution requires a countersigned record. With receipts alone, a Buyer could withhold one to avoid paying, and a Seller could invent requests. A signed request closes both gaps with one more signature per request. A record with neither signature is excluded before counting, so an invented request cannot hide inside the tolerance.
 
 ## D6. Input is charged in proportion to served output
 
@@ -46,7 +46,7 @@ The build brief lists it among the grounds on which a token fails. The token it 
 
 ## D9. Within tolerance, a known shortfall is not refunded
 
-Article VII, Section 2 lets the Seller's record govern within tolerance. Article III, Section 7 says no undelivered Served Token goes unrefunded. v1.0 reads them together: the tolerance decides whether a shortfall is established at all. To stop a Seller from living inside the tolerance, R-9.12 reports one-sided differences. **This reading should be confirmed in comment on the Constitution.**
+Article VII, Section 2 lets the Seller's record govern within tolerance. Article III, Section 7 says no undelivered Served Token goes unrefunded. v1.0 reads them together: the tolerance decides whether a shortfall is established at all. To stop a Seller from living inside the tolerance, R-9.12 reports one-sided differences. Section 9 of the Specification states this reading beside the rule. **It should be confirmed in comment on the Constitution.**
 
 ## D10. Equal distance from the reconstruction splits the cost
 
@@ -56,7 +56,7 @@ Article VII, Section 2 lets the Seller's record govern within tolerance. Article
 
 **Convention, and the weakest number in the table.** List prices include margin and strategy. They are public, and a prefill cost study on several classes of silicon does not exist yet. Weights from one vendor's hardware would breach neutrality. Replace them when that study exists.
 
-## D12. Ten schemas were asked for, and fourteen are here
+## D12. Ten schemas were asked for, and fourteen document schemas are here
 
 Reconciling needs the key list and the settlement terms. A valid figure needs its declaration on file before the window opens. Rules that no record can prove need a conformance statement. Each of the four is a document a third party must read to reproduce a result.
 
@@ -70,4 +70,28 @@ A2 is defined for open weights only (Article X, Section 1). Requiring it for A3 
 
 ## D15. Python only, no second implementation
 
-Two implementations would test the text better than one. A second one written by the same author would share its misreadings. The offer stands for anyone who writes one: a differing report is a defect in the text (Section 24).
+Two implementations would test the text better than one. A second one written by the same author would share its misreadings. The offer stands for anyone who writes one: a differing report is a defect in the text (Section 24). During review, an independent reader wrote a clean-room version from the text alone. Every ambiguity it found is now settled in Section 9, Section 11 and Appendix C.
+
+## D16. No allowance for hidden reasoning in the first-token limit
+
+**Open for comment.** A model that reasons unseen before it answers can miss a limit that a streaming model meets. Adding one TPOT per committed Reasoning Token would treat the two alike. It would also let a Seller loosen its own deadline by committing to more tokens. v1.0 keeps the simple limit and states the effect in Section 3.
+
+## D17. Probes decide between the two logs
+
+**Constraint on the inputs, convention on the rule.** Article VII, Section 2 names timestamps, delivery logs and probes. Each log is its owner's word. An early version followed the Buyer's receipts, so a Buyer could void a bill by signing an empty one.
+
+| Option | Who can cheat |
+| --- | --- |
+| The Buyer's log wins | Any Buyer, at once |
+| The Seller's log wins | Any Seller, at once |
+| Probes decide (chosen) | A Seller that can single out one Buyer and spare the probes. A Buyer gains nothing |
+
+The chosen rule leaves an honest Buyer exposed to a loss that no probe shares. Signed acknowledgments during the stream would close that gap, at the cost of a protocol change. That is the leading candidate for v1.1.
+
+## D18. Requests are weighted in the interval
+
+**Constraint.** Counting requests of unequal length as equal trials gives intervals that are too narrow. In the reviewer's simulation, coverage fell from 95% to 77% and below. The effective number of trials corrects for length.
+
+## D19. Energy fields are optional, not barred
+
+The Constitution sets when the duty to disclose begins. It does not forbid disclosing early.

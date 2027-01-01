@@ -258,6 +258,49 @@
   },
   {
    "id": "V-1.1-d",
+   "title": "A complete statement for a venue",
+   "rules": [
+    "R-1.1"
+   ],
+   "op": "conform",
+   "input": {
+    "type": "svt.conformance-statement",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "party_id": "venue-example",
+    "role": "venue",
+    "rules": [
+     {
+      "id": "R-1.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.4"
+     },
+     {
+      "id": "R-1.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.5"
+     },
+     {
+      "id": "R-1.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.6"
+     }
+    ],
+    "vectors": {
+     "suite_digest": "29a6a5e3c39862766d200557894f42fe0afed05234816b0ca9cbb59bbc1d6023",
+     "passed": 1,
+     "failed": 0
+    },
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+   },
+   "expect": "ok"
+  },
+  {
+   "id": "V-1.1-e",
    "title": "A complete statement for a administrator",
    "rules": [
     "R-1.1"
@@ -320,7 +363,7 @@
    "expect": "ok"
   },
   {
-   "id": "V-1.1-e",
+   "id": "V-1.1-f",
    "title": "A statement that says a rule is not met is refused",
    "rules": [
     "R-1.1"
@@ -626,16 +669,17 @@
      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
      "service_class": "interactive",
      "input_tokens": 1000,
+     "language_band": "english",
      "signature": {
       "alg": "Ed25519",
       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-      "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+      "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
      }
     },
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-     "value": "MRzopuXyQLytz3a0CUfQNT_xUB8_xyZgWsl50z_UDg6dD71vuut-L0lzNgR83bX03_7I_4-h7fq4xtswpLp_Bg"
+     "value": "vRFLSLZ_ygpUt0EtjePL2C48IZshvcKeTsaihH_3fvdDGfA-h3MuNsi3atiRF4mBizdGe_Q9nh17fWqOdv-JCQ"
     },
     "note": "x"
    },

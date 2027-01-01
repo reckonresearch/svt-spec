@@ -86,9 +86,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -112,7 +115,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LtkQ36E8iz2lNLOBmvy3OFpM6zRaFWxNCF7G97b2j9oVIYVKZGtozNNLSJAJ_eLdojIxdmu-YUGvf4e6nNDDAg"
+       "value": "bREWv0aiihHR_3f-RS47fIjwwuizUyRcZWWdBDFSDh-kBqn5u-ZrSbi2vXihegQz3ZC0xL7-2lleJrsjs5J_CA"
       }
      },
      "registry": [
@@ -134,7 +137,7 @@
       }
      ],
      "charges_prepaid": true,
-     "bond_balance_usd": "10000.000000",
+     "bond_balance": "10000.000000",
      "prior_differences": []
     },
     "seller_log": [
@@ -176,16 +179,17 @@
        "deployment_id": "dep:05bd6e425d0a8e9dcc8737bf01f690586cc60de2848e35f3cfaa4f432fab7318",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "iE0MI8kb8YHoI0GfvOk6wf7nSC6filVpeRy0X7Dee8PJxUscevRwiblCHd71EPK1xiXj7r1JGIDruMgFccn_AA"
+        "value": "pAJCvbgv8ag4tgj4j8wyvHZpKEAnzxMaQZ6U0v2CjzNeAYNofYLfkBLzcJ-_fXRDlsA_dYVEEuWeVHeLg-CbCw"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "Y70no-bhIldgtKUuXzjHZXZ-i7M-d0gSauuTrt7PG6mVPLrjdAWEy0Z5az4sHgWZl1_aUSnBPgWrh6XJIppuAA"
+       "value": "9SzsZDKexVICChEocmvapcU8uLFOd8I5Ec-vNKG7tdk9nzZw6In-2Mpw2mXZUV9Rr7lUBVvbH7ja_QmD_kVTDA"
       }
      }
     ],
@@ -196,7 +200,7 @@
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
-      "record_digest": "cd0dea8123142e97ea9af8d99ab6d2601cc8d812e310950f8e87227549096a60",
+      "record_digest": "49d1919731d4a0f37ae9eb1aa3b1072c148cc6f625b4534384e2b2805aab7976",
       "receipts": [
        {
         "at": "2027-01-12T06:00:00.540000000Z",
@@ -215,11 +219,65 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "ja8PtV6vlXYKf7_7WSX3dfI7wO2tQxfbbzQFdkf6xFg7zvU90dOiNocVVZ_unLM-kb1qVDiBDoNtz4miUGlECA"
+       "value": "gkixVXb4cnzLTS2rCnMJIQwBApeFeJ4WD_PsZyXoCuvmfM-P_RdNdYlvhRObPfEfKE-KN69SYaL-i121CxdDAA"
       }
      }
     ],
-    "probe_log": [],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "yfygRDAJN1ByJH7HtxLBPHOEIykH5FQ0JqaTR2fCh2aWF6MLUZY6x84g6JKV8hL8M6UPXA1nsYLpIjdDK7fFDg"
+      }
+     }
+    ],
     "keys": {
      "type": "svt.key-list",
      "spec_version": "1.0.0",
@@ -272,6 +330,9 @@
    ],
    "op": "material",
    "input": {
+    "changed": [
+     "scheduler"
+    ],
     "before": {
      "mmlu_pro": 700000,
      "gpqa_diamond": 500000,
@@ -297,6 +358,9 @@
    ],
    "op": "material",
    "input": {
+    "changed": [
+     "scheduler"
+    ],
     "before": {
      "mmlu_pro": 700000,
      "gpqa_diamond": 500000,
@@ -322,6 +386,9 @@
    ],
    "op": "material",
    "input": {
+    "changed": [
+     "scheduler"
+    ],
     "before": {
      "mmlu_pro": 700000,
      "gpqa_diamond": 500000,
@@ -338,6 +405,50 @@
     }
    },
    "expect": false
+  },
+  {
+   "id": "V-6.3-d",
+   "title": "A new chat template is material whatever the test shows",
+   "rules": [
+    "R-6.3"
+   ],
+   "op": "material",
+   "input": {
+    "changed": [
+     "chat_template"
+    ],
+    "before": {
+     "mmlu_pro": 700000,
+     "gpqa_diamond": 500000,
+     "ifeval": 900000,
+     "ttft_p99_ns": 1000000000,
+     "tpot_p99_ns": 40000000
+    },
+    "after": {
+     "mmlu_pro": 700000,
+     "gpqa_diamond": 500000,
+     "ifeval": 900000,
+     "ttft_p99_ns": 1000000000,
+     "tpot_p99_ns": 40000000
+    }
+   },
+   "expect": true
+  },
+  {
+   "id": "V-6.3-e",
+   "title": "An unlisted change nobody measured is material",
+   "rules": [
+    "R-6.3"
+   ],
+   "op": "material",
+   "input": {
+    "changed": [
+     "scheduler"
+    ],
+    "before": null,
+    "after": null
+   },
+   "expect": true
   },
   {
    "id": "V-6.4-a",
@@ -444,9 +555,12 @@
     "grade": "G2",
     "floor_version": "2027.1",
     "assurance_level": "A1",
-    "price_usd_per_msvt": "20.000000",
-    "reservation_fee_usd": "0.000000",
-    "reasoning_price_usd_per_million": "10.000000",
+    "currency": "USD",
+    "price_per_msvt": "20.000000",
+    "reservation_fee": "0.000000",
+    "open_weights": true,
+    "weights_sha256": "abababababababababababababababababababababababababababababababab",
+    "reasoning_price_per_million": "10.000000",
     "input_weights": [
      {
       "band": "C1",
@@ -470,7 +584,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-     "value": "vbOrt_gg-rKNQVULDCBFUqoZ5AcXYHysOoE8VLHDeezZa9__A5ulHwsAdSQJb9Ljg5Ks1zg5XD7eP0G2hmj1BA"
+     "value": "fkq-FCqrNel2otOvLPQx4Muo1IsXm3e4vy0jcxbkyjE_JMFVpCLEvjZ0QTf-k39IEUH5tWlHc_WW7qdd_RYwAw"
     }
    },
    "expect": {
@@ -480,69 +594,119 @@
   },
   {
    "id": "V-6.6-a",
-   "title": "Meets G2 and keeps 99% of the reference",
+   "title": "Meets G2 on every suite and matches its reference",
    "rules": [
     "R-6.6"
    ],
    "op": "qualification",
    "input": {
     "grade": "G2",
-    "scores_ppm": {
-     "mmlu_pro": 664000,
-     "gpqa_diamond": 480000,
-     "ifeval": 875000
-    },
-    "reference_ppm": {
-     "mmlu_pro": 664000,
-     "gpqa_diamond": 480000,
-     "ifeval": 875000
+    "scores": {
+     "mmlu_pro": {
+      "tested": 1000,
+      "passed": 664,
+      "reference_passed": 664
+     },
+     "gpqa_diamond": {
+      "tested": 1000,
+      "passed": 480,
+      "reference_passed": 480
+     },
+     "ifeval": {
+      "tested": 1000,
+      "passed": 875,
+      "reference_passed": 875
+     }
     }
    },
    "expect": true
   },
   {
    "id": "V-6.6-b",
-   "title": "Below one threshold",
+   "title": "One item short of a threshold",
    "rules": [
     "R-6.6"
    ],
    "op": "qualification",
    "input": {
     "grade": "G2",
-    "scores_ppm": {
-     "mmlu_pro": 664000,
-     "gpqa_diamond": 480000,
-     "ifeval": 849999
-    },
-    "reference_ppm": {
-     "mmlu_pro": 664000,
-     "gpqa_diamond": 480000,
-     "ifeval": 875000
+    "scores": {
+     "mmlu_pro": {
+      "tested": 1000,
+      "passed": 664,
+      "reference_passed": 664
+     },
+     "gpqa_diamond": {
+      "tested": 1000,
+      "passed": 480,
+      "reference_passed": 480
+     },
+     "ifeval": {
+      "tested": 1000,
+      "passed": 849,
+      "reference_passed": 849
+     }
     }
    },
    "expect": false
   },
   {
    "id": "V-6.6-c",
-   "title": "Above the threshold but degraded against its own reference",
+   "title": "Clears the 65% threshold, provably worse than its own reference",
    "rules": [
     "R-6.6"
    ],
    "op": "qualification",
    "input": {
     "grade": "G2",
-    "scores_ppm": {
-     "mmlu_pro": 725669,
-     "gpqa_diamond": 480000,
-     "ifeval": 875000
-    },
-    "reference_ppm": {
-     "mmlu_pro": 733000,
-     "gpqa_diamond": 480000,
-     "ifeval": 875000
+    "scores": {
+     "mmlu_pro": {
+      "tested": 1000,
+      "passed": 760,
+      "reference_passed": 800
+     },
+     "gpqa_diamond": {
+      "tested": 1000,
+      "passed": 480,
+      "reference_passed": 480
+     },
+     "ifeval": {
+      "tested": 1000,
+      "passed": 875,
+      "reference_passed": 875
+     }
     }
    },
    "expect": false
+  },
+  {
+   "id": "V-6.6-d",
+   "title": "A gap to the reference that chance explains does not disqualify",
+   "rules": [
+    "R-6.6"
+   ],
+   "op": "qualification",
+   "input": {
+    "grade": "G2",
+    "scores": {
+     "mmlu_pro": {
+      "tested": 1000,
+      "passed": 790,
+      "reference_passed": 800
+     },
+     "gpqa_diamond": {
+      "tested": 1000,
+      "passed": 480,
+      "reference_passed": 480
+     },
+     "ifeval": {
+      "tested": 1000,
+      "passed": 875,
+      "reference_passed": 875
+     }
+    }
+   },
+   "expect": true
   },
   {
    "id": "V-6.7-a",
@@ -582,82 +746,33 @@
      "quality_floor": {
       "grade": "G2",
       "floor_version": "2027.1",
-      "share_tested_ppm": 10000
+      "share_tested": "0.010000"
      },
      "window": {
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
      "spend_basis": "billed",
+     "currency": "USD",
      "results": {
       "aggregate": {
-       "unit": "USD per million Served Tokens",
-       "spend_usd": "0.009000",
+       "spend": "0.009000",
        "requests": 4,
-       "attempted_tokens": 400,
-       "compliant_tokens": 300,
-       "compliance_rate": "0.750000",
-       "cost": "30.000000",
-       "interval": {
-        "confidence": "95%",
-        "method": "wilson",
-        "trials": 4,
-        "lower": "23.574706",
-        "upper": "74.839882"
-       },
-       "curve": [
-        {
-         "multiplier": "0.500000",
-         "compliance_rate": "0.750000",
-         "cost": "30.000000"
-        },
-        {
-         "multiplier": "0.750000",
-         "compliance_rate": "0.750000",
-         "cost": "30.000000"
-        },
-        {
-         "multiplier": "1.000000",
-         "compliance_rate": "0.750000",
-         "cost": "30.000000"
-        },
-        {
-         "multiplier": "1.500000",
-         "compliance_rate": "0.750000",
-         "cost": "30.000000"
-        },
-        {
-         "multiplier": "2.000000",
-         "compliance_rate": "0.750000",
-         "cost": "30.000000"
-        }
-       ],
        "latency_margin": {
         "ttft_p50": "0.600000"
        },
-       "halves": [
-        "30.000000",
-        "30.000000"
-       ],
-       "transient": false,
-       "compliant_tasks": null,
-       "cost_per_compliant_task_usd": null
-      },
-      "by_scope": {
-       "all": {
-        "unit": "USD per million Served Tokens",
-        "spend_usd": "0.009000",
-        "requests": 4,
-        "attempted_tokens": 400,
-        "compliant_tokens": 300,
+       "per_served_token": {
+        "unit": "million Served Tokens",
+        "attempted": 400,
+        "compliant": 300,
         "compliance_rate": "0.750000",
         "cost": "30.000000",
         "interval": {
          "confidence": "95%",
          "method": "wilson",
-         "trials": 4,
-         "lower": "23.574706",
-         "upper": "74.839882"
+         "trials": "4.000000",
+         "lower": "0.000001",
+         "upper": "99.000000"
         },
         "curve": [
          {
@@ -686,16 +801,68 @@
           "cost": "30.000000"
          }
         ],
-        "latency_margin": {
-         "ttft_p50": "0.600000"
-        },
         "halves": [
          "30.000000",
          "30.000000"
         ],
-        "transient": false,
-        "compliant_tasks": null,
-        "cost_per_compliant_task_usd": null
+        "transient": false
+       },
+       "per_compliant_task": null
+      },
+      "by_scope": {
+       "all": {
+        "spend": "0.009000",
+        "requests": 4,
+        "latency_margin": {
+         "ttft_p50": "0.600000"
+        },
+        "per_served_token": {
+         "unit": "million Served Tokens",
+         "attempted": 400,
+         "compliant": 300,
+         "compliance_rate": "0.750000",
+         "cost": "30.000000",
+         "interval": {
+          "confidence": "95%",
+          "method": "wilson",
+          "trials": "4.000000",
+          "lower": "0.000001",
+          "upper": "99.000000"
+         },
+         "curve": [
+          {
+           "multiplier": "0.500000",
+           "compliance_rate": "0.750000",
+           "cost": "30.000000"
+          },
+          {
+           "multiplier": "0.750000",
+           "compliance_rate": "0.750000",
+           "cost": "30.000000"
+          },
+          {
+           "multiplier": "1.000000",
+           "compliance_rate": "0.750000",
+           "cost": "30.000000"
+          },
+          {
+           "multiplier": "1.500000",
+           "compliance_rate": "0.750000",
+           "cost": "30.000000"
+          },
+          {
+           "multiplier": "2.000000",
+           "compliance_rate": "0.750000",
+           "cost": "30.000000"
+          }
+         ],
+         "halves": [
+          "30.000000",
+          "30.000000"
+         ],
+         "transient": false
+        },
+        "per_compliant_task": null
        }
       }
      },
@@ -731,82 +898,33 @@
      "quality_floor": {
       "grade": "G1",
       "floor_version": "2027.1",
-      "share_tested_ppm": 10000
+      "share_tested": "0.010000"
      },
      "window": {
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
      "spend_basis": "billed",
+     "currency": "USD",
      "results": {
       "aggregate": {
-       "unit": "USD per million Served Tokens",
-       "spend_usd": "0.009000",
+       "spend": "0.009000",
        "requests": 4,
-       "attempted_tokens": 400,
-       "compliant_tokens": 300,
-       "compliance_rate": "0.750000",
-       "cost": "20.000000",
-       "interval": {
-        "confidence": "95%",
-        "method": "wilson",
-        "trials": 4,
-        "lower": "23.574706",
-        "upper": "74.839882"
-       },
-       "curve": [
-        {
-         "multiplier": "0.500000",
-         "compliance_rate": "0.750000",
-         "cost": "20.000000"
-        },
-        {
-         "multiplier": "0.750000",
-         "compliance_rate": "0.750000",
-         "cost": "20.000000"
-        },
-        {
-         "multiplier": "1.000000",
-         "compliance_rate": "0.750000",
-         "cost": "20.000000"
-        },
-        {
-         "multiplier": "1.500000",
-         "compliance_rate": "0.750000",
-         "cost": "20.000000"
-        },
-        {
-         "multiplier": "2.000000",
-         "compliance_rate": "0.750000",
-         "cost": "20.000000"
-        }
-       ],
        "latency_margin": {
         "ttft_p50": "0.600000"
        },
-       "halves": [
-        "20.000000",
-        "20.000000"
-       ],
-       "transient": false,
-       "compliant_tasks": null,
-       "cost_per_compliant_task_usd": null
-      },
-      "by_scope": {
-       "all": {
-        "unit": "USD per million Served Tokens",
-        "spend_usd": "0.009000",
-        "requests": 4,
-        "attempted_tokens": 400,
-        "compliant_tokens": 300,
+       "per_served_token": {
+        "unit": "million Served Tokens",
+        "attempted": 400,
+        "compliant": 300,
         "compliance_rate": "0.750000",
         "cost": "20.000000",
         "interval": {
          "confidence": "95%",
          "method": "wilson",
-         "trials": 4,
-         "lower": "23.574706",
-         "upper": "74.839882"
+         "trials": "4.000000",
+         "lower": "0.000001",
+         "upper": "99.000000"
         },
         "curve": [
          {
@@ -835,16 +953,68 @@
           "cost": "20.000000"
          }
         ],
-        "latency_margin": {
-         "ttft_p50": "0.600000"
-        },
         "halves": [
          "20.000000",
          "20.000000"
         ],
-        "transient": false,
-        "compliant_tasks": null,
-        "cost_per_compliant_task_usd": null
+        "transient": false
+       },
+       "per_compliant_task": null
+      },
+      "by_scope": {
+       "all": {
+        "spend": "0.009000",
+        "requests": 4,
+        "latency_margin": {
+         "ttft_p50": "0.600000"
+        },
+        "per_served_token": {
+         "unit": "million Served Tokens",
+         "attempted": 400,
+         "compliant": 300,
+         "compliance_rate": "0.750000",
+         "cost": "20.000000",
+         "interval": {
+          "confidence": "95%",
+          "method": "wilson",
+          "trials": "4.000000",
+          "lower": "0.000001",
+          "upper": "99.000000"
+         },
+         "curve": [
+          {
+           "multiplier": "0.500000",
+           "compliance_rate": "0.750000",
+           "cost": "20.000000"
+          },
+          {
+           "multiplier": "0.750000",
+           "compliance_rate": "0.750000",
+           "cost": "20.000000"
+          },
+          {
+           "multiplier": "1.000000",
+           "compliance_rate": "0.750000",
+           "cost": "20.000000"
+          },
+          {
+           "multiplier": "1.500000",
+           "compliance_rate": "0.750000",
+           "cost": "20.000000"
+          },
+          {
+           "multiplier": "2.000000",
+           "compliance_rate": "0.750000",
+           "cost": "20.000000"
+          }
+         ],
+         "halves": [
+          "20.000000",
+          "20.000000"
+         ],
+         "transient": false
+        },
+        "per_compliant_task": null
        }
       }
      },
@@ -853,7 +1023,7 @@
    },
    "expect": {
     "error": true,
-    "reference_message": "different Grades"
+    "reference_message": "different Grade"
    }
   },
   {
@@ -930,9 +1100,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -956,7 +1129,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
       }
      },
      "registry": [
@@ -978,7 +1151,7 @@
       }
      ],
      "charges_prepaid": true,
-     "bond_balance_usd": "10000.000000",
+     "bond_balance": "10000.000000",
      "prior_differences": []
     },
     "seller_log": [
@@ -1020,16 +1193,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "MRzopuXyQLytz3a0CUfQNT_xUB8_xyZgWsl50z_UDg6dD71vuut-L0lzNgR83bX03_7I_4-h7fq4xtswpLp_Bg"
+       "value": "vRFLSLZ_ygpUt0EtjePL2C48IZshvcKeTsaihH_3fvdDGfA-h3MuNsi3atiRF4mBizdGe_Q9nh17fWqOdv-JCQ"
       }
      }
     ],
@@ -1040,7 +1214,7 @@
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
-      "record_digest": "0a688ad0364b31077028bdddb637aaa697c80e4ad80e6678037a1eaa7883ea83",
+      "record_digest": "92d7e66b7c1487c78419e7974f41f5085d53f3d018dc98a36e8a1a884740f0e7",
       "receipts": [
        {
         "at": "2027-01-12T06:00:00.540000000Z",
@@ -1059,11 +1233,65 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "9pEaPs-Jn7YPT7u30TJpW10Oy7Tt9d7RLFE1d8S-SD5yo9722PleVmCsG8mfAbcavPi2DP_8Jjo0LM3xzFZsAA"
+       "value": "tjBp7JsNyMIVNLVQ8HbCvK8kTWCfyyDUWvXvluJjqyT1lO0-esNk3wjKiTbx2c48NqLJx8Qn1sd0r53SrIZJCw"
       }
      }
     ],
-    "probe_log": [],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "yfygRDAJN1ByJH7HtxLBPHOEIykH5FQ0JqaTR2fCh2aWF6MLUZY6x84g6JKV8hL8M6UPXA1nsYLpIjdDK7fFDg"
+      }
+     }
+    ],
     "keys": {
      "type": "svt.key-list",
      "spec_version": "1.0.0",
@@ -1257,9 +1485,12 @@
       "grade": "G2",
       "floor_version": "2027.1",
       "assurance_level": "A1",
-      "price_usd_per_msvt": "20.000000",
-      "reservation_fee_usd": "0.000000",
-      "reasoning_price_usd_per_million": "10.000000",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
       "input_weights": [
        {
         "band": "C1",
@@ -1283,7 +1514,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
       }
      },
      "registry": [
@@ -1311,7 +1542,7 @@
       }
      ],
      "charges_prepaid": true,
-     "bond_balance_usd": "10000.000000",
+     "bond_balance": "10000.000000",
      "prior_differences": []
     },
     "seller_log": [
@@ -1353,16 +1584,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+        "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "MRzopuXyQLytz3a0CUfQNT_xUB8_xyZgWsl50z_UDg6dD71vuut-L0lzNgR83bX03_7I_4-h7fq4xtswpLp_Bg"
+       "value": "vRFLSLZ_ygpUt0EtjePL2C48IZshvcKeTsaihH_3fvdDGfA-h3MuNsi3atiRF4mBizdGe_Q9nh17fWqOdv-JCQ"
       }
      },
      {
@@ -1403,16 +1635,17 @@
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "service_class": "interactive",
        "input_tokens": 1000,
+       "language_band": "english",
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "vdOFDwpXBantFnpWdVG-foJjIK8A2MAvro0DnYNbziSMwS2YZvUS-Qlk83rM6td-epajQZOL7JC35tiWSNLRBQ"
+        "value": "qHhmplUyYGA9uhl4lEEBp2GzJcfxGgdnH3aNd6k0gIKV9JyOaP6fQlJZkwmb3MICOurlfImRT27-BrvVNc13BQ"
        }
       },
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "uxJph-8xEVmJ2no5EIwrVRM-hwoHSkXS6IHoJbUg0QiQVy2HBZDFrN-fuM6dfpUnSBn_pSfPzB_Q4aFOSN_wCg"
+       "value": "cUs0zpn_0i3V8fWusXR1ZaIPXPj8qDiyuJQ8OYpkOxgJ6GpdelU3QfkGjz58Ny_sU9ZQ_2hRdd_6TX18EiA1Bw"
       }
      }
     ],
@@ -1423,7 +1656,7 @@
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
-      "record_digest": "0a688ad0364b31077028bdddb637aaa697c80e4ad80e6678037a1eaa7883ea83",
+      "record_digest": "92d7e66b7c1487c78419e7974f41f5085d53f3d018dc98a36e8a1a884740f0e7",
       "receipts": [
        {
         "at": "2027-01-12T06:00:00.540000000Z",
@@ -1442,7 +1675,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "9pEaPs-Jn7YPT7u30TJpW10Oy7Tt9d7RLFE1d8S-SD5yo9722PleVmCsG8mfAbcavPi2DP_8Jjo0LM3xzFZsAA"
+       "value": "tjBp7JsNyMIVNLVQ8HbCvK8kTWCfyyDUWvXvluJjqyT1lO0-esNk3wjKiTbx2c48NqLJx8Qn1sd0r53SrIZJCw"
       }
      },
      {
@@ -1451,7 +1684,7 @@
       "spec_version": "1.0.0",
       "request_id": "r2",
       "contract_id": "contract-1",
-      "record_digest": "3bacfa8e9be850de5e5afacc540e394ca819b5025d3e6a8342dfc548739da257",
+      "record_digest": "acfefb95116284249424b15b5aae14f63e2555058520ecd59fb984cf1c6f9ead",
       "receipts": [
        {
         "at": "2027-01-12T12:00:00.540000000Z",
@@ -1470,11 +1703,65 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "zP0k4eGRMH4Tz6lvvFsffxPvEF3F1b7FsLFW2nQ2CiJfGY0H6S-hUJlC25CLVy1AzQOcfVPUEAF4uM_5Fc9yDg"
+       "value": "K-Wi7WFqdao9hjonIqdmwjb1Ts1SJFKJofn4NC9D8eEy8DYwukSe8Rc4ZQMjxi85dCTuzhEMTb1BA2JnFFYIBg"
       }
      }
     ],
-    "probe_log": [],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "timing_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "yfygRDAJN1ByJH7HtxLBPHOEIykH5FQ0JqaTR2fCh2aWF6MLUZY6x84g6JKV8hL8M6UPXA1nsYLpIjdDK7fFDg"
+      }
+     }
+    ],
     "keys": {
      "type": "svt.key-list",
      "spec_version": "1.0.0",

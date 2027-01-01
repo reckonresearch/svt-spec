@@ -16,7 +16,7 @@ from . import conform as conformance
 from .errors import SvtError
 from .numbers import fmt
 from .schema import validate
-from .served import Context, check_label, classify, deployment_id, expand, input_equivalents_ppm, qualification_passes
+from .served import Context, check_label, classify, deployment_id, expand, input_equivalents_ppm
 from .timeutil import parse
 
 
@@ -76,9 +76,9 @@ OPS: dict[str, Callable[[dict[str, Any]], Any]] = {
     "deployment_id": lambda x: deployment_id(x),
     "input_equivalents": lambda x: fmt(Fraction(input_equivalents_ppm(x["input_tokens"], x["cached"]), 10**6)),
     "reasoning": _reasoning,
-    "qualification": lambda x: qualification_passes(x["grade"], x["scores_ppm"], x["reference_ppm"]),
+    "qualification": lambda x: probes.qualifies(x["grade"], x["scores"]),
     "floor_current": lambda x: notices.floor_current(x["published"], x["on"]),
-    "material": lambda x: notices.is_material(x["before"], x["after"]),
+    "material": lambda x: notices.is_material(x["changed"], x["before"], x["after"]),
     "material_change": lambda x: _ok(notices.check_material_change, x),
     "incident": lambda x: _ok(notices.check_incident, x),
     "change": lambda x: _ok(notices.check_change, x),
@@ -86,22 +86,22 @@ OPS: dict[str, Callable[[dict[str, Any]], Any]] = {
     "reference_tokens": lambda x: fmt(convert.reference_tokens(x["text"], x["band"])),
     "tokenizer_factor": lambda x: fmt(
         convert.tokenizer_factor([(p["text"], p["raw_tokens"]) for p in x["corpus"]], x["band"])),
-    "bond": lambda x: reconcile.bond_required(x["trailing_90_day_billings_usd"]),
+    "bond": lambda x: reconcile.bond_required(x["trailing_90_day_billings"]),
     "settleable": lambda x: _ok(reconcile.check_settleable, x["report"], x["key_list"], x["register"]),
     "round": lambda x: fmt(Fraction(x["numerator"], x["denominator"])),
     "within_tolerance": lambda x: reconcile.within_tolerance(x["count"], x["reference"], x["tolerance_ppm"]),
     "probe_rate": lambda x: probes.probe_rate_ok(x["probes"], x["requests"]),
     "blind_test": lambda x: probes.blind_test(x["correct"], x["samples"]),
-    "floor_verdict": lambda x: probes.floor_verdict(x["grade"], x["scores"]),
+    "floor_verdict": probes.verdict,
     "gaming": _gaming,
-    "assurance": lambda x: {"supported": probes.assurance_supported(x["evidence"]),
-                            "allowed": probes.claim_allowed(x["claim"], x["evidence"], x["verified_integrity"])},
+    "assurance": lambda x: {"supported": sorted(levels := probes.supported_levels(x["probe_results"], x["label"])),
+                            "allowed": probes.claim_allowed(x["claim"], levels, x["verified_integrity"])},
     "loss": lambda x: loss.accounting(x),
     "weakest": lambda x: provenance.weakest(x),
-    "rating_complete": lambda x: convert.rating_complete(x["scores"]),
-    "capacity_yield": lambda x: convert.capacity_yield(x["served_tokens"], x["seconds"], x["units"]),
+    "rating": lambda x: convert.rating_valid(x),
+    "capacity_yield": lambda x: convert.capacity_yield(**x),
     "goodput": _goodput,
-    "index": lambda x: index.price(x["inputs"]),
+    "index": lambda x: index.price(x["inputs"], x["register"]),
     "parameter_log": lambda x: _ok(paramlog.check, x["log"], x["head"]),
     "conform": lambda x: _ok(conformance.check_statement, x),
 }

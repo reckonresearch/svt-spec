@@ -17,8 +17,7 @@
   "workload": "four synthetic chat requests, five tokens claimed each",
   "offered_load": "4 requests in 24 hours",
   "spend_basis": "billed",
-  "fixed_spend_usd": "0.000000",
-  "share_tested_ppm": 10000,
+  "fixed_spend": "0.000000",
   "task_results": null,
   "input_provenance": [
     "simulated"

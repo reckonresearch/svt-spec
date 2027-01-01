@@ -27,16 +27,16 @@ def fmt(x: Fraction | int | Decimal | None) -> str | None:
     return format(dec(x).quantize(PLACES, context=CTX), "f").replace("-0.000000", "0.000000")
 
 
-def wilson(share: Fraction, n: int, z: Decimal = Z95) -> tuple[Decimal, Decimal]:
-    """Wilson score interval for a proportion `share` seen over n independent trials."""
+def wilson(share: Fraction, n: int | Fraction, z: Decimal = Z95) -> tuple[Decimal, Decimal]:
+    """Wilson score interval for a proportion `share` seen over n independent trials. n may be fractional."""
     if n < 1:
         raise ValueError("the Wilson interval needs at least one trial")
-    c, p, nn = CTX, dec(share), Decimal(n)
+    c, p, nn = CTX, dec(share), dec(n)
     z2 = c.multiply(z, z)
     denom = c.add(Decimal(1), c.divide(z2, nn))
-    center = c.add(p, c.divide(z2, 2 * nn))
+    center = c.add(p, c.divide(z2, c.multiply(Decimal(2), nn)))
     var = c.add(c.divide(c.multiply(p, c.subtract(Decimal(1), p)), nn),
-                c.divide(z2, c.multiply(Decimal(4), nn * nn)))
+                c.divide(z2, c.multiply(Decimal(4), c.multiply(nn, nn))))
     half = c.multiply(z, c.sqrt(var))
     lo = c.divide(c.subtract(center, half), denom)
     hi = c.divide(c.add(center, half), denom)

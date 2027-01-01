@@ -18,7 +18,7 @@
     "price_label",
     "registry",
     "charges_prepaid",
-    "bond_balance_usd",
+    "bond_balance",
     "prior_differences"
   ],
   "properties": {
@@ -126,15 +126,15 @@
     "charges_prepaid": {
       "type": "boolean"
     },
-    "bond_balance_usd": {
-      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd"
+    "bond_balance": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money"
     },
     "prior_differences": {
       "type": "array",
       "items": {
         "type": "integer"
       },
-      "description": "Seller count minus Buyer count in earlier periods, oldest first."
+      "description": "`countersigned_difference` of earlier periods, oldest first."
     }
   }
 }

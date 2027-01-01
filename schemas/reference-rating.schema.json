@@ -12,6 +12,7 @@
     "seller_id",
     "listing",
     "unit",
+    "accelerators_per_unit",
     "silicon_class",
     "panel_year",
     "service_class",
@@ -43,6 +44,11 @@
       "minLength": 1,
       "description": "What the listing rents by the hour: a device, a slice or a system."
     },
+    "accelerators_per_unit": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
     "silicon_class": {
       "type": "string",
       "minLength": 1
@@ -72,7 +78,9 @@
           "grade",
           "precision",
           "serving_system",
+          "offered_requests_per_s",
           "served_tokens_per_unit_hour",
+          "served_tokens_per_accelerator_hour",
           "provenance"
         ],
         "properties": {
@@ -97,7 +105,13 @@
             "type": "string",
             "minLength": 1
           },
+          "offered_requests_per_s": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
+          },
           "served_tokens_per_unit_hour": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
+          },
+          "served_tokens_per_accelerator_hour": {
             "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
           },
           "provenance": {

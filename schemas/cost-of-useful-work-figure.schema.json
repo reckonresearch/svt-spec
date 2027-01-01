@@ -19,6 +19,7 @@
     "quality_floor",
     "window",
     "spend_basis",
+    "currency",
     "results",
     "provenance"
   ],
@@ -120,7 +121,7 @@
       "required": [
         "grade",
         "floor_version",
-        "share_tested_ppm"
+        "share_tested"
       ],
       "properties": {
         "grade": {
@@ -130,10 +131,9 @@
           "type": "string",
           "minLength": 1
         },
-        "share_tested_ppm": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 1000000
+        "share_tested": {
+          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal",
+          "description": "Probes sent over requests observed, from the probe log."
         }
       }
     },
@@ -145,6 +145,9 @@
         "settled",
         "billed"
       ]
+    },
+    "currency": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/currency"
     },
     "results": {
       "type": "object",
@@ -175,39 +178,131 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "unit",
-        "spend_usd",
+        "spend",
         "requests",
-        "attempted_tokens",
-        "compliant_tokens",
-        "compliance_rate",
-        "cost",
-        "interval",
-        "curve",
         "latency_margin",
-        "halves",
-        "transient",
-        "compliant_tasks",
-        "cost_per_compliant_task_usd"
+        "per_served_token",
+        "per_compliant_task"
       ],
       "properties": {
-        "unit": {
-          "const": "USD per million Served Tokens"
-        },
-        "spend_usd": {
-          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd"
+        "spend": {
+          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money"
         },
         "requests": {
           "type": "integer",
           "minimum": 1,
           "maximum": 9007199254740991
         },
-        "attempted_tokens": {
+        "latency_margin": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "ttft_p50": {
+              "anyOf": [
+                {
+                  "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "ttft_p99": {
+              "anyOf": [
+                {
+                  "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tpot_p50": {
+              "anyOf": [
+                {
+                  "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "tpot_p99": {
+              "anyOf": [
+                {
+                  "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "completion_p50": {
+              "anyOf": [
+                {
+                  "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "completion_p99": {
+              "anyOf": [
+                {
+                  "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "description": "1 minus measured latency over its limit. Negative means the limit was missed. Null when the request at that rank delivered nothing."
+        },
+        "per_served_token": {
+          "$ref": "#/$defs/block"
+        },
+        "per_compliant_task": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/block"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "attempted",
+        "compliant",
+        "compliance_rate",
+        "cost",
+        "interval",
+        "curve",
+        "halves",
+        "transient"
+      ],
+      "properties": {
+        "unit": {
+          "enum": [
+            "million Served Tokens",
+            "Compliant Task"
+          ]
+        },
+        "attempted": {
           "type": "integer",
           "minimum": 0,
           "maximum": 9007199254740991
         },
-        "compliant_tokens": {
+        "compliant": {
           "type": "integer",
           "minimum": 0,
           "maximum": 9007199254740991
@@ -252,9 +347,8 @@
                   "const": "wilson"
                 },
                 "trials": {
-                  "type": "integer",
-                  "minimum": 1,
-                  "maximum": 9007199254740991
+                  "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal",
+                  "description": "Effective number of requests."
                 },
                 "lower": {
                   "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
@@ -336,74 +430,6 @@
             }
           ]
         },
-        "latency_margin": {
-          "type": "object",
-          "minProperties": 1,
-          "additionalProperties": false,
-          "properties": {
-            "ttft_p50": {
-              "anyOf": [
-                {
-                  "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "ttft_p99": {
-              "anyOf": [
-                {
-                  "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "tpot_p50": {
-              "anyOf": [
-                {
-                  "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "tpot_p99": {
-              "anyOf": [
-                {
-                  "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "completion_p50": {
-              "anyOf": [
-                {
-                  "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            },
-            "completion_p99": {
-              "anyOf": [
-                {
-                  "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
-                },
-                {
-                  "type": "null"
-                }
-              ]
-            }
-          },
-          "description": "1 minus measured latency over its limit. Negative means the limit was missed."
-        },
         "halves": {
           "type": "array",
           "items": {
@@ -421,35 +447,13 @@
         },
         "transient": {
           "type": "boolean"
-        },
-        "compliant_tasks": {
-          "anyOf": [
-            {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 9007199254740991
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
-        "cost_per_compliant_task_usd": {
-          "anyOf": [
-            {
-              "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd"
-            },
-            {
-              "type": "null"
-            }
-          ]
         }
       },
       "allOf": [
         {
           "if": {
             "properties": {
-              "compliant_tokens": {
+              "compliant": {
                 "const": 0
               }
             }

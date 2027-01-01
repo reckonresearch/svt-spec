@@ -67,9 +67,34 @@ def test_silicon_neutrality(silicon):
         label = bv.label(deployment=dep, deployment_id=did)
         pairs = (bv.request("r1", bv.GOOD, dep=did), bv.request("r2", [(1101, 50)], dep=did),
                  bv.request("r3", [(500, 4), (650, 4), (1300, 2)], dep=did, got=[(540, 4), (690, 4)]))
-        r = reconcile(**bv.bundle(*pairs, lab=label, registry=[bv.registry(deployment=dep, deployment_id=did)]))
+        r = reconcile(**bv.bundle(*pairs, lab=label, registry=[bv.registry(deployment=dep, deployment_id=did)],
+                                  probes=[bv.probe(deployment_id=did)]))
         return {k: v for k, v in r.items() if k != "inputs"}
     assert settle(silicon) == settle("accelerator-class-x")
+
+
+def test_no_receipt_a_buyer_can_sign_lowers_an_honest_bill():
+    """With probes that lost nothing, false receipts never take a token from the Seller."""
+    rng = random.Random(6)  # noqa: S311
+    for _ in range(60):
+        n = rng.randrange(0, 101)
+        late = rng.choice([0, 500, 2000, 90_000])
+        got = [(540 + late, n)] if n else []
+        r = reconcile(**bv.bundle(bv.request("r1", bv.GOOD, got=got)))
+        assert r["counts"]["governing"] == 100 and r["refund"] == "0.000000"
+
+
+def test_a_seller_cannot_bill_what_no_buyer_signed():
+    honest = [bv.request(f"r{i}", [(500, 1), (540, 999)]) for i in range(5)]
+    for n in (1, 2, 5, 500):
+        fake = bv.request("fake", [(500, n)], got=None, authorized=False)
+        r = reconcile(**bv.bundle(*honest, fake))
+        assert r["counts"]["governing"] == 5000 and r["refund"] == fake_charge(n)
+
+
+def fake_charge(tokens):
+    """Gross charge of a fake request: its tokens and 170 input equivalents at $20 per million."""
+    return fmt(Fraction(tokens + 170, 50_000))
 
 
 def test_line_order_does_not_matter():

@@ -1,7 +1,7 @@
 """Section 17: one Index print from ranked inputs, or a withheld print."""
 from __future__ import annotations
 
-from collections import Counter
+from collections import defaultdict
 from fractions import Fraction
 from typing import Any
 
@@ -14,11 +14,19 @@ NOTICE = ("This is a reference print published by Reckon Research under Article 
           "Constitution. It is not the Index. No contract or instrument shall settle on it.")
 
 
+def normalize(x: dict[str, Any]) -> dict[str, Any]:
+    """Restate one input in reference tokens: volume times the factor, price over the factor (R-17.3)."""
+    factor = Fraction(x["tokenizer_factor"])
+    if x["tier"] not in TIERS or x["served_tokens"] <= 0 or factor <= 0:
+        raise SvtError("an input needs a known tier, positive volume and a positive tokenizer factor")
+    return {**x, "volume": x["served_tokens"] * factor, "price": Fraction(x["price_usd_per_msvt"]) / factor}
+
+
 def sufficient(inputs: list[dict[str, Any]]) -> bool:
     m = P["index_minimum"]
-    volume: Counter[str] = Counter()
+    volume: dict[str, Fraction] = defaultdict(Fraction)
     for x in inputs:
-        volume[x["seller_group"]] += x["served_tokens"]
+        volume[x["seller_group"]] += x["volume"]
     total = sum(volume.values())
     return (len(inputs) >= m["transactions"] and len(volume) >= m["sellers"]
             and len({x["buyer_group"] for x in inputs}) >= m["buyers"] and total > 0
@@ -27,27 +35,26 @@ def sufficient(inputs: list[dict[str, Any]]) -> bool:
 
 def weighted_median(inputs: list[dict[str, Any]]) -> Fraction:
     """Price at which half the volume trades at or below. Robust to one extreme input."""
-    half, run = Fraction(sum(x["served_tokens"] for x in inputs), 2), 0
-    for x in sorted(inputs, key=lambda x: Fraction(x["price_usd_per_msvt"])):
-        run += x["served_tokens"]
+    half, run = sum((x["volume"] for x in inputs), Fraction(0)) / 2, Fraction(0)
+    for x in sorted(inputs, key=lambda x: x["price"]):
+        run += x["volume"]
         if run >= half:
-            return Fraction(x["price_usd_per_msvt"])
+            return x["price"]
     raise SvtError("no volume behind the inputs")
 
 
-def price(inputs: list[dict[str, Any]]) -> dict[str, Any]:
+def price(raw: list[dict[str, Any]], certificates: list[str]) -> dict[str, Any]:
     """Settled transactions first; add executed contracts, then quotes, only while inputs fall short."""
-    for x in inputs:
-        if x["tier"] not in TIERS or x["served_tokens"] <= 0:
-            raise SvtError("an input needs a known tier and positive volume")
+    # Settled volume counts only when a certified Meter's report stands behind it.
+    inputs = [normalize(x) for x in raw if x["tier"] != "settled" or x["meter_certificate"] in certificates]
     used: list[dict[str, Any]] = []
     for tier in TIERS:
         used += [x for x in inputs if x["tier"] == tier]
         if sufficient(used):
             break
     withheld = not sufficient(used)
-    total = sum(x["served_tokens"] for x in used)
-    mix = {t: fmt(Fraction(sum(x["served_tokens"] for x in used if x["tier"] == t), total)) if total else None
+    total = sum((x["volume"] for x in used), Fraction(0))
+    mix = {t: fmt(sum((x["volume"] for x in used if x["tier"] == t), Fraction(0)) / total) if total else None
            for t in TIERS}
     return {"withheld": withheld, "price_usd_per_msvt": None if withheld else fmt(weighted_median(used)),
             "inputs_used": len(used), "mix_by_volume": mix}

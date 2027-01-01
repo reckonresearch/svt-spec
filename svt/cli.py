@@ -59,9 +59,9 @@ def cmd_validate(a: argparse.Namespace) -> int:
     return 1 if bad else 0
 
 
-def _report(bundle: str) -> dict[str, Any]:
+def _report(bundle: str, notes: list[str] | None = None) -> dict[str, Any]:
     from .reconcile import reconcile
-    return reconcile(**read_bundle(bundle))
+    return reconcile(**read_bundle(bundle), notes=notes)
 
 
 def cmd_count(a: argparse.Namespace) -> int:
@@ -80,7 +80,8 @@ def cmd_count(a: argparse.Namespace) -> int:
 
 
 def cmd_reconcile(a: argparse.Namespace) -> int:
-    r = _report(a.bundle)
+    notes: list[str] = []
+    r = _report(a.bundle, notes)
     if a.json:
         _emit(r)
         return 0
@@ -89,12 +90,13 @@ def cmd_reconcile(a: argparse.Namespace) -> int:
     answer = "yes" if r["within_tolerance"] else "no"
     print(f"within {P['acceptance_tolerance_ppm'] / 10_000:.1f}% tolerance: {answer}; "
           f"the {r['governing_record']}'s count governs: {c['governing']}")
-    print(f"charged ${r['gross_charge_usd']}, owed ${r['net_charge_usd']}, refund ${r['refund_usd']} "
-          f"(${r['refund_from_bond_usd']} from the bond), additional ${r['additional_charge_usd']}")
+    print(f"charged {r['gross_charge']} {r['currency']}, owed {r['net_charge']}, refund {r['refund']} "
+          f"({r['refund_from_bond']} from the bond), additional {r['additional_charge']}")
+    print(f"assurance claimed {r['assurance_claimed']}, supported {', '.join(r['assurance_supported'])}")
     if r["reconstruction_cost_borne_by"] != "none":
         print(f"reconstruction cost borne by: {r['reconstruction_cost_borne_by']}")
-    for f in r["findings"]:
-        print(f"  {f['code']} {f['request_id']}: {f['detail']}")
+    for n in notes:
+        print(f"  {n}")
     return 0
 
 
@@ -106,12 +108,13 @@ def cmd_cuw(a: argparse.Namespace) -> int:
         _emit(f)
         return 0
     for name, r in {"aggregate": f["results"]["aggregate"], **f["results"]["by_scope"]}.items():
-        if r["cost"] is None:
-            print(f"{name}: no price; nothing compliant was delivered for ${r['spend_usd']}")
-            continue
-        i = r["interval"]
-        print(f"{name}: ${r['cost']} per million Served Tokens, 95% interval ${i['lower']} to ${i['upper']}"
-              f"{', TRANSIENT' if r['transient'] else ''}")
+        for b in filter(None, (r["per_served_token"], r["per_compliant_task"])):
+            if b["cost"] is None:
+                print(f"{name}: no price per {b['unit']}; {r['spend']} {f['currency']} bought no compliant work")
+                continue
+            i = b["interval"]
+            print(f"{name}: {b['cost']} {f['currency']} per {b['unit']}, 95% interval {i['lower']} to {i['upper']}"
+                  f"{', TRANSIENT' if b['transient'] else ''}")
     print(f"provenance: {f['provenance']}")
     return 0
 

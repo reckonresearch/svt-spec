@@ -14,8 +14,7 @@
     "workload",
     "offered_load",
     "spend_basis",
-    "fixed_spend_usd",
-    "share_tested_ppm",
+    "fixed_spend",
     "task_results",
     "input_provenance"
   ],
@@ -72,14 +71,9 @@
       ],
       "description": "`settled` counts what the Buyer pays after refunds; `billed` counts what was charged for every request."
     },
-    "fixed_spend_usd": {
-      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd",
+    "fixed_spend": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money",
       "description": "Reservation fees and other spend not tied to one request."
-    },
-    "share_tested_ppm": {
-      "type": "integer",
-      "minimum": 0,
-      "maximum": 1000000
     },
     "task_results": {
       "anyOf": [

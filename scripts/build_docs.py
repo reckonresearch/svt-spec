@@ -17,7 +17,7 @@ from fractions import Fraction
 from typing import Any
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ROLES = {"seller", "buyer", "meter", "administrator"}
+ROLES = {"seller", "buyer", "meter", "venue", "administrator"}
 CHECKS = {"computed", "schema", "declared"}
 RULE = re.compile(r"^\*\*(R-(\d+)\.(\d+))\*\* (.+)$")
 TAG = re.compile(r"`\[([^\]·`]+)·([^\]·`]+)·([^\]·`]+)\]`")
@@ -68,7 +68,7 @@ def parse_rules(text: str) -> list[dict[str, Any]]:
 
 def appendix(params: dict[str, Any]) -> str:
     def value(v: Any) -> str:
-        if isinstance(v, list):
+        if isinstance(v, list) and all(isinstance(x, str) for x in v):
             return ", ".join(str(float(Fraction(x))).rstrip("0").rstrip(".") for x in v) + " times the limit"
         return f"{v:,}" if isinstance(v, int) else str(v)
     out = ["### A.1 Values the Constitution fixes", "",

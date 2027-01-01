@@ -1,120 +1,641 @@
 {
-  "spec_version": "1.0.0",
-  "comment_deadline": "2027-03-06",
-  "schedule": [
-    {"id": "interval_confidence", "value": "95%", "article": "II.10", "parameter": "Confidence of the interval on the cost of useful work, by the Wilson score method on the compliance rate", "used_in": "11"},
-    {"id": "curve_multipliers", "value": ["1/2", "3/4", "1", "3/2", "2"], "article": "II.10", "parameter": "Range of the curve of compliance and cost: at least five objectives, from half to twice the declared limit", "used_in": "11"},
-    {"id": "transient_ppm", "value": 100000, "unit": "ppm (10%)", "article": "II.10", "parameter": "Largest difference between the two halves of a window, as a share of the cost of useful work", "used_in": "11"},
-    {"id": "notice_period", "value": "two months", "article": "III.8", "parameter": "Longest notice period a Buyer may be bound to", "used_in": "8"},
-    {"id": "transition_days", "value": 30, "unit": "days", "article": "III.8", "parameter": "Transition support after notice", "used_in": "8"},
-    {"id": "data_hold_days", "value": 30, "unit": "days", "article": "III.8", "parameter": "Data held for retrieval after transition", "used_in": "8"},
-    {"id": "withdrawal_notice_days", "value": 90, "unit": "days", "article": "III.9", "parameter": "Notice before withdrawing a model or Grade", "used_in": "6"},
-    {"id": "bond_share_ppm", "value": 100000, "unit": "ppm (10%)", "article": "IV.1", "parameter": "Performance bond, as a share of the trailing 90 days' billings; the bond is the greater of this and a published floor", "used_in": "9"},
-    {"id": "bond_restore_days", "value": 30, "unit": "days", "article": "IV.1", "parameter": "Restoration of a drawn bond", "used_in": "9"},
-    {"id": "incident_hours", "value": 24, "unit": "hours", "article": "XI.2", "parameter": "Report of an incident, from discovery", "used_in": "20"},
-    {"id": "incident_public_days", "value": 30, "unit": "days", "article": "XI.2", "parameter": "Public report of an incident", "used_in": "20"},
-    {"id": "energy_from_version", "value": "1.1", "article": "IV.1", "parameter": "Specification version from which energy disclosure begins", "used_in": "21"},
-    {"id": "gaming_loss_months", "value": 12, "unit": "months", "article": "IV.2", "parameter": "Loss of Grade for gaming probes", "used_in": "10"},
-    {"id": "floor_renewal_months", "value": 12, "unit": "months", "article": "VI.2", "parameter": "Longest interval between renewals of Grade floors", "used_in": "6"},
-    {"id": "consultation_ppm", "value": 10000, "unit": "ppm (1%)", "article": "VI.6", "parameter": "Index movement requiring public consultation, as a share of a Grade's Index level", "used_in": "22"},
-    {"id": "reverification_months", "value": 12, "unit": "months", "article": "X.5", "parameter": "Re-verification of each Meter", "used_in": "18"},
-    {"id": "retention_years", "value": 5, "unit": "years", "article": "XII.6", "parameter": "Retention of signed and countersigned records, Index inputs and audit trails", "used_in": "19"},
-    {"id": "emergency_effect_hours", "value": 72, "unit": "hours", "article": "XIV.1", "parameter": "Effect of an emergency patch", "used_in": "22"},
-    {"id": "emergency_expiry_days", "value": 90, "unit": "days", "article": "XIV.2", "parameter": "Expiry of an unratified emergency patch", "used_in": "22"},
-    {"id": "comment_days", "value": 60, "unit": "days", "article": "XV.2", "parameter": "Public comment on a proposal", "used_in": "22"},
-    {"id": "effective_days", "value": 30, "unit": "days", "article": "XV.4", "parameter": "Earliest effective date after adoption", "used_in": "22"}
-  ],
-  "provisional": [
-    {"id": "ttft_base_ms", "value": 2000, "unit": "ms", "article": "II.2", "parameter": "Interactive class: time to first token, base ceiling",
-     "rationale": "The Server limit of MLPerf Llama 2 70B, the benchmark behind the paper's evidence. Later MLPerf models use 2 s to 6 s.",
-     "source": "MLCommons inference rules", "tier": 1},
-    {"id": "ttft_per_input_token_ns", "value": 425000, "unit": "ns per input token (0.425 ms)", "article": "II.2; VII.3", "parameter": "Interactive class: time to first token, added per declared input token",
-     "rationale": "The line through two MLPerf Server limits: 2 s for short prompts and 6 s at the 9,400-token mean input of Llama 3.1 405B. (6.0 - 2.0) s / 9,400 = 0.4255 ms, rounded to 0.425 ms. The two limits belong to models of different size, so the slope also carries model size. My pick.",
-     "source": "MLCommons inference rules; MLCommons, LLM benchmarks in Inference v5.0", "tier": 1},
-    {"id": "tpot_ms", "value": 200, "unit": "ms per output token", "article": "II.2", "parameter": "Interactive class: time per output token, ceiling",
-     "rationale": "The Server limit of MLPerf Llama 2 70B. It is loose: newer MLPerf Server limits are 80 ms to 175 ms. A label may declare any tighter limit.",
-     "source": "MLCommons inference rules", "tier": 1},
-    {"id": "batch_window_s", "value": 86400, "unit": "s (24 h)", "article": "II.2", "parameter": "Batch class: completion window, ceiling",
-     "rationale": "The completion window commercial batch APIs state.",
-     "source": "Microsoft, Azure OpenAI Service pricing (Batch API)", "tier": 1},
-    {"id": "async_window_s", "value": 7200, "unit": "s (2 h)", "article": "II.2", "parameter": "Asynchronous class: completion window, ceiling",
-     "rationale": "Sits between interactive and batch. One large seller prices background work at a 2-hour completion window.",
-     "source": "OpenAI, API pricing (background completion windows)", "tier": 1},
-    {"id": "clock_uncertainty_max_ns", "value": 10000000, "unit": "ns (10 ms)", "article": "VII.3", "parameter": "Largest declared clock uncertainty a record may carry",
-     "rationale": "0.5% of the 2 s base limit, and reachable with ordinary network time synchronization inside a data center. My pick.",
-     "source": "my pick", "tier": 3},
-    {"id": "transit_allowance_ns", "value": 1000000000, "unit": "ns (1 s)", "article": "VII.2", "parameter": "Time allowed between the Seller's edge and the Buyer's client before the gap counts as evidence against the Seller's timestamp",
-     "rationale": "Several times a long intercontinental round trip, so an honest Seller is not charged for the Buyer's network, while backdating by more than 1 s is caught. My pick.",
-     "source": "my pick", "tier": 3},
-    {"id": "acceptance_tolerance_ppm", "value": 1000, "unit": "ppm (0.1%)", "article": "VII.2; X.3", "parameter": "Acceptance tolerance",
-     "rationale": "Ten times tighter than the 1.0% acceptance tolerance for vehicle chargers, because token counts are discrete and both parties hold the same stream. My pick.",
-     "source": "NIST Handbook 44, Section 3.40, T.2.1 (structure only)", "tier": 1},
-    {"id": "maintenance_tolerance_ppm", "value": 2000, "unit": "ppm (0.2%)", "article": "X.3", "parameter": "Maintenance tolerance for Meters in service",
-     "rationale": "Twice acceptance, the most the Constitution allows, and the same 1:2 ratio Handbook 44 uses for vehicle chargers.",
-     "source": "NIST Handbook 44, Section 3.40, T.2.1", "tier": 1},
-    {"id": "predominance_periods", "value": 10, "unit": "consecutive periods", "article": "VII.2; X.3", "parameter": "Run of same-sign differences that must be reported as one-sided",
-     "rationale": "If errors fell either way with equal chance, ten in a row on one side would occur about once in 512 runs. Handbook 44 likewise treats errors predominantly in the device user's favor as improper maintenance. My pick.",
-     "source": "NIST Handbook 44, G-UR.4.1, as applied in 8 Ill. Adm. Code 600.770", "tier": 1},
-    {"id": "input_weights", "value": [
-       {"band": "C1", "max_input_tokens": 200000, "input_ppm": 170000, "cached_ppm": 17000},
-       {"band": "C2", "max_input_tokens": null, "input_ppm": 340000, "cached_ppm": 34000}],
-     "unit": "ppm of a Served Token", "article": "II.4; VI.3", "parameter": "Input and Cached Input weights by context band: C1 up to 200,000 input tokens, 0.17 and 0.017; C2 above, 0.34 and 0.034",
-     "rationale": "0.17 is the median of three sellers' published input-to-output price ratios: 0.125 (Google, Gemini 2.5 Pro), 0.167 (OpenAI, GPT-5.5) and 0.20 (Anthropic). Cached input at one tenth of input is the usual list discount. The break at 200,000 tokens and the doubling above it follow Google's published list. Touchmark's 0.20 and 0.02 is a precedent, not the basis. List prices carry margin as well as cost, so a measured prefill study should replace this.",
-     "source": "Google, OpenAI and Anthropic published API price lists, read December 31, 2026", "tier": 1},
-    {"id": "grades", "value": [
-       {"grade": "G1", "mmlu_pro_ppm": 450000, "gpqa_diamond_ppm": 300000, "ifeval_ppm": 780000},
-       {"grade": "G2", "mmlu_pro_ppm": 650000, "gpqa_diamond_ppm": 450000, "ifeval_ppm": 850000},
-       {"grade": "G3", "mmlu_pro_ppm": 800000, "gpqa_diamond_ppm": 750000, "ifeval_ppm": 850000}],
-     "unit": "ppm of items correct", "article": "VI.1", "parameter": "Grade thresholds, floor version 2027.1: MMLU-Pro / GPQA Diamond / IFEval. G1 45% / 30% / 78%; G2 65% / 45% / 85%; G3 80% / 75% / 85%",
-     "rationale": "Set a few points below public anchors, so that a faithful deployment of the anchor model clears its Grade: Llama 3.1 8B (48.3 / 31.8 / 80.4) for G1, Llama 3.1 70B (66.4 / 48.0 / 87.5) for G2, and 2025 reasoning models at 82 to 90 on MMLU-Pro for G3. My pick.",
-     "source": "Meta, Llama 3.3 model card; DeepSeek-V3.2 report, Table 2", "tier": 1},
-    {"id": "fidelity_ppm", "value": 990000, "unit": "ppm (99%)", "article": "IV.1; VI.1", "parameter": "Smallest share of the reference run's score a Deployment must keep on every suite",
-     "rationale": "MLPerf's accuracy gate. A Grade threshold alone would let a strong model be degraded down to the threshold unseen.",
-     "source": "MLCommons inference rules", "tier": 1},
-    {"id": "material_quality_ppm", "value": 10000, "unit": "ppm (1%) relative", "article": "I.1", "parameter": "Material Change: smallest relative movement in any suite score",
-     "rationale": "The complement of the 99% fidelity gate.", "source": "MLCommons inference rules", "tier": 1},
-    {"id": "material_latency_ppm", "value": 50000, "unit": "ppm (5%) relative", "article": "I.1", "parameter": "Material Change: smallest relative movement in the 99th percentile of time to first token or time per output token",
-     "rationale": "Large enough to sit above ordinary daily variation, small enough to catch a change of hardware or batching. My pick, to be replaced by measured session drift.", "source": "my pick", "tier": 3},
-    {"id": "reference_bytes_per_token", "value": 4, "unit": "UTF-8 bytes of English", "article": "VI.4", "parameter": "Reference tokenizer SVT-RT1: size of one reference token in English",
-     "rationale": "A convention that keeps one reference token close to one token of common English tokenizers. Its size cancels in any comparison, so it favors no model. My pick.", "source": "my pick", "tier": 3},
-    {"id": "language_bands", "value": "see table A.3", "unit": "bytes per reference token", "article": "VI.4", "parameter": "Language bands and their divisors",
-     "rationale": "Measured, not chosen: the median byte length of the same text in each band's languages, relative to English, times 4.", "source": "Universal Declaration of Human Rights, npm udhr 6.0.0; data/udhr_bytes.json", "tier": 1},
-    {"id": "probe_rate_ppm", "value": 10000, "unit": "ppm (1%) of requests", "article": "IV.1; X.1", "parameter": "Smallest share of a Deployment's requests that are probes",
-     "rationale": "The rate pre-registered for the grade and probe pilot.", "source": "Goodput Is Not a Unit of Account, pre-registered studies", "tier": 3},
-    {"id": "probe_min_items", "value": 1000, "unit": "items per suite per window", "article": "X.1", "parameter": "Smallest sample on which a floor verdict may be given",
-     "rationale": "At 1,000 items and a true rate near 80%, a shortfall of about 3.8 points is found with 80% power. Smaller shortfalls need more items. My pick.", "source": "my pick; power from the normal approximation", "tier": 3},
-    {"id": "probe_z", "value": "2.128045234184984", "unit": "standard normal quantile", "article": "X.1", "parameter": "Quantile for the floor verdict: one-sided, 5% across three suites",
-     "rationale": "5% is the largest share of unchanged days the pilot allows to be flagged. Divided by three suites, each gets 1.67%.", "source": "Goodput Is Not a Unit of Account, pre-registered studies", "tier": 3},
-    {"id": "blind_min_n", "value": 2000, "unit": "samples, half of them probes", "article": "IV.1", "parameter": "Indistinguishability test: sample size",
-     "rationale": "A classifier guessing at chance then has a 95% upper bound of 52.2%, clear of the 55% limit. My pick.", "source": "my pick", "tier": 3},
-    {"id": "blind_max_accuracy_ppm", "value": 550000, "unit": "ppm (55%)", "article": "IV.1", "parameter": "Indistinguishability test: largest upper bound on a classifier's accuracy at telling probes from traffic",
-     "rationale": "50% is a coin toss. At 55% a Seller that favors what it takes for probes gains little. My pick.", "source": "my pick", "tier": 3},
-    {"id": "gaming_n_per_arm", "value": 721, "unit": "items per arm", "article": "IV.2", "parameter": "Gaming test: smallest sample per arm",
-     "rationale": "Finds a 5-point gap, 95% against 90%, with 90% power at a 1% false-positive rate, by the two-proportion formula.", "source": "my pick; derivation in Section 10", "tier": 3},
-    {"id": "gaming_z", "value": "2.3263478740408408", "unit": "standard normal quantile", "article": "IV.2", "parameter": "Gaming test: critical value, a one-sided 1% false-positive rate per run",
-     "rationale": "The penalty is 12 months without a Grade, so the test is strict, and a finding needs two independent runs: 1 in 10,000 if the runs are independent. My pick.", "source": "my pick", "tier": 3},
-    {"id": "bond_floor_usd", "value": "10000.000000", "unit": "USD", "article": "IV.1", "parameter": "Published floor of the performance bond",
-     "rationale": "Keeps refunds funded for a new Seller whose trailing billings are near zero, at a level a small Seller can post. My pick.", "source": "my pick", "tier": 3},
-    {"id": "index_minimum", "value": {"transactions": 10, "sellers": 3, "buyers": 3, "largest_seller_ppm": 500000}, "unit": "inputs per print", "article": "IX.3", "parameter": "Minimum inputs to an Index print: 10 inputs, 3 unaffiliated Sellers, 3 unaffiliated Buyers, no Seller above 50% of volume",
-     "rationale": "Three is the fewest Sellers with which no one of them can see the others' prices by subtraction from a published aggregate. My pick.", "source": "my pick", "tier": 3},
-    {"id": "rating_panel", "value": [
-       {"model": "Llama 3.1 8B Instruct", "bound": "compute in prefill, memory bandwidth in decode; fits one small device"},
-       {"model": "Llama 3.1 405B Instruct", "bound": "memory capacity and bandwidth, dense"},
-       {"model": "gpt-oss-120b", "bound": "mixture of experts, low active share"},
-       {"model": "DeepSeek-R1", "bound": "memory capacity and interconnect, mixture of experts"}],
-     "article": "II.5", "parameter": "Reference Rating panel, 2027: Llama 3.1 8B, Llama 3.1 405B, gpt-oss-120b, DeepSeek-R1",
-     "rationale": "Open weights from three makers, all with MLPerf reference implementations, spanning 8 billion to 671 billion parameters, dense and mixture-of-experts. My pick.", "source": "MLCommons inference rules", "tier": 1},
-    {"id": "rating_shapes", "value": [
-       {"shape": "prefill-heavy", "input_tokens": 8192, "output_tokens": 256, "bound": "compute"},
-       {"shape": "decode-heavy", "input_tokens": 256, "output_tokens": 2048, "bound": "memory bandwidth"}],
-     "article": "II.5", "parameter": "Reference Rating shapes: 8,192 in and 256 out (compute-bound); 256 in and 2,048 out (memory-bound)",
-     "rationale": "Prefill is limited mainly by arithmetic and decode mainly by memory bandwidth, so the pair spans both limits on every panel model. My pick.", "source": "my pick", "tier": 3},
-    {"id": "goodput_attainment_ppm", "value": 900000, "unit": "ppm (90%)", "article": "II.7", "parameter": "Attainment goal used when converting to DistServe-style goodput, where the other party states none",
-     "rationale": "The example goal in the DistServe paper.", "source": "Zhong et al., DistServe, OSDI 2024", "tier": 2},
-    {"id": "key_lifetime_days", "value": 366, "unit": "days", "article": "XI.1", "parameter": "Longest validity of a signing key",
-     "rationale": "The short end of the one to three years NIST suggests for private signature keys, with one day of slack for leap years.", "source": "NIST SP 800-57 Part 1 Rev. 5, Table 1", "tier": 1},
-    {"id": "content_sample_days", "value": 30, "unit": "days", "article": "III.11", "parameter": "Retention period for audit material that holds Buyer content",
-     "rationale": "Long enough for one monthly settlement and a dispute over it. Signed records hold no content and follow the five-year rule. My pick.", "source": "my pick", "tier": 3}
-  ],
-  "band_divisors": {"english": "4.00", "latin": "4.53", "cyrillic-greek": "7.94", "arabic-hebrew": "5.13", "chinese": "3.05", "japanese-korean": "4.44", "indic-sea": "11.48"}
+ "spec_version": "1.0.0",
+ "comment_deadline": "2027-03-06",
+ "schedule": [
+  {
+   "id": "interval_confidence",
+   "value": "95%",
+   "article": "II.10",
+   "parameter": "Confidence of the interval on the cost of useful work, by the Wilson score method on the compliance rate",
+   "used_in": "11"
+  },
+  {
+   "id": "curve_multipliers",
+   "value": [
+    "1/2",
+    "3/4",
+    "1",
+    "3/2",
+    "2"
+   ],
+   "article": "II.10",
+   "parameter": "Range of the curve of compliance and cost: at least five objectives, from half to twice the declared limit",
+   "used_in": "11"
+  },
+  {
+   "id": "transient_ppm",
+   "value": 100000,
+   "unit": "ppm (10%)",
+   "article": "II.10",
+   "parameter": "Largest difference between the two halves of a window, as a share of the cost of useful work",
+   "used_in": "11"
+  },
+  {
+   "id": "notice_period",
+   "value": "two months",
+   "article": "III.8",
+   "parameter": "Longest notice period a Buyer may be bound to",
+   "used_in": "8"
+  },
+  {
+   "id": "transition_days",
+   "value": 30,
+   "unit": "days",
+   "article": "III.8",
+   "parameter": "Transition support after notice",
+   "used_in": "8"
+  },
+  {
+   "id": "data_hold_days",
+   "value": 30,
+   "unit": "days",
+   "article": "III.8",
+   "parameter": "Data held for retrieval after transition",
+   "used_in": "8"
+  },
+  {
+   "id": "withdrawal_notice_days",
+   "value": 90,
+   "unit": "days",
+   "article": "III.9",
+   "parameter": "Notice before withdrawing a model or Grade",
+   "used_in": "6"
+  },
+  {
+   "id": "bond_share_ppm",
+   "value": 100000,
+   "unit": "ppm (10%)",
+   "article": "IV.1",
+   "parameter": "Performance bond, as a share of the trailing 90 days' billings; the bond is the greater of this and a published floor",
+   "used_in": "9"
+  },
+  {
+   "id": "bond_restore_days",
+   "value": 30,
+   "unit": "days",
+   "article": "IV.1",
+   "parameter": "Restoration of a drawn bond",
+   "used_in": "9"
+  },
+  {
+   "id": "incident_hours",
+   "value": 24,
+   "unit": "hours",
+   "article": "XI.2",
+   "parameter": "Report of an incident, from discovery",
+   "used_in": "20"
+  },
+  {
+   "id": "meter_revenue_share",
+   "value": "less than 10%",
+   "article": "V.2",
+   "parameter": "Largest share of a Meter Operator's annual net revenue from one Seller and its Affiliates",
+   "used_in": "18"
+  },
+  {
+   "id": "incident_public_days",
+   "value": 30,
+   "unit": "days",
+   "article": "XI.2",
+   "parameter": "Public report of an incident",
+   "used_in": "20"
+  },
+  {
+   "id": "energy_from_version",
+   "value": "1.1",
+   "article": "IV.1",
+   "parameter": "Specification version from which energy disclosure begins",
+   "used_in": "21"
+  },
+  {
+   "id": "gaming_loss_months",
+   "value": 12,
+   "unit": "months",
+   "article": "IV.2",
+   "parameter": "Loss of Grade for gaming probes",
+   "used_in": "10"
+  },
+  {
+   "id": "floor_renewal_months",
+   "value": 12,
+   "unit": "months",
+   "article": "VI.2",
+   "parameter": "Longest interval between renewals of Grade floors",
+   "used_in": "6"
+  },
+  {
+   "id": "consultation_ppm",
+   "value": 10000,
+   "unit": "ppm (1%)",
+   "article": "VI.6",
+   "parameter": "Index movement requiring public consultation, as a share of a Grade's Index level",
+   "used_in": "22"
+  },
+  {
+   "id": "reverification_months",
+   "value": 12,
+   "unit": "months",
+   "article": "X.5",
+   "parameter": "Re-verification of each Meter",
+   "used_in": "18"
+  },
+  {
+   "id": "retention_years",
+   "value": 5,
+   "unit": "years",
+   "article": "XII.6",
+   "parameter": "Retention of signed and countersigned records, Index inputs and audit trails",
+   "used_in": "19"
+  },
+  {
+   "id": "emergency_effect_hours",
+   "value": 72,
+   "unit": "hours",
+   "article": "XIV.1",
+   "parameter": "Effect of an emergency patch",
+   "used_in": "22"
+  },
+  {
+   "id": "emergency_expiry_days",
+   "value": 90,
+   "unit": "days",
+   "article": "XIV.2",
+   "parameter": "Expiry of an unratified emergency patch",
+   "used_in": "22"
+  },
+  {
+   "id": "comment_days",
+   "value": 60,
+   "unit": "days",
+   "article": "XV.2",
+   "parameter": "Public comment on a proposal",
+   "used_in": "22"
+  },
+  {
+   "id": "effective_days",
+   "value": 30,
+   "unit": "days",
+   "article": "XV.4",
+   "parameter": "Earliest effective date after adoption",
+   "used_in": "22"
+  }
+ ],
+ "provisional": [
+  {
+   "id": "ttft_base_ms",
+   "value": 2000,
+   "unit": "ms",
+   "article": "II.2",
+   "parameter": "Interactive class: time to first token, base ceiling",
+   "rationale": "The Server limit of MLPerf Llama 2 70B, the benchmark behind the paper's evidence. Later MLPerf models use 2 s to 6 s.",
+   "source": "MLCommons inference rules",
+   "tier": 1
+  },
+  {
+   "id": "ttft_per_input_token_ns",
+   "value": 425000,
+   "unit": "ns per input token (0.425 ms)",
+   "article": "II.2; VII.3",
+   "parameter": "Interactive class: time to first token, added per declared input token",
+   "rationale": "The line through two MLPerf Server limits: 2 s for short prompts and 6 s at the 9,400-token mean input of Llama 3.1 405B. (6.0 - 2.0) s / 9,400 = 0.4255 ms, rounded to 0.425 ms. It treats the 2 s limit as sitting at zero input and carries the difference in model size. MLPerf asks 99% of requests to meet its limits; here the limit applies to each request. My pick.",
+   "source": "MLCommons inference rules; MLCommons, LLM benchmarks in Inference v5.0",
+   "tier": 1
+  },
+  {
+   "id": "tpot_ms",
+   "value": 200,
+   "unit": "ms per output token",
+   "article": "II.2",
+   "parameter": "Interactive class: time per output token, ceiling",
+   "rationale": "The Server limit of MLPerf Llama 2 70B. It is loose: newer MLPerf Server limits are 80 ms to 175 ms. A label may declare any tighter limit.",
+   "source": "MLCommons inference rules",
+   "tier": 1
+  },
+  {
+   "id": "batch_window_s",
+   "value": 86400,
+   "unit": "s (24 h)",
+   "article": "II.2",
+   "parameter": "Batch class: completion window, ceiling",
+   "rationale": "The completion window commercial batch APIs state.",
+   "source": "Microsoft, Azure OpenAI Service pricing (Batch API)",
+   "tier": 1
+  },
+  {
+   "id": "async_window_s",
+   "value": 7200,
+   "unit": "s (2 h)",
+   "article": "II.2",
+   "parameter": "Asynchronous class: completion window, ceiling",
+   "rationale": "Sits between interactive and batch. One large seller prices background work at a 2-hour completion window.",
+   "source": "OpenAI, API pricing (background completion windows)",
+   "tier": 1
+  },
+  {
+   "id": "clock_uncertainty_max_ns",
+   "value": 10000000,
+   "unit": "ns (10 ms)",
+   "article": "VII.3",
+   "parameter": "Largest declared clock uncertainty a record may carry",
+   "rationale": "0.5% of the 2 s base limit, and reachable with ordinary network time synchronization inside a data center. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "transit_allowance_ns",
+   "value": 1000000000,
+   "unit": "ns (1 s)",
+   "article": "VII.2",
+   "parameter": "Time allowed between the Seller's edge and the Buyer's client before the gap counts as evidence against the Seller's timestamp",
+   "rationale": "Several times a long intercontinental round trip, so an honest Seller is not charged for the Buyer's network, while backdating by more than 1 s is caught. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "rounding",
+   "value": "6 decimal places, half to even; 50 significant digits inside square roots",
+   "article": "V.5",
+   "parameter": "Rounding of every printed quantity",
+   "rationale": "A millionth of a currency unit is below any invoice's precision, and half to even has no drift. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "margin_percentiles",
+   "value": [
+    50,
+    99
+   ],
+   "unit": "percentiles of requests",
+   "article": "II.10",
+   "parameter": "Latency margin: percentiles reported, 50th and 99th",
+   "rationale": "The Constitution says the Schedule fixes the margin, and the Schedule does not list it. The median shows the usual request and the 99th percentile is the one MLPerf constrains. My pick.",
+   "source": "my pick; MLCommons loadgen configuration for the 99th",
+   "tier": 3
+  },
+  {
+   "id": "acceptance_tolerance_ppm",
+   "value": 1000,
+   "unit": "ppm (0.1%)",
+   "article": "VII.2; X.3",
+   "parameter": "Acceptance tolerance",
+   "rationale": "Ten times tighter than the 1.0% acceptance tolerance for vehicle chargers, because token counts are discrete and both parties hold the same stream. My pick.",
+   "source": "NIST Handbook 44, Section 3.40, T.2.1 (structure only)",
+   "tier": 1
+  },
+  {
+   "id": "maintenance_tolerance_ppm",
+   "value": 2000,
+   "unit": "ppm (0.2%)",
+   "article": "X.3",
+   "parameter": "Maintenance tolerance for Meters in service",
+   "rationale": "Twice acceptance, the most the Constitution allows, and the same 1:2 ratio Handbook 44 uses for vehicle chargers.",
+   "source": "NIST Handbook 44, Section 3.40, T.2.1",
+   "tier": 1
+  },
+  {
+   "id": "predominance_periods",
+   "value": 10,
+   "unit": "consecutive periods",
+   "article": "VII.2; X.3",
+   "parameter": "Run of same-sign differences that must be reported as one-sided",
+   "rationale": "If errors fell either way with equal chance, ten in a row on one side would occur about once in 512 runs. Handbook 44 likewise treats errors predominantly in the device user's favor as improper maintenance. My pick.",
+   "source": "NIST Handbook 44, G-UR.4.1, as applied in 8 Ill. Adm. Code 600.770",
+   "tier": 1
+  },
+  {
+   "id": "input_weights",
+   "value": [
+    {
+     "band": "C1",
+     "max_input_tokens": 200000,
+     "input_ppm": 170000,
+     "cached_ppm": 17000
+    },
+    {
+     "band": "C2",
+     "max_input_tokens": null,
+     "input_ppm": 340000,
+     "cached_ppm": 34000
+    }
+   ],
+   "unit": "ppm of a Served Token",
+   "article": "II.4; VI.3",
+   "parameter": "Input and Cached Input weights by context band: C1 up to 200,000 input tokens, 0.17 and 0.017; C2 above, 0.34 and 0.034",
+   "rationale": "0.17 is the median of three sellers' published input-to-output price ratios: 0.125 (Google, Gemini 2.5 Pro), 0.167 (OpenAI, GPT-5.5) and 0.20 (Anthropic). Cached input at one tenth of input is the usual list discount. The break at 200,000 tokens and the doubling above it follow Google's published list. Touchmark's 0.20 and 0.02 is a precedent, not the basis. List prices carry margin as well as cost, so a measured prefill study should replace this.",
+   "source": "Google, OpenAI and Anthropic published API price lists, read December 31, 2026",
+   "tier": 1
+  },
+  {
+   "id": "reasoning_keep_days",
+   "value": 90,
+   "unit": "days after the period settles, or until any dispute over it ends, if later",
+   "article": "II.3",
+   "parameter": "Time a Seller keeps the salts and fingerprints behind a commitment",
+   "rationale": "Covers a quarterly audit. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "grades",
+   "value": [
+    {
+     "grade": "G1",
+     "mmlu_pro_ppm": 450000,
+     "gpqa_diamond_ppm": 300000,
+     "ifeval_ppm": 780000
+    },
+    {
+     "grade": "G2",
+     "mmlu_pro_ppm": 650000,
+     "gpqa_diamond_ppm": 450000,
+     "ifeval_ppm": 850000
+    },
+    {
+     "grade": "G3",
+     "mmlu_pro_ppm": 800000,
+     "gpqa_diamond_ppm": 750000,
+     "ifeval_ppm": 850000
+    }
+   ],
+   "unit": "ppm of items correct",
+   "article": "VI.1",
+   "parameter": "Grade thresholds, floor version 2027.1: MMLU-Pro / GPQA Diamond / IFEval. G1 45% / 30% / 78%; G2 65% / 45% / 85%; G3 80% / 75% / 85%",
+   "rationale": "Set a few points below public anchors, so that a faithful deployment of the anchor model clears its Grade: Llama 3.1 8B (48.3 / 31.8 / 80.4) for G1 and Llama 3.1 70B (66.4 / 48.0 / 87.5) for G2. For G3: 82 to 90 on MMLU-Pro among 2025 reasoning models, and 79.2 on GPQA Diamond for DeepSeek V3.1 Terminus. G3's IFEval threshold has no anchor of its own and repeats G2's. My pick.",
+   "source": "Meta, Llama 3.3 model card; DeepSeek-V3.2 report, Table 2; Artificial Analysis, as listed by OpenRouter",
+   "tier": 1
+  },
+  {
+   "id": "fidelity_ppm",
+   "value": 990000,
+   "unit": "ppm (99%)",
+   "article": "IV.1; VI.1",
+   "parameter": "Smallest share of the reference run's score, on the same items, that a Deployment must keep on every suite",
+   "rationale": "MLPerf's accuracy gate. A Grade threshold alone would let a strong model be degraded down to the threshold unseen.",
+   "source": "MLCommons inference rules",
+   "tier": 1
+  },
+  {
+   "id": "material_quality_ppm",
+   "value": 10000,
+   "unit": "ppm (1%) relative",
+   "article": "I.1",
+   "parameter": "Material Change: smallest relative movement in any suite score",
+   "rationale": "The complement of the 99% fidelity gate.",
+   "source": "MLCommons inference rules",
+   "tier": 1
+  },
+  {
+   "id": "material_latency_ppm",
+   "value": 50000,
+   "unit": "ppm (5%) relative",
+   "article": "I.1",
+   "parameter": "Material Change: smallest relative movement in the 99th percentile of time to first token or time per output token",
+   "rationale": "Large enough to sit above ordinary daily variation, small enough to catch a change of hardware or batching. My pick, to be replaced by measured session drift.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "reference_bytes_per_token",
+   "value": 4,
+   "unit": "UTF-8 bytes of English",
+   "article": "VI.4",
+   "parameter": "Reference tokenizer SVT-RT1: size of one reference token in English",
+   "rationale": "A convention that keeps one reference token close to one token of common English tokenizers. Its size cancels in any comparison, so it favors no model. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "language_bands",
+   "value": "see table A.3",
+   "unit": "bytes per reference token",
+   "article": "VI.4",
+   "parameter": "Language bands and their divisors",
+   "rationale": "Measured, not chosen: the median byte length of the same text in each band's languages, relative to English, times 4.",
+   "source": "Universal Declaration of Human Rights, npm udhr 6.0.0; data/udhr_bytes.json",
+   "tier": 1
+  },
+  {
+   "id": "probe_rate_ppm",
+   "value": 10000,
+   "unit": "ppm (1%) of requests",
+   "article": "IV.1; X.1",
+   "parameter": "Smallest share of a Deployment's requests that are probes",
+   "rationale": "The rate pre-registered for the grade and probe pilot.",
+   "source": "Goodput Is Not a Unit of Account, pre-registered studies",
+   "tier": 3
+  },
+  {
+   "id": "probe_min_items",
+   "value": 1000,
+   "unit": "distinct items per suite per window",
+   "article": "X.1",
+   "parameter": "Smallest sample on which a floor verdict may be given",
+   "rationale": "At 1,000 distinct items a shortfall of 3.5 to 4.7 points is found with 80% power, depending on the threshold. Smaller shortfalls need more items. The public suites are smaller than this, so the sealed pool must extend them. My pick.",
+   "source": "my pick; exact binomial power",
+   "tier": 3
+  },
+  {
+   "id": "probe_z",
+   "value": "2.128045234184984",
+   "unit": "standard normal quantile",
+   "article": "X.1",
+   "parameter": "Quantile for the floor verdict: one-sided, 5% across three suites",
+   "rationale": "5% is the largest share of unchanged days the pilot allows to be flagged. Divided by three suites, each gets 1.67%.",
+   "source": "Goodput Is Not a Unit of Account, pre-registered studies",
+   "tier": 3
+  },
+  {
+   "id": "reasoning_openings",
+   "value": 32,
+   "unit": "leaves per audited request, or all if fewer",
+   "article": "II.3",
+   "parameter": "Reasoning Token commitment: leaves opened at random on audit",
+   "rationale": "If 10% of the leaves are false, 32 openings find one with 96.6% probability. My pick.",
+   "source": "my pick; exact binomial",
+   "tier": 3
+  },
+  {
+   "id": "blind_min_n",
+   "value": 2000,
+   "unit": "samples, half of them probes",
+   "article": "IV.1",
+   "parameter": "Indistinguishability test: sample size",
+   "rationale": "A classifier guessing at chance then has a 95% upper bound of 52.2%, clear of the 55% limit. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "blind_max_accuracy_ppm",
+   "value": 550000,
+   "unit": "ppm (55%)",
+   "article": "IV.1",
+   "parameter": "Indistinguishability test: largest upper bound on a classifier's accuracy at telling probes from traffic",
+   "rationale": "50% is a coin toss. At 55% a Seller that favors what it takes for probes gains little. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "a2_min_samples",
+   "value": 300,
+   "unit": "outputs per window, with no failure",
+   "article": "X.1",
+   "parameter": "A2: outputs checked by verifiable computation",
+   "rationale": "With no failure in 300, the share of outputs from other weights is below 1.0% at 95% confidence, since 0.99^300 is about 0.05. My pick.",
+   "source": "my pick; exact binomial",
+   "tier": 3
+  },
+  {
+   "id": "gaming_n_per_arm",
+   "value": 867,
+   "unit": "items per arm",
+   "article": "IV.2",
+   "parameter": "Gaming test: smallest sample per arm",
+   "rationale": "Finds a 5-point gap, 95% against 90%, with 94.9% power per run, and so 90% power over the two runs a finding needs, at a 1% false-positive rate per run. By the two-proportion formula. My pick.",
+   "source": "my pick; two-proportion sample-size formula",
+   "tier": 3
+  },
+  {
+   "id": "gaming_z",
+   "value": "2.3263478740408408",
+   "unit": "standard normal quantile",
+   "article": "IV.2",
+   "parameter": "Gaming test: critical value, a one-sided 1% false-positive rate per run",
+   "rationale": "The penalty is 12 months without a Grade, so the test is strict, and a finding needs two independent runs: 1 in 10,000 if the runs are independent. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "gaming_runs",
+   "value": 2,
+   "unit": "consecutive independent runs",
+   "article": "IV.2",
+   "parameter": "Gaming test: flagged runs a finding needs",
+   "rationale": "Takes the chance of a false finding from 1 in 100 to 1 in 10,000. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "bond_floor_usd",
+   "value": "10000.000000",
+   "unit": "USD, or its equivalent in the contract's currency",
+   "article": "IV.1",
+   "parameter": "Published floor of the performance bond",
+   "rationale": "Keeps refunds funded for a new Seller whose trailing billings are near zero, at a level a small Seller can post. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "index_minimum",
+   "value": {
+    "transactions": 10,
+    "sellers": 3,
+    "buyers": 3,
+    "largest_seller_ppm": 500000
+   },
+   "unit": "inputs per print",
+   "article": "IX.3",
+   "parameter": "Minimum inputs to an Index print: 10 inputs, 3 unaffiliated Sellers, 3 unaffiliated Buyers, no Seller above 50% of volume",
+   "rationale": "Three is the fewest Sellers with which no one of them can see the others' prices by subtraction from a published aggregate. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "rating_panel",
+   "value": [
+    {
+     "model": "Llama 3.1 8B Instruct",
+     "bound": "compute in prefill, memory bandwidth in decode; fits one small device"
+    },
+    {
+     "model": "Llama 3.1 405B Instruct",
+     "bound": "memory capacity and bandwidth, dense"
+    },
+    {
+     "model": "gpt-oss-120b",
+     "bound": "mixture of experts, low active share"
+    },
+    {
+     "model": "DeepSeek-R1",
+     "bound": "memory capacity and interconnect, mixture of experts"
+    }
+   ],
+   "article": "II.5",
+   "parameter": "Reference Rating panel, 2027: Llama 3.1 8B, Llama 3.1 405B, gpt-oss-120b, DeepSeek-R1",
+   "rationale": "Open weights from three makers, all with MLPerf reference implementations, spanning 8 billion to 671 billion parameters, dense and mixture-of-experts. My pick.",
+   "source": "MLCommons inference rules",
+   "tier": 1
+  },
+  {
+   "id": "rating_shapes",
+   "value": [
+    {
+     "shape": "prefill-heavy",
+     "input_tokens": 8192,
+     "output_tokens": 256,
+     "bound": "compute"
+    },
+    {
+     "shape": "decode-heavy",
+     "input_tokens": 256,
+     "output_tokens": 2048,
+     "bound": "memory bandwidth"
+    }
+   ],
+   "article": "II.5",
+   "parameter": "Reference Rating shapes: 8,192 in and 256 out (compute-bound); 256 in and 2,048 out (memory-bound)",
+   "rationale": "Prefill is limited mainly by arithmetic and decode mainly by memory bandwidth, so the pair spans both limits on every panel model. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "rating_window_s",
+   "value": 600,
+   "unit": "s at each offered load",
+   "article": "II.5",
+   "parameter": "Reference Rating: shortest measurement at each offered load",
+   "rationale": "Ten minutes, long enough for hundreds of requests of the longest shape on a small device. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "goodput_attainment_ppm",
+   "value": 900000,
+   "unit": "ppm (90%)",
+   "article": "II.7",
+   "parameter": "Attainment goal used when converting to DistServe-style goodput, where the other party states none",
+   "rationale": "The example goal in the DistServe paper.",
+   "source": "Zhong et al., DistServe, OSDI 2024",
+   "tier": 2
+  },
+  {
+   "id": "key_lifetime_days",
+   "value": 366,
+   "unit": "days",
+   "article": "XI.1",
+   "parameter": "Longest validity of a signing key",
+   "rationale": "The short end of the one to three years NIST suggests for private signature keys, with one day of slack for leap years.",
+   "source": "NIST SP 800-57 Part 1 Rev. 5, Table 1",
+   "tier": 1
+  },
+  {
+   "id": "content_sample_days",
+   "value": 30,
+   "unit": "days after the period settles, or until any dispute or appeal over it ends, if later",
+   "article": "III.11",
+   "parameter": "Retention period for audit material that holds Buyer content",
+   "rationale": "One monthly settlement cycle. An open dispute or appeal extends it, because deleting evidence mid-dispute would harm the party it supports. Signed records hold no content and follow the five-year rule. My pick.",
+   "source": "my pick",
+   "tier": 3
+  }
+ ],
+ "band_divisors": {
+  "english": "4.00",
+  "latin": "4.53",
+  "cyrillic-greek": "7.94",
+  "arabic-hebrew": "5.13",
+  "chinese": "3.05",
+  "japanese-korean": "4.44",
+  "indic-sea": "11.48"
+ }
 }

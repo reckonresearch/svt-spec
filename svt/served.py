@@ -11,7 +11,7 @@ from typing import Any
 
 from .canonical import digest
 from .errors import SvtError
-from .params import FLOOR_VERSION, GRADES, PPM, SUITES, P, input_band
+from .params import P, input_band
 from .timeutil import parse
 
 SERVED = "SERVED"
@@ -22,7 +22,8 @@ SLOW = "SLOW_TOKEN"
 OUTSIDE_WINDOW = "OUTSIDE_COMPLETION_WINDOW"
 REASONING = "REASONING_BILLED_AS_SERVED"
 UNDELIVERED = "UNDELIVERED"
-OUTCOMES = (SERVED, UNQUALIFIED, BELOW_FLOOR, LATE_FIRST, SLOW, OUTSIDE_WINDOW, REASONING, UNDELIVERED)
+EXCLUDED = "RECORD_EXCLUDED"  # set before this list runs, when the record itself cannot be used
+OUTCOMES = (SERVED, EXCLUDED, UNQUALIFIED, BELOW_FLOOR, LATE_FIRST, SLOW, OUTSIDE_WINDOW, REASONING, UNDELIVERED)
 
 DEPLOYMENT_FIELDS = ("model", "version", "precision", "tokenizer", "serving_system", "silicon_class")
 MS = 1_000_000
@@ -53,6 +54,8 @@ def check_label(label: dict[str, Any]) -> None:
     limits = label["limits"]
     if set(limits) != set(ceilings):
         raise SvtError(f"a {label['service_class']} label declares exactly {sorted(ceilings)}")
+    if limits.get("ttft_per_input_token_ns") == 0:
+        raise SvtError("the first-token limit must grow with declared prompt length")
     for name, ceiling in ceilings.items():
         if limits[name] > ceiling:
             raise SvtError(f"label limit {name}={limits[name]} is looser than the class ceiling {ceiling}")
@@ -62,9 +65,9 @@ def check_label(label: dict[str, Any]) -> None:
         raise SvtError("label deployment_id is not the hash of its six deployment fields")
 
 
-def qualified(entry: dict[str, Any] | None, label: dict[str, Any], at: int) -> bool:
+def qualified(entry: dict[str, Any], label: dict[str, Any], at: int) -> bool:
     """Rule 1. The registry shows this Deployment qualified, for this Grade, at this moment."""
-    if entry is None or entry["deployment_id"] != deployment_id(entry["deployment"]):
+    if entry["deployment_id"] != deployment_id(entry["deployment"]):
         return False
     if entry["grade"] != label["grade"] or entry["floor_version"] != label["floor_version"]:
         return False
@@ -72,15 +75,6 @@ def qualified(entry: dict[str, Any] | None, label: dict[str, Any], at: int) -> b
         return False
     return not any(parse(s["from"]) <= at and (s["to"] is None or at < parse(s["to"]))
                    for s in entry["suspensions"])
-
-
-def qualification_passes(grade: str, scores_ppm: dict[str, int], reference_ppm: dict[str, int],
-                         floor_version: str = FLOOR_VERSION) -> bool:
-    """Section 6: every suite clears the Grade threshold and keeps 99% of the reference run."""
-    if floor_version != FLOOR_VERSION:
-        raise SvtError(f"this release holds floor version {FLOOR_VERSION}, not {floor_version}")
-    return all(scores_ppm[s] >= GRADES[grade][s]
-               and scores_ppm[s] * PPM >= reference_ppm[s] * P["fidelity_ppm"] for s in SUITES)
 
 
 @dataclass(frozen=True)

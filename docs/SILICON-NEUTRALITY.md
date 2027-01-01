@@ -2,7 +2,7 @@
 
 Article VI, Section 5: "No conversion, Grade or Index shall favor a vendor, an architecture or a class of silicon."
 
-**Result for v1.0.0: no rule or parameter uses the vendor, architecture or class of silicon as an input to a count, a charge, a Grade or a price.** Five residual risks are listed below.
+**Result for v1.0.0: no rule or parameter uses the vendor, architecture or class of silicon as an input to a count, a charge, a Grade or a price.** Seven residual risks are listed below.
 
 ## Method
 
@@ -23,6 +23,7 @@ Article VI, Section 5: "No conversion, Grade or Index shall favor a vendor, an a
 | Grade suites | Questions and answers. No hardware term |
 | Reference Rating panel | Two dense and two mixture-of-experts models, 8 to 671 billion parameters, at a compute-bound and a memory-bound shape, all reported. See risk 3 |
 | Rating unit (R-15.2) | Whatever is rented: device, slice or system. No device is assumed |
+| Yield per accelerator-hour (R-15.3) | Required by Article II, Section 5. See risk 6 |
 | A3 attestation | Needs a hardware enclave. See risk 4 |
 | Index (Section 17) | Prices per Served Token. Silicon is not an input |
 | Goodput conversion | A rate and a mean. Silicon is not an input |
@@ -34,3 +35,5 @@ Article VI, Section 5: "No conversion, Grade or Index shall favor a vendor, an a
 3. **A panel is a choice.** A device that cannot hold a 405-billion-parameter model scores zero on two cells. Every cell is reported so that a reader can see why.
 4. **A3 is open only to silicon that has an enclave.** The Constitution sets this (Article X). A2 offers open-weight models another route to a claim of verified integrity.
 5. **Model names.** The panel names models by several makers, and the anchors for the Grades come from two. No silicon vendor is named in any numbered rule. Section 24 names two chips because it restates a study registered in the paper.
+6. **Accelerator-hours flatter large packages.** One wafer-scale package yields more per accelerator-hour than one small device, whatever either costs. R-15.3 publishes the unit-hour beside it for that reason.
+7. **Hidden reasoning and the first-token limit.** Faster silicon can think longer inside the limit. That is speed, which the unit is meant to reward. The effect falls on architectures of models, not of chips, and is stated in Section 3.

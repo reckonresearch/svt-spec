@@ -18,9 +18,12 @@
     "grade",
     "floor_version",
     "assurance_level",
-    "price_usd_per_msvt",
-    "reservation_fee_usd",
-    "reasoning_price_usd_per_million",
+    "currency",
+    "price_per_msvt",
+    "reservation_fee",
+    "open_weights",
+    "weights_sha256",
+    "reasoning_price_per_million",
     "input_weights",
     "cache_policy",
     "fallback_index",
@@ -67,17 +70,34 @@
     "assurance_level": {
       "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/assurance_level"
     },
-    "price_usd_per_msvt": {
-      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd",
-      "description": "USD per million Served Tokens."
+    "currency": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/currency"
     },
-    "reservation_fee_usd": {
-      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd"
+    "price_per_msvt": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money",
+      "description": "Per million Served Tokens."
     },
-    "reasoning_price_usd_per_million": {
+    "reservation_fee": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money"
+    },
+    "open_weights": {
+      "type": "boolean"
+    },
+    "weights_sha256": {
       "anyOf": [
         {
-          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd"
+          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/sha256"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Hash of the served weights. Required to claim A3."
+    },
+    "reasoning_price_per_million": {
+      "anyOf": [
+        {
+          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money"
         },
         {
           "type": "null"
@@ -166,8 +186,17 @@
       "description": "The same terms in plain language, as text a screen reader can read."
     },
     "energy_j_per_thousand_svt": {
-      "type": "null",
-      "description": "Reserved. Energy disclosure begins with version 1.1."
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Joules. Optional. Disclosure becomes a duty with version 1.1."
     },
     "signature": {
       "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/signature"

@@ -8,6 +8,7 @@ from typing import Any
 from .errors import SvtError
 from .numbers import fmt
 from .params import BAND_DIVISORS, PPM, P
+from .served import class_ceilings
 
 
 def reference_tokens(text: str, band: str) -> Fraction:
@@ -25,15 +26,23 @@ def tokenizer_factor(pairs: list[tuple[str, int]], band: str) -> Fraction:
     return sum((reference_tokens(t, band) for t, _ in pairs), Fraction(0)) / raw
 
 
-def capacity_yield(served_tokens: int, seconds: int, units: int) -> str:
-    """Served Tokens per rented unit-hour. A unit is whatever the listing rents: a chip, slice or system."""
-    if seconds <= 0 or units <= 0:
-        raise SvtError("yield needs a positive duration and a positive number of rented units")
-    return fmt(Fraction(served_tokens * 3600, seconds * units))
+def capacity_yield(served_tokens: int, seconds: int, units: int, accelerators_per_unit: int) -> dict[str, str]:
+    """Served Tokens per rented unit-hour and per accelerator-hour.
+
+    A unit is whatever the listing rents. An accelerator is one processor package as its maker
+    sells it, so a wafer-scale system is a unit with one.
+    """
+    if min(seconds, units, accelerators_per_unit) <= 0:
+        raise SvtError("yield needs a positive duration, number of units and accelerators per unit")
+    per_unit = Fraction(served_tokens * 3600, seconds * units)
+    return {"per_unit_hour": fmt(per_unit), "per_accelerator_hour": fmt(per_unit / accelerators_per_unit)}
 
 
-def rating_complete(scores: list[dict[str, Any]]) -> bool:
-    """A Reference Rating states every panel model at every shape. A missing cell is not a rating."""
+def rating_valid(rating: dict[str, Any]) -> bool:
+    """Every panel model at every shape, all measured at the interactive ceilings (R-15.1, R-15.2)."""
+    scores = rating["scores"]
+    if rating["service_class"] != "interactive" or rating["limits"] != class_ceilings("interactive"):
+        return False
     want = {(m["model"], s["shape"]) for m in P["rating_panel"] for s in P["rating_shapes"]}
     return {(x["model"], x["shape"]) for x in scores} == want and len(scores) == len(want)
 
