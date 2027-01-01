@@ -64,19 +64,36 @@ def check_key_list(keys: dict[str, Any]) -> None:
             raise SvtError(f"key {k['key_id']}: invalid_from may not follow revoked_at")
 
 
-def read_key(k: dict[str, Any]) -> dict[str, Any]:
-    """R-9.19: what a settlement takes from one entry, or SvtError if it can use nothing of it.
+KEY_MEMBERS = ("key_id", "public_key", "owner", "role", "not_before", "not_after", "revoked_at", "invalid_from", "proof")
 
-    A fault in an entry must not void what its key signed, or an owner could void its own debts by it.
+
+def read_key(k: Any) -> tuple[dict[str, Any], bool]:
+    """R-9.19: what a settlement takes from one entry, and whether it had a fault. SvtError if nothing can be used.
+
+    A fault in an entry must not void what its key signed, or an owner could void its own debts by it. So only
+    the members that say whose key this is and when it began are needed.
     """
-    start, until = parse(k["not_before"]), parse(k["not_after"])
+    if not isinstance(k, dict):
+        raise SvtError("a key entry is a JSON object")
+    given = {name: k[name] for name in KEY_MEMBERS if name in k}  # a later version may add others
+
+    def moment(name: str) -> int | None:
+        try:
+            return parse(k.get(name))  # type: ignore[arg-type]
+        except (SvtError, TypeError, AttributeError):
+            return None
+
+    start, until, public, lost = (moment(n) for n in ("not_before", "not_after", "revoked_at", "invalid_from"))
+    if start is None:
+        raise SvtError("a key entry states when the key became valid")
     longest = start + P["key_lifetime_days"] * DAY
-    good = {**k, "not_after": k["not_after"] if until <= longest else render(longest)}
-    if k["revoked_at"] is None or k["invalid_from"] is None or parse(k["invalid_from"]) > parse(k["revoked_at"]):
-        good = {**good, "invalid_from": None, "proof": None}  # the published moment alone decides
-    plain = {**good, "revoked_at": None, "invalid_from": None, "proof": None}
-    check_key_list({"keys": [plain]})
-    return good
+    until = longest if until is None or until <= start else min(until, longest)
+    proof = given.get("proof")
+    if public is None or lost is None or lost > public:  # the published moment alone decides
+        lost = proof = None
+    good = {**given, "not_after": render(until), "revoked_at": None if public is None else render(public),
+            "invalid_from": None if lost is None else render(lost), "proof": proof if isinstance(proof, str) and proof else None}
+    return good, good != given or (public is None) != (lost is None)
 
 
 def check_change(change: dict[str, Any]) -> None:

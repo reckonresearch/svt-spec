@@ -187,7 +187,8 @@ def usable_keys(keys: dict[str, Any], terms: dict[str, Any]) -> tuple[dict[str, 
     """
     if not isinstance(keys, dict) or not isinstance(keys.get("keys"), list):
         raise SvtError("there is no key list")
-    validate({**keys, "keys": []}, "svt.key-list")
+    top = {k: keys[k] for k in ("type", "spec_version", "issued_at") if k in keys}  # a later version may add others
+    validate({**top, "keys": []}, "svt.key-list")
     if parse(keys["issued_at"]) > parse(terms["settled_at"]):
         raise SvtError("the key list is from after the settlement")
     kept: list[Any] = []
@@ -200,20 +201,16 @@ def usable_keys(keys: dict[str, Any], terms: dict[str, Any]) -> tuple[dict[str, 
             bad += 1
             continue
         kept.append(k)
-        if isinstance(k, dict) and k.get("key_id") in used:  # the first usable entry for a key holds
-            bad += k != used[k["key_id"]][0]
-            continue
         try:
-            validate({**keys, "keys": [k]}, "svt.key-list")
-            used[k["key_id"]] = (k, read_key(k))
+            read, fault = read_key(k)
+            validate({**top, "keys": [read]}, "svt.key-list")
+            check_key_list({"keys": [{**read, "revoked_at": None, "invalid_from": None, "proof": None}]})
         except SvtError:
             bad += 1
             continue
-        try:
-            check_key_list({"keys": [k]})
-        except SvtError:
-            bad += 1
-    return {**keys, "keys": [read for _, read in used.values()]}, {**keys, "keys": kept}, bad
+        first, _ = used.setdefault(read["key_id"], (k, read))  # the first usable entry for a key holds
+        bad += fault or k != first
+    return {**top, "keys": [read for _, read in used.values()]}, {**keys, "keys": kept}, bad
 
 
 def closes_at(terms: dict[str, Any]) -> int:
@@ -307,9 +304,13 @@ def _notices(terms: dict[str, Any], notice_log: list[dict[str, Any]], keys: dict
 
 
 def _in_force(entry: dict[str, Any], at: int, notices: list[dict[str, Any]]) -> bool:
-    """R-6.4: an entry runs from `qualified_from` to `qualified_until`, or to a Material Change of its Deployment if that is sooner."""
+    """R-6.4: an entry runs from `qualified_from` to `qualified_until`, or to a Material Change of its Deployment if that is sooner.
+
+    A notice dated back ends it no sooner than it was issued: the Seller writes it, and could else undo a failed window.
+    """
     began = parse(entry["qualified_from"])
-    ends = [t for n in notices if n["from_deployment_id"] == entry["deployment_id"] and (t := parse(n["effective_at"])) > began]
+    ends = [max(parse(n["effective_at"]), parse(n["issued_at"])) for n in notices
+            if n["from_deployment_id"] == entry["deployment_id"] and parse(n["effective_at"]) > began]
     return began <= at < min([parse(entry["qualified_until"]), *ends])
 
 

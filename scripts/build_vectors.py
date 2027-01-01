@@ -1745,6 +1745,58 @@ def round18() -> None:
         add("R-9.12", title, "reconcile", bundle(short, prior_periods=[{"difference": d, "seller_count": 10**6} for d in past], probes=[probe(delivery=loss(1))]), {"codes": codes})
 
 
+def round19() -> None:
+    """Gaps that the recheck of round 18 found."""
+    jan = "2027-01-{:02d}T00:00:00.000000000Z".format
+    rec, receipt = request("r1", GOOD)
+    keys = key_list()
+    seller, buyer, *rest = keys["keys"]
+
+    def listed(*mine: Any, **top: Any) -> dict[str, Any]:
+        return {**bundle((rec, receipt)), "keys": {**keys, "keys": [seller, *mine, *rest], **top}}
+
+    fault = {"counts": {"governing": 100}, "refund": "0.000000", "codes": ["KEY_UNUSABLE"]}
+    for title, odd in (("a list", []), ("an object", {}), ("a number", 7)):
+        add("R-9.19", f"An entry whose key_id is {title} stops nothing", "reconcile", listed(buyer, {**buyer, "key_id": odd}), fault)
+    for title, mine in (("an unreadable revocation", {**buyer, "revoked_at": "soon"}), ("no end", {k: v for k, v in buyer.items() if k != "not_after"}), ("an unreadable end", {**buyer, "not_after": 7}),
+                        ("an end before its start", {**buyer, "not_after": jan(1)}), ("a proof that is a number", {**buyer, "revoked_at": jan(14), "invalid_from": jan(1), "proof": 7})):
+        add("R-9.19", f"A Buyer cannot void its bill by an entry with {title}", "reconcile", listed(mine), fault, "R-20.3")
+    add("R-9.19", "A revocation in a second entry is ignored", "reconcile", listed(buyer, {**buyer, "revoked_at": jan(6), "invalid_from": jan(6)}), fault, "R-20.3")
+    add("R-9.19", "An owner that is no name makes an entry useless", "reconcile", listed({**buyer, "owner": 7}), {"counts": {"governing": 0}, "refund": "0.005400"})
+    add("R-9.19", "A later minor version may add members to the list and its entries", "reconcile", {**bundle((rec, receipt)), "keys": {**keys, "spec_version": "1.1.0", "note": "x", "keys": [{**k, "region": "x"} for k in keys["keys"]]}},
+        {"counts": {"governing": 100}, "codes": []}, "R-22.3")
+    add("R-9.19", "A key list issued exactly at the settlement is used", "reconcile", listed(buyer, issued_at=SETTLED), {"counts": {"governing": 100}, "codes": []})
+    # A notice written after the failed window, and dated back before it, changes nothing about that window.
+    shut = label(open_weights=False)
+    weak = {k: {"tested": 1000, "passed": n, "reference_passed": r} for k, n, r in (("mmlu_pro", 700, 800), ("gpqa_diamond", 500, 500), ("ifeval", 900, 900))}
+    both = [registry(), registry(open_weights=False, qualified_from=jan(8))]
+    for title, issued, served in (("after the window opened is too late", SETTLED, 0), ("a nanosecond after it opened is too late", "2027-01-12T00:00:00.000000001Z", 0), ("as it opened is in time", DAY0, 100)):
+        add("R-10.6", f"A notice dated back and issued {title} to end an open entry", "reconcile",
+            bundle((rec, receipt), lab=shut, registry=both, probes=[probe(scores=weak)], material_changes=[change_notice(issued_at=issued, effective_at=jan(7))]), {"counts": {"governing": served}}, "R-6.4")
+    for title, first, served in (("as the window opens is in force", registry(qualified_from=DAY0), 0), ("a nanosecond later is not", registry(qualified_from="2027-01-12T00:00:00.000000001Z"), 100)):
+        add("R-10.6", f"An open entry that begins {title}", "reconcile",
+            bundle((rec, receipt), lab=shut, registry=[first, registry(open_weights=False)], probes=[probe(scores=weak)]), {"counts": {"governing": served}})
+    # The notice log covers the Seller's other Deployments too.
+    sister = {**DEP, "precision": "fp4"}
+    sid = deployment_id(sister)
+    blank = {k: {"tested": 1000, "passed": n, "reference_passed": None} for k, n in (("mmlu_pro", 500), ("gpqa_diamond", 300), ("ifeval", 500))}
+    other = registry(deployment=sister, deployment_id=sid)
+    failed = probe(deployment_id=sid, scores=blank, window={"start": jan(8), "end": jan(9)})
+    moved = change_notice(from_deployment_id=sid, to_deployment=DEP, to_deployment_id=DID, issued_at=jan(6), effective_at=jan(7))
+    for title, notices, served in (("whose entry a notice had ended suspends the Seller without a reference score", [moved], 0), ("still listed as open needs one", [], 100)):
+        add("R-9.17", f"A failed window of a sister Deployment {title}", "reconcile", bundle((rec, receipt), registry=[registry(), other], probes=[probe(), failed], material_changes=notices), {"counts": {"governing": served}}, "R-10.6")
+    edge = request("r1", GOOD, base=DAY1)
+    add("R-9.18", "A request that arrives exactly at the period's end is not in it", "reconcile", bundle(edge), {"charged": "0.000000", "refund": "0.000000", "requests": [], "codes": []})
+    close = "2027-01-15T00:00:00.000000000Z"
+    add("R-9.18", "It is in the next one, with its countersignature", "reconcile", bundle(edge, period={"start": DAY1, "end": jan(14)}, settled_at=close, issued_at=close, probes=[]), {"charged": "0.005400", "counts": {"buyer": 100}})
+    gain = request("r1", [(500, 1), (540, 1998)], got=[(540, 1), (580, 1999)])
+    for title, past, codes in (("Ten periods that each lean to the Buyer by 1 token", [-1] * 9, ["ONE_SIDED_DIFFERENCES", "TOKENS_NOT_LOGGED"]), ("The same with one level period", [-1] * 8 + [0], ["TOKENS_NOT_LOGGED"])):
+        add("R-9.12", title, "reconcile", bundle(gain, prior_periods=[{"difference": d, "seller_count": 10**6} for d in past]), {"codes": codes})
+    lost = resign(rec, received_at="garbage", issued_at="garbage")
+    add("R-9.18", "A record that belongs to no period still conflicts with another of its request", "reconcile", {**bundle((rec, receipt)), "seller_log": [rec, lost]},
+        {"refund": "0.005400", "codes": ["LINE_UNPLACED", "CONFLICTING_SELLER_RECORDS"]}, "R-9.1")
+
+
 def strict() -> None:
     """Changes to the reference code that no vector noticed, found by scripts/mutate.py."""
     # RFC 8785, Section 3.2.2.3: the forms ECMAScript prints at each change of notation.
@@ -2051,7 +2103,7 @@ def example() -> None:
 
 
 def main() -> None:
-    for build in (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s20, s21, s22, edges, round9, round10, round12, round13, round14, round15, round16, round17, round18, strict):
+    for build in (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s20, s21, s22, edges, round9, round10, round12, round13, round14, round15, round16, round17, round18, round19, strict):
         build()
     for old in (ROOT / "vectors").glob("*.json"):
         old.unlink()

@@ -120,7 +120,7 @@ See [CITATION.cff](CITATION.cff).
 
 - [The Compute Constitution](https://github.com/reckonresearch/compute-constitution), which governs this Specification.
 - [The Missing Meter](https://themissingmeter.org) ([PDF](https://themissingmeter.org/downloads/The_Missing_Meter.pdf)), whose Appendix A is the first draft of the unit. [DECISIONS](docs/DECISIONS.md), D33, lists what was kept, changed and left out.
-- [The Mismatch Tax](https://www.sidney.fyi/papers/the-mismatch-tax.pdf), the source of the four layers of loss in Section 13.
+- [The Mismatch Tax](https://www.sidney.fyi/papers/the-mismatch-tax.pdf), on which the accounting of loss in Section 13 is based.
 
 ## License
 

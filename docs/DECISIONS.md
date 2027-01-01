@@ -170,7 +170,7 @@ The G2 value rests on an inferred anchor (Table A.2). The first reference runs s
 
 ## D33. What came from The Missing Meter and The Mismatch Tax
 
-[The Missing Meter](https://themissingmeter.org/downloads/The_Missing_Meter.pdf), Appendix A, is the first draft of this unit. Its rules reached this Specification through Article II of the Constitution. [The Mismatch Tax](https://www.sidney.fyi/papers/the-mismatch-tax.pdf) did the same for the accounting of loss.
+[The Missing Meter](https://themissingmeter.org/downloads/The_Missing_Meter.pdf), Appendix A, is the first draft of this unit. Its rules reached this Specification through Article II of the Constitution. [The Mismatch Tax](https://www.sidney.fyi/papers/the-mismatch-tax.pdf) did the same for the accounting of loss. That paper counts configuration loss inside utilization. The Constitution makes it a layer of its own, and so there are four here.
 
 | The Missing Meter, Appendix A | Here |
 | --- | --- |
