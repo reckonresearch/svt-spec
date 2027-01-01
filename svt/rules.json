@@ -482,7 +482,7 @@
  },
  {
   "id": "R-6.4",
-  "text": "A Material Change notice MUST be issued before the change takes effect, and the changed Deployment MUST requalify. Each registry entry for the Deployment named as `from_deployment_id` that began before `effective_at` MUST end at that moment.",
+  "text": "A Material Change notice MUST be issued before the change takes effect, and the changed Deployment MUST requalify. Each registry entry for the Deployment named as `from_deployment_id` that began before `effective_at` MUST end at that moment, and its published `qualified_until` MUST be set to it.",
   "articles": [
    "IV.1"
   ],
@@ -1124,7 +1124,7 @@
  },
  {
   "id": "R-10.6",
-  "text": "The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference score on the same items. The reference score MUST be the mean number of items passed over exactly four reference runs, rounded down. Closed weights have none, and the threshold alone applies. Which weights are closed is for the registry to say, by the entries of the Deployment in force when the window opened (an entry ended by a Material Change is not, and for this question a notice dated back ends it only when it was issued): open if any of them says so. A reference score given for closed weights is not used. Where no entry was in force, a score is used if given and not missed if absent. The bound is the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128. Otherwise the verdict is `pass`, if R-10.1, R-10.4 and R-10.7 allow it. A low probe rate, a failed R-10.4 or probes that moved no token do not stand in the way of a `fail`: a Seller that does badly on probes it could recognize has still done badly. Too few scored items do (R-10.7). Scores under another Grade or floor version give no verdict for the contract.",
+  "text": "The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference score on the same items. The reference score MUST be the mean number of items passed over exactly four reference runs, rounded down. Closed weights have none, and the threshold alone applies. Which weights are closed is for the registry to say, by the entries of the Deployment in force when the window opened (from its `qualified_from` to its `qualified_until` as published; notices are not read for this, because the Seller writes and dates them): open if any of them says so. A reference score given for closed weights is not used. Where no entry was in force, a score is used if given and not missed if absent. The bound is the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128. Otherwise the verdict is `pass`, if R-10.1, R-10.4 and R-10.7 allow it. A low probe rate, a failed R-10.4 or probes that moved no token do not stand in the way of a `fail`: a Seller that does badly on probes it could recognize has still done badly. Too few scored items do (R-10.7). Scores under another Grade or floor version give no verdict for the contract.",
   "articles": [
    "III.3",
    "X.1"

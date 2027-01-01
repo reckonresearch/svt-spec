@@ -303,17 +303,6 @@ def _notices(terms: dict[str, Any], notice_log: list[dict[str, Any]], keys: dict
     return good, bad
 
 
-def _in_force(entry: dict[str, Any], at: int, notices: list[dict[str, Any]]) -> bool:
-    """R-6.4: an entry runs from `qualified_from` to `qualified_until`, or to a Material Change of its Deployment if that is sooner.
-
-    A notice dated back ends it no sooner than it was issued: the Seller writes it, and could else undo a failed window.
-    """
-    began = parse(entry["qualified_from"])
-    ends = [max(parse(n["effective_at"]), parse(n["issued_at"])) for n in notices
-            if n["from_deployment_id"] == entry["deployment_id"] and parse(n["effective_at"]) > began]
-    return began <= at < min([parse(entry["qualified_until"]), *ends])
-
-
 def _deployment_ends(terms: dict[str, Any], notices: list[dict[str, Any]], grade: str, floor: str) -> set[int]:
     """When the label's Deployment ended in this Grade and floor version.
 
@@ -343,7 +332,7 @@ def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[
         """What the registry said as the window opened. None when it said nothing."""
         at = parse(pr["window"]["start"])
         said = [e["open_weights"] for e in terms["registry"] if e["deployment_id"] == pr["deployment_id"]
-                and _in_force(e, at, notices)]
+                and parse(e["qualified_from"]) <= at < parse(e["qualified_until"])]
         return any(said) if said else None
 
     for pr in _distinct(probe_log):

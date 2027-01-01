@@ -1726,9 +1726,9 @@ def round18() -> None:
     shut = label(open_weights=False)
     weak = {k: {"tested": 1000, "passed": n, "reference_passed": r} for k, n, r in (("mmlu_pro", 700, 800), ("gpqa_diamond", 500, 500), ("ifeval", 900, 900))}
     notice = change_notice(issued_at=jan(9), effective_at=jan(10))
-    for title, first, notices in (("its own end", registry(qualified_until=jan(10)), []), ("a Material Change", registry(), [notice])):
-        add("R-10.6", f"An open entry ended by {title} says nothing about a later window", "reconcile",
-            bundle((rec, receipt), lab=shut, registry=[first, registry(open_weights=False, qualified_from=jan(10))], probes=[probe(scores=weak)], material_changes=notices), {"counts": {"governing": 100}}, "R-6.4")
+    for title, first, served in (("An open entry that ended says nothing about a later window", registry(qualified_until=jan(10)), 100), ("An open entry still published is in force, whatever a notice says", registry(), 0)):
+        add("R-10.6", title, "reconcile", bundle((rec, receipt), lab=shut, registry=[first, registry(open_weights=False, qualified_from=jan(10))], probes=[probe(scores=weak)], material_changes=[notice]),
+            {"counts": {"governing": served}}, "R-6.4")
     add("R-6.4", "A notice issued exactly at the settlement is used", "reconcile", bundle((rec, receipt), material_changes=[change_notice(issued_at=SETTLED, effective_at=T)]),
         {"counts": {"governing": 0}})
     month = {"start": "2026-12-12T00:00:00.000000000Z", "end": DAY0}
@@ -1769,6 +1769,14 @@ def round19() -> None:
     missing = resign(rec, received_at="garbage", issued_at="garbage")
     add("R-9.18", "A countersigned request whose only record belongs to no period", "reconcile", bundle((missing, receipt)), {"refund": "0.000000", "requests": [], "codes": ["LINE_UNPLACED"]}, "R-8.3")
     add("R-8.1", "An integer of 5,000 digits can be read, and has no canonical form", "canonicalize", {"json": "[" + "9" * 5000 + "]"}, refuse("2^53"))
+    for title, odd in (("no end", {"not_before": "9999-06-01T00:00:00.000000000Z", "not_after": None}), ("an end before it", {"not_before": "9999-12-31T23:59:59.999999999Z", "not_after": jan(1)})):
+        add("R-9.19", f"An entry that begins in the year 9999 with {title} stops nothing", "reconcile", listed(buyer, {**buyer, "key_id": "ed25519:" + "0" * 64, **odd}), fault)
+    gone = {"revoked_at": jan(14), "invalid_from": "0001-01-01T00:00:00.000000000Z"}
+    add("R-9.19", "A loss stated for the year 1 and not proved changes nothing", "reconcile", listed({**buyer, **gone}), {"counts": {"governing": 100}, "refund": "0.000000", "codes": []}, "R-20.3")
+    add("R-9.19", "An ordinary revocation, lost and published at one moment, is no fault", "reconcile", listed({**buyer, "revoked_at": jan(14), "invalid_from": jan(14)}), {"counts": {"governing": 100}, "codes": []}, "R-20.3")
+    add("R-9.19", "A member of the list itself without a canonical form stops the settlement", "reconcile", listed(buyer, note=2**53), refuse("2^53"), "R-8.1")
+    far = [{"from": "9999-06-01T00:00:00.000000000Z", "to": None, "reason": "gaming"}]
+    add("R-6.11", "A suspension that begins in the year 9999", "reconcile", bundle((rec, receipt), registry=[registry(suspensions=far)]), {"counts": {"governing": 100}})
     add("R-9.19", "A revocation in a second entry is ignored", "reconcile", listed(buyer, {**buyer, "revoked_at": jan(6), "invalid_from": jan(6)}), fault, "R-20.3")
     add("R-9.19", "An owner that is no name makes an entry useless", "reconcile", listed({**buyer, "owner": 7}), {"counts": {"governing": 0}, "refund": "0.005400"})
     add("R-9.19", "A later minor version may add members to the list and its entries", "reconcile", {**bundle((rec, receipt)), "keys": {**keys, "spec_version": "1.1.0", "note": "x", "keys": [{**k, "region": "x"} for k in keys["keys"]]}},
@@ -1778,21 +1786,19 @@ def round19() -> None:
     shut = label(open_weights=False)
     weak = {k: {"tested": 1000, "passed": n, "reference_passed": r} for k, n, r in (("mmlu_pro", 700, 800), ("gpqa_diamond", 500, 500), ("ifeval", 900, 900))}
     both = [registry(), registry(open_weights=False, qualified_from=jan(8))]
-    for title, issued, served in (("after the window opened is too late", SETTLED, 0), ("a nanosecond after it opened is too late", "2027-01-12T00:00:00.000000001Z", 0), ("as it opened is in time", DAY0, 100)):
-        add("R-10.6", f"A notice dated back and issued {title} to end an open entry", "reconcile",
-            bundle((rec, receipt), lab=shut, registry=both, probes=[probe(scores=weak)], material_changes=[change_notice(issued_at=issued, effective_at=jan(7))]), {"counts": {"governing": served}}, "R-6.4")
+    for title, issued in (("after the failure", SETTLED), ("with both its dates set back", jan(6))):
+        add("R-10.6", f"A notice written {title} does not undo the failed window", "reconcile",
+            bundle((rec, receipt), lab=shut, registry=both, probes=[probe(scores=weak)], material_changes=[change_notice(issued_at=issued, effective_at=jan(7))]), {"counts": {"governing": 0}}, "R-6.4")
     for title, first, served in (("as the window opens is in force", registry(qualified_from=DAY0), 0), ("a nanosecond later is not", registry(qualified_from="2027-01-12T00:00:00.000000001Z"), 100)):
         add("R-10.6", f"An open entry that begins {title}", "reconcile",
             bundle((rec, receipt), lab=shut, registry=[first, registry(open_weights=False)], probes=[probe(scores=weak)]), {"counts": {"governing": served}})
-    # The notice log covers the Seller's other Deployments too.
     sister = {**DEP, "precision": "fp4"}
     sid = deployment_id(sister)
     blank = {k: {"tested": 1000, "passed": n, "reference_passed": None} for k, n in (("mmlu_pro", 500), ("gpqa_diamond", 300), ("ifeval", 500))}
-    other = registry(deployment=sister, deployment_id=sid)
     failed = probe(deployment_id=sid, scores=blank, window={"start": jan(8), "end": jan(9)})
-    moved = change_notice(from_deployment_id=sid, to_deployment=DEP, to_deployment_id=DID, issued_at=jan(6), effective_at=jan(7))
-    for title, notices, served in (("whose entry a notice had ended suspends the Seller without a reference score", [moved], 0), ("still listed as open needs one", [], 100)):
-        add("R-9.17", f"A failed window of a sister Deployment {title}", "reconcile", bundle((rec, receipt), registry=[registry(), other], probes=[probe(), failed], material_changes=notices), {"counts": {"governing": served}}, "R-10.6")
+    for title, until, served in (("whose entry had ended suspends the Seller without a reference score", jan(7), 0), ("listed as open needs one", jan(20), 100)):
+        add("R-10.6", f"A failed window of a sister Deployment {title}", "reconcile", bundle((rec, receipt), registry=[registry(), registry(deployment=sister, deployment_id=sid, qualified_until=until)], probes=[probe(), failed]),
+            {"counts": {"governing": served}}, "R-6.11")
     edge = request("r1", GOOD, base=DAY1)
     add("R-9.18", "A request that arrives exactly at the period's end is not in it", "reconcile", bundle(edge), {"charged": "0.000000", "refund": "0.000000", "requests": [], "codes": []})
     close = "2027-01-15T00:00:00.000000000Z"

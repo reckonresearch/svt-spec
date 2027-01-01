@@ -11,7 +11,7 @@ import pytest
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / "scripts"))
 import build_vectors as bv
 
-from svt import canonical, reasoning
+from svt import canonical, reasoning, timeutil
 from svt.errors import SvtError
 from svt.numbers import Z95, fmt, wilson
 from svt.reconcile import reconcile, within_tolerance
@@ -248,3 +248,31 @@ def test_no_document_in_the_wrong_place_crashes_and_no_party_can_stop_a_settleme
             validate(reconcile(**b), "svt.reconciliation-report")
         except SvtError:
             assert place in ("keys", "terms", "label"), (place, doc)
+
+
+def test_no_entry_of_the_key_list_crashes_or_stops_a_settlement():
+    """Two reviews in a row found a key entry that did. Any entry may be odd, except in who owns the key (R-20.6)."""
+    rng = random.Random(20)  # noqa: S311
+    base = bv.bundle(bv.request("r1", bv.GOOD))
+    values = [None, 7, -1, 1.5, "", "x", [], {}, [1], {"a": 1}, True, 2**53, "\ud800", "ed25519:" + "0" * 64,
+              *(f"{y}T00:00:00.000000000Z" for y in ("0001-01-01", "0999-12-31", "2027-01-14", "2027-02-30", "9999-01-01", "9999-12-31"))]
+    for _ in range(1500):
+        b = copy.deepcopy(base)
+        entries = b["keys"]["keys"]
+        for _ in range(rng.randrange(1, 4)):
+            odd = copy.deepcopy(rng.choice(base["keys"]["keys"]))
+            for name in rng.sample([k for k in odd if k not in ("owner", "role")], rng.randrange(1, 4)):
+                if rng.random() < 0.2:
+                    del odd[name]
+                else:
+                    odd[name] = rng.choice(values)
+            entries.append(rng.choice([odd, odd, odd, rng.choice(values)]))
+        report = reconcile(**b)
+        validate(report, "svt.reconciliation-report")
+        assert report["counts"]["governing"] == 100 and report["refund"] == "0.000000"
+
+
+def test_times_read_back_as_they_were_written():
+    for text in ("0001-01-01T00:00:00.000000000Z", "0999-12-31T23:59:59.999999999Z", "1969-12-31T23:59:59.000000001Z", "9999-12-31T23:59:59.999999999Z"):
+        assert timeutil.render(timeutil.parse(text)) == text
+    assert timeutil.parse("9999-12-31T23:59:59.999999999Z") == timeutil.LAST

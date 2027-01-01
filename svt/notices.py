@@ -10,7 +10,7 @@ from .errors import SvtError
 from .params import PPM, SUITES, P
 from .served import DEPLOYMENT_FIELDS, deployment_id
 from .sign import key_id, unb64
-from .timeutil import NS, parse, render
+from .timeutil import LAST, NS, parse, render
 
 DAY = 86400 * NS
 
@@ -86,7 +86,7 @@ def read_key(k: Any) -> tuple[dict[str, Any], bool]:
     start, until, public, lost = (moment(n) for n in ("not_before", "not_after", "revoked_at", "invalid_from"))
     if start is None:
         raise SvtError("a key entry states when the key became valid")
-    longest = start + P["key_lifetime_days"] * DAY
+    longest = min(start + P["key_lifetime_days"] * DAY, LAST)
     until = longest if until is None or until <= start else min(until, longest)
     proof = given.get("proof")
     if public is None or lost is None or lost > public:  # the published moment alone decides

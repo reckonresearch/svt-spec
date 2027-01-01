@@ -11,6 +11,7 @@ from .errors import SvtError
 _RE = re.compile(r"(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d):(\d\d)\.(\d{9})Z", re.ASCII)
 _EPOCH = dt.datetime(1970, 1, 1)  # naive on purpose: every value here is UTC
 NS = 1_000_000_000
+LAST = (253_402_300_800 * NS) - 1  # the last moment of the year 9999, and of the format
 
 
 @functools.lru_cache(maxsize=65536)  # each time is read by the schema and again by each count
@@ -28,15 +29,18 @@ def parse(ts: str) -> int:
 
 
 def render(ns: int) -> str:
+    """The inverse of `parse`. isoformat writes four digits of the year everywhere; strftime leaves that to the platform."""
     sec, frac = divmod(ns, NS)
-    return f"{_EPOCH + dt.timedelta(seconds=sec):%Y-%m-%dT%H:%M:%S}.{frac:09d}Z"
+    return f"{(_EPOCH + dt.timedelta(seconds=sec)).isoformat()}.{frac:09d}Z"
 
 
 def months_later(ns: int, months: int) -> int:
-    """The same day and time of day so many calendar months on, or the last day of that month if it is shorter."""
+    """The same day and time of day so many calendar months on, or the last day of that month if it is shorter. No later than LAST."""
     days, rest = divmod(ns, 86400 * NS)
     day = dt.date(1970, 1, 1) + dt.timedelta(days=days)
     n = day.month - 1 + months
     year, month = day.year + n // 12, n % 12 + 1
+    if year > 9999:
+        return LAST
     there = dt.date(year, month, min(day.day, calendar.monthrange(year, month)[1]))
     return (there - dt.date(1970, 1, 1)).days * 86400 * NS + rest
