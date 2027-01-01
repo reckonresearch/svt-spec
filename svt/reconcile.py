@@ -12,7 +12,7 @@ from .errors import SignatureError, SvtError
 from .notices import check_key_list
 from .numbers import fmt
 from .params import PPM, P
-from .probes import check_result, supported_levels, verdict
+from .probes import check_result, sound, supported_levels, verdict
 from .schema import validate
 from .served import (
     EXCLUDED,
@@ -118,6 +118,9 @@ def charge(rec: dict[str, Any], served: int | None, label: dict[str, Any], cache
     if count == 0:
         return Fraction(0)  # nothing was delivered, so nothing that accompanies it is billed
     share = Fraction(1) if served is None or claimed == 0 else min(Fraction(1), count / (produced or Fraction(claimed)))
+    broken = served is not None and rec["finished"] == "error"  # the answer never came whole (R-5.4)
+    if broken:
+        share = Fraction(0)
     known = min(rec["cached_input_tokens"], rec["input_tokens"]) if cached is None else cached
     units = count + share * input_equivalents_ppm(rec["input_tokens"], known) * MILLION
     total = units * Fraction(label["price_per_msvt"]) * MILLION
@@ -228,10 +231,12 @@ def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[
             continue
         same_floor = pr["grade"] == label["grade"] and pr["floor_version"] == label["floor_version"]
         logged, got = pr["delivery"]["tokens_logged"], pr["delivery"]["tokens_received"]
-        apart = not within_tolerance(logged, got)
+        # Only probes the Seller could not pick out, and that moved some token, speak for delivery and time.
+        heard = sound(pr) and max(logged, got) > 0
+        apart = heard and not within_tolerance(logged, got)
         out.append({"start": parse(pr["window"]["start"]), "end": parse(pr["window"]["end"]), "doc": pr,
                     "own": pr["deployment_id"] == label["deployment_id"],
-                    "same_floor": same_floor, "verdict": verdict(pr) if same_floor else "insufficient",
+                    "heard": heard, "same_floor": same_floor, "verdict": verdict(pr) if same_floor else "insufficient",
                     "loss": Fraction(logged - got, logged) if apart and got < logged else Fraction(0),
                     "unlogged": (Fraction(got - logged, logged) if logged else Fraction(1)) if apart and got > logged else Fraction(0)})
     return out
@@ -245,7 +250,9 @@ def _is_qualified(terms: dict[str, Any], windows: list[dict[str, Any]], changes:
         if entry["deployment_id"] != label["deployment_id"] or not qualified(entry, label, at):
             continue
         began = parse(entry["qualified_from"])
-        if any(began <= parse(s["from"]) <= at and (s["to"] is None or at < parse(s["to"])) for s in bans):
+        # Requalifying lifts a suspension for a failed audit. One for gaming or an unrestored bond runs to its end.
+        if any(parse(s["from"]) <= at and (s["to"] is None or at < parse(s["to"]))
+               and (s["reason"] != "failed_audit" or began <= parse(s["from"])) for s in bans):
             continue
         if (not any(w["verdict"] == "fail" and began <= w["end"] <= at for w in windows)
                 and not any(began < t <= at for t in changes)):
@@ -279,9 +286,13 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
     windows = _windows(terms, probe_log, keys)
     own = [w for w in windows if w["own"]]
     start, end = parse(terms["period"]["start"]), parse(terms["period"]["end"])
-    sent = sum(w["doc"]["probes_sent"] for w in own)
-    seen = sum(w["doc"]["requests_observed"] for w in own)
+    now = [w["doc"] for w in own if w["start"] < end and start < w["end"]]
+    sent = sum(d["probes_sent"] for d in now)
+    seen = sum(d["requests_observed"] for d in now)
     out = Settlement([], [], set(), Fraction(sent, seen) if seen else Fraction(0), [])
+    if any((d["delivery"]["tokens_received"] - d["delivery"]["tokens_recounted"]) * PPM
+           > P["recount_tolerance_ppm"] * d["delivery"]["tokens_recounted"] for d in now):
+        out.find("TOKEN_COUNT_INFLATED", "", "the Seller states more tokens than its published tokenizer gives for the same text")
     if late:
         out.find("MATERIAL_CHANGE_LATE", "", "a Material Change was announced after it took effect")
 
@@ -328,10 +339,11 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
             continue
         rec = docs[0]
         at = parse(rec["received_at"])
-        if receipt is not None and receipt["record_digest"] != digest(rec):
+        if receipt is not None and receipt["record_digest"] not in (None, digest(rec)):
             out.find("RECORD_DIGEST_MISMATCH", rid, "the Buyer countersigned a different Seller record")
         near = [w for w in own if w["start"] <= at < w["end"]]
-        bias = max((w["doc"]["timing_bias_ns"] for w in near), default=0)
+        heard = [w for w in near if w["heard"]]
+        bias = max((w["doc"]["timing_bias_ns"] for w in heard), default=0)
         got = expand(receipt["receipts"]) if receipt else []
         claimed = rec["output_tokens"]
         unlogged = max((w["unlogged"] for w in near), default=Fraction(0))
@@ -345,7 +357,7 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
             Context(label, _is_qualified(terms, windows, changes, at), not any(w["verdict"] == "fail" for w in near)),
             expand(rec["deliveries"]), got, rec["cached_input_tokens"],
             P["transit_allowance_ns"] + rec["clock"]["uncertainty_ns"] + (receipt["clock"]["uncertainty_ns"] if receipt else 0),
-            bias if bias > P["bias_floor_ns"] else 0, bool(near), max((w["loss"] for w in near), default=Fraction(0)),
+            bias if bias > P["bias_floor_ns"] else 0, bool(heard), max((w["loss"] for w in near), default=Fraction(0)),
             produced=max(Fraction(claimed), min(Fraction(len(got)), most)),
             reasoning_ok=rid not in audits, tag=rec["authorization"]["tag"]))
     for rid in sorted(set(receipts) - set(records)):
@@ -364,7 +376,7 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
         if r.receipt is not None and r.outcomes["buyer"].count(SERVED) != r.outcomes["meter"].count(SERVED):
             out.find("RECEIPT_CONTRADICTS_RECORD", r.request_id, "probes do not bear out the Buyer's receipt")
     if any(not r.probed for r in usable):
-        out.find("NO_PROBE_EVIDENCE", "", "some requests arrived outside every probe window")
+        out.find("NO_PROBE_EVIDENCE", "", "no sound probe window holds some requests")
     graded = [w for w in own if w["same_floor"]]  # a test for another Grade says nothing about this one
     covered = bool(usable) and all(any(w["start"] <= r.received_at < w["end"] for w in graded) for r in usable)
     near_any = [w["doc"] for w in graded if any(w["start"] <= r.received_at < w["end"] for r in usable)]

@@ -84,7 +84,7 @@ Two implementations would test the text better than one. A second one written by
 | --- | --- |
 | The Buyer's log wins | Any Buyer, at once |
 | The Seller's log wins | Any Seller, at once |
-| Probes decide (chosen) | A Seller that can single out one Buyer and spare the probes. A Buyer, up to twice the loss the probes saw |
+| Probes decide (chosen) | A Seller that can single out one Buyer and spare the probes. A Buyer, up to twice the loss the probes saw. Where no sound probe window holds the traffic, any Buyer, in full |
 
 Why twice: loss varies from Buyer to Buyer, so a cap at the probes' own rate would turn away honest claims. A higher multiple pays more for a false receipt. When the probes lost nothing, a false receipt wins nothing. Two is my pick and is open for comment.
 
@@ -127,3 +127,11 @@ The Constitution sets when the duty to disclose begins. It does not forbid discl
 ## D25. The first transit bound includes upload time
 
 **Convention.** A long prompt takes time to send. Without the 0.01 ms per token, a Seller would have to refuse honest requests from slow connections.
+
+## D26. A Meter pays for its tests through consenting Buyers
+
+**Reading of the Constitution, open for comment.** Article V, Section 1 says no Meter Operator shall "buy" the capacity it measures. Article IV, Section 1 tells Sellers to admit unmarked probes. A probe costs something, and a probe marked as free is marked. v1.0 reads "capacity" as capacity for use or resale. The Meter holds no contract with the Seller. It repays the Buyer whose account carried the probe. Probe tokens never enter the Index. **It should be confirmed in comment on the Constitution.**
+
+## D27. A broken answer carries no input charge
+
+**Convention.** When an answer breaks off, the Buyer asks again and pays for the input again. v1.0 charges only the tokens served. The Seller states why an answer ended, so a dishonest one can write `stop`. Buyers see that the answer is broken, and the record is signed.

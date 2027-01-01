@@ -247,7 +247,7 @@
    "unit": "ns (1 s)",
    "article": "VII.2",
    "parameter": "Time allowed between the Seller's edge and the Buyer's client before the gap counts as evidence against the Seller's timestamp",
-   "rationale": "Several times a long intercontinental round trip, so an honest Seller is not charged for the Buyer's network, while backdating by more than 1 s is caught. My pick.",
+   "rationale": "Several times a long intercontinental round trip, so an honest Seller is not charged for the Buyer's network. Without probes, a Seller can hide up to this much lateness at each end of a request, about 2 s in all. Probes measure such a bias directly. My pick.",
    "source": "my pick",
    "tier": 3
   },
@@ -288,6 +288,16 @@
    "article": "VII.2",
    "parameter": "Largest correction the Meter credits to Buyers' receipts (R-9.6), expected cache (R-5.5) or tokens beyond the Seller's log (R-5.4), as a multiple of the probes' own rate",
    "rationale": "Loss varies from Buyer to Buyer, so the probes' rate alone would be too tight. Twice that rate bounds what a false receipt can win. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "recount_tolerance_ppm",
+   "value": 10000,
+   "unit": "ppm (1%)",
+   "article": "VII.2",
+   "parameter": "Largest excess of the tokens a Seller states over the tokens its published tokenizer gives for the same text, on probes, before it is reported",
+   "rationale": "Encoding a text again can give a slightly different count than generation did. Above 1% the gap is ten times the acceptance tolerance and deserves an answer. My pick, to be replaced by a measured spread.",
    "source": "my pick",
    "tier": 3
   },

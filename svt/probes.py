@@ -46,12 +46,16 @@ def check_result(r: dict[str, Any]) -> None:
         raise SvtError("probe result is impossible: a part exceeds its whole, or the window is empty")
 
 
-def verdict(result: dict[str, Any]) -> str:
-    """The verdict of one probe result. Below the probe rate, or from a set that failed R-10.4, it has none."""
-    if not probe_rate_ok(result["probes_sent"], result["requests_observed"]):
-        return "insufficient"
+def sound(result: dict[str, Any]) -> bool:
+    """R-10.1 and R-10.4: enough probes, which the Seller could not tell from other traffic."""
     b = result["blind_test"]
-    if b["samples"] < P["blind_min_n"] or not blind_test(b["correct"], b["samples"])["indistinguishable"]:
+    return (probe_rate_ok(result["probes_sent"], result["requests_observed"]) and b["samples"] >= P["blind_min_n"]
+            and blind_test(b["correct"], b["samples"])["indistinguishable"])
+
+
+def verdict(result: dict[str, Any]) -> str:
+    """The verdict of one probe result. Without sound probes it has none."""
+    if not sound(result):
         return "insufficient"
     return floor_verdict(result["grade"], result["scores"])
 

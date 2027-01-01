@@ -76,7 +76,8 @@
     "timing_bias_ns": 0,
     "delivery": {
      "tokens_logged": 100000,
-     "tokens_received": 100000
+     "tokens_received": 100000,
+     "tokens_recounted": 100000
     },
     "blind_test": {
      "correct": 1000,
@@ -87,7 +88,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "WYNhEfAGe3K8n-izsw0uNDFAxZHdJer6yDIuN8_Pj-ZfqKTzNYlB-DBUFp3_cMvZNMHFULfwe8ZbKRJcKC1mDw"
+     "value": "XA-ys-OKxIhQXNJw2FdjX0ZtQ8AwKLbkI3INP6Ta5ks0Lb224mUzfF3PeAmLIIvcViUQzomW_1j3ZIsnQpkGDQ"
     }
    },
    "expect": "insufficient"
@@ -431,7 +432,8 @@
     "timing_bias_ns": 0,
     "delivery": {
      "tokens_logged": 100000,
-     "tokens_received": 100000
+     "tokens_received": 100000,
+     "tokens_recounted": 100000
     },
     "blind_test": {
      "correct": 1070,
@@ -442,7 +444,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "4M78_MfL_nWjdcCUuAdgy64Nh3b7FMIEfVqiJkXfYh0fFNFvqJ4nEkEz4yh0mQi5YvEZigC-enGu5E-X7Lm0BA"
+     "value": "Sa5QTa-nofqdQRqZTPN8bSv_tUsQ5RgnJDpx4sFsBErWdrIhcxXoOjhunHIeRIwAtJ2XfyKfpleUGySOw5JBBw"
     }
    },
    "expect": "insufficient"
@@ -611,7 +613,8 @@
     "timing_bias_ns": 0,
     "delivery": {
      "tokens_logged": 100000,
-     "tokens_received": 100000
+     "tokens_received": 100000,
+     "tokens_recounted": 100000
     },
     "blind_test": {
      "correct": 1000,
@@ -622,7 +625,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "RN8wGToeqkOWFAQR5FXcK09UwdNpGz78qwEuzBhci2Sihm2y6iuYYK6FW8102T17WAfmxnKO5lFwVXFMWrLZBQ"
+     "value": "UxKgXnamEdI7lo5VS-pVQONipgwIuFoaBcMb0AoO8jJZRi8rGjY-cy675Ljn6-XqTQuB5ezDvpNlokdqfveaCQ"
     }
    },
    "expect": "fail"
@@ -675,7 +678,8 @@
     "timing_bias_ns": 0,
     "delivery": {
      "tokens_logged": 100000,
-     "tokens_received": 100000
+     "tokens_received": 100000,
+     "tokens_recounted": 100000
     },
     "blind_test": {
      "correct": 1000,
@@ -686,7 +690,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "F6wLIWC9fGOszgVKWuDf_HgRDkFALHmlTqRXpBATgfx88VFfbRdrNBkbd7-T0TTlMh85R-DtloMkonfk3FVLBg"
+     "value": "zjUnvRbfUbzWrH6cunXIdqKj0kf6UWUHueHEGbzQxRaAgt79yOUzb2aFk6d2gh0r7ILVQfEEx2F0JG6DplCWDg"
     }
    },
    "expect": "pass"
@@ -739,7 +743,8 @@
     "timing_bias_ns": 0,
     "delivery": {
      "tokens_logged": 100000,
-     "tokens_received": 100000
+     "tokens_received": 100000,
+     "tokens_recounted": 100000
     },
     "blind_test": {
      "correct": 1000,
@@ -750,7 +755,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "9Z6V6MyV0XAlpzTT0yGtKGmf6FHvOKsuYb4RKlcfqQRY5ZIheLQSKQFz_AG_OwZyb2zInc-RdJROl9NEUdyABQ"
+     "value": "EAF_LeV4uJwpEbsDGQWXC0UEa_V86Xd8NbUDle3hJ5ZOhYB1u09QINHs_uSHvEpKioOiaTsFEUqbrfqLY4whCQ"
     }
    },
    "expect": "fail"
@@ -991,7 +996,8 @@
       "timing_bias_ns": 0,
       "delivery": {
        "tokens_logged": 100000,
-       "tokens_received": 100000
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
       },
       "blind_test": {
        "correct": 1000,
@@ -1002,7 +1008,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "4eBP9Bbuv55JsQjCETj4RsMzWLXFV6krPj79bBE-1rYI68OQxPucpnDhpz6qE_p42OqLnBWuObVfXrL51fxNDw"
+       "value": "d0H3Zz04IRIJTAEk3LzhyC0Fk6d-hyTi-CcJlJc8z2HGpGduJ1A8DnhfszN2ANMBUuxwgii_EsolmHVrI4p2Bw"
       }
      },
      {
@@ -1046,7 +1052,8 @@
       "timing_bias_ns": 0,
       "delivery": {
        "tokens_logged": 100000,
-       "tokens_received": 100000
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
       },
       "blind_test": {
        "correct": 1000,
@@ -1057,7 +1064,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "9SlXpiwUuu0nVBR4cQqAEZRxRyoFib9EsCn_iRhaW2_14w5p2_WqYJ2G6sKC843XFlD0thuGsqTqojXJwaVBAA"
+       "value": "mrrjZ4BBEPgeeQyEPA_aKl470_Hp5Db13CltleunOQ167gJvfFJg3-VIrOPT4N4hUZzTTK1gTD4ccSWIHznTBw"
       }
      }
     ],
@@ -1347,7 +1354,8 @@
       "timing_bias_ns": 0,
       "delivery": {
        "tokens_logged": 100000,
-       "tokens_received": 100000
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
       },
       "blind_test": {
        "correct": 1000,
@@ -1358,7 +1366,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "g5t0hSplNPDGB5SUwgKgRDusBlkPzDjKdJkpbuiCSVLxRc1Ob5wop8TvJjSAA6Hw766BRov75YPP2oLARvSvAA"
+       "value": "jtb-u2KAStoDaAo3FtMKoJrdBdfU45FQxpfMYEnwcr4gwv_7XlDE2C86VRQAgGO3Z6I8p2E0zCHcjg9xScvKBg"
       }
      }
     ],
@@ -1456,7 +1464,8 @@
     "timing_bias_ns": 0,
     "delivery": {
      "tokens_logged": 100000,
-     "tokens_received": 100000
+     "tokens_received": 100000,
+     "tokens_recounted": 100000
     },
     "blind_test": {
      "correct": 1000,
@@ -1467,7 +1476,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "cAcXfyLbjgy-YOwH_OB71pGFFpznXKnAr9cQrw-DQrrif8n-rNe9DqCF4W51kLRenp-1En1_AWMcPvR6KbxeDg"
+     "value": "sgyHZUOF7_63X99HkRFIts2lRZbbHejsfto5E1gZolKpJqzIR5x6KgMe82oBttoT693d6tIBKzJts8XEHhDkBQ"
     }
    },
    "expect": "insufficient"
@@ -1938,7 +1947,8 @@
       "timing_bias_ns": 0,
       "delivery": {
        "tokens_logged": 100000,
-       "tokens_received": 100000
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
       },
       "blind_test": {
        "correct": 1000,
@@ -1949,7 +1959,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "4eBP9Bbuv55JsQjCETj4RsMzWLXFV6krPj79bBE-1rYI68OQxPucpnDhpz6qE_p42OqLnBWuObVfXrL51fxNDw"
+       "value": "d0H3Zz04IRIJTAEk3LzhyC0Fk6d-hyTi-CcJlJc8z2HGpGduJ1A8DnhfszN2ANMBUuxwgii_EsolmHVrI4p2Bw"
       }
      }
     ]
@@ -2071,7 +2081,8 @@
       "timing_bias_ns": 0,
       "delivery": {
        "tokens_logged": 100000,
-       "tokens_received": 100000
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
       },
       "blind_test": {
        "correct": 1000,
@@ -2082,7 +2093,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "4eBP9Bbuv55JsQjCETj4RsMzWLXFV6krPj79bBE-1rYI68OQxPucpnDhpz6qE_p42OqLnBWuObVfXrL51fxNDw"
+       "value": "d0H3Zz04IRIJTAEk3LzhyC0Fk6d-hyTi-CcJlJc8z2HGpGduJ1A8DnhfszN2ANMBUuxwgii_EsolmHVrI4p2Bw"
       }
      }
     ]
@@ -2201,7 +2212,8 @@
       "timing_bias_ns": 0,
       "delivery": {
        "tokens_logged": 100000,
-       "tokens_received": 100000
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
       },
       "blind_test": {
        "correct": 1000,
@@ -2212,7 +2224,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "PGf5I9AcngNUfDbF3uxHxqeVfjd1JyUJgEyL_NUzAQhY59tosT_QJqfrNOgUH35OzNLR3McrITVBvxCkby0RDA"
+       "value": "QqU9vC4aazg_TaQWXTR38W-lwnkR19jw6tbgx0F9ete1dle59SV_QMgJMI5BC8tQMWvuA3bAx-jqUmWQIPAfCw"
       }
      }
     ]
@@ -2333,7 +2345,8 @@
       "timing_bias_ns": 0,
       "delivery": {
        "tokens_logged": 100000,
-       "tokens_received": 100000
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
       },
       "blind_test": {
        "correct": 1000,
@@ -2349,7 +2362,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "qaNDCGYX_KfH3Ez95JZZIS-jfnEKydiwMFg6yLqExfl8imVNlTtM4bh-IWiUrcMqGK4LKQJR_hvhA_WIt-jVDA"
+       "value": "gAYhHXezJytObiUcdFMoXq4HzvVEvqWp_eCHlGePapeWpqeKklJCn_F_sjBqG6Hfu-EMZ9Nx_zZ9RUzHiwiRAQ"
       }
      }
     ]
@@ -2472,7 +2485,8 @@
       "timing_bias_ns": 0,
       "delivery": {
        "tokens_logged": 100000,
-       "tokens_received": 100000
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
       },
       "blind_test": {
        "correct": 1000,
@@ -2488,7 +2502,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "nQ2uDaNvmBqvVcGpmV99jxPFJXrHpTQJeLeBsuJDuJ0PhP34OqAdszTjRfIUUkCrIVyjqkhaOnti5HQ1qz2tCQ"
+       "value": "NMiFt7YSVu3rBX5YLb6CWNpF1BF-1k3tKSTiRcvtgyX-1D7AKIf2teu6ZJuRd9LvY0HkeDq_VzvNY0eJgq1iBA"
       }
      }
     ]
@@ -2609,7 +2623,8 @@
       "timing_bias_ns": 0,
       "delivery": {
        "tokens_logged": 100000,
-       "tokens_received": 100000
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
       },
       "blind_test": {
        "correct": 1000,
@@ -2624,7 +2639,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "Yjd67u2Jvn7Gtd4LDAAgjjm1sFpA7sWKoVA1kfDLkg4e6QgxLJft03I_RYF7MS1QJG7M1duY3uO-2TZoy9dBCQ"
+       "value": "lwYcVVwiGJUhFWSsQX2TZzeYgzOSrdCXbp66zwDa4iJbxJDrmu3otS7KhOkLDgMzqjY3Alvc4LtATj3Z9XJkDQ"
       }
      }
     ]
@@ -2748,7 +2763,8 @@
       "timing_bias_ns": 0,
       "delivery": {
        "tokens_logged": 100000,
-       "tokens_received": 100000
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
       },
       "blind_test": {
        "correct": 1000,
@@ -2763,7 +2779,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "Mf2RB9uD3r8VjczBXymrwvNog2TgHoZekp-Wm3FY7bj3irJvsswbww0pqTW5ZGzmvasWgY939Hf3V-m-wRH1AA"
+       "value": "XTn85z5SA7ZX7y1kpFJHPjRBquq7nmBEa7aaLBCkw85HAb2hERwKWlzPZ738SV3AGud5-IADQV8-O02xLlL1AA"
       }
      }
     ]
@@ -3011,7 +3027,8 @@
       "timing_bias_ns": 0,
       "delivery": {
        "tokens_logged": 100000,
-       "tokens_received": 100000
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
       },
       "blind_test": {
        "correct": 1000,
@@ -3022,7 +3039,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "4eBP9Bbuv55JsQjCETj4RsMzWLXFV6krPj79bBE-1rYI68OQxPucpnDhpz6qE_p42OqLnBWuObVfXrL51fxNDw"
+       "value": "d0H3Zz04IRIJTAEk3LzhyC0Fk6d-hyTi-CcJlJc8z2HGpGduJ1A8DnhfszN2ANMBUuxwgii_EsolmHVrI4p2Bw"
       }
      }
     ],
@@ -3313,7 +3330,8 @@
       "timing_bias_ns": 0,
       "delivery": {
        "tokens_logged": 100000,
-       "tokens_received": 100000
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
       },
       "blind_test": {
        "correct": 1000,
@@ -3324,7 +3342,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "4eBP9Bbuv55JsQjCETj4RsMzWLXFV6krPj79bBE-1rYI68OQxPucpnDhpz6qE_p42OqLnBWuObVfXrL51fxNDw"
+       "value": "d0H3Zz04IRIJTAEk3LzhyC0Fk6d-hyTi-CcJlJc8z2HGpGduJ1A8DnhfszN2ANMBUuxwgii_EsolmHVrI4p2Bw"
       }
      },
      {
@@ -3368,7 +3386,8 @@
       "timing_bias_ns": 0,
       "delivery": {
        "tokens_logged": 100000,
-       "tokens_received": 100000
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
       },
       "blind_test": {
        "correct": 1000,
@@ -3379,7 +3398,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zCRb4ZZ1_1vVVaosOdAcYZBZFwrSeaEsi78Zw6GRSoIahYF87BIpI30-0HBfBpLUx4k05w1V0fXDOnB8xojYBQ"
+       "value": "iTvGFi1QrUhgAjIWmyG8fdRimPbcAijgqLknmyqqqeQwxwSLvdUWsnoRGA-o30rlyn-5F_MFgk0aJZ8ieZ5rCw"
       }
      }
     ],
@@ -3542,7 +3561,8 @@
       "timing_bias_ns": 0,
       "delivery": {
        "tokens_logged": 100000,
-       "tokens_received": 100000
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
       },
       "blind_test": {
        "correct": 1000,
@@ -3553,7 +3573,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "4eBP9Bbuv55JsQjCETj4RsMzWLXFV6krPj79bBE-1rYI68OQxPucpnDhpz6qE_p42OqLnBWuObVfXrL51fxNDw"
+       "value": "d0H3Zz04IRIJTAEk3LzhyC0Fk6d-hyTi-CcJlJc8z2HGpGduJ1A8DnhfszN2ANMBUuxwgii_EsolmHVrI4p2Bw"
       }
      }
     ]
@@ -3671,7 +3691,8 @@
       "timing_bias_ns": 0,
       "delivery": {
        "tokens_logged": 100000,
-       "tokens_received": 100000
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
       },
       "blind_test": {
        "correct": 1000,
@@ -3687,7 +3708,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "qaNDCGYX_KfH3Ez95JZZIS-jfnEKydiwMFg6yLqExfl8imVNlTtM4bh-IWiUrcMqGK4LKQJR_hvhA_WIt-jVDA"
+       "value": "gAYhHXezJytObiUcdFMoXq4HzvVEvqWp_eCHlGePapeWpqeKklJCn_F_sjBqG6Hfu-EMZ9Nx_zZ9RUzHiwiRAQ"
       }
      }
     ]

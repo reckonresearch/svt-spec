@@ -86,7 +86,8 @@
         "length",
         "cancelled",
         "error"
-      ]
+      ],
+      "description": "The model ended, a length limit was reached, the Buyer stopped it, or the answer broke off."
     },
     "reasoning": {
       "anyOf": [

@@ -102,7 +102,7 @@ def request(rid: str, sent: list[tuple[float, int]], *, got: list[tuple[float, i
             claimed: int | None = None, base: str = "2027-01-12T06:00:00.000000000Z", tokens_in: int = 1000,
             cached: int = 0, expected: int | None = None, reasoning: int = 0, authorized: bool = True,
             uncertainty: int = MS, auth_uncertainty: int = MS, signer: str = "seller-a", cls: str = "interactive", dep: str = DID,
-            retry_of: str | None = None, transit_ms: float = 40, tag: str | None = None, signed_ms: float = -20,
+            retry_of: str | None = None, transit_ms: float = 40, tag: str | None = None, finished: str = "stop", signed_ms: float = -20,
             ) -> tuple[dict[str, Any], dict[str, Any] | None]:
     """A signed Seller record, and the countersignature unless got is None."""
     common = {"spec_version": V, "request_id": rid, "contract_id": "contract-1"}
@@ -114,7 +114,7 @@ def request(rid: str, sent: list[tuple[float, int]], *, got: list[tuple[float, i
                 "service_class": cls, "received_at": base, "clock": {"source": "PTP", "uncertainty_ns": uncertainty},
                 "input_tokens": tokens_in, "cached_input_tokens": cached,
                 "output_tokens": sum(n for _, n in sent) if claimed is None else claimed,
-                "deliveries": chunks(base, sent), "finished": "stop",
+                "deliveries": chunks(base, sent), "finished": finished,
                 "reasoning": {"count": reasoning, "method": "svt-coin-1", "embedding_model": "example-embed-1", "root": root} if reasoning else None,
                 "retry_of": retry_of, "authorization": auth}, KEYS[signer])
     if got is None:
@@ -137,14 +137,18 @@ def probe(passed: tuple[int, int, int] = (700, 500, 900), **over: Any) -> dict[s
            "grade": "G2", "floor_version": "2027.1", "probe_set_version": "2027.1-a",
            "window": {"start": DAY0, "end": DAY1}, "probes_sent": 3000, "requests_observed": 200000,
            "scores": {s: {"tested": 1000, "passed": n, "reference_passed": n} for s, n in zip(("mmlu_pro", "gpqa_diamond", "ifeval"), passed, strict=True)},
-           "cache_findings": [], "reasoning_audits": [], "timing_bias_ns": 0, "delivery": {"tokens_logged": 100000, "tokens_received": 100000},
+           "cache_findings": [], "reasoning_audits": [], "timing_bias_ns": 0, "delivery": delivered(100000, 100000),
            "blind_test": {"correct": 1000, "samples": 2000}, "integrity": None, "preregistration": "https://example.org/prereg/1", **over}
     return sign(doc, KEYS["meter-m"])
 
 
+def delivered(logged: int, received: int, recounted: int | None = None) -> dict[str, int]:
+    return {"tokens_logged": logged, "tokens_received": received, "tokens_recounted": received if recounted is None else recounted}
+
+
 def loss(percent: int) -> dict[str, int]:
     """Probes lost this share of what the Seller logged."""
-    return {"tokens_logged": 100000, "tokens_received": 1000 * (100 - percent)}
+    return delivered(100000, 1000 * (100 - percent))
 
 
 def finding(rid: str, true: int, stated: int, contract: str = "contract-1") -> dict[str, Any]:
@@ -319,14 +323,19 @@ def s5() -> None:
     # Ten of 20 tokens were late and left out of the log. Probes received 20,000 and the Seller logged 10,000: rate 1, so up to 3 times the claim.
     # Served 10 of 20 produced: (10 + 0.5 x 170) x $20/M = $0.001900, and 20 - 10 late tokens stay unserved.
     hidden = request("r1", [(500, 10)], got=[(540, 10), (9540, 10)])
-    under = {"tokens_logged": 10000, "tokens_received": 20000}
+    under = delivered(10000, 20000)
     add("R-5.4", "Late tokens left out of the log still dilute the input, when probes show the habit", "reconcile", bundle(hidden, probes=[probe(delivery=under)]),
         {"counts": {"seller": 10, "buyer": 10}, "net_charge": "0.001900", "codes": ["TOKENS_NOT_LOGGED"]})
     add("R-5.4", "With honest probes the gap is reported and changes nothing", "reconcile", bundle(hidden),
         {"net_charge": "0.003600", "codes": ["TOKENS_NOT_LOGGED"]})
     # Rate 0.1: produced is at most 10 x 1.2 = 12. (10 + 170 x 10/12) x $20/M = $0.003033.
     add("R-5.4", "The correction stops at twice the rate the probes saw", "reconcile",
-        bundle(hidden, probes=[probe(delivery={"tokens_logged": 10000, "tokens_received": 11000})]), {"net_charge": "0.003033"})
+        bundle(hidden, probes=[probe(delivery=delivered(10000, 11000))]), {"net_charge": "0.003033"})
+    # Ten tokens, then the stream broke: 10 x $20/M is owed, and neither the 1,000 input nor the 500 reasoning tokens.
+    add("R-5.4", "A broken answer carries no input or reasoning charge", "reconcile",
+        bundle(request("r1", [(500, 10)], reasoning=500, finished="error")), {"gross_charge": "0.008600", "net_charge": "0.000200", "refund": "0.008400"})
+    add("R-5.4", "An answer the Buyer stopped is charged as usual", "reconcile",
+        bundle(request("r1", [(500, 10)], finished="cancelled")), {"net_charge": "0.003600", "refund": "0.000000"})
     add("R-5.4", "Reasoning with no answer carries no charge", "reconcile",
         bundle(request("r1", [], got=[], reasoning=500)), {"gross_charge": "0.000000", "net_charge": "0.000000"})
     pair = (request("p1", GOOD, tokens_in=2000), request("r2", GOOD, tokens_in=2000, expected=1000))
@@ -409,6 +418,8 @@ def s6() -> None:
     add("R-6.7", "Figures from two grades are not ranked", "compare", {"a": a, "b": b}, refuse("different Grade"))
     add("R-6.8", "Twelve months after publication the floor still serves", "floor_current", {"published": "2027-01-05", "on": "2028-01-05"}, True)
     add("R-6.8", "A day later it does not", "floor_current", {"published": "2027-01-05", "on": "2028-01-06"}, False)
+    add("R-6.8", "A label issued more than 12 months after its floor was published is refused", "check_label",
+        label(issued_at="2028-01-06T00:00:00.000000000Z"), refuse("12 months"))
     add("R-6.9", "A registry entry under another floor version does not qualify", "reconcile",
         bundle(request("r1", GOOD), registry=[registry(floor_version="2028.1")]), {"outcomes": {"UNQUALIFIED_DEPLOYMENT": 100}})
     sibling = deployment_id({**DEP, "precision": "fp4"})
@@ -421,12 +432,17 @@ def s6() -> None:
     add("R-6.11", "An entry that starts exactly when the failed window ends does not lift it", "reconcile",
         bundle(request("r1", GOOD), probes=[fell, probe()], registry=[registry(qualified_from=early["end"])]), {"outcomes": {"UNQUALIFIED_DEPLOYMENT": 100}})
     fp4 = {**DEP, "precision": "fp4"}
-    open_ban = registry(deployment=fp4, deployment_id=sibling, suspensions=[{"from": early["end"], "to": None, "reason": "failed audit"}])
+    open_ban = registry(deployment=fp4, deployment_id=sibling, suspensions=[{"from": early["end"], "to": None, "reason": "failed_audit"}])
     add("R-6.11", "A suspension published on one Deployment covers the Seller's others in the Grade", "reconcile",
         bundle(request("r1", GOOD), registry=[registry(), open_ban]), {"outcomes": {"UNQUALIFIED_DEPLOYMENT": 100}})
     add("R-6.11", "A later entry lifts it for its own Deployment", "reconcile",
         bundle(request("r1", GOOD), registry=[registry(), open_ban, registry(qualified_from="2027-01-12T05:30:00.000000000Z")]), {"counts": {"governing": 100}})
-    pause = {"from": "2027-01-12T05:00:00.000000000Z", "to": "2027-01-12T07:00:00.000000000Z", "reason": "failed audit"}
+    for cause in ("gaming", "bond"):
+        ban = {"from": early["end"], "to": "2028-01-12T05:00:00.000000000Z", "reason": cause}
+        add("R-6.11", f"A new entry does not lift a suspension for {cause}", "reconcile",
+            bundle(request("r1", GOOD), registry=[registry(suspensions=[ban]), registry(qualified_from="2027-01-12T05:30:00.000000000Z")]),
+            {"outcomes": {"UNQUALIFIED_DEPLOYMENT": 100}}, "R-10.9" if cause == "gaming" else "R-9.9")
+    pause = {"from": "2027-01-12T05:00:00.000000000Z", "to": "2027-01-12T07:00:00.000000000Z", "reason": "failed_audit"}
     add("R-6.11", "A published suspension voids the tokens served during it", "reconcile",
         bundle(request("r1", GOOD), request("r2", GOOD, base=NOON), registry=[registry(suspensions=[pause])]),
         {"counts": {"governing": 100}, "outcomes": {"UNQUALIFIED_DEPLOYMENT": 100, "SERVED": 100}})
@@ -487,6 +503,8 @@ def s8() -> None:
                             (1002, True, "Signed 1,002 ms after the recorded arrival: in time"), (1003, False, "Signed 1,003 ms after it: not used")):
         add("R-8.5", title, "reconcile", bundle(request("r1", GOOD, signed_ms=ms)),
             {"counts": {"governing": 100 if good else 0}, "codes": [] if good else ["SELLER_RECORD_INVALID"]}, "R-9.1")
+    unsent = sign({**{k: v for k, v in cs.items() if k != "signature"}, "record_digest": None}, KEYS["buyer-b"])
+    add("R-8.5", "A Buyer that was never sent the record says so, and nothing is amiss", "reconcile", bundle((rec, unsent)), {"counts": {"governing": 100}, "codes": []})
     wrong = sign({**{k: v for k, v in cs.items() if k != "signature"}, "record_digest": "0" * 64}, KEYS["buyer-b"])
     add("R-8.5", "A countersignature over a different record is reported", "reconcile", bundle((rec, wrong)),
         {"codes": ["RECORD_DIGEST_MISMATCH"]})
@@ -596,6 +614,14 @@ def s9() -> None:
         {"counts": {"buyer": 0, "meter": 100, "governing": 100}, "codes": ["RECEIPT_CONTRADICTS_RECORD"]})
     add("R-9.6", "With no probe to judge by, the Seller has not shown delivery", "reconcile", bundle(request("r1", GOOD, got=[]), probes=[]),
         {"counts": {"seller": 100, "buyer": 0, "meter": 0, "governing": 0}, "codes": ["ASSURANCE_NOT_SUPPORTED", "NO_PROBE_EVIDENCE"]})
+    denied = request("r1", GOOD, got=[])
+    for title, bad in (("too few", {"probes_sent": 1}), ("easy to pick out", {"blind_test": {"correct": 2000, "samples": 2000}}), ("silent", {"delivery": delivered(0, 0)})):
+        add("R-9.6", f"Probes that are {title} do not speak against the Buyer", "reconcile", bundle(denied, probes=[probe(**bad)]),
+            {"counts": {"meter": 0, "governing": 0}, "findings": [{"request_id": "", "code": "NO_PROBE_EVIDENCE"}]
+             if title == "silent" else [{"code": "ASSURANCE_NOT_SUPPORTED"}, {"code": "NO_PROBE_EVIDENCE"}]}, "R-10.1" if title == "too few" else "R-10.4")
+    for n, codes in ((99010, []), (99009, ["TOKEN_COUNT_INFLATED"])):  # 100,000 stated: 1% of 99,010 is 990.1, of 99,009 is 990.09
+        add("R-9.6", f"100,000 tokens stated and {n:,} recounted", "reconcile",
+            bundle(request("r1", GOOD), probes=[probe(delivery=delivered(100000, 100000, n))]), {"counts": {"governing": 100}, "codes": codes})
     add("R-9.6", "No countersignature, but the Buyer signed the request: the Seller's times stand", "reconcile",
         bundle(request("r1", GOOD, got=None)),
         {"counts": {"seller": 100, "buyer": 0, "meter": 100, "governing": 100}, "reconstruction_cost_borne_by": "buyer", "refund": "0.000000"})
@@ -607,7 +633,7 @@ def s9() -> None:
     # 4% of 100 tokens: a shortfall of exactly 4 is credited.
     add("R-9.6", "An ask equal to the limit is credited", "reconcile", bundle(short[1], probes=[probe(delivery=loss(2))]), {"counts": {"meter": 96, "governing": 96}})
     add("R-9.6", "Probes that received more than was logged show no loss", "reconcile",
-        bundle(short[1], probes=[probe(delivery={"tokens_logged": 90000, "tokens_received": 100000})]), {"counts": {"governing": 100}})
+        bundle(short[1], probes=[probe(delivery=delivered(90000, 100000))]), {"counts": {"governing": 100}})
     halves = [probe(delivery=loss(n), window=w) for n, w in ((2, {"start": DAY0, "end": NOON}), (0, {"start": "2027-01-12T05:00:00.000000000Z", "end": DAY1}))]
     add("R-9.6", "In overlapping windows the larger loss rate counts", "reconcile", bundle(short[1], probes=halves), {"counts": {"governing": 96}})
     # r1: the Seller claims 100 more than arrived. r2: the Buyer withholds its receipt for 100. Truth 200; both are 100 off.
@@ -751,6 +777,9 @@ def s11() -> None:
     add("R-11.1", "A billed request whose record was excluded stays in the spend and in the attempts", "cuw",
         {"bundle": half, "declaration": declaration()},
         {"results": {"aggregate": {"spend": "0.004000", "per_served_token": {"attempted": 200, "compliant": 100, "cost": "40.000000"}}}})
+    fee = label(reservation_fee="1000.000000", reservation={"period": "month", "capacity": "20 concurrent streams"})
+    add("R-11.1", "A figure that leaves out the label's reservation fee is refused", "cuw",
+        {"bundle": {**four, "terms": terms(fee)}, "declaration": declaration()}, refuse("reservation fee"))
     # Records claim $0.008. The invoice says $0.009.
     add("R-11.1", "On the billed basis an invoice above the records is spend", "cuw",
         {"bundle": {**four, "terms": terms(amount_charged="0.009000")}, "declaration": declaration()}, {"results": {"aggregate": {"spend": "0.009000"}}})
@@ -841,6 +870,9 @@ def s11() -> None:
         part = g["results"]["aggregate"]
         del (part if field in part else part["per_served_token"])[field]
         add("R-11.9", f"A result without {field} is refused", "validate", g, refuse(field))
+    old = probe(probes_sent=5000, requests_observed=10000, window={"start": "2027-01-01T00:00:00.000000000Z", "end": DAY0})
+    add("R-11.9", "Probes of another period do not count toward the share tested", "cuw",
+        {"bundle": {**four, "probe_log": [probe(), old]}, "declaration": declaration()}, {"quality_floor": {"share_tested": "0.015000"}})
     short = copy.deepcopy(f)
     short["results"]["aggregate"]["per_served_token"]["curve"].pop()
     add("R-11.9", "A curve of four objectives is refused", "validate", short, refuse("curve"), "R-11.6")
@@ -979,7 +1011,7 @@ def index_print(**over: Any) -> dict[str, Any]:
 
 
 def trades(tier: str, n: int, price: int, volume: int = 100, sellers: int = 4) -> list[dict[str, Any]]:
-    return [{"tier": tier, "seller_group": f"s{i % sellers}", "buyer_group": f"b{i % 3}", "served_tokens": volume, "tokenizer_factor": "1.000000",
+    return [{"tier": tier, "seller_group": f"s{i % sellers}", "buyer_group": f"b{i % 3}", "served_tokens": volume, "language_band": "english", "tokenizer_factor": "1.000000",
              "served_tokens_per_task": "600.000000",
              "price_usd_per_msvt": f"{price + i}.000000", "meter_certificate": "CERT-0001" if tier == "settled" else None,
              "evidence_digest": hashlib.sha256(f"{tier}-{i}".encode()).hexdigest()} for i in range(n)]

@@ -5,13 +5,14 @@ because the Constitution defines the unit token by token; clarity is preferred t
 """
 from __future__ import annotations
 
+import datetime as dt
 from dataclasses import dataclass
 from fractions import Fraction
 from typing import Any
 
 from .canonical import digest
 from .errors import SvtError
-from .params import FLOOR_VERSION, P, input_band
+from .params import FLOOR_PUBLISHED, FLOOR_VERSION, P, input_band
 from .timeutil import parse
 
 SERVED = "SERVED"
@@ -38,6 +39,18 @@ def deployment_id(deployment: dict[str, str]) -> str:
     return "dep:" + digest(deployment)
 
 
+def _add_months(day: dt.date, months: int) -> dt.date:
+    y, m = divmod(day.year * 12 + day.month - 1 + months, 12)
+    last = (dt.date(y + (m == 11), (m + 1) % 12 + 1, 1) - dt.timedelta(days=1)).day
+    return dt.date(y, m + 1, min(day.day, last))
+
+
+def floor_current(published: str, on: str) -> bool:
+    """A floor version may be used for new qualifications and labels for at most 12 months."""
+    first = dt.date.fromisoformat(published)
+    return first <= dt.date.fromisoformat(on) <= _add_months(first, P["floor_renewal_months"])
+
+
 def class_ceilings(service_class: str) -> dict[str, int]:
     """The loosest limits a label may declare for a class, in nanoseconds."""
     if service_class == "interactive":
@@ -61,6 +74,8 @@ def check_label(label: dict[str, Any]) -> None:
             raise SvtError(f"label limit {name}={limits[name]} is looser than the class ceiling {ceiling}")
     if label["floor_version"] != FLOOR_VERSION:
         raise SvtError(f"this version of the Specification defines floor version {FLOOR_VERSION} only")
+    if not floor_current(FLOOR_PUBLISHED, label["issued_at"][:10]):
+        raise SvtError(f"the label was issued before floor version {FLOOR_VERSION} was published, or over 12 months after")
     if label["input_weights"] != P["input_weights"]:
         raise SvtError("label input weights differ from the published weights; no venue sets its own")
     if label["deployment_id"] != deployment_id(label["deployment"]):

@@ -13,18 +13,6 @@ from .timeutil import NS, parse
 DAY = 86400 * NS
 
 
-def _add_months(day: dt.date, months: int) -> dt.date:
-    y, m = divmod(day.year * 12 + day.month - 1 + months, 12)
-    last = (dt.date(y + (m == 11), (m + 1) % 12 + 1, 1) - dt.timedelta(days=1)).day
-    return dt.date(y, m + 1, min(day.day, last))
-
-
-def floor_current(published: str, on: str) -> bool:
-    """A floor version may be used for new qualifications for at most 12 months."""
-    limit = _add_months(dt.date.fromisoformat(published), P["floor_renewal_months"])
-    return dt.date.fromisoformat(published) <= dt.date.fromisoformat(on) <= limit
-
-
 PRESUMED = frozenset({*DEPLOYMENT_FIELDS, "weights", "kv_cache_precision", "draft_model", "chat_template", "output_parser",
                       "sampling_defaults", "context_limit"})
 

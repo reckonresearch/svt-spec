@@ -36,8 +36,15 @@
       "minLength": 1
     },
     "record_digest": {
-      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/sha256",
-      "description": "SHA-256 of the canonical Seller record, signature included."
+      "anyOf": [
+        {
+          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/sha256"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "SHA-256 of the canonical Seller record, signature included. Null when the Seller did not send it."
     },
     "receipts": {
       "type": "array",

@@ -780,7 +780,8 @@
        "timing_bias_ns": 0,
        "delivery": {
         "tokens_logged": 100000,
-        "tokens_received": 100000
+        "tokens_received": 100000,
+        "tokens_recounted": 100000
        },
        "blind_test": {
         "correct": 1000,
@@ -791,7 +792,7 @@
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-        "value": "4eBP9Bbuv55JsQjCETj4RsMzWLXFV6krPj79bBE-1rYI68OQxPucpnDhpz6qE_p42OqLnBWuObVfXrL51fxNDw"
+        "value": "d0H3Zz04IRIJTAEk3LzhyC0Fk6d-hyTi-CcJlJc8z2HGpGduJ1A8DnhfszN2ANMBUuxwgii_EsolmHVrI4p2Bw"
        }
       }
      ],
@@ -1625,7 +1626,8 @@
       "timing_bias_ns": 0,
       "delivery": {
        "tokens_logged": 100000,
-       "tokens_received": 100000
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
       },
       "blind_test": {
        "correct": 1000,
@@ -1636,7 +1638,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "4eBP9Bbuv55JsQjCETj4RsMzWLXFV6krPj79bBE-1rYI68OQxPucpnDhpz6qE_p42OqLnBWuObVfXrL51fxNDw"
+       "value": "d0H3Zz04IRIJTAEk3LzhyC0Fk6d-hyTi-CcJlJc8z2HGpGduJ1A8DnhfszN2ANMBUuxwgii_EsolmHVrI4p2Bw"
       }
      }
     ],
@@ -1926,7 +1928,8 @@
       "timing_bias_ns": 0,
       "delivery": {
        "tokens_logged": 100000,
-       "tokens_received": 100000
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
       },
       "blind_test": {
        "correct": 1000,
@@ -1937,7 +1940,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "4eBP9Bbuv55JsQjCETj4RsMzWLXFV6krPj79bBE-1rYI68OQxPucpnDhpz6qE_p42OqLnBWuObVfXrL51fxNDw"
+       "value": "d0H3Zz04IRIJTAEk3LzhyC0Fk6d-hyTi-CcJlJc8z2HGpGduJ1A8DnhfszN2ANMBUuxwgii_EsolmHVrI4p2Bw"
       }
      }
     ],
@@ -2025,6 +2028,7 @@
       "seller_group": "s0",
       "buyer_group": "b0",
       "served_tokens": 100,
+      "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "20.000000",
@@ -2036,6 +2040,7 @@
       "seller_group": "s1",
       "buyer_group": "b1",
       "served_tokens": 100,
+      "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "21.000000",
@@ -2047,6 +2052,7 @@
       "seller_group": "s2",
       "buyer_group": "b2",
       "served_tokens": 100,
+      "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "22.000000",
@@ -2058,6 +2064,7 @@
       "seller_group": "s3",
       "buyer_group": "b0",
       "served_tokens": 100,
+      "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "23.000000",
@@ -2069,6 +2076,7 @@
       "seller_group": "s0",
       "buyer_group": "b1",
       "served_tokens": 100,
+      "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "24.000000",
@@ -2080,6 +2088,7 @@
       "seller_group": "s1",
       "buyer_group": "b2",
       "served_tokens": 100,
+      "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "25.000000",
@@ -2091,6 +2100,7 @@
       "seller_group": "s2",
       "buyer_group": "b0",
       "served_tokens": 100,
+      "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "26.000000",
@@ -2102,6 +2112,7 @@
       "seller_group": "s3",
       "buyer_group": "b1",
       "served_tokens": 100,
+      "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "27.000000",
@@ -2113,6 +2124,7 @@
       "seller_group": "s0",
       "buyer_group": "b2",
       "served_tokens": 100,
+      "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "28.000000",
@@ -2124,6 +2136,7 @@
       "seller_group": "s1",
       "buyer_group": "b0",
       "served_tokens": 100,
+      "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "29.000000",
@@ -2135,6 +2148,7 @@
       "seller_group": "s2",
       "buyer_group": "b1",
       "served_tokens": 100,
+      "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "30.000000",
@@ -2146,6 +2160,7 @@
       "seller_group": "s3",
       "buyer_group": "b2",
       "served_tokens": 100,
+      "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "31.000000",
@@ -2168,7 +2183,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "Zj4Ti8yz1GD6KzD9H8G5uYoQB8LBdrd7eiUX6a_fI68J33cfp5C_Hqn4hh8J3gexYZ1ic2T0K1aqGwO41u0qCQ"
+     "value": "9Y9HqVXHJossV-ZuwXkhzA4EWsM4KUFoR_gkzKU_FuHy1Nd4lDeVroOhHp9UixQOGaVZH4z-b5mcSyqHMGVPDQ"
     }
    },
    "expect": {

@@ -15,7 +15,7 @@ PPM = 1_000_000
 MULTIPLIERS = [Fraction(m) for m in P["curve_multipliers"]]
 SUITES = ("mmlu_pro", "gpqa_diamond", "ifeval")
 GRADES = {g["grade"]: {s: g[f"{s}_ppm"] for s in SUITES} for g in P["grades"]}
-FLOOR_VERSION = "2027.1"
+FLOOR_VERSION, FLOOR_PUBLISHED = "2027.1", "2027-01-05"
 
 # Bytes per reference token, derived by scripts/build_docs.py from data/udhr_bytes.json.
 BAND_DIVISORS = {k: Fraction(v) for k, v in _RAW.get("band_divisors", {}).items()}

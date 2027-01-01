@@ -244,7 +244,8 @@
       "additionalProperties": false,
       "required": [
         "tokens_logged",
-        "tokens_received"
+        "tokens_received",
+        "tokens_recounted"
       ],
       "properties": {
         "tokens_logged": {
@@ -256,9 +257,14 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 9007199254740991
+        },
+        "tokens_recounted": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
         }
       },
-      "description": "On probes: output tokens the Seller logged as delivered, and those the Meter received."
+      "description": "On probes: output tokens the Seller logged as delivered, those it stated in the arrivals the Meter received, and those the published tokenizer gives for the text received."
     },
     "blind_test": {
       "type": "object",

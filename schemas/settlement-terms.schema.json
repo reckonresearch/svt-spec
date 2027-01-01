@@ -116,8 +116,12 @@
                   ]
                 },
                 "reason": {
-                  "type": "string",
-                  "minLength": 1
+                  "enum": [
+                    "failed_audit",
+                    "gaming",
+                    "bond"
+                  ],
+                  "description": "Only failed_audit ends when a Deployment requalifies."
                 }
               }
             }

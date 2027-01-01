@@ -3,7 +3,8 @@
   "id": "R-1.1",
   "text": "A party that claims conformance MUST publish a conformance statement for its role that lists every `declared` rule for that role, states that it meets each one, and gives evidence for each.",
   "articles": [
-   "I.3",
+   "IV.1",
+   "V.4",
    "X.2"
   ],
   "roles": [
@@ -405,7 +406,7 @@
  },
  {
   "id": "R-5.4",
-  "text": "The charge for a request's input and Reasoning Tokens MUST be scaled by the request's served share: Served Tokens divided by output tokens produced, and never above 1. The tokens *produced* are the tokens claimed, unless probes show that the Seller logs too few. A request with no Served Token carries no charge.",
+  "text": "The charge for a request's input and Reasoning Tokens MUST be scaled by the request's served share: Served Tokens divided by output tokens produced, and never above 1. The tokens *produced* are the tokens claimed, unless probes show that the Seller logs too few. A request with no Served Token carries no charge. When `finished` is `error`, the served share is zero, and only the Served Tokens are owed.",
   "articles": [
    "III.1"
   ],
@@ -430,7 +431,7 @@
  },
  {
   "id": "R-5.6",
-  "text": "The Seller MUST publish the tokenizer, or a free way to count with it, and MUST refuse a request whose signed input length differs from its own count, or whose signature is too old or too new on arrival (R-8.5). A record that differs from the signed request in request ID, contract, Deployment, Service Class or input length MUST NOT be used in settlement.",
+  "text": "The Seller MUST publish the tokenizer, or a free way to count with it, and MUST refuse a request whose signed input length differs from its own count, or whose record could not be used for any other reason in R-9.1 or R-8.12. A record that differs from the signed request in request ID, contract, Deployment, Service Class or input length MUST NOT be used in settlement.",
   "articles": [
    "III.4",
    "V.5",
@@ -567,7 +568,7 @@
  },
  {
   "id": "R-6.11",
-  "text": "A `fail` verdict MUST suspend the Seller from that Grade, for every Deployment it offers in it, from the end of the failed window. The suspension ends for a Deployment when it requalifies under a new registry entry whose `qualified_from` is later than the window's `end`. Every suspension MUST be published in the registry with its dates and reason. A published suspension on any of the Seller's entries in a Grade MUST cover all its Deployments in that Grade, from `from` until `to`, except under an entry that starts later than `from`. Tokens served while suspended fail D1.",
+  "text": "A `fail` verdict MUST suspend the Seller from that Grade, for every Deployment it offers in it, from the end of the failed window. The suspension ends for a Deployment when it requalifies under a new registry entry whose `qualified_from` is later than the window's `end`. Every suspension MUST be published in the registry with its dates and reason. A published suspension on any of the Seller's entries in a Grade MUST cover all its Deployments in that Grade, from `from` until `to`. A suspension for a failed audit does not reach an entry that starts later than `from`. One for gaming (R-10.9) or an unrestored bond (R-9.11) MUST run to its end whatever entries exist. Tokens served while suspended fail D1.",
   "articles": [
    "VII.6"
   ],
@@ -1005,7 +1006,7 @@
  },
  {
   "id": "R-10.3",
-  "text": "A probe MUST carry no mark and run under a contract that does not reveal the Meter, and its items MUST be sealed: new or reworded items, never the text of a published one. Items are calibrated so that the reference run scores the same on them as on the public suite. Length and arrival pattern MUST be drawn to match live traffic, using only the counts and times in token records. Retired items MUST be published with their answers by the next renewal of the floor.",
+  "text": "A probe MUST carry no mark and run under the contract of a consenting Buyer and never one the Meter holds, and its items MUST be sealed: new or reworded items, never the text of a published one. Items are calibrated so that the reference run scores the same on them as on the public suite. Length and arrival pattern MUST be drawn to match live traffic, using only the counts and times in token records. Retired items MUST be published with their answers by the next renewal of the floor.",
   "articles": [
    "III.6",
    "IV.1",
@@ -1154,7 +1155,7 @@
  },
  {
   "id": "R-11.1",
-  "text": "*S* MUST include every failed and every retried request, every fee that is not tied to one request, and every request whose record was excluded (R-9.1). Work that failed MUST NOT enter *W*.",
+  "text": "*S* MUST include every failed and every retried request, every fee that is not tied to one request, the label's reservation fee among them, and every request whose record was excluded (R-9.1). Work that failed MUST NOT enter *W*.",
   "articles": [
    "II.8"
   ],
@@ -1248,7 +1249,7 @@
  },
  {
   "id": "R-11.9",
-  "text": "A figure MUST state the workload; the model with its version, precision and tokenizer; the placement and offered load; the service-level objective; the quality floor and the share of output tested; the window; and everything this section requires. The share tested is the probes sent over the requests observed, from the probe log. A figure that lacks any of these is not valid.",
+  "text": "A figure MUST state the workload; the model with its version, precision and tokenizer; the placement and offered load; the service-level objective; the quality floor and the share of output tested; the window; and everything this section requires. The share tested is the probes sent over the requests observed, summed over the Deployment's probe results whose window overlaps the period. A figure that lacks any of these is not valid.",
   "articles": [
    "II.10"
   ],
@@ -1828,7 +1829,7 @@
  },
  {
   "id": "R-22.1",
-  "text": "A change MUST carry a version number, a changelog entry, 60 days of public comment before adoption, adoption under Article XV, Sections 3 and 5, and an effective date at least 30 days after adoption.",
+  "text": "A change other than an emergency patch (R-22.4) MUST carry a version number, a changelog entry, 60 days of public comment before adoption, adoption under Article XV, Sections 3 and 5, and an effective date at least 30 days after adoption.",
   "articles": [
    "XV.2",
    "XV.3",

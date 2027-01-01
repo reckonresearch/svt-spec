@@ -169,6 +169,8 @@ def figure(declaration: dict[str, Any], terms: dict[str, Any], seller_log: list[
     rows = [Row(r, r.outcomes[side], times_for(r, side), r.received_at is None or r.received_at < mid,
                 tasks is None or tasks[r.request_id]) for r in s.requests]
     fixed, basis = Fraction(declaration["fixed_spend"]), declaration["spend_basis"]
+    if Fraction(label["reservation_fee"]) and not fixed:
+        raise SvtError("the label has a reservation fee, and the declaration leaves it out of the spend")
     if basis == "billed" and terms["amount_charged"] is not None:  # billed beyond, or below, what the records claim
         fixed += Fraction(terms["amount_charged"]) - sum((r.gross for r in s.requests), Fraction(0))
     groups: dict[str, list[Row]] = defaultdict(list)
