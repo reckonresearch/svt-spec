@@ -367,7 +367,7 @@ The inputs are the settlement terms, the key list, the Seller's log, the Buyer's
 
 **Step 1. Admit records.**
 
-**R-9.1** The Meter MUST exclude a Seller record that fails its schema, its signature or R-3.8; names another class or Deployment; differs from the signed request (R-5.6); arrived too far from the time the request was signed (R-8.5); reports more cached input than input; claims fewer output tokens than it logged as delivered; has times that run backwards, a delivery before the arrival included; has an `issued_at` before the last time it holds; shares its request ID with a different record (R-8.12); or lacks a request signed by the Buyer. Nothing is owed on an excluded record, and any charge on it is refunded in full. `[III.1; III.7; VII.2 · meter · computed]`
+**R-9.1** The Meter MUST exclude a Seller record that fails its schema, its signature or R-3.8; names another class or Deployment; differs from the signed request (R-5.6); arrived too far from the time the request was signed (R-8.5); reports more cached input than input; claims fewer output tokens than it logged as delivered; has times that run backwards, a delivery before the arrival included; has an `issued_at` before its arrival or its last delivery; shares its request ID with a different record (R-8.12); or lacks a request signed by the Buyer. Nothing is owed on an excluded record, and any charge on it is refunded in full. `[III.1; III.7; VII.2 · meter · computed]`
 
 *What belongs to the settlement.* A line of the Seller's or the Buyer's log that is not a JSON object, repeats a key (R-1.3), or has no canonical form, is dropped before anything else. Such a line in the probe log stops the settlement. Lines of another contract leave next. Conflicts are then judged over everything in the two logs, and last the period decides what is reported. Periods are `[start, end)`.
 
@@ -601,7 +601,7 @@ Requests are the trials because tokens in one request share its fate. The weight
 
 **R-12.4** An Index print MUST show the price per Compliant Task on the Grade's task panel beside the price per Served Token. `[II.9 · administrator · schema]`
 
-**R-12.5** The price per Compliant Task of an Index input MUST be (its price per million Served Tokens × *k* + its price per million Reasoning Tokens × *q*) / 1,000,000. *k* is the model's Served Tokens per Compliant Task: the plain mean, over the suites of the task panel, of Served Tokens delivered divided by Compliant Tasks on that suite. *q* is the same mean for the Reasoning Tokens it bills, and zero if it bills none. The print's figure is the volume-weighted median of these prices (R-17.5). `[II.9 · meter, administrator · computed]`
+**R-12.5** The price per Compliant Task of an Index input MUST be (its price per million Served Tokens × *k* + its price per million Reasoning Tokens × *q*) / 1,000,000. *k* is the model's Served Tokens per Compliant Task: the plain mean, over the suites of the task panel, of Served Tokens delivered divided by Compliant Tasks on that suite. *q* is the same mean for the Reasoning Tokens it bills, and zero if it bills none. The print's figure is the volume-weighted median of these prices (R-17.5). A list in which any input, used or not, has a *k* or a tokenizer factor that is not above zero, or a *q* below zero, is refused. `[II.9 · meter, administrator · computed]`
 
 Tokens spent on wrong answers are in *k* and *q*, so a model that fails often pays for it. *k* counts the model's own tokens, and no tokenizer factor enters, because the price is per token of the same kind. Input is left out. *k* is undefined, and the input has no price per Compliant Task and is refused, when a suite has no Compliant Task.
 
@@ -1068,10 +1068,10 @@ Each file in `vectors/` holds `section`, `spec_version` and `vectors`. A vector 
 | `classify` | `received_at`, `input_tokens`, `deliveries`, `claimed`, `reasoning_count`, `service_class`, `limits`, `qualified`, `above_floor` | The outcome of each token, in order (Section 2) |
 | `reconcile` | `terms`, `seller_log`, `buyer_log`, `probe_log`, `keys` | The report, plus `codes` and `report_digest` |
 | `cuw` | `bundle`, `declaration`, `task_results` | The figure |
-| `compare` | `a`, `b` | Which side governs, and by which unit (Section 12) |
+| `compare` | `a`, `b` | `same_model`, `rankings_differ`, `provenance`, and `governing_unit`: `served_token` or `compliant_task`. `cheaper_by_served_token`, `cheaper_by_compliant_task` and `governing` are `a`, `b`, `tie`, or null when a figure has no such cost (Section 12) |
 | `validate` | the document or object itself | `ok` |
 | `parse` | `text` | The parsed value |
-| `log` | `text` | How many documents a log in JSON Lines holds, and its digest in the report |
+| `log` | `text` | `documents`: lines of a log in JSON Lines that are not dropped (Section 9). `digest`: the digest of the log in a report |
 | `canonicalize` | `json` | The canonical form and its SHA-256 |
 | `verify_signature` | `document`, `key_list`, `role` | `ok` |
 | `check_key_list` | the document or object itself | `ok` (R-8.2, R-20.2, R-20.3) |

@@ -65,7 +65,7 @@ def _gaming(x: dict[str, Any]) -> Any:
 def _log(x: dict[str, Any]) -> Any:
     from .cli import parse_jsonl
     docs = parse_jsonl(x["text"].encode(), "log", skip_bad=True)
-    return {"documents": len(docs), "digest": reconcile.log_digest(docs)}
+    return {"documents": len(reconcile._digests(docs)), "digest": reconcile.log_digest(docs)}
 
 
 OPS: dict[str, Callable[[dict[str, Any]], Any]] = {

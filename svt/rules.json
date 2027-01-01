@@ -804,7 +804,7 @@
  },
  {
   "id": "R-9.1",
-  "text": "The Meter MUST exclude a Seller record that fails its schema, its signature or R-3.8; names another class or Deployment; differs from the signed request (R-5.6); arrived too far from the time the request was signed (R-8.5); reports more cached input than input; claims fewer output tokens than it logged as delivered; has times that run backwards, a delivery before the arrival included; has an `issued_at` before the last time it holds; shares its request ID with a different record (R-8.12); or lacks a request signed by the Buyer. Nothing is owed on an excluded record, and any charge on it is refunded in full.",
+  "text": "The Meter MUST exclude a Seller record that fails its schema, its signature or R-3.8; names another class or Deployment; differs from the signed request (R-5.6); arrived too far from the time the request was signed (R-8.5); reports more cached input than input; claims fewer output tokens than it logged as delivered; has times that run backwards, a delivery before the arrival included; has an `issued_at` before its arrival or its last delivery; shares its request ID with a different record (R-8.12); or lacks a request signed by the Buyer. Nothing is owed on an excluded record, and any charge on it is refunded in full.",
   "articles": [
    "III.1",
    "III.7",
@@ -1356,7 +1356,7 @@
  },
  {
   "id": "R-12.5",
-  "text": "The price per Compliant Task of an Index input MUST be (its price per million Served Tokens × *k* + its price per million Reasoning Tokens × *q*) / 1,000,000. *k* is the model's Served Tokens per Compliant Task: the plain mean, over the suites of the task panel, of Served Tokens delivered divided by Compliant Tasks on that suite. *q* is the same mean for the Reasoning Tokens it bills, and zero if it bills none. The print's figure is the volume-weighted median of these prices (R-17.5).",
+  "text": "The price per Compliant Task of an Index input MUST be (its price per million Served Tokens × *k* + its price per million Reasoning Tokens × *q*) / 1,000,000. *k* is the model's Served Tokens per Compliant Task: the plain mean, over the suites of the task panel, of Served Tokens delivered divided by Compliant Tasks on that suite. *q* is the same mean for the Reasoning Tokens it bills, and zero if it bills none. The print's figure is the volume-weighted median of these prices (R-17.5). A list in which any input, used or not, has a *k* or a tokenizer factor that is not above zero, or a *q* below zero, is refused.",
   "articles": [
    "II.9"
   ],

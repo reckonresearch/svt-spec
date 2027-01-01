@@ -73,6 +73,8 @@ def price(raw: list[dict[str, Any]], certificates: list[str]) -> dict[str, Any]:
         raise SvtError("one print covers one Grade, one Service Class and one Assurance Level")
     if any((x["tier"] == "quote") != (x["buyer_group"] is None) for x in raw):
         raise SvtError("a trade names its Buyer, and a quote has none")
+    for x in raw:  # an impossible input is refused even where it would be left out
+        normalize(x)
     # Settled volume counts only when a certified Meter's report stands behind it.
     inputs = [normalize(x) for x in raw if x["tier"] != "settled" or x["meter_certificate"] in certificates]
     inputs = [x for x in inputs if x["seller_group"] != x["buyer_group"]]  # a sale to oneself shows no price

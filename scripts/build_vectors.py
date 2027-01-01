@@ -1377,7 +1377,7 @@ def s1() -> None:
     kept = sorted(hashlib.sha256(x).hexdigest() for x in (b'{"a":1}', b'{"b":[1,2]}'))
     whole = hashlib.sha256(json.dumps(kept, separators=(",", ":")).encode()).hexdigest()
     add("R-1.3", "A log line that repeats a key, starts with a byte order mark or is no object is dropped", "log",
-        {"text": "\n".join(lines)}, {"digest": whole}, "R-9.1")
+        {"text": "\n".join([*lines, '{"x":9007199254740992}'])}, {"documents": 2, "digest": whole}, "R-9.1")
     add("R-1.3", "An unknown type is refused", "validate", {"type": "svt.receipt"}, refuse("unknown document type"))
     add("R-1.3", "An unknown field is refused", "validate", {**request("r1", GOOD)[0], "note": "x"}, refuse("note"))
     for r in all_rules:
@@ -1397,6 +1397,10 @@ def round9() -> None:
     add("R-9.1", "A record dated before its own last delivery is not used", "reconcile", bundle((early, None)),
         {**gone, "codes": ["SELLER_RECORD_INVALID"]}, "R-20.3")
     add("R-9.1", "One dated at its last delivery is", "reconcile", bundle((resigned(rec, "seller-a", issued_at=last), None)), {"counts": {"governing": 100}})
+    # The Buyer's clock may run ahead by up to the slack of R-8.5, and the Seller may sign at once.
+    ahead, _ = request("r1", GOOD, signed_ms=900)
+    add("R-9.1", "The Buyer's signing time may be later than the record's own date", "reconcile",
+        bundle((resigned(ahead, "seller-a", issued_at=last), None)), {"counts": {"governing": 100}})
     add("R-9.1", "A countersignature dated before its last receipt is not used", "reconcile",
         bundle((rec, resigned(receipt, "buyer-b", issued_at=at(T, 579)))), {"counts": {"governing": 100}, "codes": ["COUNTERSIGNATURE_INVALID"]}, "R-20.3")
     add("R-9.1", "One dated at its last receipt is", "reconcile", bundle((rec, resigned(receipt, "buyer-b", issued_at=at(T, 580)))),
@@ -1414,6 +1418,11 @@ def round9() -> None:
         add("R-10.11", f"A figure {title} says which levels it supports", "cuw",
             {"bundle": bundle((rec, receipt), probes=probes), "declaration": declaration()},
             {"quality_floor": {"grade": "G2", "assurance_claimed": "A1", "assurance_supported": levels}}, "R-11.9")
+    add("R-12.1", "Equal costs tie, and no task price means no task ranking", "compare", {"a": fig("30.000000"), "b": fig("30.000000")},
+        {"cheaper_by_served_token": "tie", "cheaper_by_compliant_task": None, "governing": "tie", "governing_unit": "served_token"})
+    sold = trades("settled", 12, 20)
+    void = {**sold[0], "meter_certificate": None, "tokenizer_factor": "0.000000"}
+    add("R-12.5", "An impossible input is refused even where it would be left out", "index", {"inputs": [*sold, void], "register": ["CERT-0001"]}, refuse("positive tokenizer factor"))
     a, b = fig("30.000000"), fig("20.000000")
     b["quality_floor"]["assurance_supported"] = ["A0"]
     add("R-12.1", "A probed figure and a declared one are not ranked", "compare", {"a": a, "b": b}, refuse("Assurance Level"), "R-10.11")

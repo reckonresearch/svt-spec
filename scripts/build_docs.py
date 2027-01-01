@@ -28,8 +28,8 @@ KEYWORD = re.compile(r"\b(MUST NOT|MUST|SHALL NOT|SHALL|SHOULD NOT|SHOULD|REQUIR
 GIVES = {
     "classify": "The outcome of each token, in order (Section 2)",
     "reconcile": "The report, plus `codes` and `report_digest`",
-    "cuw": "The figure", "compare": "Which side governs, and by which unit (Section 12)",
-    "validate": "`ok`", "parse": "The parsed value", "log": "How many documents a log in JSON Lines holds, and its digest in the report", "canonicalize": "The canonical form and its SHA-256",
+    "cuw": "The figure", "compare": "`same_model`, `rankings_differ`, `provenance`, and `governing_unit`: `served_token` or `compliant_task`. `cheaper_by_served_token`, `cheaper_by_compliant_task` and `governing` are `a`, `b`, `tie`, or null when a figure has no such cost (Section 12)",
+    "validate": "`ok`", "parse": "The parsed value", "log": "`documents`: lines of a log in JSON Lines that are not dropped (Section 9). `digest`: the digest of the log in a report", "canonicalize": "The canonical form and its SHA-256",
     "verify_signature": "`ok`", "check_key_list": "`ok` (R-8.2, R-20.2, R-20.3)", "check_label": "`ok` (R-3.1, R-5.3, R-6.8)",
     "deployment_id": "The identifier", "input_equivalents": "Served Token equivalents", "bond": "The bond required",
     "round": "numerator / denominator, rounded by R-9.15",
