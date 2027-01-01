@@ -261,6 +261,11 @@ def s3() -> None:
         refuse("received_at"))
     add("R-3.6", "February 30 is refused", "validate", {**rec, "received_at": "2027-02-30T06:00:00.000000000Z"}, refuse("received_at"))
     add("R-3.6", "A line feed after the Z is refused", "validate", {**rec, "received_at": T + "\n"}, refuse("received_at"))
+    add("R-3.6", "The same holds inside a label that the terms carry", "reconcile",
+        bundle(request("r1", GOOD), lab=label(price_per_msvt="20.000000\n")), refuse("price_per_msvt"), "R-1.3")
+    add("R-3.6", "and inside a notice, even one for another Deployment", "reconcile",
+        bundle(request("r1", GOOD), material_changes=[change_notice(from_deployment_id="dep:" + "0" * 64, effective_at="2027-02-30T00:00:00.000000000Z")]),
+        refuse("effective_at"), "R-1.3")
     add("R-3.8", "A clock uncertain by more than 10 ms cannot be used", "reconcile",
         bundle(request("r1", GOOD, uncertainty=10 * MS + 1)),
         {"counts": {"governing": 0}, "refund": "0.005400", "codes": ["SELLER_RECORD_INVALID"]})

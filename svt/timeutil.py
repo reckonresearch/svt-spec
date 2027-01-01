@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import functools
 import re
 
 from .errors import SvtError
@@ -11,6 +12,7 @@ _EPOCH = dt.datetime(1970, 1, 1)  # naive on purpose: every value here is UTC
 NS = 1_000_000_000
 
 
+@functools.lru_cache(maxsize=65536)  # each time is read by the schema and again by each count
 def parse(ts: str) -> int:
     """Nanoseconds since 1970-01-01T00:00:00Z. Integers only: floats lose nanoseconds."""
     m = _RE.fullmatch(ts)

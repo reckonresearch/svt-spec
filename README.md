@@ -48,6 +48,8 @@ svt count examples/tiny
 
 `svt reconcile examples/tiny` then settles it: $0.001770 charged, $0.001062 owed, $0.000708 refunded from the bond. `svt cuw examples/tiny` gives the cost of useful work with its interval, and marks the window a transient. With `--json`, both print canonical JSON, so two implementations can be compared byte for byte.
 
+`reconcile` handled about 700 short requests, or 65 requests of 300 separately timed tokens, per second on one core of the build machine, and its time grows in proportion to the log. Contracts settle independently, so they can run in parallel.
+
 ## How two logs become one number
 
 ![Reconciliation timeline. The buyer signs the request; the seller stamps arrival and each token, then signs its record; the buyer countersigns it; the meter reconciles both logs and its probes. Within 0.1 percent the seller's count governs, beyond it unmarked probes decide. Unserved tokens are refunded from the bond.](assets/reconciliation-timeline.svg)

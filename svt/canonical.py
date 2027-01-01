@@ -5,6 +5,7 @@ RFC 8785 fixes key order (UTF-16 code units), string escaping and number formatt
 """
 from __future__ import annotations
 
+import functools
 import hashlib
 import json
 import math
@@ -16,6 +17,7 @@ MAX_DEPTH = 64  # arrays and objects inside one another, the outermost included
 MAX_SAFE_INTEGER = 2**53 - 1  # I-JSON (RFC 7493): larger integers do not survive IEEE 754
 
 
+@functools.lru_cache(maxsize=65536)  # member names and identifiers repeat on every line of a log
 def _string(s: str) -> str:
     try:
         s.encode("utf-8")

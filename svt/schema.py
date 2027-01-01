@@ -10,7 +10,6 @@ from typing import Any
 
 from jsonschema import Draft202012Validator, ValidationError
 from jsonschema.validators import extend
-from referencing import Registry, Resource
 
 from .errors import SvtError
 from .timeutil import parse
@@ -34,23 +33,39 @@ def _pattern(_: Any, pattern: str, value: Any, __: Any) -> Iterator[ValidationEr
 Validator = extend(Draft202012Validator, {"pattern": _pattern})
 
 
+def _inline(node: Any, home: str, docs: dict[str, Any]) -> Any:
+    """Replace every $ref by what it names. One flat schema is checked in one pass and by one set of rules:
+    following a reference at run time is slow, and would fall back to the library's own `pattern`."""
+    if isinstance(node, list):
+        return [_inline(x, home, docs) for x in node]
+    if not isinstance(node, dict):
+        return node
+    if "$ref" in node:
+        name, _, pointer = node["$ref"].partition("#")
+        home = name or home
+        target = docs[home]
+        for part in filter(None, pointer.split("/")):
+            target = target[part]
+        return _inline({k: v for k, v in target.items() if k not in ("$defs", "$schema", "$id")}, home, docs)
+    return {k: _inline(v, home, docs) for k, v in node.items() if k != "$defs"}
+
+
 @functools.cache
-def _all() -> tuple[dict[str, Any], Registry]:
-    docs = [json.loads(p.read_text("utf-8")) for p in sorted(DIR.glob("*.schema.json"))]
-    registry = Registry().with_resources((d["$id"], Resource.from_contents(d)) for d in docs)
-    return {d["properties"]["type"]["const"]: d for d in docs if "properties" in d}, registry
+def _all() -> dict[str, Any]:
+    docs = {d["$id"]: d for d in (json.loads(p.read_text("utf-8")) for p in sorted(DIR.glob("*.schema.json")))}
+    return {d["properties"]["type"]["const"]: Validator(_inline(d, d["$id"], docs)) for d in docs.values() if "properties" in d}
 
 
 def types() -> list[str]:
-    return sorted(_all()[0])
+    return sorted(_all())
 
 
 def validate(doc: Any) -> None:
-    schemas, registry = _all()
+    schemas = _all()
     kind = doc.get("type") if isinstance(doc, dict) else None
     if not isinstance(kind, str) or kind not in schemas:
         raise SvtError(f"unknown document type {kind!r}; expected one of {', '.join(sorted(schemas))}")
-    errors = sorted(Validator(schemas[kind], registry=registry).iter_errors(doc),
+    errors = sorted(schemas[kind].iter_errors(doc),
                     key=lambda e: list(map(str, e.absolute_path)))
     if errors:
         e = errors[0]

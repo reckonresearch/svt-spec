@@ -81,13 +81,13 @@ The count runs over each request's output tokens in order, from 1 to *n*. Here *
 
 **R-2.7** A latency equal to its limit MUST count as within it. Declared clock uncertainty MUST NOT move a limit in either direction. `[II.2; VII.3 · meter · computed]`
 
+Why exact limits: if uncertainty widened a limit, a Seller could loosen its own deadline by declaring a worse clock. R-3.8 caps the uncertainty instead.
+
 **R-2.8** An output token MUST be counted as one token, in the model's own tokenizer, that contributes bytes to what the Buyer receives. End-of-sequence and other control tokens that contribute none MUST NOT be counted. The Seller MUST state the number of output tokens in each arrival it sends, and the Buyer's client counts by adding those numbers. `[II.1; IV.1; VII.2 · seller, buyer, meter · declared]`
 
 Text encoded again need not give the tokens that were generated, so the client does not count by encoding what it received. It can still check the stated total against the published tokenizer (R-5.6). A gap above 1% is ground for a dispute.
 
 The Meter makes the same check on the text its own probes received. Where the tokens stated exceed the recount by more than 1% in a probe result whose window overlaps the period, it reports `TOKEN_COUNT_INFLATED`. That finding changes no charge, because both logs carry the stated number and nothing says which requests were inflated. The remedy is a dispute or an audit (R-9.16). Smaller inflation is not seen (Section 23, problem 8).
-
-Why exact limits: if uncertainty widened a limit, a Seller could loosen its own deadline by declaring a worse clock. R-3.8 caps the uncertainty instead.
 
 ---
 
@@ -295,7 +295,14 @@ The divisor of a band is 4 bytes times the median length of the band's languages
 | Price label | Seller | `price-label` |
 | Material Change notice | Seller | `material-change` |
 | Incident report | Seller, Meter or Administrator | `incident` |
-| Probe result, reconciliation report | Meter | `probe-result`, `reconciliation-report` |
+| Probe result, reconciliation report, Reference Rating | Meter | `probe-result`, `reconciliation-report`, `reference-rating` |
+| Figure declaration, task results | Seller, Buyer or Meter of the contract | `figure-declaration`, `task-results` |
+| Conformance statement | The party that makes it | `conformance-statement` |
+| Index print | Administrator, or Reckon Research for a reference print | `index-print` |
+| Key list, settlement terms | No signature | `key-list`, `settlement-terms` |
+| Cost-of-useful-work figure | No signature. It can be computed again from its inputs | `cost-of-useful-work-figure` |
+
+The key list and the terms carry no signature of their own. The Meter that signs a report vouches for both, because the report holds their digests. Either party can check them against the published key list, the registry and the contract.
 
 **R-8.3** The Seller MUST sign one token record for every request it serves. It states the arrival time, the time each token left, cache status and any Reasoning Token commitment. A request the Buyer countersigned and the Seller did not record MUST be reported as `SELLER_RECORD_MISSING` and MUST NOT be billed. `[IV.1; VII.2 · seller, meter · computed]`
 
@@ -367,7 +374,9 @@ The bias is in this count, and not only in the reconstruction, so that backdatin
 
 **R-9.4** The two counts agree when their difference is at most 0.1% of the larger. The test MUST be the same for excess and for deficiency. When they agree, the Seller's count MUST govern. `[VII.2; X.3 · meter · computed]`
 
-Article VII, Section 2 makes the tolerance the test of whether a shortfall is established. A shortfall inside it is therefore not refunded, although Article III, Section 7 refunds every one that is established. Each token that fails on the Seller's own record is refunded whatever the tolerance. The counts are totals, so tokens beyond the log on one request can offset tokens missing on another. The Meter reports the first kind as `TOKENS_NOT_LOGGED`. This reading is open for comment ([DECISIONS](docs/DECISIONS.md), D9).
+Article VII, Section 2 makes the tolerance the test of whether a shortfall is established. A shortfall inside it is therefore not refunded, although Article III, Section 7 refunds every one that is established. Each token that fails on the Seller's own record is refunded whatever the tolerance. This reading is open for comment ([DECISIONS](docs/DECISIONS.md), D9).
+
+The counts are totals, so tokens beyond the log on one request can offset tokens missing on another. The Meter reports the first kind as `TOKENS_NOT_LOGGED`.
 
 **R-9.5** When they do not agree, the Meter's reconstruction MUST govern. `[VII.2 · meter · computed]`
 
@@ -553,7 +562,7 @@ Requests are the trials because tokens in one request share its fate. The weight
 
 Tokens spent on wrong answers are in *k* and *q*, so a model that fails often pays for it. *k* counts the model's own tokens, and no tokenizer factor enters, because the price is per token of the same kind. Input is left out. *k* is undefined, and the input has no price per Compliant Task and is refused, when a suite has no Compliant Task.
 
-The task panel for a Grade in v1.0 is its three suites. One item is one task, and its public answer key decides whether the output was acceptable.
+The task panel for a Grade in v1.0 is its three suites. One item is one task, and its answer key decides whether the output was acceptable. The key of a sealed item is published when the item is retired (R-10.3).
 
 ---
 
@@ -995,4 +1004,19 @@ Each file in `vectors/` holds `section`, `spec_version` and `vectors`. A vector 
 - `{"error": true}` means that the input must be refused. `reference_message` is part of the reference implementation's message and binds no one.
 - `"ok"` means that the input must be accepted.
 - For `reconcile`, `codes` is the list of finding codes in report order, and `report_digest` is the SHA-256 of the canonical unsigned report.
-- The other operations are named in `svt/vectors.py`. Each applies the rule it cites to the input as named.
+- Each operation applies the rules its vector cites. Inputs are named as in this text and the schemas.
+
+| `op` | Takes | Gives |
+| --- | --- | --- |
+| `classify` | One request: times, claim, limits, and whether it was qualified and above the floor | The outcome of each token |
+| `reconcile` | `terms`, the three logs and `keys` | The report, with `codes` and `report_digest` |
+| `cuw` | A `bundle` as above, `declaration` and optional `task_results` | The figure |
+| `compare` | Two figures, `a` and `b` | Which governs, and by which unit |
+| `validate`, `parse`, `canonicalize` | A document, or JSON text | Accepted, or the canonical form and its SHA-256 |
+| `verify_signature`, `check_key_list`, `check_label` | A document and, for the first, the key list and role | Accepted or refused |
+| `deployment_id`, `input_equivalents`, `bond`, `round` | The values named | One string |
+| `reasoning` | Salts and fingerprints, the leaf to open, and the rows of the embedding table | Root, path, and whether it opens |
+| `qualification`, `floor_verdict`, `probe_rate`, `blind_test`, `gaming`, `assurance` | Scores, counts or probe results | The verdict of Section 10 or R-6.6 |
+| `floor_current`, `material`, `material_change`, `incident`, `change`, `consultation`, `parameter_log`, `conform`, `settleable` | The dates or document in question | True, false, accepted or refused |
+| `reference_tokens`, `tokenizer_factor`, `tokens_per_task`, `capacity_yield`, `goodput`, `rating`, `index` | The quantities of Sections 7, 12 and 15 to 17 | The converted value or print |
+| `loss`, `weakest`, `within_tolerance` | Layers, labels or two counts | The accounting, the label, or true or false |
