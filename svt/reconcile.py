@@ -48,6 +48,7 @@ class Request:
     cached: int = 0
     slack: int = 0
     bias: int = 0
+    stall: int = 0  # further bias of every token after the first
     probed: bool = False
     loss_rate: Fraction = Fraction(0)
     produced: Fraction = Fraction(0)  # output tokens the input is spread over (R-5.4)
@@ -347,6 +348,7 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
         near = [w for w in own if w["start"] <= at < w["end"]]
         heard = [w for w in near if w["heard"]]
         bias = max((w["doc"]["timing_bias_ns"] for w in heard), default=0)
+        stall = max((w["doc"]["stream_bias_ns"] for w in heard), default=0)
         got = expand(receipt["receipts"]) if receipt else []
         claimed = rec["output_tokens"]
         unlogged = max((w["unlogged"] for w in near), default=Fraction(0))
@@ -360,7 +362,8 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
             Context(label, _is_qualified(terms, windows, changes, at), not any(w["verdict"] == "fail" for w in near)),
             expand(rec["deliveries"]), got, rec["cached_input_tokens"],
             P["transit_allowance_ns"] + rec["clock"]["uncertainty_ns"] + (receipt["clock"]["uncertainty_ns"] if receipt else 0),
-            bias if bias > P["bias_floor_ns"] else 0, bool(heard), max((w["loss"] for w in near), default=Fraction(0)),
+            bias if bias > P["bias_floor_ns"] else 0, stall if stall > P["stream_bias_floor_ns"] else 0, bool(heard),
+            max((w["loss"] for w in near), default=Fraction(0)),
             produced=max(Fraction(claimed), min(Fraction(len(got)), most)),
             reasoning_ok=rid not in audits, tag=rec["authorization"]["tag"]))
     for rid in sorted(set(receipts) - set(records)):
@@ -453,16 +456,21 @@ def _settle_cache(out: Settlement, usable: list[Request], results: list[dict[str
             r.cached = expected
 
 
+def _true(r: Request, i: int) -> int:
+    """The Seller's time for token i, from 0, corrected by what the probes measured."""
+    return r.seller_times[i] + r.bias + (r.stall if i else 0)
+
+
 def _received(r: Request) -> list[int]:
     """Tokens the Buyer countersigned. Its arrival time speaks only past the transit allowance,
     and is all there is for a token the Seller did not log."""
-    return [got if i >= len(r.seller_times) else max(r.seller_times[i] + r.bias, got - r.slack)
+    return [got if i >= len(r.seller_times) else max(_true(r, i), got - r.slack)
             for i, got in enumerate(r.buyer_times)]
 
 
 def _stands(r: Request) -> list[int]:
     """The Seller's log up to its claim, corrected by the measured bias, then what the Buyer signed for beyond it."""
-    logged = [t + r.bias for t in r.seller_times[: r.claimed]]
+    logged = [_true(r, i) for i in range(min(r.claimed, len(r.seller_times)))]
     return logged + _received(r)[len(logged):]
 
 

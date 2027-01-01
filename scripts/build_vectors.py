@@ -137,7 +137,7 @@ def probe(passed: tuple[int, int, int] = (700, 500, 900), **over: Any) -> dict[s
            "grade": "G2", "floor_version": "2027.1", "probe_set_version": "2027.1-a",
            "window": {"start": DAY0, "end": DAY1}, "probes_sent": 3000, "requests_observed": 200000,
            "scores": {s: {"tested": 1000, "passed": n, "reference_passed": n} for s, n in zip(("mmlu_pro", "gpqa_diamond", "ifeval"), passed, strict=True)},
-           "cache_findings": [], "reasoning_audits": [], "timing_bias_ns": 0, "delivery": delivered(100000, 100000),
+           "cache_findings": [], "reasoning_audits": [], "timing_bias_ns": 0, "stream_bias_ns": 0, "delivery": delivered(100000, 100000),
            "blind_test": {"correct": 1000, "samples": 2000}, "integrity": None, "preregistration": "https://example.org/prereg/1", **over}
     return sign(doc, KEYS["meter-m"])
 
@@ -603,6 +603,16 @@ def s9() -> None:
     add("R-9.3", "A bias of 1 ms is not applied", "reconcile", bundle(edge, probes=[probe(timing_bias_ns=MS)]), {"counts": {"governing": 100}})
     add("R-9.3", "One nanosecond more is, whatever uncertainty the record declares", "reconcile",
         bundle(edge, probes=[probe(timing_bias_ns=MS + 1)]), {"outcomes": {"LATE_FIRST_TOKEN": 100}})
+    # Logged: first token at 500 ms, 99 more at 540. Received: the rest 60 s later. Probes saw 60 s as well.
+    stalled = request("r1", GOOD, got=[(540, 1), (60_580, 99)])
+    add("R-9.3", "Late tokens after a prompt first one, to Buyer and probes alike, are not billed", "reconcile",
+        bundle(stalled, probes=[probe(stream_bias_ns=60_000 * MS)]),
+        {"counts": {"seller": 100, "buyer": 1, "meter": 1, "governing": 1}, "outcomes": {"SLOW_TOKEN": 99}, "reconstruction_cost_borne_by": "seller"}, "R-9.6")
+    # Ten tokens logged 50 ms apart, exactly on schedule. The stall is inside the transit allowance, and only probes see it.
+    even = request("r1", [(500 + 50 * i, 1) for i in range(10)])
+    add("R-9.3", "A stream bias of 100 ms is not applied", "reconcile", bundle(even, probes=[probe(stream_bias_ns=100 * MS)]), {"counts": {"governing": 10}})
+    add("R-9.3", "One nanosecond more is, and the first token keeps its time", "reconcile", bundle(even, probes=[probe(stream_bias_ns=100 * MS + 1)]),
+        {"counts": {"governing": 1}, "outcomes": {"SLOW_TOKEN": 9}})
     add("R-9.3", "A bias applies only to requests inside its own window", "reconcile",
         bundle(request("r1", GOOD), request("r2", GOOD, base=NOON), probes=[
             probe(timing_bias_ns=700 * MS, window={"start": DAY0, "end": NOON}), probe(window={"start": NOON, "end": DAY1})]),
@@ -722,9 +732,15 @@ def s10() -> None:
     add("R-10.6", "598 of 1,000 has an upper bound of 0.630481: not proven below", "floor_verdict", sc(598, 500, 900), "pass")
     # 760 of 1,000: upper bound 0.787527, against 99% of the 800 the reference passed.
     add("R-10.6", "Far above the Grade's threshold, and provably below its own reference", "floor_verdict", sc(760, 500, 900, ref=800), "fail")
-    add("R-10.1", "A failing score from too few probes is no verdict", "floor_verdict", sc(500, 500, 900, probes_sent=1999), "insufficient")
-    add("R-10.4", "Nor is one from a set that a classifier could pick out", "floor_verdict",
-        sc(500, 500, 900, blind_test={"correct": 1070, "samples": 2000}), "insufficient")
+    add("R-10.1", "Too few probes do not excuse a failing score", "floor_verdict", sc(500, 500, 900, probes_sent=1999), "fail")
+    add("R-10.1", "They cannot give a pass", "floor_verdict", sc(700, 500, 900, probes_sent=1999), "insufficient")
+    add("R-10.4", "Nor does a set that a classifier could pick out", "floor_verdict",
+        sc(500, 500, 900, blind_test={"correct": 1070, "samples": 2000}), "fail")
+    add("R-10.4", "Such a set cannot give a pass", "floor_verdict", sc(700, 500, 900, blind_test={"correct": 1070, "samples": 2000}), "insufficient")
+    # 610 of 1,040 sent: upper bound below 63%. Dropping the 40 that broke off would give 610 of 1,000 and a pass.
+    broke = sc(700, 500, 900)["scores"]
+    broke["mmlu_pro"] = {"tested": 1040, "passed": 610, "reference_passed": 610}
+    add("R-10.7", "Items that were not answered count as not passed", "floor_verdict", probe(scores=broke), "fail")
     add("R-10.7", "999 items give no verdict, however bad", "floor_verdict", sc(0, 0, 0, 999), "insufficient")
     # 824/867 against 780/867: gap 0.050750, pooled share 0.925029, standard error 0.012648, z = 4.012392
     flagged = {"probe": [824, 867], "control": [780, 867]}
@@ -1067,6 +1083,9 @@ def s17() -> None:
     add("R-17.2", "Two sellers: withheld", "index", px(trades("settled", 12, 20, sellers=2)), {"withheld": True})
     heavy = [{**x, "served_tokens": 10_000 if x["seller_group"] == "s0" else 100} for x in settled]
     add("R-17.2", "One seller above half the volume: withheld", "index", px(heavy), {"withheld": True})
+    # s0 has 3 of 12 inputs: 3 x 300 of 900 + 900 is exactly half.
+    half = [{**x, "served_tokens": 300 if x["seller_group"] == "s0" else 100} for x in settled]
+    add("R-17.2", "One seller at exactly half the volume: withheld", "index", px(half), {"withheld": True})
     bulk = [{**x, "served_tokens": 10_000 if x["buyer_group"] == "b0" else 100} for x in settled]
     add("R-17.2", "One buyer above half the volume: withheld", "index", px(bulk), {"withheld": True})
     # Seller s0's tokenizer emits twice the tokens for the same text: half the volume, twice the price per reference token.
@@ -1097,6 +1116,8 @@ def s17() -> None:
     add("R-17.5", "One absurd price does not move it", "index", px(wild), {"price_usd_per_msvt": "25.000000"})
     same = [{**x, "seller_group": "holding-1" if x["seller_group"] in ("s0", "s1", "s2") else x["seller_group"]} for x in settled]
     add("R-17.6", "Three affiliated sellers count as one: withheld", "index", px(same), {"withheld": True})
+    own = [*settled, *({**x, "seller_group": "s9", "buyer_group": "s9", "price_usd_per_msvt": "1.000000"} for x in settled)]
+    add("R-17.6", "A sale between Affiliates is left out", "index", px(own), {"inputs_used": 12, "price_usd_per_msvt": "25.000000"})
     p = index_print()
     add("R-17.7", "A reference print with its notice validates", "validate", p, "ok")
     add("R-17.7", "A print that calls itself the Index is refused", "validate", {**p, "status": "index"}, refuse("status"))

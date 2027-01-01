@@ -946,6 +946,7 @@
       "cache_findings": [],
       "reasoning_audits": [],
       "timing_bias_ns": 0,
+      "stream_bias_ns": 0,
       "delivery": {
        "tokens_logged": 100000,
        "tokens_received": 100000,
@@ -960,7 +961,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "d0H3Zz04IRIJTAEk3LzhyC0Fk6d-hyTi-CcJlJc8z2HGpGduJ1A8DnhfszN2ANMBUuxwgii_EsolmHVrI4p2Bw"
+       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
       }
      }
     ],

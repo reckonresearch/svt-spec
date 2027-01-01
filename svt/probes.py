@@ -56,10 +56,9 @@ def sound(result: dict[str, Any]) -> bool:
 
 
 def verdict(result: dict[str, Any]) -> str:
-    """The verdict of one probe result. Without sound probes it has none."""
-    if not sound(result):
-        return "insufficient"
-    return floor_verdict(result["grade"], result["scores"])
+    """The verdict of one probe result. Too few probes, or easy ones to spot, cannot pass it, and do not excuse a failure."""
+    found = floor_verdict(result["grade"], result["scores"])
+    return "insufficient" if found == "pass" and not sound(result) else found
 
 
 def blind_test(correct: int, n: int) -> dict[str, Any]:

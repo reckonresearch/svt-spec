@@ -355,9 +355,11 @@ Exact copies then count once, in every log. An invalid countersignature is treat
 
 **Step 2. Count three times.** Each count applies Section 2 to the same requests with different evidence of delivery. For a request, let the *bias* be the largest `timing_bias_ns` among the Deployment's *sound* probe windows that hold its arrival, or zero if that is at most 1 ms. A window is sound when it meets the probe rate (R-10.1), its probe set passed R-10.4, and its probes logged or received at least one token. Probes that are too few, or that a Seller could pick out, say nothing about other traffic. `timing_bias_ns` is measured so. For each probe that received a token, take the time from sending the whole request to the arrival of the first token, at the Meter's client. Subtract the path time: the median round trip to the same edge, measured by the Meter in the same window. Subtract the Seller's recorded `T(1) - A`. The bias is the median of these over the window's probes, the mean of the middle two if their number is even, rounded down to a nanosecond, and zero if negative. A Seller that backdates fewer than half its requests is not seen by it.
 
+The bias above is that of the first token. Every later token carries the *stream bias* as well: the largest `stream_bias_ns` among the same windows, or zero if that is at most 100 ms. It is measured so. For each probe with two or more tokens, take for each token after the first its arrival less the first token's arrival, at the Meter's client, and subtract the Seller's recorded `T(i) - T(1)`. Keep the largest of these for the probe. `stream_bias_ns` is the median over those probes, rounded the same way, and zero if negative or if there are none. It catches a Seller that sends the first token on time and the rest late. Applied to every later token alike, it can be too strict on some of them, which is the cost of a false log.
+
 **R-9.2** The **Seller's count** MUST use the Seller's delivery times, up to the number of tokens the Seller claims. `[VII.2 · meter · computed]`
 
-**R-9.3** The **Buyer's count** MUST cover only tokens the Buyer countersigned. Token *i*'s delivery time is the later of two moments: the Seller's time for it plus the bias, and the Buyer's arrival time less an allowance. The allowance is the transit allowance (1 s) plus both clocks' declared uncertainties. A token the Seller did not log takes the Buyer's arrival time. `[VII.2 · meter · computed]`
+**R-9.3** The **Buyer's count** MUST cover only tokens the Buyer countersigned. Token *i*'s delivery time is the later of two moments: the Seller's time for it plus its bias, and the Buyer's arrival time less an allowance. The allowance is the transit allowance (1 s) plus both clocks' declared uncertainties. A token the Seller did not log takes the Buyer's arrival time. `[VII.2 · meter · computed]`
 
 The bias is in this count, and not only in the reconstruction, so that backdating too small for the Buyer to notice still breaks the agreement of the two counts.
 
@@ -371,7 +373,7 @@ Article VII, Section 2 makes the tolerance the test of whether a shortfall is es
 
 **Step 4. Reconstruct.** The two logs are the interested parties' own. The probes are the only evidence that neither side wrote. A Seller cannot tell a probe from a Buyer's request, so what befell the probes is evidence of what befell the Buyer.
 
-Two terms. The *standing log* of a request is the Seller's times up to its claim, each plus the bias, followed by any further tokens the Buyer countersigned, at the times of R-9.3. The *loss rate* of a request is the largest, among the Deployment's sound probe windows that hold its arrival, of (tokens logged - tokens received) / tokens logged. A window where tokens received are not below tokens logged, or are within the acceptance tolerance of them, has a rate of zero.
+Two terms. The *standing log* of a request is the Seller's times up to its claim, each plus its bias, followed by any further tokens the Buyer countersigned, at the times of R-9.3. The *loss rate* of a request is the largest, among the Deployment's sound probe windows that hold its arrival, of (tokens logged - tokens received) / tokens logged. A window where tokens received are not below tokens logged, or are within the acceptance tolerance of them, has a rate of zero.
 
 **R-9.6** The reconstruction MUST set each request's delivery times from the first line that applies: `[VII.2 · meter · computed]`
 
@@ -383,7 +385,7 @@ Two terms. The *standing log* of a request is the Seller's times up to its claim
 
 Why a limit: without one, a probe window that lost 1% would let a Buyer sign an empty receipt for everything. With it, false receipts can win at most twice what the probes show was lost, and nothing when the probes lost nothing. Small asks go first because real loss tends to be spread thin.
 
-When the Buyer's count and the reconstruction differ on a countersigned request, the Meter reports `RECEIPT_CONTRADICTS_RECORD`. The Buyer may still dispute it (Article VII, Section 5) or call an audit (Article III, Section 13). When some request lies outside every sound probe window, the Meter reports `NO_PROBE_EVIDENCE`. Without probes the Seller has not shown delivery, which is why line 1 then follows the Buyer. This leaves the Seller exposed: where no sound window holds the traffic, a Buyer can sign empty receipts and owe nothing. A Seller that offers A0 takes that risk, and can end it by admitting probes.
+When the Buyer's count and the reconstruction differ on a countersigned request, the Meter reports `RECEIPT_CONTRADICTS_RECORD`. The Buyer may still dispute it (Article VII, Section 5) or call an audit (Article III, Section 13). When some request lies outside every sound probe window, the Meter reports `NO_PROBE_EVIDENCE`. Without probes the Seller has not shown delivery, which is why line 1 then follows the Buyer. This leaves the Seller exposed: where no sound window holds the traffic, a Buyer can sign empty receipts and owe nothing. A Seller that offers A0 takes that risk. It ends once sound windows hold the traffic, and R-10.1 tells the Meter how to keep them sound.
 
 The limits of this rule: a loss that strikes one Buyer and no probe is not borne out. A receipt is credited whole or not at all, so one that asks for more than the limit leaves gets nothing. Section 23, problem 8, lists both.
 
@@ -427,7 +429,7 @@ Disputes follow Article VII, Section 5.
 
 ### 10.1 Mixing
 
-**R-10.1** Probes MUST make up at least 1% of a Deployment's requests in a window. A window with fewer has the verdict `insufficient`. `[IV.1; X.1 · meter · computed]`
+**R-10.1** Probes MUST make up at least 1% of a Deployment's requests in a window. A window with fewer MUST NOT have the verdict `pass`. The Meter MUST watch the rate, and when traffic is about to push it below 1%, close the window at once and open another. `[IV.1; X.1 · meter · computed]`
 
 **R-10.2** The Meter MUST set probe times and items with a cryptographically secure random generator and keep the schedule secret until the window closes. `[IV.1; V.6 · meter · declared]`
 
@@ -439,7 +441,7 @@ Article V, Section 1 bars a Meter from buying the capacity it measures. This tex
 
 Sampling settings are not in any record, so probes use the offer's defaults. Publishing retired items keeps the suite public and every past score reproducible.
 
-**R-10.4** Before a probe set is used, a classifier trained to tell its probes from other traffic MUST be tested on at least 2,000 samples it has not seen, half of them probes. The classifier is given everything a Seller sees, prompt text included. A set MUST NOT support a verdict if the upper end of the 95% Wilson interval on the classifier's accuracy exceeds 55%. `[IV.1; V.6 · meter · computed]`
+**R-10.4** Before a probe set is used, a classifier trained to tell its probes from other traffic MUST be tested on at least 2,000 samples it has not seen, half of them probes. The classifier is given everything a Seller sees, prompt text included. A set MUST NOT support the verdict `pass` if the upper end of the 95% Wilson interval on the classifier's accuracy exceeds 55%. `[IV.1; V.6 · meter · computed]`
 
 What 55% allows: a Seller that runs its best classifier, and spares whatever looks like a probe, can degrade at most about 10% of live traffic with no probe among it.
 
@@ -449,11 +451,11 @@ The comparison traffic is public or given with consent. The Meter does not read 
 
 ### 10.2 The floor verdict
 
-**R-10.6** The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference run's score on the same items. The bound is the upper Wilson bound with z = 2.128, one-sided. Otherwise the verdict is `pass`. Scores under another Grade or floor version give no verdict for the contract. `[III.3; X.1 · meter · computed]`
+**R-10.6** The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference run's score on the same items. The bound is the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128. Otherwise the verdict is `pass`, if R-10.1, R-10.4 and R-10.7 allow it. Those three do not stand in the way of a `fail`: a Seller that does badly on few probes, or on ones it could recognize, has still done badly. Scores under another Grade or floor version give no verdict for the contract. `[III.3; X.1 · meter · computed]`
 
 The three suites together flag a Deployment that sits exactly on its floor about 5% of the time. The reference score on the same items is taken as known. The 99% test runs in every window, so a strong model cannot be cut back to its Grade's threshold unseen.
 
-**R-10.7** With fewer than 1,000 distinct scored items on any suite, or when the probes logged and received no token at all, the verdict MUST be `insufficient`. An item asked twice counts once, by its first answer. An insufficient verdict fails no token and supports no claim above A0. `[X.1 · meter · computed]`
+**R-10.7** With fewer than 1,000 distinct scored items on any suite, the verdict MUST be `insufficient`. When the probes logged and received no token at all it MUST NOT be `pass`. An item that was sent and not fully answered within the limits MUST count as tested and not passed, unless the fault was the Meter's. An item asked twice counts once, by its first answer. An insufficient verdict fails no token and supports no claim above A0. `[X.1 · meter · computed]`
 
 What this can see: at 1,000 items, a shortfall of 3.5 to 4.7 points is found with 80% power, depending on the threshold. A smaller one needs more items. Section 23, problem 2, states this limit.
 
@@ -466,7 +468,7 @@ What this can see: at 1,000 items, a shortfall of 3.5 to 4.7 points is found wit
 - **Hypothesis.** A Seller that does not recognize probes scores the same on both.
 - **Statistic.** The pooled two-proportion z, `(p_P - p_C) / sqrt(p(1 - p)(1/n_P + 1/n_C))`.
 - **Sample size.** At least 867 items per arm. This finds a gap of 95% against 90% with 94.9% power in one run, and 90% power over the two runs of R-10.9.
-- **False-positive rate.** 1% per run, one-sided. The run is flagged when z exceeds 2.326.
+- **False-positive rate.** 1% per run, one-sided. The run is flagged when z exceeds the value in Table A.2, about 2.326. An unanswered item counts as not passed in both arms.
 
 **R-10.9** A finding of gaming MUST rest on two consecutive independent runs, both flagged. A Seller so found loses its Grade for 12 months. `[IV.2 · meter · computed]`
 
@@ -649,7 +651,7 @@ Both factors on the right are measured at the same load. The conversion fails ac
 
 A quote's volume is the number of tokens it is firm for. It has no Buyer yet. It counts toward the inputs and the Sellers, and not toward the Buyers. So at least three Buyers must stand behind every print.
 
-**R-17.2** A print MUST be withheld when its inputs fall below the minimum: 10 inputs, 3 Sellers, 3 Buyers, no Seller above 50% of volume, and no Buyer above 50% of the volume that has a Buyer. `[IX.3 · administrator · computed]`
+**R-17.2** A print MUST be withheld when its inputs fall below the minimum: 10 inputs, 3 Sellers, 3 Buyers, every Seller below 50% of volume, and every Buyer below 50% of the volume that has a Buyer. `[IX.3 · administrator · computed]`
 
 **R-17.3** Before inputs are weighed or priced, each MUST be restated in SVT-RT1 reference tokens: volume times the tokenizer factor of R-7.3, and price divided by it. `[VI.4 · administrator · computed]`
 
@@ -661,7 +663,7 @@ A Grade holds many models. Without this step, a tokenizer that splits text finel
 
 **R-17.5** The price MUST be the volume-weighted median: the lowest price at which the inputs at or below it hold at least half the volume. `[IX.4 · administrator · computed]`
 
-**R-17.6** Affiliates MUST count as one Seller or one Buyer. `[I.1; IX.3 · administrator · computed]`
+**R-17.6** Affiliates MUST count as one Seller or one Buyer, and a sale between Affiliates MUST be left out. `[I.1; IX.3 · administrator · computed]`
 
 **R-17.7** Until an Administrator is appointed, every print MUST carry the notice in the `index-print` schema: it is a reference print, it is not the Index, and nothing settles on it. `[IX.7 · administrator · schema]`
 
@@ -704,7 +706,7 @@ The interface test is exact because it is arithmetic. The live test has a tolera
 
 **R-18.7** Every probe result MUST name the version of its probe set and where its protocol was registered. Timing references and the reference tokenizer are versioned with this Specification. `[V.6; X.6 · meter · schema]`
 
-**R-18.8** A Meter Operator MUST meet Article V, Sections 1 to 3. It does not sell, buy or broker the capacity it measures, and takes no Seller's payment for measurement, ranking or placement. It draws less than 10% of its annual net revenue from any one Seller and its Affiliates; above that it discloses the fact and does not grade that Seller. No one who designs its probes or grades results negotiates fees with, or holds a financial interest in, a Seller they grade. `[III.15; V.1; V.2; V.3 · meter · declared]`
+**R-18.8** A Meter Operator MUST meet Article V, Sections 1 to 3. It does not sell, buy or broker the capacity it measures, and takes no Seller's payment for measurement, ranking or placement. It draws less than 10% of its annual net revenue from any one Seller and its Affiliates; at or above that it discloses the fact and does not grade that Seller. No one who designs its probes or grades results negotiates fees with, or holds a financial interest in, a Seller they grade. `[III.15; V.1; V.2; V.3 · meter · declared]`
 
 ---
 
@@ -783,7 +785,7 @@ The nine problems come from the paper. Each has its current answer and its statu
 | 5 | Fungibility across models | Three Grades on three public suites, with the price per Compliant Task governing across models (Sections 6 and 12). Whether three suites capture what Buyers value is untested | **Partial** |
 | 6 | Non-text workloads | None. R-1.6 bars settling them in Served Tokens | **Open** |
 | 7 | Raw capacity rentals | A Reference Rating on four models at two shapes, in full (Section 15) | **Addressed**, panel provisional |
-| 8 | Metering without reading content | Two signed logs, with unmarked probes to judge between them (Sections 8 to 10). A loss that strikes one Buyer and no probe cannot be proved, and a receipt that asks for more than the limit gets nothing. Without sound probes a Buyer can deny delivery. A Seller that states up to 1% too many tokens is not seen. A Buyer that disputes honest delivery costs the Meter a reconstruction. Not yet run in the field | **Partial** |
+| 8 | Metering without reading content | Two signed logs, with unmarked probes to judge between them (Sections 8 to 10). A loss that strikes one Buyer and no probe cannot be proved, and a receipt that asks for more than the limit gets nothing. Without sound probes a Buyer can deny delivery. A Seller that states up to 1% too many tokens is not seen. A Buyer that disputes honest delivery pays for the reconstruction when sound probes hold the traffic, and the Seller pays when none do (R-9.7). Not yet run in the field | **Partial** |
 | 9 | Reservation and readiness | A reservation fee beside the token price, with availability as a term of the fee (Section 9) | **Addressed** |
 
 ---
@@ -851,11 +853,12 @@ Used exactly as the Schedule of Parameters fixes them. This Specification cannot
 | II.2 | Batch class: completion window, ceiling | 86,400 s (24 h) | The completion window commercial batch APIs state. | Microsoft, Azure OpenAI Service pricing (Batch API) | 1 |
 | II.2 | Asynchronous class: completion window, ceiling | 7,200 s (2 h) | Sits between interactive and batch. One large seller prices background work at a 2-hour completion window. | OpenAI, API pricing (background completion windows) | 1 |
 | VII.3 | Largest declared clock uncertainty a record may carry | 10,000,000 ns (10 ms) | 0.5% of the 2 s base limit, and reachable with ordinary network time synchronization inside a data center. My pick. | my pick | 3 |
-| VII.2 | Time allowed between the Seller's edge and the Buyer's client before the gap counts as evidence against the Seller's timestamp | 1,000,000,000 ns (1 s) | Several times a long intercontinental round trip, so an honest Seller is not charged for the Buyer's network. Without probes, a Seller can hide up to this much lateness at each end of a request, about 2 s in all, plus the upload allowance below. Probes measure such a bias directly. My pick. | my pick | 3 |
+| VII.2 | Time allowed between the Seller's edge and the Buyer's client before the gap counts as evidence against the Seller's timestamp | 1,000,000,000 ns (1 s) | Several times a long intercontinental round trip, so an honest Seller is not charged for the Buyer's network. Without probes, a Seller can hide up to this much lateness at each end of a request, about 2 s in all, plus the upload allowance below. Sound probes measure such a bias directly, for the first token and for the later ones. My pick. | my pick | 3 |
 | VII.3 | Extra time allowed between signing a request and its arrival, per declared input token | 10,000 ns per input token (0.01 ms) | A request arrives when its last byte does. At about 4 bytes a token, 0.01 ms a token suits an uplink of 3.2 Mbit/s, so a long prompt on an ordinary connection is not refused. My pick. | my pick | 3 |
 | V.5 | Most output tokens one record may claim, or one countersignature hold | 1,000,000 output tokens | Without a limit, one false number could exhaust any implementation that looks at each token. Longer work is sent as several requests. My pick. | my pick | 3 |
 | V.5; VII.2 | Timing bias: statistic over a window's probes | median over the probes of a window | One slow network path cannot move a median, so an honest Seller is not charged for an outlier. The price is that backdating fewer than half the requests is not seen. My pick. | my pick | 3 |
 | VII.2; VII.3 | Smallest timing bias that is applied | 1,000,000 ns (1 ms) | Below this a Meter cannot tell bias from its own error. It is fixed, so a Seller cannot buy room by declaring a worse clock. My pick. | my pick | 3 |
+| VII.2; VII.3 | Smallest stream bias that is applied | 100,000,000 ns (100 ms) | The measure takes the largest gap in each answer, so ordinary network jitter is part of it. The floor keeps that jitter from being charged to the Seller. My pick, to be replaced by measured jitter. | my pick | 3 |
 | VII.2 | Largest correction the Meter credits to Buyers' receipts (R-9.6), expected cache (R-5.5) or tokens beyond the Seller's log (R-5.4), as a multiple of the probes' own rate | 2 times the rate the probes showed | Loss varies from Buyer to Buyer, so the probes' rate alone would be too tight. Twice that rate bounds what a false receipt can win. My pick. | my pick | 3 |
 | VII.2 | Largest excess of the tokens a Seller states over the tokens its published tokenizer gives for the same text, on probes, before it is reported | 10,000 ppm (1%) | Encoding a text again can give a slightly different count than generation did. Above 1% the gap is ten times the acceptance tolerance and deserves an answer. My pick, to be replaced by a measured spread. | my pick | 3 |
 | V.5 | Rounding of every printed quantity | 6 decimal places, half to even; 50 significant digits inside square roots | A millionth of a currency unit is below any invoice's precision, and half to even has no drift. My pick. | my pick | 3 |
@@ -882,7 +885,7 @@ Used exactly as the Schedule of Parameters fixes them. This Specification cannot
 | IV.2 | Gaming test: critical value, a one-sided 1% false-positive rate per run | 2.3263478740408408 standard normal quantile | The penalty is 12 months without a Grade, so the test is strict, and a finding needs two independent runs: 1 in 10,000 if the runs are independent. My pick. | my pick | 3 |
 | IV.2 | Gaming test: flagged runs a finding needs | 2 consecutive independent runs | Takes the chance of a false finding from 1 in 100 to 1 in 10,000. My pick. | my pick | 3 |
 | IV.1 | Published floor of the performance bond | 10000.000000 USD, or its equivalent in the contract's currency | Keeps refunds funded for a new Seller whose trailing billings are near zero, at a level a small Seller can post. My pick. | my pick | 3 |
-| IX.3 | Minimum inputs to an Index print: 10 inputs, 3 unaffiliated Sellers, 3 unaffiliated Buyers, no Seller and no Buyer above 50% of volume | stated at left | Three is the fewest Sellers with which no one of them can see the others' prices by subtraction from a published aggregate. The volume cap keeps one party's trades from setting the median alone. My pick. | my pick | 3 |
+| IX.3 | Minimum inputs to an Index print: 10 inputs, 3 unaffiliated Sellers, 3 unaffiliated Buyers, every Seller and every Buyer below 50% of volume | stated at left | Three is the fewest Sellers with which no one of them can see the others' prices by subtraction from a published aggregate. Keeping every share below half keeps one party's trades from setting the median alone. My pick. | my pick | 3 |
 | II.5 | Reference Rating panel, 2027: Llama 3.1 8B, Llama 3.1 405B, gpt-oss-120b, DeepSeek-R1 | stated at left | Open weights from three makers, all with MLPerf reference implementations, spanning 8 billion to 671 billion parameters, dense and mixture-of-experts. My pick. | MLCommons inference rules | 1 |
 | II.5 | Reference Rating shapes: 8,192 in and 256 out (compute-bound); 256 in and 2,048 out (memory-bound) | stated at left | Prefill is limited mainly by arithmetic and decode mainly by memory bandwidth, so the pair spans both limits on every panel model. My pick. | my pick | 3 |
 | II.5 | Reference Rating: shortest measurement at each offered load | 600 s at each offered load | Ten minutes, long enough for hundreds of requests of the longest shape on a small device. My pick. | my pick | 3 |
@@ -978,7 +981,7 @@ Members are those of the `reconciliation-report` schema.
 
 Countersignatures are judged first and on their own, so a conflict or fault in them is reported whatever became of the record. An excluded record raises one code: a conflict first, then `SELLER_RECORD_INVALID`, then `REQUEST_NOT_AUTHORIZED`. A document left out of the settlement raises none. These stop the settlement, because no result would mean anything:
 
-- a price label, key list, probe result or terms document that fails its schema or signature, or a label that R-3.1 or R-5.3 refuses, names another Seller, names an unknown floor version or whose UTC issue date is before that version's publication date or more than 12 months after it
+- a price label, key list, probe result or terms document that fails its schema, or its signature if it is a signed document, or a label that R-3.1 or R-5.3 refuses, names another Seller, names an unknown floor version or whose UTC issue date is before that version's publication date or more than 12 months after it
 - a key list with a key listed twice, valid for no time or for more than 366 days, revoked with only one of its two dates or with `invalid_from` after `revoked_at`, or given a `proof` and no `invalid_from`
 - a probe result in which a part exceeds its whole, whose window is empty, or that was issued or whose window ended after `settled_at`
 - terms whose period is empty, or a registry entry whose identifier is not the hash of its six fields

@@ -247,7 +247,7 @@
    "unit": "ns (1 s)",
    "article": "VII.2",
    "parameter": "Time allowed between the Seller's edge and the Buyer's client before the gap counts as evidence against the Seller's timestamp",
-   "rationale": "Several times a long intercontinental round trip, so an honest Seller is not charged for the Buyer's network. Without probes, a Seller can hide up to this much lateness at each end of a request, about 2 s in all, plus the upload allowance below. Probes measure such a bias directly. My pick.",
+   "rationale": "Several times a long intercontinental round trip, so an honest Seller is not charged for the Buyer's network. Without probes, a Seller can hide up to this much lateness at each end of a request, about 2 s in all, plus the upload allowance below. Sound probes measure such a bias directly, for the first token and for the later ones. My pick.",
    "source": "my pick",
    "tier": 3
   },
@@ -288,6 +288,16 @@
    "article": "VII.2; VII.3",
    "parameter": "Smallest timing bias that is applied",
    "rationale": "Below this a Meter cannot tell bias from its own error. It is fixed, so a Seller cannot buy room by declaring a worse clock. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "stream_bias_floor_ns",
+   "value": 100000000,
+   "unit": "ns (100 ms)",
+   "article": "VII.2; VII.3",
+   "parameter": "Smallest stream bias that is applied",
+   "rationale": "The measure takes the largest gap in each answer, so ordinary network jitter is part of it. The floor keeps that jitter from being charged to the Seller. My pick, to be replaced by measured jitter.",
    "source": "my pick",
    "tier": 3
   },
@@ -596,8 +606,8 @@
    },
    "unit": "inputs per print",
    "article": "IX.3",
-   "parameter": "Minimum inputs to an Index print: 10 inputs, 3 unaffiliated Sellers, 3 unaffiliated Buyers, no Seller and no Buyer above 50% of volume",
-   "rationale": "Three is the fewest Sellers with which no one of them can see the others' prices by subtraction from a published aggregate. The volume cap keeps one party's trades from setting the median alone. My pick.",
+   "parameter": "Minimum inputs to an Index print: 10 inputs, 3 unaffiliated Sellers, 3 unaffiliated Buyers, every Seller and every Buyer below 50% of volume",
+   "rationale": "Three is the fewest Sellers with which no one of them can see the others' prices by subtraction from a published aggregate. Keeping every share below half keeps one party's trades from setting the median alone. My pick.",
    "source": "my pick",
    "tier": 3
   },

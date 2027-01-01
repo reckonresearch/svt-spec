@@ -241,6 +241,7 @@
       "cache_findings": [],
       "reasoning_audits": [],
       "timing_bias_ns": 0,
+      "stream_bias_ns": 0,
       "delivery": {
        "tokens_logged": 100000,
        "tokens_received": 100000,
@@ -255,7 +256,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "d0H3Zz04IRIJTAEk3LzhyC0Fk6d-hyTi-CcJlJc8z2HGpGduJ1A8DnhfszN2ANMBUuxwgii_EsolmHVrI4p2Bw"
+       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
       }
      }
     ],
@@ -545,6 +546,7 @@
       "cache_findings": [],
       "reasoning_audits": [],
       "timing_bias_ns": 0,
+      "stream_bias_ns": 0,
       "delivery": {
        "tokens_logged": 100000,
        "tokens_received": 100000,
@@ -559,7 +561,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "d0H3Zz04IRIJTAEk3LzhyC0Fk6d-hyTi-CcJlJc8z2HGpGduJ1A8DnhfszN2ANMBUuxwgii_EsolmHVrI4p2Bw"
+       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
       }
      }
     ],
@@ -1193,6 +1195,7 @@
        }
       ],
       "timing_bias_ns": 0,
+      "stream_bias_ns": 0,
       "delivery": {
        "tokens_logged": 100000,
        "tokens_received": 100000,
@@ -1207,7 +1210,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "GDIxMKCrnT7iPXD2wKnm36kCxVEyoHhEr4fDW2t7XX-Nedkhl28UnDHLVAmru_YWH5VW9bEb1nfGP_SxRbDRAg"
+       "value": "m0HEGZg5YoiZ1VIIQxc6kukKYQ6qEX6PbPl4Hr7Kva5Z5OgodFjQLb7NMdOnpbQnz3oE662my8BFwV0kWhT2Dw"
       }
      }
     ],
@@ -1505,6 +1508,7 @@
        }
       ],
       "timing_bias_ns": 0,
+      "stream_bias_ns": 0,
       "delivery": {
        "tokens_logged": 100000,
        "tokens_received": 100000,
@@ -1519,7 +1523,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "AmyjtJyttbdN-nEkPzm1kOZNi7m6t_1nWVxkW6XiSrgrwiQkI7GklAhvUacA4jrGTZ3uvtIrl3nQ5qRUQR4gDA"
+       "value": "qSKyTTBqpjkVUmlFmi0yO12RqOUceUykC5HsT0Q25QTItiLqjJcCOjgAcot-E5Vv2_OPtN4Lc45xafA6BU4ADg"
       }
      }
     ],

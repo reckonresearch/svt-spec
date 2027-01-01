@@ -816,7 +816,7 @@
  },
  {
   "id": "R-9.3",
-  "text": "The **Buyer's count** MUST cover only tokens the Buyer countersigned. Token *i*'s delivery time is the later of two moments: the Seller's time for it plus the bias, and the Buyer's arrival time less an allowance. The allowance is the transit allowance (1 s) plus both clocks' declared uncertainties. A token the Seller did not log takes the Buyer's arrival time.",
+  "text": "The **Buyer's count** MUST cover only tokens the Buyer countersigned. Token *i*'s delivery time is the later of two moments: the Seller's time for it plus its bias, and the Buyer's arrival time less an allowance. The allowance is the transit allowance (1 s) plus both clocks' declared uncertainties. A token the Seller did not log takes the Buyer's arrival time.",
   "articles": [
    "VII.2"
   ],
@@ -995,7 +995,7 @@
  },
  {
   "id": "R-10.1",
-  "text": "Probes MUST make up at least 1% of a Deployment's requests in a window. A window with fewer has the verdict `insufficient`.",
+  "text": "Probes MUST make up at least 1% of a Deployment's requests in a window. A window with fewer MUST NOT have the verdict `pass`. The Meter MUST watch the rate, and when traffic is about to push it below 1%, close the window at once and open another.",
   "articles": [
    "IV.1",
    "X.1"
@@ -1033,7 +1033,7 @@
  },
  {
   "id": "R-10.4",
-  "text": "Before a probe set is used, a classifier trained to tell its probes from other traffic MUST be tested on at least 2,000 samples it has not seen, half of them probes. The classifier is given everything a Seller sees, prompt text included. A set MUST NOT support a verdict if the upper end of the 95% Wilson interval on the classifier's accuracy exceeds 55%.",
+  "text": "Before a probe set is used, a classifier trained to tell its probes from other traffic MUST be tested on at least 2,000 samples it has not seen, half of them probes. The classifier is given everything a Seller sees, prompt text included. A set MUST NOT support the verdict `pass` if the upper end of the 95% Wilson interval on the classifier's accuracy exceeds 55%.",
   "articles": [
    "IV.1",
    "V.6"
@@ -1056,7 +1056,7 @@
  },
  {
   "id": "R-10.6",
-  "text": "The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference run's score on the same items. The bound is the upper Wilson bound with z = 2.128, one-sided. Otherwise the verdict is `pass`. Scores under another Grade or floor version give no verdict for the contract.",
+  "text": "The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference run's score on the same items. The bound is the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128. Otherwise the verdict is `pass`, if R-10.1, R-10.4 and R-10.7 allow it. Those three do not stand in the way of a `fail`: a Seller that does badly on few probes, or on ones it could recognize, has still done badly. Scores under another Grade or floor version give no verdict for the contract.",
   "articles": [
    "III.3",
    "X.1"
@@ -1068,7 +1068,7 @@
  },
  {
   "id": "R-10.7",
-  "text": "With fewer than 1,000 distinct scored items on any suite, or when the probes logged and received no token at all, the verdict MUST be `insufficient`. An item asked twice counts once, by its first answer. An insufficient verdict fails no token and supports no claim above A0.",
+  "text": "With fewer than 1,000 distinct scored items on any suite, the verdict MUST be `insufficient`. When the probes logged and received no token at all it MUST NOT be `pass`. An item that was sent and not fully answered within the limits MUST count as tested and not passed, unless the fault was the Meter's. An item asked twice counts once, by its first answer. An insufficient verdict fails no token and supports no claim above A0.",
   "articles": [
    "X.1"
   ],
@@ -1498,7 +1498,7 @@
  },
  {
   "id": "R-17.2",
-  "text": "A print MUST be withheld when its inputs fall below the minimum: 10 inputs, 3 Sellers, 3 Buyers, no Seller above 50% of volume, and no Buyer above 50% of the volume that has a Buyer.",
+  "text": "A print MUST be withheld when its inputs fall below the minimum: 10 inputs, 3 Sellers, 3 Buyers, every Seller below 50% of volume, and every Buyer below 50% of the volume that has a Buyer.",
   "articles": [
    "IX.3"
   ],
@@ -1542,7 +1542,7 @@
  },
  {
   "id": "R-17.6",
-  "text": "Affiliates MUST count as one Seller or one Buyer.",
+  "text": "Affiliates MUST count as one Seller or one Buyer, and a sale between Affiliates MUST be left out.",
   "articles": [
    "I.1",
    "IX.3"
@@ -1685,7 +1685,7 @@
  },
  {
   "id": "R-18.8",
-  "text": "A Meter Operator MUST meet Article V, Sections 1 to 3. It does not sell, buy or broker the capacity it measures, and takes no Seller's payment for measurement, ranking or placement. It draws less than 10% of its annual net revenue from any one Seller and its Affiliates; above that it discloses the fact and does not grade that Seller. No one who designs its probes or grades results negotiates fees with, or holds a financial interest in, a Seller they grade.",
+  "text": "A Meter Operator MUST meet Article V, Sections 1 to 3. It does not sell, buy or broker the capacity it measures, and takes no Seller's payment for measurement, ranking or placement. It draws less than 10% of its annual net revenue from any one Seller and its Affiliates; at or above that it discloses the fact and does not grade that Seller. No one who designs its probes or grades results negotiates fees with, or holds a financial interest in, a Seller they grade.",
   "articles": [
    "III.15",
    "V.1",

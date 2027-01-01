@@ -35,8 +35,8 @@ def sufficient(inputs: list[dict[str, Any]]) -> bool:
             bought[x["buyer_group"]] += x["volume"]
     total = sum(volume.values())
     return (len(inputs) >= m["transactions"] and len(volume) >= m["sellers"]
-            and len(bought) >= m["buyers"] and total > 0 and max(bought.values()) * PPM <= m["largest_buyer_ppm"] * sum(bought.values())
-            and max(volume.values()) * PPM <= m["largest_seller_ppm"] * total)
+            and len(bought) >= m["buyers"] and total > 0 and max(bought.values()) * PPM < m["largest_buyer_ppm"] * sum(bought.values())
+            and max(volume.values()) * PPM < m["largest_seller_ppm"] * total)
 
 
 def weighted_median(inputs: list[dict[str, Any]], key: str = "price") -> Fraction:
@@ -53,6 +53,7 @@ def price(raw: list[dict[str, Any]], certificates: list[str]) -> dict[str, Any]:
     """Settled transactions first; add executed contracts, then quotes, only while inputs fall short."""
     # Settled volume counts only when a certified Meter's report stands behind it.
     inputs = [normalize(x) for x in raw if x["tier"] != "settled" or x["meter_certificate"] in certificates]
+    inputs = [x for x in inputs if x["seller_group"] != x["buyer_group"]]  # a sale to oneself shows no price
     used: list[dict[str, Any]] = []
     for tier in TIERS:
         used += [x for x in inputs if x["tier"] == tier]

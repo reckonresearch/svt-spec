@@ -22,6 +22,7 @@
     "cache_findings",
     "reasoning_audits",
     "timing_bias_ns",
+    "stream_bias_ns",
     "delivery",
     "blind_test",
     "integrity",
@@ -238,6 +239,12 @@
       "minimum": 0,
       "maximum": 9007199254740991,
       "description": "The median shortfall of the Seller's recorded time to first token, by the method of Section 9. Zero if negative."
+    },
+    "stream_bias_ns": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "description": "The median, over probes, of the largest shortfall of a later token's recorded time after the first, by the method of Section 9."
     },
     "delivery": {
       "type": "object",
