@@ -453,7 +453,7 @@ The comparison traffic is public or given with consent. The Meter does not read 
 
 The three suites together flag a Deployment that sits exactly on its floor about 5% of the time. The reference score on the same items is taken as known. The 99% test runs in every window, so a strong model cannot be cut back to its Grade's threshold unseen.
 
-**R-10.7** With fewer than 1,000 distinct scored items on any suite, the verdict MUST be `insufficient`. An item asked twice counts once, by its first answer. An insufficient verdict fails no token and supports no claim above A0. `[X.1 · meter · computed]`
+**R-10.7** With fewer than 1,000 distinct scored items on any suite, or when the probes logged and received no token at all, the verdict MUST be `insufficient`. An item asked twice counts once, by its first answer. An insufficient verdict fails no token and supports no claim above A0. `[X.1 · meter · computed]`
 
 What this can see: at 1,000 items, a shortfall of 3.5 to 4.7 points is found with 80% power, depending on the threshold. A smaller one needs more items. Section 23, problem 2, states this limit.
 
@@ -978,7 +978,7 @@ Members are those of the `reconciliation-report` schema.
 
 Countersignatures are judged first and on their own, so a conflict or fault in them is reported whatever became of the record. An excluded record raises one code: a conflict first, then `SELLER_RECORD_INVALID`, then `REQUEST_NOT_AUTHORIZED`. A document left out of the settlement raises none. These stop the settlement, because no result would mean anything:
 
-- a price label, key list, probe result or terms document that fails its schema or signature, or a label that R-3.1 or R-5.3 refuses, names another Seller, names an unknown floor version or was issued more than 12 months after that version was published
+- a price label, key list, probe result or terms document that fails its schema or signature, or a label that R-3.1 or R-5.3 refuses, names another Seller, names an unknown floor version or whose UTC issue date is before that version's publication date or more than 12 months after it
 - a key list with a key listed twice, valid for no time or for more than 366 days, revoked with only one of its two dates or with `invalid_from` after `revoked_at`, or given a `proof` and no `invalid_from`
 - a probe result in which a part exceeds its whole, whose window is empty, or that was issued or whose window ended after `settled_at`
 - terms whose period is empty, or a registry entry whose identifier is not the hash of its six fields

@@ -10309,7 +10309,9 @@
     },
     "findings": [
      {
-      "request_id": "",
+      "code": "ASSURANCE_NOT_SUPPORTED"
+     },
+     {
       "code": "NO_PROBE_EVIDENCE"
      }
     ]

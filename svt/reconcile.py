@@ -235,8 +235,7 @@ def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[
             continue
         same_floor = pr["grade"] == label["grade"] and pr["floor_version"] == label["floor_version"]
         logged, got = pr["delivery"]["tokens_logged"], pr["delivery"]["tokens_received"]
-        # Only probes the Seller could not pick out, and that moved some token, speak for delivery and time.
-        heard = sound(pr) and max(logged, got) > 0
+        heard = sound(pr)  # only such probes speak for delivery and time
         apart = heard and not within_tolerance(logged, got)
         out.append({"start": parse(pr["window"]["start"]), "end": parse(pr["window"]["end"]), "doc": pr,
                     "own": pr["deployment_id"] == label["deployment_id"],

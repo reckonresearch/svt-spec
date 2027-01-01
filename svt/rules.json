@@ -1068,7 +1068,7 @@
  },
  {
   "id": "R-10.7",
-  "text": "With fewer than 1,000 distinct scored items on any suite, the verdict MUST be `insufficient`. An item asked twice counts once, by its first answer. An insufficient verdict fails no token and supports no claim above A0.",
+  "text": "With fewer than 1,000 distinct scored items on any suite, or when the probes logged and received no token at all, the verdict MUST be `insufficient`. An item asked twice counts once, by its first answer. An insufficient verdict fails no token and supports no claim above A0.",
   "articles": [
    "X.1"
   ],

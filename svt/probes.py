@@ -48,10 +48,11 @@ def check_result(r: dict[str, Any]) -> None:
 
 
 def sound(result: dict[str, Any]) -> bool:
-    """R-10.1 and R-10.4: enough probes, which the Seller could not tell from other traffic."""
-    b = result["blind_test"]
-    return (probe_rate_ok(result["probes_sent"], result["requests_observed"]) and b["samples"] >= P["blind_min_n"]
-            and blind_test(b["correct"], b["samples"])["indistinguishable"])
+    """R-10.1, R-10.4 and R-10.7: enough probes, hard to tell from other traffic, that moved some token."""
+    b, d = result["blind_test"], result["delivery"]
+    return (max(d["tokens_logged"], d["tokens_received"]) > 0
+            and probe_rate_ok(result["probes_sent"], result["requests_observed"])
+            and b["samples"] >= P["blind_min_n"] and blind_test(b["correct"], b["samples"])["indistinguishable"])
 
 
 def verdict(result: dict[str, Any]) -> str:

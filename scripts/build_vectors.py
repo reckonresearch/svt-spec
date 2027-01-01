@@ -422,6 +422,8 @@ def s6() -> None:
         {"published": "2027-01-05", "on": "2028-02-01", "existing_contract": True}, True, "R-6.9")
     add("R-6.8", "A label issued more than 12 months after its floor was published is refused", "check_label",
         label(issued_at="2028-01-06T00:00:00.000000000Z"), refuse("12 months"))
+    for day, good in (("2027-01-05T00:00:00.000000000Z", True), ("2027-01-04T23:59:59.999999999Z", False), ("2028-01-05T23:59:59.999999999Z", True)):
+        add("R-6.8", f"A label issued at {day}", "check_label", label(issued_at=day), "ok" if good else refuse("12 months"))
     add("R-6.9", "A registry entry under another floor version does not qualify", "reconcile",
         bundle(request("r1", GOOD), registry=[registry(floor_version="2028.1")]), {"outcomes": {"UNQUALIFIED_DEPLOYMENT": 100}})
     sibling = deployment_id({**DEP, "precision": "fp4"})
@@ -629,8 +631,7 @@ def s9() -> None:
     denied = request("r1", GOOD, got=[])
     for title, bad in (("too few", {"probes_sent": 1}), ("easy to pick out", {"blind_test": {"correct": 2000, "samples": 2000}}), ("silent", {"delivery": delivered(0, 0)})):
         add("R-9.6", f"Probes that are {title} do not speak against the Buyer", "reconcile", bundle(denied, probes=[probe(**bad)]),
-            {"counts": {"meter": 0, "governing": 0}, "findings": [{"request_id": "", "code": "NO_PROBE_EVIDENCE"}]
-             if title == "silent" else [{"code": "ASSURANCE_NOT_SUPPORTED"}, {"code": "NO_PROBE_EVIDENCE"}]}, "R-10.1" if title == "too few" else "R-10.4")
+            {"counts": {"meter": 0, "governing": 0}, "findings": [{"code": "ASSURANCE_NOT_SUPPORTED"}, {"code": "NO_PROBE_EVIDENCE"}]}, "R-10.1" if title == "too few" else "R-10.4")
     for n, codes in ((99010, []), (99009, ["TOKEN_COUNT_INFLATED"])):  # 100,000 stated: 1% of 99,010 is 990.1, of 99,009 is 990.09
         add("R-9.6", f"100,000 tokens stated and {n:,} recounted", "reconcile",
             bundle(request("r1", GOOD), probes=[probe(delivery=delivered(100000, 100000, n))]), {"counts": {"governing": 100}, "codes": codes})
