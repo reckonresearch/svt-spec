@@ -62,14 +62,19 @@
       "evidence": "https://example.org/evidence/R-8.6"
      },
      {
-      "id": "R-9.19",
-      "met": true,
-      "evidence": "https://example.org/evidence/R-9.19"
-     },
-     {
       "id": "R-9.20",
       "met": true,
       "evidence": "https://example.org/evidence/R-9.20"
+     },
+     {
+      "id": "R-9.21",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-10.2",
@@ -4882,7 +4887,7 @@
    "title": "A window with every item scored did not end for lack of time",
    "rules": [
     "R-10.1",
-    "R-9.22"
+    "R-9.23"
    ],
    "op": "reconcile",
    "input": {
@@ -5199,7 +5204,7 @@
    "title": "A window of another Grade that ended with its entry there does not stop this one",
    "rules": [
     "R-10.1",
-    "R-9.22"
+    "R-9.23"
    ],
    "op": "reconcile",
    "input": {
@@ -6915,7 +6920,7 @@
    "title": "A change minutes after a window opened: a suite with no item scored, and the refund still flows",
    "rules": [
     "R-10.1",
-    "R-9.22"
+    "R-9.23"
    ],
    "op": "reconcile",
    "input": {
@@ -7250,7 +7255,7 @@
    "title": "A window that closed before any request came",
    "rules": [
     "R-10.1",
-    "R-9.22"
+    "R-9.23"
    ],
    "op": "reconcile",
    "input": {
@@ -9391,14 +9396,19 @@
       "evidence": "https://example.org/evidence/R-8.6"
      },
      {
-      "id": "R-9.19",
-      "met": true,
-      "evidence": "https://example.org/evidence/R-9.19"
-     },
-     {
       "id": "R-9.20",
       "met": true,
       "evidence": "https://example.org/evidence/R-9.20"
+     },
+     {
+      "id": "R-9.21",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-10.1",
@@ -9502,7 +9512,7 @@
    "title": "More items than were registered is impossible",
    "rules": [
     "R-10.2",
-    "R-9.22"
+    "R-9.23"
    ],
    "op": "reconcile",
    "input": {
@@ -9975,7 +9985,7 @@
    "title": "One suite scored one item more than registered",
    "rules": [
     "R-10.2",
-    "R-9.22"
+    "R-9.23"
    ],
    "op": "reconcile",
    "input": {
@@ -10347,14 +10357,19 @@
       "evidence": "https://example.org/evidence/R-8.6"
      },
      {
-      "id": "R-9.19",
-      "met": true,
-      "evidence": "https://example.org/evidence/R-9.19"
-     },
-     {
       "id": "R-9.20",
       "met": true,
       "evidence": "https://example.org/evidence/R-9.20"
+     },
+     {
+      "id": "R-9.21",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-10.1",
@@ -10777,24 +10792,29 @@
       "evidence": "https://example.org/evidence/R-8.14"
      },
      {
-      "id": "R-9.13",
+      "id": "R-9.14",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.13"
+      "evidence": "https://example.org/evidence/R-9.14"
      },
      {
-      "id": "R-9.15",
+      "id": "R-9.16",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.15"
+      "evidence": "https://example.org/evidence/R-9.16"
      },
      {
-      "id": "R-9.18",
+      "id": "R-9.19",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.18"
+      "evidence": "https://example.org/evidence/R-9.19"
      },
      {
-      "id": "R-9.20",
+      "id": "R-9.21",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.20"
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-10.15",
@@ -13499,7 +13519,7 @@
    "title": "Weights opened after the window does not undo a fail",
    "rules": [
     "R-10.6",
-    "R-9.22"
+    "R-9.23"
    ],
    "op": "reconcile",
    "input": {
@@ -13832,7 +13852,7 @@
    "title": "Weights opened after the window does not undo a pass",
    "rules": [
     "R-10.6",
-    "R-9.22"
+    "R-9.23"
    ],
    "op": "reconcile",
    "input": {
@@ -18254,14 +18274,19 @@
       "evidence": "https://example.org/evidence/R-8.6"
      },
      {
-      "id": "R-9.19",
-      "met": true,
-      "evidence": "https://example.org/evidence/R-9.19"
-     },
-     {
       "id": "R-9.20",
       "met": true,
       "evidence": "https://example.org/evidence/R-9.20"
+     },
+     {
+      "id": "R-9.21",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-10.1",
@@ -19025,14 +19050,19 @@
       "evidence": "https://example.org/evidence/R-8.6"
      },
      {
-      "id": "R-9.19",
-      "met": true,
-      "evidence": "https://example.org/evidence/R-9.19"
-     },
-     {
       "id": "R-9.20",
       "met": true,
       "evidence": "https://example.org/evidence/R-9.20"
+     },
+     {
+      "id": "R-9.21",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-10.1",
@@ -24171,24 +24201,29 @@
       "evidence": "https://example.org/evidence/R-8.14"
      },
      {
-      "id": "R-9.13",
+      "id": "R-9.14",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.13"
+      "evidence": "https://example.org/evidence/R-9.14"
      },
      {
-      "id": "R-9.15",
+      "id": "R-9.16",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.15"
+      "evidence": "https://example.org/evidence/R-9.16"
      },
      {
-      "id": "R-9.18",
+      "id": "R-9.19",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.18"
+      "evidence": "https://example.org/evidence/R-9.19"
      },
      {
-      "id": "R-9.20",
+      "id": "R-9.21",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.20"
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-10.5",
@@ -24297,14 +24332,19 @@
       "evidence": "https://example.org/evidence/R-8.6"
      },
      {
-      "id": "R-9.19",
-      "met": true,
-      "evidence": "https://example.org/evidence/R-9.19"
-     },
-     {
       "id": "R-9.20",
       "met": true,
       "evidence": "https://example.org/evidence/R-9.20"
+     },
+     {
+      "id": "R-9.21",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-10.1",

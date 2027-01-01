@@ -53,7 +53,7 @@ class Request:
     probed: bool = False
     loss_rate: Fraction = Fraction(0)
     produced: Fraction = Fraction(0)  # output tokens the input is spread over (R-5.4)
-    receipt_holds: bool = False  # the reconstruction follows the Buyer's receipt (R-9.7)
+    receipt_holds: bool = False  # the reconstruction follows the Buyer's receipt (R-9.8)
     reasoning_ok: bool = True
     tag: str | None = None
     unlogged: int = 0  # tokens countersigned on a request the Seller never recorded
@@ -99,7 +99,7 @@ def log_digest(log: list[dict[str, Any]]) -> str:
 
 
 def one_sided(periods: list[dict[str, int]]) -> bool:
-    """R-9.14: ten periods all on one side, or whose sum exceeds half the tolerance."""
+    """R-9.15: ten periods all on one side, or whose sum exceeds half the tolerance."""
     run = periods[-P["predominance_periods"]:]
     if len(run) < P["predominance_periods"]:
         return False
@@ -115,7 +115,7 @@ def bond_required(trailing_90_day_billings: str) -> str:
 
 def charge(rec: dict[str, Any], served: int | None, label: dict[str, Any], cached: int | None = None,
            reasoning_ok: bool = True, produced: Fraction | None = None) -> Fraction:
-    """Charge for one request. With served=None, the gross charge its record claims (R-9.10)."""
+    """Charge for one request. With served=None, the gross charge its record claims (R-9.11)."""
     claimed = rec["output_tokens"]
     count = claimed if served is None else served
     if count == 0:
@@ -181,7 +181,7 @@ def check_record(rec: dict[str, Any], terms: dict[str, Any], keys: dict[str, Any
 
 
 def usable_keys(keys: dict[str, Any], terms: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any], int]:
-    """R-9.23: the key list as a settlement reads it, the list its digest is taken over, and how many entries had a fault.
+    """R-9.24: the key list as a settlement reads it, the list its digest is taken over, and how many entries had a fault.
 
     One party's bad entry must not stop another's refund, or void what its own key signed.
     """
@@ -214,7 +214,7 @@ def usable_keys(keys: dict[str, Any], terms: dict[str, Any]) -> tuple[dict[str, 
 
 
 def closes_at(terms: dict[str, Any]) -> int:
-    """R-9.20: the first moment at which a period may be settled."""
+    """R-9.21: the first moment at which a period may be settled."""
     longest = terms["price_label"]["limits"].get("window_ns", P["interactive_close_s"] * NS)
     return parse(terms["period"]["end"]) + longest + P["transit_allowance_ns"]
 
@@ -340,7 +340,7 @@ def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[
         if (pr.get("type") == "svt.probe-result" and isinstance(version, str) and version != label["spec_version"]
                 and re.fullmatch(r"(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}", version, re.ASCII)):
             skipped += 1
-            continue  # the Meter publishes each result in the version of every contract it bears on (R-9.19)
+            continue  # the Meter publishes each result in the version of every contract it bears on (R-9.20)
         try:
             validate(pr, "svt.probe-result")
             verify(pr, keys, role="meter", owner=pr["meter"]["operator_id"])
@@ -396,6 +396,38 @@ def _is_qualified(terms: dict[str, Any], windows: list[dict[str, Any]], changes:
                 and not any(began < t <= at for t in changes)):
             return True
     return False
+
+
+def _named(doc: dict[str, Any]) -> bool:
+    return isinstance(doc.get("request_id"), str) and bool(doc["request_id"])
+
+
+def _arrived(doc: dict[str, Any]) -> int | None:
+    at = _time(doc, "received_at")
+    return at if at is not None else _time(doc, "issued_at")  # each record belongs to one period, and only one
+
+
+Placed = dict[str, list[dict[str, Any]]]
+
+
+def _place(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: list[dict[str, Any]]) -> tuple[Placed, Placed, Placed]:
+    """What belongs to the contract and the period, by request: all records, those of this period, and its countersignatures."""
+    start, end = parse(terms["period"]["start"]), parse(terms["period"]["end"])
+
+    def ours(log: list[dict[str, Any]]) -> Placed:
+        return _by_request([d for d in _distinct(log) if d.get("contract_id") == terms["contract_id"] and _named(d)])
+
+    def signed_inside(doc: dict[str, Any]) -> bool:
+        t = _time(doc, "issued_at")
+        return t is None or start <= t < end
+
+    # A request ID is unique within a contract, so documents conflict across periods too.
+    recorded = ours(seller_log)
+    records = {rid: part for rid, docs in recorded.items()
+               if (part := [d for d in docs if (at := _arrived(d)) is not None and start <= at < end])}
+    answered = {rid: docs for rid, docs in ours(buyer_log).items()
+                if rid in records or (rid not in recorded and any(signed_inside(d) for d in docs))}
+    return recorded, records, answered
 
 
 def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: list[dict[str, Any]],
@@ -455,33 +487,14 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
     if late:
         out.find("MATERIAL_CHANGE_LATE", "", "a Material Change was announced after it took effect")
 
-    def named(doc: dict[str, Any]) -> bool:
-        return isinstance(doc.get("request_id"), str) and bool(doc["request_id"])
-
-    def arrived(doc: dict[str, Any]) -> int | None:
-        at = _time(doc, "received_at")
-        return at if at is not None else _time(doc, "issued_at")  # each record belongs to one period, and only one
-
-    if any(d.get("contract_id") == terms["contract_id"] and (not named(d) or arrived(d) is None) for d in _distinct(seller_log)):
+    if any(d.get("contract_id") == terms["contract_id"] and (not _named(d) or _arrived(d) is None) for d in _distinct(seller_log)):
         out.find("LINE_UNPLACED", "", "a line of the Seller's log names this contract, and no request or no time")
     if any(w["verdict"] == "insufficient" and w["doc"]["closed_by"] != "complete" and w["start"] < end and start < w["end"] for w in own):
         out.find("PROBE_WINDOW_UNFINISHED", "", "a probe window ended before its registered items were scored")
 
-    def ours(log: list[dict[str, Any]]) -> list[dict[str, Any]]:
-        return [d for d in _distinct(log) if d.get("contract_id") == terms["contract_id"] and named(d)]
-
-    def inside(doc: dict[str, Any], name: str) -> bool:
-        t = _time(doc, name)
-        return t is None or start <= t < end
-
-    # A request ID is unique within a contract, so documents conflict across periods too.
-    recorded = _by_request(ours(seller_log))
-    records = {rid: part for rid, docs in recorded.items()
-               if (part := [d for d in docs if (at := arrived(d)) is not None and start <= at < end])}
+    recorded, records, answered = _place(terms, seller_log, buyer_log)
     receipts: dict[str, dict[str, Any]] = {}
-    for rid, docs in sorted(_by_request(ours(buyer_log)).items()):
-        if rid not in records and (rid in recorded or not any(inside(d, "issued_at") for d in docs)):
-            continue
+    for rid, docs in sorted(answered.items()):
         if len(docs) > 1:
             out.find("CONFLICTING_BUYER_RECORDS", rid, "different documents carry this request ID")
             continue
@@ -573,7 +586,7 @@ def _accept_up_to(cap: Fraction, asks: list[tuple[int, str]]) -> set[str]:
 
 
 def _weigh_receipts(usable: list[Request]) -> None:
-    """R-9.7: believe Buyers' receipts as far as the probes' own losses bear them out."""
+    """R-9.8: believe Buyers' receipts as far as the probes' own losses bear them out."""
     asks, cap = [], Fraction(0)
     for r in usable:
         if r.receipt is None:
@@ -644,7 +657,7 @@ def _stands(r: Request) -> list[int]:
 
 
 def times_for(r: Request, side: str) -> list[int]:
-    """Delivery times under one set of evidence: R-9.3, R-9.4 or R-9.7."""
+    """Delivery times under one set of evidence: R-9.4, R-9.5 or R-9.8."""
     if r.record is None:
         return []
     if side == "seller":
@@ -748,20 +761,27 @@ def check_settleable(report: dict[str, Any], keys: dict[str, Any], certificates:
 
 
 def settle_again(first: dict[str, Any], again: dict[str, Any]) -> dict[str, Any]:
-    """R-9.21: settle a period a second time. Only records, countersignatures, keys and the date are new."""
+    """R-9.22: settle a period a second time. Only records, countersignatures, keys and the date are new."""
     terms, now = first["terms"], parse(again["settled_at"])
     if now <= parse(terms["settled_at"]):
         raise SvtError("a second settlement is later than the first")
     if now > parse(terms["period"]["end"]) + P["settle_days"] * 86400 * NS:
         raise SvtError(f"more than {P['settle_days']} days after its end a period is not settled again")
-    fresh = False
+    _, records, answered = _place(terms, again["seller_log"], again["buyer_log"])
+    belongs, fresh = records.keys() | answered.keys(), False
     for log in ("seller_log", "buyer_log"):
         before, after = dict(_digests(first[log])), dict(_digests(again[log]))
         if not before.keys() <= after.keys():
             raise SvtError("a line of the first settlement is missing from the log")
-        fresh = fresh or any(d.get("contract_id") == terms["contract_id"] for h, d in after.items() if h not in before)
+        fresh = fresh or any(d.get("contract_id") == terms["contract_id"] and _named(d) and d["request_id"] in belongs
+                             for h, d in after.items() if h not in before)
     if not fresh:
-        raise SvtError("no record or countersignature is new, so the first settlement stands")
+        raise SvtError("no record or countersignature of this period is new, so the first settlement stands")
+
+    def known(log: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Without lines dated after the first settlement: they were not used then, and the later date must not bring them in."""
+        return [d for d in log if not isinstance(d, dict) or (t := _time(d, "issued_at")) is None or t <= parse(terms["settled_at"])]
+
     now_terms = {**terms, "settled_at": again["settled_at"], "issued_at": again["settled_at"]}
     return reconcile(now_terms, again["seller_log"], again["buyer_log"],
-                     first["probe_log"], first["notice_log"], again["keys"])
+                     known(first["probe_log"]), known(first["notice_log"]), again["keys"])

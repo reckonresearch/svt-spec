@@ -818,7 +818,7 @@
    "title": "A public key that is the neutral point is refused",
    "rules": [
     "R-8.2",
-    "R-9.22"
+    "R-9.23"
    ],
    "op": "check_key_list",
    "input": {
@@ -849,7 +849,7 @@
    "title": "A public key that is the neutral point with its sign bit set is refused",
    "rules": [
     "R-8.2",
-    "R-9.22"
+    "R-9.23"
    ],
    "op": "check_key_list",
    "input": {
@@ -880,7 +880,7 @@
    "title": "A public key that is a point of order 2 is refused",
    "rules": [
     "R-8.2",
-    "R-9.22"
+    "R-9.23"
    ],
    "op": "check_key_list",
    "input": {
@@ -911,7 +911,7 @@
    "title": "A public key that is a point of order 4 is refused",
    "rules": [
     "R-8.2",
-    "R-9.22"
+    "R-9.23"
    ],
    "op": "check_key_list",
    "input": {
@@ -942,7 +942,7 @@
    "title": "A public key that is the neutral point, written above the field's prime is refused",
    "rules": [
     "R-8.2",
-    "R-9.22"
+    "R-9.23"
    ],
    "op": "check_key_list",
    "input": {
@@ -973,7 +973,7 @@
    "title": "A public key that is no point on the curve is refused",
    "rules": [
     "R-8.2",
-    "R-9.22"
+    "R-9.23"
    ],
    "op": "check_key_list",
    "input": {
@@ -4740,24 +4740,29 @@
       "evidence": "https://example.org/evidence/R-8.14"
      },
      {
-      "id": "R-9.13",
+      "id": "R-9.14",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.13"
+      "evidence": "https://example.org/evidence/R-9.14"
      },
      {
-      "id": "R-9.15",
+      "id": "R-9.16",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.15"
+      "evidence": "https://example.org/evidence/R-9.16"
      },
      {
-      "id": "R-9.18",
+      "id": "R-9.19",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.18"
+      "evidence": "https://example.org/evidence/R-9.19"
      },
      {
-      "id": "R-9.20",
+      "id": "R-9.21",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.20"
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-10.5",
@@ -8085,24 +8090,29 @@
       "evidence": "https://example.org/evidence/R-8.14"
      },
      {
-      "id": "R-9.13",
+      "id": "R-9.14",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.13"
+      "evidence": "https://example.org/evidence/R-9.14"
      },
      {
-      "id": "R-9.15",
+      "id": "R-9.16",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.15"
+      "evidence": "https://example.org/evidence/R-9.16"
      },
      {
-      "id": "R-9.18",
+      "id": "R-9.19",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.18"
+      "evidence": "https://example.org/evidence/R-9.19"
      },
      {
-      "id": "R-9.20",
+      "id": "R-9.21",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.20"
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-10.5",
@@ -8216,24 +8226,29 @@
       "evidence": "https://example.org/evidence/R-8.13"
      },
      {
-      "id": "R-9.13",
+      "id": "R-9.14",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.13"
+      "evidence": "https://example.org/evidence/R-9.14"
      },
      {
-      "id": "R-9.15",
+      "id": "R-9.16",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.15"
+      "evidence": "https://example.org/evidence/R-9.16"
      },
      {
-      "id": "R-9.18",
+      "id": "R-9.19",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.18"
+      "evidence": "https://example.org/evidence/R-9.19"
      },
      {
-      "id": "R-9.20",
+      "id": "R-9.21",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.20"
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-10.5",

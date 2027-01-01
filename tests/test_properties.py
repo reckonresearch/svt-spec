@@ -226,7 +226,7 @@ def junk(rng, doc):
 
 
 def test_no_document_in_the_wrong_place_crashes_and_no_party_can_stop_a_settlement():
-    """Every kind of document, whole or damaged, in every place. A party's line or a Seller's notice always leaves a valid report (R-9.22)."""
+    """Every kind of document, whole or damaged, in every place. A party's line or a Seller's notice always leaves a valid report (R-9.23)."""
     rng = random.Random(9)  # noqa: S311
     rec, receipt = bv.request("r1", [(1101, 100)])
     base = bv.bundle((rec, receipt))

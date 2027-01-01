@@ -1915,7 +1915,7 @@
    "title": "A notice changed after signing is ignored and reported",
    "rules": [
     "R-6.4",
-    "R-9.22"
+    "R-9.23"
    ],
    "op": "reconcile",
    "input": {
@@ -2258,7 +2258,7 @@
    "title": "A notice that names another Seller is ignored and reported",
    "rules": [
     "R-6.4",
-    "R-9.22"
+    "R-9.23"
    ],
    "op": "reconcile",
    "input": {
@@ -2601,7 +2601,7 @@
    "title": "A notice that is an empty object is ignored and reported",
    "rules": [
     "R-6.4",
-    "R-9.22"
+    "R-9.23"
    ],
    "op": "reconcile",
    "input": {
@@ -2918,7 +2918,7 @@
    "title": "A notice signed by the Buyer is ignored and reported",
    "rules": [
     "R-6.4",
-    "R-9.22"
+    "R-9.23"
    ],
    "op": "reconcile",
    "input": {
@@ -3261,7 +3261,7 @@
    "title": "A notice with a signature that is a number is ignored and reported",
    "rules": [
     "R-6.4",
-    "R-9.22"
+    "R-9.23"
    ],
    "op": "reconcile",
    "input": {
@@ -3600,7 +3600,7 @@
    "title": "A notice whose signature is empty is ignored and reported",
    "rules": [
     "R-6.4",
-    "R-9.22"
+    "R-9.23"
    ],
    "op": "reconcile",
    "input": {
@@ -3941,7 +3941,7 @@
    "title": "A notice whose Deployment is a number is ignored and reported",
    "rules": [
     "R-6.4",
-    "R-9.22"
+    "R-9.23"
    ],
    "op": "reconcile",
    "input": {
@@ -4284,7 +4284,7 @@
    "title": "A notice that is a price label is ignored and reported",
    "rules": [
     "R-6.4",
-    "R-9.22"
+    "R-9.23"
    ],
    "op": "reconcile",
    "input": {
@@ -8435,24 +8435,29 @@
       "evidence": "https://example.org/evidence/R-8.14"
      },
      {
-      "id": "R-9.13",
+      "id": "R-9.14",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.13"
+      "evidence": "https://example.org/evidence/R-9.14"
      },
      {
-      "id": "R-9.15",
+      "id": "R-9.16",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.15"
+      "evidence": "https://example.org/evidence/R-9.16"
      },
      {
-      "id": "R-9.18",
+      "id": "R-9.19",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.18"
+      "evidence": "https://example.org/evidence/R-9.19"
      },
      {
-      "id": "R-9.20",
+      "id": "R-9.21",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.20"
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-10.5",
@@ -11001,7 +11006,7 @@
    "title": "A new entry does not lift a suspension for bond",
    "rules": [
     "R-6.11",
-    "R-9.11"
+    "R-9.14"
    ],
    "op": "reconcile",
    "input": {
@@ -16505,14 +16510,19 @@
       "evidence": "https://example.org/evidence/R-8.6"
      },
      {
-      "id": "R-9.19",
-      "met": true,
-      "evidence": "https://example.org/evidence/R-9.19"
-     },
-     {
       "id": "R-9.20",
       "met": true,
       "evidence": "https://example.org/evidence/R-9.20"
+     },
+     {
+      "id": "R-9.21",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-10.1",
@@ -17049,14 +17059,19 @@
       "evidence": "https://example.org/evidence/R-8.6"
      },
      {
-      "id": "R-9.19",
-      "met": true,
-      "evidence": "https://example.org/evidence/R-9.19"
-     },
-     {
       "id": "R-9.20",
       "met": true,
       "evidence": "https://example.org/evidence/R-9.20"
+     },
+     {
+      "id": "R-9.21",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-10.1",
@@ -17220,24 +17235,29 @@
       "evidence": "https://example.org/evidence/R-8.14"
      },
      {
-      "id": "R-9.13",
+      "id": "R-9.14",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.13"
+      "evidence": "https://example.org/evidence/R-9.14"
      },
      {
-      "id": "R-9.15",
+      "id": "R-9.16",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.15"
+      "evidence": "https://example.org/evidence/R-9.16"
      },
      {
-      "id": "R-9.18",
+      "id": "R-9.19",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.18"
+      "evidence": "https://example.org/evidence/R-9.19"
      },
      {
-      "id": "R-9.20",
+      "id": "R-9.21",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.20"
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-10.5",

@@ -316,7 +316,7 @@
    "value": 2,
    "unit": "times the rate the probes showed",
    "article": "VII.2",
-   "parameter": "Largest correction the Meter credits to Buyers' receipts (R-9.7), expected cache (R-5.5) or tokens beyond the Seller's log (R-5.4), as a multiple of the probes' own rate",
+   "parameter": "Largest correction the Meter credits to Buyers' receipts (R-9.8), expected cache (R-5.5) or tokens beyond the Seller's log (R-5.4), as a multiple of the probes' own rate",
    "rationale": "Loss varies from Buyer to Buyer, so the probes' rate alone would be too tight. Twice that rate bounds what a false receipt can win. My pick.",
    "source": "my pick",
    "tier": 3
@@ -592,6 +592,16 @@
    "article": "III.7; VII.4",
    "parameter": "Latest settlement of a period, and payment of its refund, after the period ends",
    "rationale": "A probe window can run 31 days past the period, and its result can take 7 more. A week is left to settle and pay. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "late_document_days",
+   "value": 38,
+   "unit": "days",
+   "article": "III.7; VII.4",
+   "parameter": "Latest arrival of a record or countersignature that reopens a settled period, after the period ends",
+   "rationale": "Leaves 7 days to settle again before the 45 days are over. My pick.",
    "source": "my pick",
    "tier": 3
   },

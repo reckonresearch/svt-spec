@@ -67,24 +67,29 @@
       "evidence": "https://example.org/evidence/R-8.14"
      },
      {
-      "id": "R-9.13",
+      "id": "R-9.14",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.13"
+      "evidence": "https://example.org/evidence/R-9.14"
      },
      {
-      "id": "R-9.15",
+      "id": "R-9.16",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.15"
+      "evidence": "https://example.org/evidence/R-9.16"
      },
      {
-      "id": "R-9.18",
+      "id": "R-9.19",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.18"
+      "evidence": "https://example.org/evidence/R-9.19"
      },
      {
-      "id": "R-9.20",
+      "id": "R-9.21",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.20"
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-10.5",
@@ -160,9 +165,14 @@
       "evidence": "https://example.org/evidence/R-2.8"
      },
      {
-      "id": "R-9.20",
+      "id": "R-9.21",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.20"
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-11.4",
@@ -253,14 +263,19 @@
       "evidence": "https://example.org/evidence/R-8.6"
      },
      {
-      "id": "R-9.19",
-      "met": true,
-      "evidence": "https://example.org/evidence/R-9.19"
-     },
-     {
       "id": "R-9.20",
       "met": true,
       "evidence": "https://example.org/evidence/R-9.20"
+     },
+     {
+      "id": "R-9.21",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-10.1",
@@ -542,14 +557,19 @@
       "evidence": "https://example.org/evidence/R-8.6"
      },
      {
-      "id": "R-9.19",
-      "met": true,
-      "evidence": "https://example.org/evidence/R-9.19"
-     },
-     {
       "id": "R-9.20",
       "met": true,
       "evidence": "https://example.org/evidence/R-9.20"
+     },
+     {
+      "id": "R-9.21",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-10.1",
@@ -713,14 +733,19 @@
       "evidence": "https://example.org/evidence/R-8.6"
      },
      {
-      "id": "R-9.19",
-      "met": true,
-      "evidence": "https://example.org/evidence/R-9.19"
-     },
-     {
       "id": "R-9.20",
       "met": true,
       "evidence": "https://example.org/evidence/R-9.20"
+     },
+     {
+      "id": "R-9.21",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-10.1",
@@ -1000,24 +1025,29 @@
       "evidence": "https://example.org/evidence/R-8.14"
      },
      {
-      "id": "R-9.13",
+      "id": "R-9.14",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.13"
+      "evidence": "https://example.org/evidence/R-9.14"
      },
      {
-      "id": "R-9.15",
+      "id": "R-9.16",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.15"
+      "evidence": "https://example.org/evidence/R-9.16"
      },
      {
-      "id": "R-9.18",
+      "id": "R-9.19",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.18"
+      "evidence": "https://example.org/evidence/R-9.19"
      },
      {
-      "id": "R-9.20",
+      "id": "R-9.21",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.20"
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-10.5",
@@ -1126,14 +1156,19 @@
       "evidence": "https://example.org/evidence/R-8.6"
      },
      {
-      "id": "R-9.19",
-      "met": true,
-      "evidence": "https://example.org/evidence/R-9.19"
-     },
-     {
       "id": "R-9.20",
       "met": true,
       "evidence": "https://example.org/evidence/R-9.20"
+     },
+     {
+      "id": "R-9.21",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-10.1",
@@ -1297,24 +1332,29 @@
       "evidence": "https://example.org/evidence/R-8.14"
      },
      {
-      "id": "R-9.13",
+      "id": "R-9.14",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.13"
+      "evidence": "https://example.org/evidence/R-9.14"
      },
      {
-      "id": "R-9.15",
+      "id": "R-9.16",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.15"
+      "evidence": "https://example.org/evidence/R-9.16"
      },
      {
-      "id": "R-9.18",
+      "id": "R-9.19",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.18"
+      "evidence": "https://example.org/evidence/R-9.19"
      },
      {
-      "id": "R-9.20",
+      "id": "R-9.21",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.20"
+      "evidence": "https://example.org/evidence/R-9.21"
+     },
+     {
+      "id": "R-9.22",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.22"
      },
      {
       "id": "R-10.5",

@@ -344,7 +344,7 @@
  },
  {
   "id": "R-4.5",
-  "text": "On audit, the Meter MUST choose 32 leaves at random, or all if there are fewer, and check each against the signed root and count, and that each fingerprint equals a row of the named model's embedding table, bit for bit. It reports each audited request under `reasoning_audits` in its probe result. If any opening fails, the request's Reasoning Tokens MUST NOT be billed, and the Meter reports `REASONING_AUDIT_FAILED`. Other requests keep their charge: a failed audit is evidence about them, and the remedy is a wider audit (R-9.18).",
+  "text": "On audit, the Meter MUST choose 32 leaves at random, or all if there are fewer, and check each against the signed root and count, and that each fingerprint equals a row of the named model's embedding table, bit for bit. It reports each audited request under `reasoning_audits` in its probe result. If any opening fails, the request's Reasoning Tokens MUST NOT be billed, and the Meter reports `REASONING_AUDIT_FAILED`. Other requests keep their charge: a failed audit is evidence about them, and the remedy is a wider audit (R-9.19).",
   "articles": [
    "II.3"
   ],
@@ -709,7 +709,7 @@
  },
  {
   "id": "R-8.5",
-  "text": "The Buyer's client MUST sign each request before sending it, with the digest of the price label it accepts, after checking that R-9.22 does not refuse that label, and MUST countersign what it received: the digest of the Seller's record, and the time and number of tokens in each arrival.",
+  "text": "The Buyer's client MUST sign each request before sending it, with the digest of the price label it accepts, after checking that R-9.23 does not refuse that label, and MUST countersign what it received: the digest of the Seller's record, and the time and number of tokens in each arrival.",
   "articles": [
    "III.5",
    "VII.2"
@@ -856,6 +856,18 @@
  },
  {
   "id": "R-9.3",
+  "text": "The Meter MUST take the six quantities below from the probes as they are defined here.",
+  "articles": [
+   "V.5",
+   "VII.2"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-9.4",
   "text": "The **Seller's count** MUST use the Seller's delivery times, up to the number of tokens the Seller claims.",
   "articles": [
    "VII.2"
@@ -866,7 +878,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.4",
+  "id": "R-9.5",
   "text": "The **Buyer's count** MUST cover only tokens the Buyer countersigned. Token *i*'s delivery time is the later of two moments: the Seller's time for it plus its bias, and the Buyer's arrival time less an allowance. The allowance is the transit allowance (1 s) plus both clocks' declared uncertainties. A token the Seller did not log takes the Buyer's arrival time.",
   "articles": [
    "VII.2"
@@ -877,7 +889,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.5",
+  "id": "R-9.6",
   "text": "The two counts agree when their difference is at most 0.1% of the larger. The test MUST be the same for excess and for deficiency. When they agree, the Seller's count MUST govern.",
   "articles": [
    "VII.2",
@@ -889,7 +901,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.6",
+  "id": "R-9.7",
   "text": "When they do not agree, the Meter's reconstruction MUST govern.",
   "articles": [
    "VII.2"
@@ -900,7 +912,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.7",
+  "id": "R-9.8",
   "text": "The reconstruction MUST set each request's delivery times from the first line that applies:",
   "articles": [
    "VII.2"
@@ -911,7 +923,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.8",
+  "id": "R-9.9",
   "text": "The Meter MUST credit receipts under line 2 smallest ask first, ties by `request_id`, each while the running sum of the asks stays at or below the limit, and MUST stop at the first that would pass it.",
   "articles": [
    "VII.2",
@@ -923,7 +935,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.9",
+  "id": "R-9.10",
   "text": "The party whose count lies further from the reconstruction MUST bear its cost. If both lie equally far, they share it equally.",
   "articles": [
    "VII.2"
@@ -936,7 +948,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.10",
+  "id": "R-9.11",
   "text": "The gross charge of a request is what its record claims: `(tokens claimed + input equivalents as recorded) × price + Reasoning Tokens × their price`, or zero when no output is claimed. The charge owed is `(Served Tokens + served share × input equivalents) × price + served share × Reasoning Tokens × their price`, with cached input as corrected by R-5.5. The refund MUST be the sum, over requests, of gross less owed, wherever that is positive, plus the amount charged less the total of the gross charges, and never below zero. The amount charged is stated in the settlement terms and leaves out the reservation fee. When it is null, the Seller charged what its records claim. Undercharges are totaled apart and MUST NOT reduce a refund.",
   "articles": [
    "III.1",
@@ -950,7 +962,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.11",
+  "id": "R-9.12",
   "text": "A refund on charges already paid MUST be drawn from the Seller's bond without a claim by the Buyer. The Seller owes whatever the bond does not cover. Where the Buyer has not yet paid, the Seller invoices only what is owed.",
   "articles": [
    "III.7",
@@ -963,7 +975,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.12",
+  "id": "R-9.13",
   "text": "The bond MUST be at least the greater of the published floor and 10% of the trailing 90 days' billings, held by an independent custodian in a bankruptcy-remote account.",
   "articles": [
    "IV.1"
@@ -974,7 +986,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.13",
+  "id": "R-9.14",
   "text": "A Seller MUST restore a drawn bond within 30 days and is suspended from its Grades if it does not.",
   "articles": [
    "IV.1",
@@ -986,7 +998,7 @@
   "check": "declared"
  },
  {
-  "id": "R-9.14",
+  "id": "R-9.15",
   "text": "Over countersigned requests only, the Meter MUST report the Seller's count, and that count less the Buyer's. It MUST report `ONE_SIDED_DIFFERENCES` to both parties when, over this period and the nine before it, either the differences all have the same sign, or the size of their sum exceeds half the acceptance tolerance (0.05%) of the sum of the Seller's counts. With fewer than ten periods there is no finding. The finding changes no charge.",
   "articles": [
    "VII.2",
@@ -998,7 +1010,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.15",
+  "id": "R-9.16",
   "text": "A guarantee of availability MUST be a term of the reservation fee and MUST NOT be converted to Served Tokens.",
   "articles": [
    "VII.1"
@@ -1009,7 +1021,7 @@
   "check": "declared"
  },
  {
-  "id": "R-9.16",
+  "id": "R-9.17",
   "text": "A reconciliation report MUST state the Assurance Level the label claims and the levels its probes support (R-10.13), and MUST carry the Meter's certificate number and signature before it is used in settlement.",
   "articles": [
    "V.4",
@@ -1022,7 +1034,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.17",
+  "id": "R-9.18",
   "text": "Every quantity MUST be computed as an exact rational number and rounded once, at the end, to six decimal places, half to even. Square roots and the values derived from them use 50 significant decimal digits before that rounding.",
   "articles": [
    "V.5"
@@ -1033,7 +1045,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.18",
+  "id": "R-9.19",
   "text": "A Seller MUST admit an audit by any certified Meter a Buyer chooses, and MUST bear its cost when it finds a breach beyond tolerance.",
   "articles": [
    "III.13"
@@ -1044,7 +1056,7 @@
   "check": "declared"
  },
  {
-  "id": "R-9.19",
+  "id": "R-9.20",
   "text": "The Meter MUST settle on the whole public record, and MUST NOT choose among its parts.",
   "articles": [
    "V.5",
@@ -1057,7 +1069,7 @@
   "check": "computed and declared"
  },
  {
-  "id": "R-9.20",
+  "id": "R-9.21",
   "text": "A period MUST NOT be settled before it closes: its end, plus the label's completion window or, for the interactive class, 1 hour, plus the transit allowance. Terms with an earlier `settled_at` are refused. The Seller's log and the Buyer's log MUST each hold every document of the contract since it began. An invoice covers the requests that arrived in its period, whenever they finished. A period MUST be settled, and its refund paid, within 45 days of its end.",
   "articles": [
    "III.1",
@@ -1073,8 +1085,8 @@
   "check": "computed and declared"
  },
  {
-  "id": "R-9.21",
-  "text": "A period already settled MUST be settled again when a record or countersignature of its contract that was not in the first settlement reaches the logs within 45 days of the period's end, and for no other reason. The later report replaces the earlier one. It MUST use the inputs in the table below.",
+  "id": "R-9.22",
+  "text": "A period already settled MUST be settled again when a record or countersignature that was not in the first settlement reaches the logs within 38 days of the period's end, and its request belongs to the period (R-9.2). It MUST NOT be settled again for any other reason. The later report replaces the earlier one. It MUST use the inputs in the table below.",
   "articles": [
    "III.7",
    "V.6",
@@ -1086,10 +1098,10 @@
    "buyer",
    "meter"
   ],
-  "check": "computed"
+  "check": "computed and declared"
  },
  {
-  "id": "R-9.22",
+  "id": "R-9.23",
   "text": "A settlement MUST be refused, because no result would mean anything, when the terms, the price label in them or the key list hold any of the following. Nothing else MAY stop one: no line of a party's log, no probe result and no Material Change notice.",
   "articles": [
    "III.7",
@@ -1102,7 +1114,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.23",
+  "id": "R-9.24",
   "text": "The Meter MUST read the entries of the key list one by one, as the table below says, and report each one with a fault as `KEY_UNUSABLE`. A member that the schemas do not name is ignored and is no fault, so a list of a later 1.x version serves an older contract.",
   "articles": [
    "V.5",
@@ -1115,8 +1127,8 @@
   "check": "computed"
  },
  {
-  "id": "R-9.24",
-  "text": "The Meter MUST use every probe result in the log except those left out for their version (R-9.19) and those for which any line of the list below holds. It MUST ignore the latter and report them as `PROBE_RESULT_UNUSABLE`.",
+  "id": "R-9.25",
+  "text": "The Meter MUST use every probe result in the log except those left out for their version (see below) and those for which any line of the list below holds. It MUST ignore the latter and report them as `PROBE_RESULT_UNUSABLE`.",
   "articles": [
    "V.5",
    "V.6",
@@ -1190,7 +1202,7 @@
  },
  {
   "id": "R-10.6",
-  "text": "The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference score on the same items. The reference score MUST be the mean number of items passed over exactly four reference runs, rounded down. Closed weights have none, and the threshold alone applies (R-10.7). The bound is the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128. Otherwise the verdict is `pass`, if R-10.1, R-10.4 and R-10.8 allow it. Scores under another Grade or floor version give no verdict for the contract.",
+  "text": "The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference score on the same items. The reference score MUST be the mean number of items passed over exactly four reference runs, rounded down. Closed weights have none, and the threshold alone applies (R-10.7). The bound is the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128. Otherwise the verdict is `pass`, if R-10.1, R-10.4 and R-10.8 allow it. Scores under another Grade or floor version give no verdict for the contract. A low probe rate, a failed R-10.4 or probes that moved no token do not stand in the way of a `fail`: a Seller that does badly on probes it could recognize has still done badly. Too few scored items do (R-10.8).",
   "articles": [
    "III.3",
    "X.1"
@@ -1774,7 +1786,7 @@
  },
  {
   "id": "R-17.11",
-  "text": "The prices of a settled input, for Served Tokens and for Reasoning Tokens, MUST be the label's, each times what the Buyer paid over what it owed when that is below 1. Paid is the amount charged, less the refund, plus the additional charge. Owed is the net charge (R-9.10). All are taken as the report prints them, and a shortfall of at most 0.000002 is rounding and counts as none. For a contract or quote not yet settled they are the label's prices. Every input MUST have the print's Grade, Service Class and Assurance Level.",
+  "text": "The prices of a settled input, for Served Tokens and for Reasoning Tokens, MUST be the label's, each times what the Buyer paid over what it owed when that is below 1. Paid is the amount charged, less the refund, plus the additional charge. Owed is the net charge (R-9.11). All are taken as the report prints them, and a shortfall of at most 0.000002 is rounding and counts as none. For a contract or quote not yet settled they are the label's prices. Every input MUST have the print's Grade, Service Class and Assurance Level.",
   "articles": [
    "VI.1",
    "IX.3",
@@ -2012,7 +2024,7 @@
  },
  {
   "id": "R-20.6",
-  "text": "The charter body, or its interim steward, MUST publish the key list. It MUST refuse an entry that R-9.23 would not use in full, and one whose owner has not shown that it holds the key. An entry once published MUST stay on the list after it expires, and MUST NOT change except to add a revocation, or a `proof` and the moment it proves. `revoked_at` MUST NOT be earlier than its publication.",
+  "text": "The charter body, or its interim steward, MUST publish the key list. It MUST refuse an entry that R-9.24 would not use in full, and one whose owner has not shown that it holds the key. An entry once published MUST stay on the list after it expires, and MUST NOT change except to add a revocation, or a `proof` and the moment it proves. `revoked_at` MUST NOT be earlier than its publication.",
   "articles": [
    "VII.5",
    "XI.1"

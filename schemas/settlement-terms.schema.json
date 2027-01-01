@@ -137,7 +137,7 @@
           }
         }
       },
-      "description": "Every registry entry of this Seller in the label's Grade, for every Deployment (R-9.19)."
+      "description": "Every registry entry of this Seller in the label's Grade, for every Deployment (R-9.20)."
     },
     "charges_prepaid": {
       "type": "boolean"

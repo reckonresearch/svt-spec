@@ -51,8 +51,7 @@ def _valid(doc: dict[str, Any], kind: str) -> dict[str, Any]:
     return doc
 
 
-def _reconcile(x: dict[str, Any]) -> Any:
-    report = reconcile.reconcile(**x)
+def _report(report: dict[str, Any]) -> Any:
     _valid(report, "svt.reconciliation-report")
     return {**report, "report_digest": canonical.digest(report), "codes": [f["code"] for f in report["findings"]]}
 
@@ -81,12 +80,12 @@ def _log(x: dict[str, Any]) -> Any:
 
 OPS: dict[str, Callable[[dict[str, Any]], Any]] = {
     "classify": _classify,
-    "reconcile": _reconcile,
+    "reconcile": lambda x: _report(reconcile.reconcile(**x)),
     "cuw": lambda x: _valid(cuw.figure(x["declaration"], **x["bundle"], task_results=x.get("task_results")),
                             "svt.cost-of-useful-work-figure"),
     "compare": lambda x: cuw.compare(x["a"], x["b"]),
     "validate": lambda x: _ok(validate, x),
-    "settle_again": lambda x: _valid(reconcile.settle_again(x["first"], x["again"]), "svt.reconciliation-report"),
+    "settle_again": lambda x: _report(reconcile.settle_again(x["first"], x["again"])),
     "parse": lambda x: canonical.loads(x["text"]),
     "log": _log,
     "canonicalize": lambda x: {"canonical": canonical.canonicalize(canonical.loads(x["json"])).decode(),
