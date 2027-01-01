@@ -13,7 +13,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -21,7 +21,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -199,7 +199,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -215,6 +215,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -250,7 +251,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -317,7 +318,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -325,7 +326,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -503,7 +504,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -519,6 +520,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -554,7 +556,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -620,7 +622,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -628,7 +630,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -802,7 +804,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -818,6 +820,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -853,7 +856,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -919,7 +922,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -927,7 +930,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -1165,7 +1168,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -1181,6 +1184,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -1216,7 +1220,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -1284,7 +1288,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -1292,7 +1296,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -2672,7 +2676,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -2688,6 +2692,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -2723,7 +2728,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -2788,7 +2793,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -2796,7 +2801,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -2974,7 +2979,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -2990,6 +2995,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -3025,13 +3031,13 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      },
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -3047,6 +3053,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -3082,7 +3089,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -3143,7 +3150,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -3151,7 +3158,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -3329,7 +3336,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -3345,6 +3352,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -3380,7 +3388,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -3446,7 +3454,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -3454,7 +3462,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -3574,7 +3582,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -3590,6 +3598,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -3625,7 +3634,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -3689,7 +3698,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -3697,7 +3706,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -3875,7 +3884,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -3891,6 +3900,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -3926,7 +3936,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -3994,7 +4004,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -4002,7 +4012,7 @@
       "start": "2027-01-13T00:00:00.000000000Z",
       "end": "2027-01-12T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -4180,7 +4190,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -4196,6 +4206,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -4231,7 +4242,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -4292,7 +4303,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -4300,7 +4311,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -4478,7 +4489,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -4494,6 +4505,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -4529,7 +4541,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -4591,7 +4603,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -4599,7 +4611,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -4777,7 +4789,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -4793,6 +4805,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -4828,7 +4841,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -4890,7 +4903,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -4898,7 +4911,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -5076,7 +5089,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -5092,6 +5105,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -5127,7 +5141,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -5192,7 +5206,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -5200,7 +5214,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -5378,7 +5392,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -5394,6 +5408,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -5429,7 +5444,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -5492,7 +5507,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -5500,7 +5515,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -5670,7 +5685,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -5686,6 +5701,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -5721,7 +5737,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -5784,7 +5800,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -5792,7 +5808,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -5962,7 +5978,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -5978,6 +5994,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -6013,7 +6030,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -6077,7 +6094,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -6085,7 +6102,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -6263,7 +6280,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -6279,6 +6296,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -6314,7 +6332,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "nc8pKmbYp1HHipzVuQm_nEWEM5NtZOsYmmKktYCPv1V8maV6GYOXcnUlyZBP4kVTGQQuzOFWIMiao_iTr59KCQ"
+       "value": "S0laSB82Oy4Tx6aquq8Q088F_rJIcIAkWnaumhmyna6Bnw5KDdDpmuqkKOnFlC8JjkvfHF4uRMc38zypWjYYCQ"
       }
      }
     ],
@@ -6383,7 +6401,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -6391,7 +6409,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -6561,7 +6579,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -6577,6 +6595,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -6612,7 +6631,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "wLHwHbyQsn1Jl79WMF7s5_NwfOV7gloMrjTjORF7GIVC9bOCIEdAbzyQy292Q2QA2aRDRNXLZUkpuDocTvb3Dw"
+       "value": "WC861Ib6BMvFGOcQL9holwmBonUv1TAzvWLFI9ngYru4Wio_9YUCLCuKv5Z_0p5fCP8krxH00cAY2lcpgbYoAg"
       }
      }
     ],
@@ -6674,7 +6693,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -6682,7 +6701,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -6852,7 +6871,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -6868,6 +6887,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -6903,7 +6923,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "nFDGOm-hp-GRlKKtD0QNAaNagMwA-K9pcV2klN9tOZMHMneXqUsxvRlP3aBOju3SO5tgyuH3PJWE15OnAtIKBQ"
+       "value": "7DaLfxxYlj5k_6_mVVsfI_WNVi_fbrfOnTiIFab17fbYUm8Kfj1vhlv9mBojdx4Gt3FCUoWlG8jQfp1-v1AvAQ"
       }
      }
     ],
@@ -6966,7 +6986,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -6974,7 +6994,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -7152,7 +7172,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -7168,6 +7188,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -7203,7 +7224,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "-tklCPJj-NaCqK-s22bPCFRAqqW5JpbuEWUJuzEPUIXm0pOrXz9Yr9OphZYhRMqhpkoHl2sWgTzO1GCgks15Dg"
+       "value": "8bMJYmtxMB6ifRmMlqAdFNNrGQrxC1K7zITnFCF8IkOZzPuhN9Mf8tA0DHGbyFmRzsPNhLh0I8jKvQHW3tzlAg"
       }
      }
     ],
@@ -7272,7 +7293,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -7280,7 +7301,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -7522,7 +7543,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -7538,6 +7559,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -7573,7 +7595,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "Herdn6aufWoefSgZ-BflNt-kYsQYqErv7s13cuAiflxZLEl3NIYfmZvsBxaeK5aXrKCFRq1ODyALEISKR96IAQ"
+       "value": "oWrQjMHZqEshL7Xesrtl30zfCwPmS2HbBFW4JeuxGTrdOzd1iRFircxOZlSOwi_bGMw2oVk1Tr9IRFaM8wAoDg"
       }
      }
     ],
@@ -7635,7 +7657,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -7643,7 +7665,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -7885,7 +7907,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -7901,6 +7923,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -7936,7 +7959,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "2tfNEUm3fCGtxznyvJuBNGFuLA5-MbjXtjXjTkHUJQzwjCPwEW30Yq1jOMAltturRUmy30hy6p1d0xhDOwt6Cw"
+       "value": "qt_tZqGXbEviEgQiBrSIfUA2YruBM3Ym53cdnfiI72ObRGaB_k6Qv3KStpdLtrPKfNTpuLwe9SuUpsRH7Q1LBQ"
       }
      }
     ],
@@ -8001,7 +8024,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -8009,7 +8032,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -8271,7 +8294,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -8287,6 +8310,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -8322,13 +8346,13 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "pudXnfTq7rl9frR3rQD8XgaB9NyTpNnzg5Ab0ATXKqezKsJAjzkowI1u4x5JOFQcQAWaue8XJNmNLp2QwgYGBw"
+       "value": "yjY654_wCVnrBHRFmsXfJrqrAAJ1Ncb67AdUL7M_16Wm0pnqrvs7SjkqcEA_RfzaLqYWOFsJGCEnWkTH0u9QDQ"
       }
      },
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -8344,6 +8368,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -8379,7 +8404,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "FBPzdQvgwkhoMejGTjeciERHBMyar2cqWjm_51Jbn5IaGHm36HyUT0zHyGfPfhCaJ7q3O_QanJ_XDejhHqX2CQ"
+       "value": "XpGcOPlY5pCuqig6wNgwYgOONCYJt4hQPQ6pRNBNqamsPGHyPgCpNT_CgRWaGfqDb48qstOJVxDIelwa524IDA"
       }
      }
     ],
@@ -8441,7 +8466,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -8449,7 +8474,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -8627,7 +8652,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -8643,6 +8668,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -8678,7 +8704,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "jIYCgP7NdoTVyNCXAFI1XF_XS3aQWp_3hWQrrVyHcyyA65NcNKBGaxFOAZt1H9Fxoyhq6roQimEl1WlTihCQBw"
+       "value": "mW5IN3vzDgsgrDJsn5cIbNwhMjY0ICAu-1nVonBg87Rzae2UMGLb8JZ9rSJSC3JrAzWxguR4n6Wp0vvQspWpCA"
       }
      }
     ],
@@ -8746,7 +8772,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -8754,7 +8780,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -8932,7 +8958,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -8948,6 +8974,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -8983,7 +9010,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -9049,7 +9076,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -9057,7 +9084,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -9235,7 +9262,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -9251,6 +9278,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -9286,7 +9314,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "jIYCgP7NdoTVyNCXAFI1XF_XS3aQWp_3hWQrrVyHcyyA65NcNKBGaxFOAZt1H9Fxoyhq6roQimEl1WlTihCQBw"
+       "value": "mW5IN3vzDgsgrDJsn5cIbNwhMjY0ICAu-1nVonBg87Rzae2UMGLb8JZ9rSJSC3JrAzWxguR4n6Wp0vvQspWpCA"
       }
      }
     ],
@@ -9357,7 +9385,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -9365,7 +9393,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -9543,7 +9571,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -9559,6 +9587,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -9594,7 +9623,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -9662,7 +9691,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -9670,7 +9699,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -9839,7 +9868,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -9855,6 +9884,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -9890,7 +9920,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -9960,7 +9990,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -9968,7 +9998,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -10138,7 +10168,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -10154,6 +10184,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -10189,7 +10220,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -10256,7 +10287,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -10264,7 +10295,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -10496,7 +10527,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -10504,7 +10535,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -10673,7 +10704,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -10689,6 +10720,7 @@
       },
       "probes_sent": 1,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -10724,7 +10756,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "Xkpnin8EcAZ8lcPqUuLwrtFzBR8rAhtNYndnuLnGbLb15PTEyUk3hBWihrkW6oPKQnteKOBM32byUXl2KBx6Cw"
+       "value": "SmYGL9VyFAoNrhVCfTe7NevVc-96Zqt5EUhdV0k-J3OgsVW7mSLkucJjyS_vu_eWTvdSukxxa_dfnIegBc5JAg"
       }
      }
     ],
@@ -10796,7 +10828,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -10804,7 +10836,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -10973,7 +11005,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -10989,6 +11021,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -11024,7 +11057,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "3fOttbAh4-BS8X8T6SIfDntu3O1D9i153x1IWPgnDhlY2E4cWVuVWsmJ4h9R3q03rIZ8j8jl-K-hMqmEs8NwAg"
+       "value": "b3d9GXlQlujzmtDCoI3VEr-xqhFHaSyFFU6Az4I_XjKXfoA4SvyC2rFhrH4HCsmc5rOMlZ4o98SKmEEEccmkBQ"
       }
      }
     ],
@@ -11096,7 +11129,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -11104,7 +11137,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -11273,7 +11306,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -11289,6 +11322,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -11324,7 +11358,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "uKsSJ87FHnXa15KdL5Khbifrg_6-T3k_6O448d_ebGIgIukqFqBdZDYnNhfotAyZKYM0NE4ONdDxybIVn7fTDw"
+       "value": "WryuO6g8UKQknLE37QFdF_gVxGHD3wTSK_Vbbo-HhNDcff1w8QU27iFCcfXw4wrIqbRBozk7NW0OiNQrDMx1Bg"
       }
      }
     ],
@@ -11395,7 +11429,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -11403,7 +11437,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -11581,7 +11615,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -11597,6 +11631,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -11632,7 +11667,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "K98nzp_J7CZON_gK4J1wGoSAz9cfhxIQK00eHEeDpkoA_LEG42eayxb2giRdbKIgxDjB_HtpwCSRfuX7b7qgBg"
+       "value": "8E6bOciYOXxSbYgcnCOnM4KwVD8uGFO2x9OT6me8rzPHa2lCBlW02wXR7Ds_x16FwtF81s6M9ozKQbeWc1YdAA"
       }
      }
     ],
@@ -11695,7 +11730,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -11703,7 +11738,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -11881,7 +11916,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -11897,6 +11932,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -11932,7 +11968,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "RoeoA_zi_-L_pqpeXLalIQ-_2jTI5A33f9NjnhiCv5VIOaeS0yS2Da-r51s471GmcdmGkmEPkgENt7-WT4z3BQ"
+       "value": "4g24mAJbclsHfxZHV_2L0IVXlY0ivvuzvSZpIL2uN0aEb2DwbULi-OL3KHwSdptMbpMbssp31Mgyx48brHxOAQ"
       }
      }
     ],
@@ -11997,7 +12033,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -12005,7 +12041,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -12154,7 +12190,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -12170,6 +12206,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -12205,7 +12242,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -12272,7 +12309,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -12280,7 +12317,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -12617,7 +12654,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -12633,6 +12670,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -12668,7 +12706,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "A_HP8kheC1aOnSjwbd1qC3rYgkT6ZhZimXHr2M_L13hqiV2haCpPlYLtSjB8szzo1CNM8qinnoNwwv593jM3DQ"
+       "value": "ZD33990czrfdFq60g8FG0Pch2Xx5pHRf3db7xHt1ArletGnGfiTwftdtRZ1xDlxI1X5GPGbyY2brzpy1EuZ1CA"
       }
      }
     ],
@@ -12750,7 +12788,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -12758,7 +12796,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -12936,7 +12974,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -12952,6 +12990,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -12987,7 +13026,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "A_HP8kheC1aOnSjwbd1qC3rYgkT6ZhZimXHr2M_L13hqiV2haCpPlYLtSjB8szzo1CNM8qinnoNwwv593jM3DQ"
+       "value": "ZD33990czrfdFq60g8FG0Pch2Xx5pHRf3db7xHt1ArletGnGfiTwftdtRZ1xDlxI1X5GPGbyY2brzpy1EuZ1CA"
       }
      }
     ],
@@ -13050,7 +13089,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -13058,7 +13097,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -13236,7 +13275,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -13252,6 +13291,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -13287,7 +13327,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "kDe9ZmhZ6DOQHAEt6-A2NcMorrjPBUCzkC79LIiUO9W94KwZoOJBAR9up-PriheJlFuSz5CuDpM510cpwM-8BA"
+       "value": "k309zu6CnPfeTC_TRwOHhBAX5wQBH_RiJDWtmaRLUpDmscRTub5xWHNfAKpMw24UAnj8CAdJG6rBHqbWkvtZCA"
       }
      }
     ],
@@ -13349,7 +13389,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -13357,7 +13397,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -13535,7 +13575,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -13551,6 +13591,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -13586,13 +13627,13 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "wki4OxB4LJK51wkbmoPArJ4wywowmQ8w97d1BFxgvnNThMGYgIboz40F19DYMUzXX92KADtWJVE4jKuieg0LBg"
+       "value": "c8hfAM2Kj_M4YVEFFuwZagUXSYuZlGnP6b1Y7cRMy1BRtuepVU08-OMw2hVjziM5XNpQb02oH0ZfCXK3oa_bCA"
       }
      },
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -13608,6 +13649,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -13643,7 +13685,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "LfdxGz6SpfOmoknrW-VJucMrJrSJN8zaM6CqVJzoVTz2rojMjq1kp4_IKsmMKXgxb82HSGgrH3WUDZiJg_SjDQ"
+       "value": "OlbtlsAvoH7mJNLeuGBiHAl3MA9j1R5gE1E-Cyz9ODZdDHInGy19HSLGi39wd-qr0QTyZJ6X1ex6sjN6bN0LDA"
       }
      }
     ],
@@ -13705,7 +13747,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -13713,7 +13755,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -13947,7 +13989,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -13963,6 +14005,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -13998,7 +14041,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "PyChNEs-Ndh879SKPY_l7SBJZtw3u9_yF_2wqZS9cXPg-Z6nWcTj2Sei3AgqHmnK8l5CUhgUH8kotSU5B7dYCQ"
+       "value": "kVr2GGElx03O3u8NJOs4cj2B9k2cFRufe4GrIHCAqUmjwx-e15_JdsgKp1TgPtcUUCl7Ts_c_edFo3_S1_flAA"
       }
      }
     ],
@@ -14063,7 +14106,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -14071,7 +14114,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -14333,7 +14376,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -14349,6 +14392,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -14384,7 +14428,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "PyChNEs-Ndh879SKPY_l7SBJZtw3u9_yF_2wqZS9cXPg-Z6nWcTj2Sei3AgqHmnK8l5CUhgUH8kotSU5B7dYCQ"
+       "value": "kVr2GGElx03O3u8NJOs4cj2B9k2cFRufe4GrIHCAqUmjwx-e15_JdsgKp1TgPtcUUCl7Ts_c_edFo3_S1_flAA"
       }
      }
     ],
@@ -14450,7 +14494,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -14458,7 +14502,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -14720,7 +14764,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -14736,6 +14780,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -14771,7 +14816,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -14833,7 +14878,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -14841,7 +14886,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -15011,7 +15056,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -15027,6 +15072,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -15062,7 +15108,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -15124,7 +15170,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -15132,7 +15178,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -15302,7 +15348,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -15318,6 +15364,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -15353,7 +15400,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -15417,7 +15464,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -15425,7 +15472,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -15595,7 +15642,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -15611,6 +15658,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -15646,7 +15694,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -15707,7 +15755,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -15715,7 +15763,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -15885,7 +15933,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -15901,6 +15949,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -15936,7 +15985,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -15998,7 +16047,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -16006,7 +16055,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -16176,7 +16225,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -16192,6 +16241,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -16227,7 +16277,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -16313,7 +16363,7 @@
    "input": {
     "type": "svt.conformance-statement",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "party_id": "seller-example",
     "role": "seller",
     "rules": [
@@ -16430,7 +16480,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -16438,7 +16488,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -16653,7 +16703,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -16669,6 +16719,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -16704,7 +16755,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "jIYCgP7NdoTVyNCXAFI1XF_XS3aQWp_3hWQrrVyHcyyA65NcNKBGaxFOAZt1H9Fxoyhq6roQimEl1WlTihCQBw"
+       "value": "mW5IN3vzDgsgrDJsn5cIbNwhMjY0ICAu-1nVonBg87Rzae2UMGLb8JZ9rSJSC3JrAzWxguR4n6Wp0vvQspWpCA"
       }
      }
     ],
@@ -16774,7 +16825,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -16782,7 +16833,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -16997,7 +17048,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -17013,6 +17064,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -17048,7 +17100,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "jIYCgP7NdoTVyNCXAFI1XF_XS3aQWp_3hWQrrVyHcyyA65NcNKBGaxFOAZt1H9Fxoyhq6roQimEl1WlTihCQBw"
+       "value": "mW5IN3vzDgsgrDJsn5cIbNwhMjY0ICAu-1nVonBg87Rzae2UMGLb8JZ9rSJSC3JrAzWxguR4n6Wp0vvQspWpCA"
       }
      }
     ],
@@ -17108,7 +17160,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -17116,7 +17168,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -17331,7 +17383,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -17347,6 +17399,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -17382,7 +17435,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "jIYCgP7NdoTVyNCXAFI1XF_XS3aQWp_3hWQrrVyHcyyA65NcNKBGaxFOAZt1H9Fxoyhq6roQimEl1WlTihCQBw"
+       "value": "mW5IN3vzDgsgrDJsn5cIbNwhMjY0ICAu-1nVonBg87Rzae2UMGLb8JZ9rSJSC3JrAzWxguR4n6Wp0vvQspWpCA"
       }
      }
     ],
@@ -17444,7 +17497,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -17452,7 +17505,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -17663,7 +17716,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -17679,6 +17732,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -17714,7 +17768,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "jIYCgP7NdoTVyNCXAFI1XF_XS3aQWp_3hWQrrVyHcyyA65NcNKBGaxFOAZt1H9Fxoyhq6roQimEl1WlTihCQBw"
+       "value": "mW5IN3vzDgsgrDJsn5cIbNwhMjY0ICAu-1nVonBg87Rzae2UMGLb8JZ9rSJSC3JrAzWxguR4n6Wp0vvQspWpCA"
       }
      }
     ],
@@ -17774,7 +17828,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -17782,7 +17836,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -17968,7 +18022,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -17984,6 +18038,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -18019,7 +18074,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -18082,7 +18137,7 @@
    "input": {
     "type": "svt.conformance-statement",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "party_id": "seller-example",
     "role": "seller",
     "rules": [
@@ -18199,7 +18254,7 @@
     "report": {
      "type": "svt.reconciliation-report",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "period": {
       "start": "2027-01-12T00:00:00.000000000Z",
@@ -18217,10 +18272,10 @@
       "A1"
      ],
      "inputs": {
-      "terms": "4d429f6ae06151875ef6b0a88da837b5abc037a50216981fb8c0c04e0bc0154d",
+      "terms": "00802df28b3246570e1173c228c7993affda91bac36035ba1f7e3ab9275f7f25",
       "seller_log": "7de2caed55b8950b31bd6bbe65a04372cd2785169b93076101b901fe12d67075",
       "buyer_log": "b17bd146299da8c1f8831797d4d6b5dd20f30717cc6003c954469423831e45e1",
-      "probe_log": "54e15678aa68b87bfea9e00b20cc0bc4b6205cd478775d4d3d5ccf1e6fc024c2",
+      "probe_log": "ababd111e3a0b2d19492b72604aac683bfb83486f93eb8f19eb79780542a7c57",
       "key_list": "63edad19880ffd7140a7220b758ba5ec11627f235c31e50b42a28fa4ca645200"
      },
      "counts": {
@@ -18271,7 +18326,7 @@
      "signature": {
       "alg": "Ed25519",
       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-      "value": "3OEZOaTJkKcWIuU5_rcTJpjRIBl-ud2JUuYffzAnHbm3GGQWeXWgXP5QstQmMvIHizTvBftqwI38sDoWrP_BBg"
+      "value": "081CN7wQtJ14yjL1PtEU0N9TbY2HvUgJqSPqdfeDoksnZ5iKOF6_hfglxY9xWbKE7MMFzY9nUuaGffj-Swc6Bw"
      }
     },
     "key_list": {
@@ -18331,7 +18386,7 @@
     "report": {
      "type": "svt.reconciliation-report",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "period": {
       "start": "2027-01-12T00:00:00.000000000Z",
@@ -18349,10 +18404,10 @@
       "A1"
      ],
      "inputs": {
-      "terms": "4d429f6ae06151875ef6b0a88da837b5abc037a50216981fb8c0c04e0bc0154d",
+      "terms": "00802df28b3246570e1173c228c7993affda91bac36035ba1f7e3ab9275f7f25",
       "seller_log": "7de2caed55b8950b31bd6bbe65a04372cd2785169b93076101b901fe12d67075",
       "buyer_log": "b17bd146299da8c1f8831797d4d6b5dd20f30717cc6003c954469423831e45e1",
-      "probe_log": "54e15678aa68b87bfea9e00b20cc0bc4b6205cd478775d4d3d5ccf1e6fc024c2",
+      "probe_log": "ababd111e3a0b2d19492b72604aac683bfb83486f93eb8f19eb79780542a7c57",
       "key_list": "63edad19880ffd7140a7220b758ba5ec11627f235c31e50b42a28fa4ca645200"
      },
      "counts": {
@@ -18403,7 +18458,7 @@
      "signature": {
       "alg": "Ed25519",
       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-      "value": "3OEZOaTJkKcWIuU5_rcTJpjRIBl-ud2JUuYffzAnHbm3GGQWeXWgXP5QstQmMvIHizTvBftqwI38sDoWrP_BBg"
+      "value": "081CN7wQtJ14yjL1PtEU0N9TbY2HvUgJqSPqdfeDoksnZ5iKOF6_hfglxY9xWbKE7MMFzY9nUuaGffj-Swc6Bw"
      }
     },
     "key_list": {
@@ -18491,7 +18546,7 @@
    "input": {
     "type": "svt.conformance-statement",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "party_id": "seller-example",
     "role": "seller",
     "rules": [
@@ -18609,7 +18664,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -18617,7 +18672,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -18795,7 +18850,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -18811,6 +18866,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -18846,13 +18902,13 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      },
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -18868,6 +18924,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -18910,7 +18967,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "6PCv_ED7Wda6NSRH9A4FrgwpVmXJvEqqqZM_HHM2ZRHZ-RtAL4Du2a9DObaNxbVZCc1SW9EQ2YJ9DS3T5ZwDAg"
+       "value": "oDtgM0WOYRf7ACJS5A-E5WYvsUe5PQY8cUu9vlzkBj4ENAAUQO6EQCFwytfbaJBVCS-3JRvlxp4xSmla6livCA"
       }
      }
     ],
@@ -18973,7 +19030,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -18981,7 +19038,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -19159,7 +19216,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000001Z",
+      "issued_at": "2027-01-15T00:00:00.000000001Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -19175,6 +19232,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -19210,7 +19268,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "-MiG0rfD3z9ttUcmi0LfrswVVPXUY7M6L9MUONZgUuuUC_r9eo2rWWcpXEt4ygpi0hzNTwdz9y-uGD6rexyRBA"
+       "value": "7AA3DOl4r3gyHqq0ztB3gqOKGLeciM25q-SoRD3cFkhFRzIA8OxkIL3X2WGWH6tnQq5XdoDTcCJloCStlcXmAw"
       }
      }
     ],
@@ -19258,6 +19316,1494 @@
    "expect": {
     "error": true,
     "reference_message": "not out"
+   }
+  },
+  {
+   "id": "V-9.18-a",
+   "title": "Settled the moment the period closes",
+   "rules": [
+    "R-9.18"
+   ],
+   "op": "reconcile",
+   "input": {
+    "terms": {
+     "type": "svt.settlement-terms",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
+     "contract_id": "contract-1",
+     "seller_id": "seller-a",
+     "buyer_id": "buyer-b",
+     "period": {
+      "start": "2027-01-12T00:00:00.000000000Z",
+      "end": "2027-01-13T00:00:00.000000000Z"
+     },
+     "settled_at": "2027-01-13T01:00:01.000000000Z",
+     "meter": {
+      "operator_id": "meter-m",
+      "certificate": "REFERENCE-UNCERTIFIED"
+     },
+     "price_label": {
+      "type": "svt.price-label",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-05T00:00:00.000000000Z",
+      "offer_id": "offer-1",
+      "seller_id": "seller-a",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "deployment": {
+       "model": "example-70b",
+       "version": "2026-11",
+       "precision": "fp8",
+       "tokenizer": "example-tok-1",
+       "serving_system": "example-serve 1.4",
+       "silicon_class": "accelerator-class-x"
+      },
+      "service_class": "interactive",
+      "limits": {
+       "ttft_base_ns": 1000000000,
+       "ttft_per_input_token_ns": 100000,
+       "tpot_ns": 50000000
+      },
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "assurance_level": "A1",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "reservation": null,
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
+      "input_weights": [
+       {
+        "band": "C1",
+        "max_input_tokens": 200000,
+        "input_ppm": 170000,
+        "cached_ppm": 17000
+       },
+       {
+        "band": "C2",
+        "max_input_tokens": null,
+        "input_ppm": 340000,
+        "cached_ppm": 34000
+       }
+      ],
+      "cache_policy": {
+       "minimum_prefix_tokens": 1024,
+       "lifetime_s": 300
+      },
+      "fallback_index": null,
+      "plain_language": "You pay $20 for each million tokens that arrive on time and at grade G2. Late or low-quality tokens are free.",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "5qvZ1w1wqomR4arCecGkRqBiY9rFdeUhh5pGPxPTse4LSEa7km2MyG6-GwqyFM5bxm2cVEXnjXSpY2dWm6I7AA"
+      }
+     },
+     "registry": [
+      {
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "deployment": {
+        "model": "example-70b",
+        "version": "2026-11",
+        "precision": "fp8",
+        "tokenizer": "example-tok-1",
+        "serving_system": "example-serve 1.4",
+        "silicon_class": "accelerator-class-x"
+       },
+       "grade": "G2",
+       "floor_version": "2027.1",
+       "qualified_from": "2027-01-05T00:00:00.000000000Z",
+       "qualified_until": "2028-01-05T00:00:00.000000000Z",
+       "suspensions": []
+      }
+     ],
+     "charges_prepaid": true,
+     "amount_charged": null,
+     "bond_balance": "10000.000000",
+     "prior_periods": [],
+     "material_changes": []
+    },
+    "seller_log": [
+     {
+      "type": "svt.token-record",
+      "issued_at": "2027-01-12T06:01:00.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "service_class": "interactive",
+      "received_at": "2027-01-12T06:00:00.000000000Z",
+      "clock": {
+       "source": "PTP",
+       "uncertainty_ns": 1000000
+      },
+      "input_tokens": 1000,
+      "cached_input_tokens": 0,
+      "output_tokens": 100,
+      "deliveries": [
+       {
+        "at": "2027-01-12T06:00:00.500000000Z",
+        "tokens": 1
+       },
+       {
+        "at": "2027-01-12T06:00:00.540000000Z",
+        "tokens": 99
+       }
+      ],
+      "finished": "stop",
+      "reasoning": null,
+      "retry_of": null,
+      "authorization": {
+       "type": "svt.request-authorization",
+       "issued_at": "2027-01-12T05:59:59.980000000Z",
+       "clock": {
+        "source": "NTP",
+        "uncertainty_ns": 1000000
+       },
+       "tag": null,
+       "spec_version": "1.0.0",
+       "request_id": "r1",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "interactive",
+       "input_tokens": 1000,
+       "language_band": "english",
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "OSE4-Bg-CJS_RHdppyZgt1rJgDqGuEbgnItcuMUa7F3UF2wTXyr5ozKRYLkAKgHpOrzcVP8PLzAxQ1K7IXvODA"
+       }
+      },
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "3QZGGrRb8PdzvFJge-aRqpg5TlM0xbezor-_SMC3vbyCsaU2lbE7mvCNRdMzL3cL1bqxXvsF_4wUwRXs6qtPBA"
+      }
+     }
+    ],
+    "buyer_log": [
+     {
+      "type": "svt.countersignature",
+      "issued_at": "2027-01-12T06:01:30.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "record_digest": "cb4964ab4c15027f65d2c764b656de2bff29cbbb7e6a82fe996820d06e2df0b6",
+      "receipts": [
+       {
+        "at": "2027-01-12T06:00:00.540000000Z",
+        "tokens": 1
+       },
+       {
+        "at": "2027-01-12T06:00:00.580000000Z",
+        "tokens": 99
+       }
+      ],
+      "clock": {
+       "source": "NTP",
+       "uncertainty_ns": 1000000
+      },
+      "expected_cached_input_tokens": null,
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "value": "TVDV9GUXCKG_Q6XWV5W_dy-fdD6tNXRrxOkQMFaWuEjeTLAdbGB6L7R6lxRcndagaoV-9Gosz3rg0FdnclfpCA"
+      }
+     }
+    ],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-13T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "seller_id": "seller-a",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "provenance": "measured",
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "reasoning_audits": [],
+      "timing_bias_ns": 0,
+      "stream_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "d8PtElJkjVl0HfQ7iMqQCdnqnf8clX_kFE2cN-JUgRZuj4C9WjL2KgIg3Lnf39e8hhGRGpC7pjGiDmjoUUAoBw"
+      }
+     }
+    ],
+    "keys": {
+     "type": "svt.key-list",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-12T00:00:00.000000000Z",
+     "keys": [
+      {
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+       "owner": "seller-a",
+       "role": "seller",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null,
+       "proof": null
+      },
+      {
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+       "owner": "buyer-b",
+       "role": "buyer",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null,
+       "proof": null
+      },
+      {
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+       "owner": "meter-m",
+       "role": "meter",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null,
+       "proof": null
+      }
+     ]
+    }
+   },
+   "expect": {
+    "counts": {
+     "governing": 100
+    }
+   }
+  },
+  {
+   "id": "V-9.18-b",
+   "title": "Settled a nanosecond before it closes: refused",
+   "rules": [
+    "R-9.18"
+   ],
+   "op": "reconcile",
+   "input": {
+    "terms": {
+     "type": "svt.settlement-terms",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
+     "contract_id": "contract-1",
+     "seller_id": "seller-a",
+     "buyer_id": "buyer-b",
+     "period": {
+      "start": "2027-01-12T00:00:00.000000000Z",
+      "end": "2027-01-13T00:00:00.000000000Z"
+     },
+     "settled_at": "2027-01-13T01:00:00.999999999Z",
+     "meter": {
+      "operator_id": "meter-m",
+      "certificate": "REFERENCE-UNCERTIFIED"
+     },
+     "price_label": {
+      "type": "svt.price-label",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-05T00:00:00.000000000Z",
+      "offer_id": "offer-1",
+      "seller_id": "seller-a",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "deployment": {
+       "model": "example-70b",
+       "version": "2026-11",
+       "precision": "fp8",
+       "tokenizer": "example-tok-1",
+       "serving_system": "example-serve 1.4",
+       "silicon_class": "accelerator-class-x"
+      },
+      "service_class": "interactive",
+      "limits": {
+       "ttft_base_ns": 1000000000,
+       "ttft_per_input_token_ns": 100000,
+       "tpot_ns": 50000000
+      },
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "assurance_level": "A1",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "reservation": null,
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
+      "input_weights": [
+       {
+        "band": "C1",
+        "max_input_tokens": 200000,
+        "input_ppm": 170000,
+        "cached_ppm": 17000
+       },
+       {
+        "band": "C2",
+        "max_input_tokens": null,
+        "input_ppm": 340000,
+        "cached_ppm": 34000
+       }
+      ],
+      "cache_policy": {
+       "minimum_prefix_tokens": 1024,
+       "lifetime_s": 300
+      },
+      "fallback_index": null,
+      "plain_language": "You pay $20 for each million tokens that arrive on time and at grade G2. Late or low-quality tokens are free.",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "5qvZ1w1wqomR4arCecGkRqBiY9rFdeUhh5pGPxPTse4LSEa7km2MyG6-GwqyFM5bxm2cVEXnjXSpY2dWm6I7AA"
+      }
+     },
+     "registry": [
+      {
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "deployment": {
+        "model": "example-70b",
+        "version": "2026-11",
+        "precision": "fp8",
+        "tokenizer": "example-tok-1",
+        "serving_system": "example-serve 1.4",
+        "silicon_class": "accelerator-class-x"
+       },
+       "grade": "G2",
+       "floor_version": "2027.1",
+       "qualified_from": "2027-01-05T00:00:00.000000000Z",
+       "qualified_until": "2028-01-05T00:00:00.000000000Z",
+       "suspensions": []
+      }
+     ],
+     "charges_prepaid": true,
+     "amount_charged": null,
+     "bond_balance": "10000.000000",
+     "prior_periods": [],
+     "material_changes": []
+    },
+    "seller_log": [
+     {
+      "type": "svt.token-record",
+      "issued_at": "2027-01-12T06:01:00.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "service_class": "interactive",
+      "received_at": "2027-01-12T06:00:00.000000000Z",
+      "clock": {
+       "source": "PTP",
+       "uncertainty_ns": 1000000
+      },
+      "input_tokens": 1000,
+      "cached_input_tokens": 0,
+      "output_tokens": 100,
+      "deliveries": [
+       {
+        "at": "2027-01-12T06:00:00.500000000Z",
+        "tokens": 1
+       },
+       {
+        "at": "2027-01-12T06:00:00.540000000Z",
+        "tokens": 99
+       }
+      ],
+      "finished": "stop",
+      "reasoning": null,
+      "retry_of": null,
+      "authorization": {
+       "type": "svt.request-authorization",
+       "issued_at": "2027-01-12T05:59:59.980000000Z",
+       "clock": {
+        "source": "NTP",
+        "uncertainty_ns": 1000000
+       },
+       "tag": null,
+       "spec_version": "1.0.0",
+       "request_id": "r1",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "interactive",
+       "input_tokens": 1000,
+       "language_band": "english",
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "OSE4-Bg-CJS_RHdppyZgt1rJgDqGuEbgnItcuMUa7F3UF2wTXyr5ozKRYLkAKgHpOrzcVP8PLzAxQ1K7IXvODA"
+       }
+      },
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "3QZGGrRb8PdzvFJge-aRqpg5TlM0xbezor-_SMC3vbyCsaU2lbE7mvCNRdMzL3cL1bqxXvsF_4wUwRXs6qtPBA"
+      }
+     }
+    ],
+    "buyer_log": [
+     {
+      "type": "svt.countersignature",
+      "issued_at": "2027-01-12T06:01:30.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "record_digest": "cb4964ab4c15027f65d2c764b656de2bff29cbbb7e6a82fe996820d06e2df0b6",
+      "receipts": [
+       {
+        "at": "2027-01-12T06:00:00.540000000Z",
+        "tokens": 1
+       },
+       {
+        "at": "2027-01-12T06:00:00.580000000Z",
+        "tokens": 99
+       }
+      ],
+      "clock": {
+       "source": "NTP",
+       "uncertainty_ns": 1000000
+      },
+      "expected_cached_input_tokens": null,
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "value": "TVDV9GUXCKG_Q6XWV5W_dy-fdD6tNXRrxOkQMFaWuEjeTLAdbGB6L7R6lxRcndagaoV-9Gosz3rg0FdnclfpCA"
+      }
+     }
+    ],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-13T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "seller_id": "seller-a",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "provenance": "measured",
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "reasoning_audits": [],
+      "timing_bias_ns": 0,
+      "stream_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "d8PtElJkjVl0HfQ7iMqQCdnqnf8clX_kFE2cN-JUgRZuj4C9WjL2KgIg3Lnf39e8hhGRGpC7pjGiDmjoUUAoBw"
+      }
+     }
+    ],
+    "keys": {
+     "type": "svt.key-list",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-12T00:00:00.000000000Z",
+     "keys": [
+      {
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+       "owner": "seller-a",
+       "role": "seller",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null,
+       "proof": null
+      },
+      {
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+       "owner": "buyer-b",
+       "role": "buyer",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null,
+       "proof": null
+      },
+      {
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+       "owner": "meter-m",
+       "role": "meter",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null,
+       "proof": null
+      }
+     ]
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "before its last request"
+   }
+  },
+  {
+   "id": "V-9.18-c",
+   "title": "Batch work that ends the next day belongs to the day it arrived",
+   "rules": [
+    "R-9.18",
+    "R-3.5"
+   ],
+   "op": "reconcile",
+   "input": {
+    "terms": {
+     "type": "svt.settlement-terms",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
+     "contract_id": "contract-1",
+     "seller_id": "seller-a",
+     "buyer_id": "buyer-b",
+     "period": {
+      "start": "2027-01-12T00:00:00.000000000Z",
+      "end": "2027-01-13T00:00:00.000000000Z"
+     },
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
+     "meter": {
+      "operator_id": "meter-m",
+      "certificate": "REFERENCE-UNCERTIFIED"
+     },
+     "price_label": {
+      "type": "svt.price-label",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-05T00:00:00.000000000Z",
+      "offer_id": "offer-1",
+      "seller_id": "seller-a",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "deployment": {
+       "model": "example-70b",
+       "version": "2026-11",
+       "precision": "fp8",
+       "tokenizer": "example-tok-1",
+       "serving_system": "example-serve 1.4",
+       "silicon_class": "accelerator-class-x"
+      },
+      "service_class": "batch",
+      "limits": {
+       "window_ns": 86400000000000
+      },
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "assurance_level": "A1",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "reservation": null,
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
+      "input_weights": [
+       {
+        "band": "C1",
+        "max_input_tokens": 200000,
+        "input_ppm": 170000,
+        "cached_ppm": 17000
+       },
+       {
+        "band": "C2",
+        "max_input_tokens": null,
+        "input_ppm": 340000,
+        "cached_ppm": 34000
+       }
+      ],
+      "cache_policy": {
+       "minimum_prefix_tokens": 1024,
+       "lifetime_s": 300
+      },
+      "fallback_index": null,
+      "plain_language": "You pay $20 for each million tokens that arrive on time and at grade G2. Late or low-quality tokens are free.",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "WETdapKeLgvDf_CxKXJWqbvALrPRrQ8T2Oqk39sppZ1-23fuS0H426gPv05ec95d2DQB27DqmMnlQ1uq0hIvAQ"
+      }
+     },
+     "registry": [
+      {
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "deployment": {
+        "model": "example-70b",
+        "version": "2026-11",
+        "precision": "fp8",
+        "tokenizer": "example-tok-1",
+        "serving_system": "example-serve 1.4",
+        "silicon_class": "accelerator-class-x"
+       },
+       "grade": "G2",
+       "floor_version": "2027.1",
+       "qualified_from": "2027-01-05T00:00:00.000000000Z",
+       "qualified_until": "2028-01-05T00:00:00.000000000Z",
+       "suspensions": []
+      }
+     ],
+     "charges_prepaid": true,
+     "amount_charged": null,
+     "bond_balance": "10000.000000",
+     "prior_periods": [],
+     "material_changes": []
+    },
+    "seller_log": [
+     {
+      "type": "svt.token-record",
+      "issued_at": "2027-01-12T23:01:00.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "service_class": "batch",
+      "received_at": "2027-01-12T23:00:00.000000000Z",
+      "clock": {
+       "source": "PTP",
+       "uncertainty_ns": 1000000
+      },
+      "input_tokens": 1000,
+      "cached_input_tokens": 0,
+      "output_tokens": 100,
+      "deliveries": [
+       {
+        "at": "2027-01-13T09:00:00.000000000Z",
+        "tokens": 100
+       }
+      ],
+      "finished": "stop",
+      "reasoning": null,
+      "retry_of": null,
+      "authorization": {
+       "type": "svt.request-authorization",
+       "issued_at": "2027-01-12T22:59:59.980000000Z",
+       "clock": {
+        "source": "NTP",
+        "uncertainty_ns": 1000000
+       },
+       "tag": null,
+       "spec_version": "1.0.0",
+       "request_id": "r1",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "batch",
+       "input_tokens": 1000,
+       "language_band": "english",
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "FohPXdTm2WtofbJ87ZZAMmr-MpTHJnvGPH9xRDq7Mv0hyLn9cv1m2QwjB6O5Ou1kTn5lJZgeAFxDTRrjRR4QAA"
+       }
+      },
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "75y5lR3aYdqt6RFsv3Wnw8LHbC6YVbFgZyyc3bU81zXmxvoHSy5CYT_UfprdVrcWwstllk9nyXoFrg2Tz8gxDQ"
+      }
+     }
+    ],
+    "buyer_log": [
+     {
+      "type": "svt.countersignature",
+      "issued_at": "2027-01-12T23:01:30.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "record_digest": "711cd1c0b245dab78686d78c75151e0e816a3dede39961b1ae1af71f4d5656a2",
+      "receipts": [
+       {
+        "at": "2027-01-13T09:00:00.040000000Z",
+        "tokens": 100
+       }
+      ],
+      "clock": {
+       "source": "NTP",
+       "uncertainty_ns": 1000000
+      },
+      "expected_cached_input_tokens": null,
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "value": "40Y7RoZzXIwrnyKkEtFGBQcMdw06Cmsp_MIeWxsoZEgVEPWKl_9SV8pwNz5BPkRNVVf4vMLtXDprjklBIUybAA"
+      }
+     }
+    ],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "seller_id": "seller-a",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "provenance": "measured",
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "reasoning_audits": [],
+      "timing_bias_ns": 0,
+      "stream_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
+      }
+     }
+    ],
+    "keys": {
+     "type": "svt.key-list",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-12T00:00:00.000000000Z",
+     "keys": [
+      {
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+       "owner": "seller-a",
+       "role": "seller",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null,
+       "proof": null
+      },
+      {
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+       "owner": "buyer-b",
+       "role": "buyer",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null,
+       "proof": null
+      },
+      {
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+       "owner": "meter-m",
+       "role": "meter",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null,
+       "proof": null
+      }
+     ]
+    }
+   },
+   "expect": {
+    "counts": {
+     "seller": 100,
+     "buyer": 100,
+     "governing": 100
+    },
+    "net_charge": "0.005400",
+    "refund": "0.000000",
+    "codes": []
+   }
+  },
+  {
+   "id": "V-9.18-d",
+   "title": "Settling that day before the batch window has run out is refused",
+   "rules": [
+    "R-9.18"
+   ],
+   "op": "reconcile",
+   "input": {
+    "terms": {
+     "type": "svt.settlement-terms",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
+     "contract_id": "contract-1",
+     "seller_id": "seller-a",
+     "buyer_id": "buyer-b",
+     "period": {
+      "start": "2027-01-12T00:00:00.000000000Z",
+      "end": "2027-01-13T00:00:00.000000000Z"
+     },
+     "settled_at": "2027-01-14T00:00:00.999999999Z",
+     "meter": {
+      "operator_id": "meter-m",
+      "certificate": "REFERENCE-UNCERTIFIED"
+     },
+     "price_label": {
+      "type": "svt.price-label",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-05T00:00:00.000000000Z",
+      "offer_id": "offer-1",
+      "seller_id": "seller-a",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "deployment": {
+       "model": "example-70b",
+       "version": "2026-11",
+       "precision": "fp8",
+       "tokenizer": "example-tok-1",
+       "serving_system": "example-serve 1.4",
+       "silicon_class": "accelerator-class-x"
+      },
+      "service_class": "batch",
+      "limits": {
+       "window_ns": 86400000000000
+      },
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "assurance_level": "A1",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "reservation": null,
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
+      "input_weights": [
+       {
+        "band": "C1",
+        "max_input_tokens": 200000,
+        "input_ppm": 170000,
+        "cached_ppm": 17000
+       },
+       {
+        "band": "C2",
+        "max_input_tokens": null,
+        "input_ppm": 340000,
+        "cached_ppm": 34000
+       }
+      ],
+      "cache_policy": {
+       "minimum_prefix_tokens": 1024,
+       "lifetime_s": 300
+      },
+      "fallback_index": null,
+      "plain_language": "You pay $20 for each million tokens that arrive on time and at grade G2. Late or low-quality tokens are free.",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "WETdapKeLgvDf_CxKXJWqbvALrPRrQ8T2Oqk39sppZ1-23fuS0H426gPv05ec95d2DQB27DqmMnlQ1uq0hIvAQ"
+      }
+     },
+     "registry": [
+      {
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "deployment": {
+        "model": "example-70b",
+        "version": "2026-11",
+        "precision": "fp8",
+        "tokenizer": "example-tok-1",
+        "serving_system": "example-serve 1.4",
+        "silicon_class": "accelerator-class-x"
+       },
+       "grade": "G2",
+       "floor_version": "2027.1",
+       "qualified_from": "2027-01-05T00:00:00.000000000Z",
+       "qualified_until": "2028-01-05T00:00:00.000000000Z",
+       "suspensions": []
+      }
+     ],
+     "charges_prepaid": true,
+     "amount_charged": null,
+     "bond_balance": "10000.000000",
+     "prior_periods": [],
+     "material_changes": []
+    },
+    "seller_log": [
+     {
+      "type": "svt.token-record",
+      "issued_at": "2027-01-12T23:01:00.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "service_class": "batch",
+      "received_at": "2027-01-12T23:00:00.000000000Z",
+      "clock": {
+       "source": "PTP",
+       "uncertainty_ns": 1000000
+      },
+      "input_tokens": 1000,
+      "cached_input_tokens": 0,
+      "output_tokens": 100,
+      "deliveries": [
+       {
+        "at": "2027-01-13T09:00:00.000000000Z",
+        "tokens": 100
+       }
+      ],
+      "finished": "stop",
+      "reasoning": null,
+      "retry_of": null,
+      "authorization": {
+       "type": "svt.request-authorization",
+       "issued_at": "2027-01-12T22:59:59.980000000Z",
+       "clock": {
+        "source": "NTP",
+        "uncertainty_ns": 1000000
+       },
+       "tag": null,
+       "spec_version": "1.0.0",
+       "request_id": "r1",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "batch",
+       "input_tokens": 1000,
+       "language_band": "english",
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "FohPXdTm2WtofbJ87ZZAMmr-MpTHJnvGPH9xRDq7Mv0hyLn9cv1m2QwjB6O5Ou1kTn5lJZgeAFxDTRrjRR4QAA"
+       }
+      },
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "75y5lR3aYdqt6RFsv3Wnw8LHbC6YVbFgZyyc3bU81zXmxvoHSy5CYT_UfprdVrcWwstllk9nyXoFrg2Tz8gxDQ"
+      }
+     }
+    ],
+    "buyer_log": [
+     {
+      "type": "svt.countersignature",
+      "issued_at": "2027-01-12T23:01:30.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "record_digest": "711cd1c0b245dab78686d78c75151e0e816a3dede39961b1ae1af71f4d5656a2",
+      "receipts": [
+       {
+        "at": "2027-01-13T09:00:00.040000000Z",
+        "tokens": 100
+       }
+      ],
+      "clock": {
+       "source": "NTP",
+       "uncertainty_ns": 1000000
+      },
+      "expected_cached_input_tokens": null,
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "value": "40Y7RoZzXIwrnyKkEtFGBQcMdw06Cmsp_MIeWxsoZEgVEPWKl_9SV8pwNz5BPkRNVVf4vMLtXDprjklBIUybAA"
+      }
+     }
+    ],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-13T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "seller_id": "seller-a",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "provenance": "measured",
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "reasoning_audits": [],
+      "timing_bias_ns": 0,
+      "stream_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "d8PtElJkjVl0HfQ7iMqQCdnqnf8clX_kFE2cN-JUgRZuj4C9WjL2KgIg3Lnf39e8hhGRGpC7pjGiDmjoUUAoBw"
+      }
+     }
+    ],
+    "keys": {
+     "type": "svt.key-list",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-12T00:00:00.000000000Z",
+     "keys": [
+      {
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+       "owner": "seller-a",
+       "role": "seller",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null,
+       "proof": null
+      },
+      {
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+       "owner": "buyer-b",
+       "role": "buyer",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null,
+       "proof": null
+      },
+      {
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+       "owner": "meter-m",
+       "role": "meter",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null,
+       "proof": null
+      }
+     ]
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "before its last request"
+   }
+  },
+  {
+   "id": "V-9.18-e",
+   "title": "Asynchronous: the part outside the window is refunded",
+   "rules": [
+    "R-9.18",
+    "R-3.5"
+   ],
+   "op": "reconcile",
+   "input": {
+    "terms": {
+     "type": "svt.settlement-terms",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
+     "contract_id": "contract-1",
+     "seller_id": "seller-a",
+     "buyer_id": "buyer-b",
+     "period": {
+      "start": "2027-01-12T00:00:00.000000000Z",
+      "end": "2027-01-13T00:00:00.000000000Z"
+     },
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
+     "meter": {
+      "operator_id": "meter-m",
+      "certificate": "REFERENCE-UNCERTIFIED"
+     },
+     "price_label": {
+      "type": "svt.price-label",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-05T00:00:00.000000000Z",
+      "offer_id": "offer-1",
+      "seller_id": "seller-a",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "deployment": {
+       "model": "example-70b",
+       "version": "2026-11",
+       "precision": "fp8",
+       "tokenizer": "example-tok-1",
+       "serving_system": "example-serve 1.4",
+       "silicon_class": "accelerator-class-x"
+      },
+      "service_class": "asynchronous",
+      "limits": {
+       "window_ns": 3600000000000
+      },
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "assurance_level": "A1",
+      "currency": "USD",
+      "price_per_msvt": "20.000000",
+      "reservation_fee": "0.000000",
+      "reservation": null,
+      "open_weights": true,
+      "weights_sha256": "abababababababababababababababababababababababababababababababab",
+      "reasoning_price_per_million": "10.000000",
+      "input_weights": [
+       {
+        "band": "C1",
+        "max_input_tokens": 200000,
+        "input_ppm": 170000,
+        "cached_ppm": 17000
+       },
+       {
+        "band": "C2",
+        "max_input_tokens": null,
+        "input_ppm": 340000,
+        "cached_ppm": 34000
+       }
+      ],
+      "cache_policy": {
+       "minimum_prefix_tokens": 1024,
+       "lifetime_s": 300
+      },
+      "fallback_index": null,
+      "plain_language": "You pay $20 for each million tokens that arrive on time and at grade G2. Late or low-quality tokens are free.",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "dmhosnQLISaiv7BoO-tGnM7EsgBVs6oyq84PwKBQ4_8k4JxhFRZcwJgIu3gXXqRS7BWBScF-XLsYvfzMYPI_Dw"
+      }
+     },
+     "registry": [
+      {
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "deployment": {
+        "model": "example-70b",
+        "version": "2026-11",
+        "precision": "fp8",
+        "tokenizer": "example-tok-1",
+        "serving_system": "example-serve 1.4",
+        "silicon_class": "accelerator-class-x"
+       },
+       "grade": "G2",
+       "floor_version": "2027.1",
+       "qualified_from": "2027-01-05T00:00:00.000000000Z",
+       "qualified_until": "2028-01-05T00:00:00.000000000Z",
+       "suspensions": []
+      }
+     ],
+     "charges_prepaid": true,
+     "amount_charged": null,
+     "bond_balance": "10000.000000",
+     "prior_periods": [],
+     "material_changes": []
+    },
+    "seller_log": [
+     {
+      "type": "svt.token-record",
+      "issued_at": "2027-01-12T06:01:00.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "service_class": "asynchronous",
+      "received_at": "2027-01-12T06:00:00.000000000Z",
+      "clock": {
+       "source": "PTP",
+       "uncertainty_ns": 1000000
+      },
+      "input_tokens": 1000,
+      "cached_input_tokens": 0,
+      "output_tokens": 100,
+      "deliveries": [
+       {
+        "at": "2027-01-12T06:58:20.000000000Z",
+        "tokens": 60
+       },
+       {
+        "at": "2027-01-12T07:00:01.000000000Z",
+        "tokens": 40
+       }
+      ],
+      "finished": "stop",
+      "reasoning": null,
+      "retry_of": null,
+      "authorization": {
+       "type": "svt.request-authorization",
+       "issued_at": "2027-01-12T05:59:59.980000000Z",
+       "clock": {
+        "source": "NTP",
+        "uncertainty_ns": 1000000
+       },
+       "tag": null,
+       "spec_version": "1.0.0",
+       "request_id": "r1",
+       "contract_id": "contract-1",
+       "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+       "service_class": "asynchronous",
+       "input_tokens": 1000,
+       "language_band": "english",
+       "signature": {
+        "alg": "Ed25519",
+        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+        "value": "Ag_vrWdM1elcuRsm4D3fyNnigd_BQSjWfGj6-0S-OBpeLBelGpgSneQ5E9L8xiZbd8XHMBSqVYSPUGNGlt7JDA"
+       }
+      },
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "yCgASmXkQEsrFLaY0Tj8JphfMoB8NAxCsSr06CsGAqxdB6nv9WppBfrIwBCMnMqP4-GIdyn3rwcDvm9EoWyhAA"
+      }
+     }
+    ],
+    "buyer_log": [
+     {
+      "type": "svt.countersignature",
+      "issued_at": "2027-01-12T06:01:30.000000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "record_digest": "6af9af62ffb59bf2a08b1e6ab77ab39bd61e03cb825920cdce5b1d7e2d5d5fac",
+      "receipts": [
+       {
+        "at": "2027-01-12T06:58:20.040000000Z",
+        "tokens": 60
+       },
+       {
+        "at": "2027-01-12T07:00:01.040000000Z",
+        "tokens": 40
+       }
+      ],
+      "clock": {
+       "source": "NTP",
+       "uncertainty_ns": 1000000
+      },
+      "expected_cached_input_tokens": null,
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "value": "1uhqdZYJnIwhmnA3TvskED1gNt0-bO5vMaShcG7aDP3Pf0jTPRm83j4rq78nBvftXZn2QczHbMPk_iKjngtJAg"
+      }
+     }
+    ],
+    "probe_log": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "seller_id": "seller-a",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "provenance": "measured",
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "reasoning_audits": [],
+      "timing_bias_ns": 0,
+      "stream_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
+      }
+     }
+    ],
+    "keys": {
+     "type": "svt.key-list",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-12T00:00:00.000000000Z",
+     "keys": [
+      {
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+       "owner": "seller-a",
+       "role": "seller",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null,
+       "proof": null
+      },
+      {
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+       "owner": "buyer-b",
+       "role": "buyer",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null,
+       "proof": null
+      },
+      {
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+       "owner": "meter-m",
+       "role": "meter",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null,
+       "proof": null
+      }
+     ]
+    }
+   },
+   "expect": {
+    "counts": {
+     "governing": 60
+    },
+    "outcomes": {
+     "OUTSIDE_COMPLETION_WINDOW": 40
+    },
+    "net_charge": "0.003240",
+    "refund": "0.002160"
    }
   }
  ]

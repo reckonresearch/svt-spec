@@ -262,6 +262,16 @@
    "tier": 3
   },
   {
+   "id": "interactive_close_s",
+   "value": 3600,
+   "unit": "s (1 h)",
+   "article": "VII.2; VII.4",
+   "parameter": "Interactive class: wait after a period ends before it is settled",
+   "rationale": "Long enough for an ordinary stream that began at the last moment to finish and be countersigned. The other classes wait for their completion window. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
    "id": "max_output_tokens",
    "value": 1000000,
    "unit": "output tokens",

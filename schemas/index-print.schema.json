@@ -117,6 +117,9 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
+          "grade",
+          "service_class",
+          "assurance_level",
           "tier",
           "seller_group",
           "buyer_group",
@@ -131,6 +134,15 @@
           "evidence_digest"
         ],
         "properties": {
+          "grade": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/grade"
+          },
+          "service_class": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/service_class"
+          },
+          "assurance_level": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/assurance_level"
+          },
           "tier": {
             "enum": [
               "settled",

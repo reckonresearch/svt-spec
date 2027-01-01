@@ -12,7 +12,7 @@
    "input": {
     "type": "svt.conformance-statement",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "party_id": "seller-example",
     "role": "seller",
     "rules": [
@@ -130,7 +130,7 @@
    "input": {
     "type": "svt.conformance-statement",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "party_id": "buyer-example",
     "role": "buyer",
     "rules": [
@@ -183,7 +183,7 @@
    "input": {
     "type": "svt.conformance-statement",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "party_id": "meter-example",
     "role": "meter",
     "rules": [
@@ -306,7 +306,7 @@
    "input": {
     "type": "svt.conformance-statement",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "party_id": "venue-example",
     "role": "venue",
     "rules": [
@@ -354,7 +354,7 @@
    "input": {
     "type": "svt.conformance-statement",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "party_id": "administrator-example",
     "role": "administrator",
     "rules": [
@@ -417,7 +417,7 @@
    "input": {
     "type": "svt.conformance-statement",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "party_id": "meter-example",
     "role": "meter",
     "rules": [
@@ -543,7 +543,7 @@
    "input": {
     "type": "svt.conformance-statement",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "party_id": "meter-example",
     "role": "meter",
     "rules": [
@@ -768,7 +768,7 @@
    "input": {
     "type": "svt.conformance-statement",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "party_id": "seller-example",
     "role": "seller",
     "rules": [
@@ -884,7 +884,7 @@
    "input": {
     "type": "svt.conformance-statement",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "party_id": "meter-example",
     "role": "meter",
     "rules": [
@@ -1005,7 +1005,7 @@
    "input": {
     "type": "svt.conformance-statement",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "party_id": "seller-example",
     "role": "seller",
     "rules": [

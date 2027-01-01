@@ -7,6 +7,7 @@ Run: python scripts/build_vectors.py
 """
 from __future__ import annotations
 
+import base64
 import copy
 import hashlib
 import itertools
@@ -32,7 +33,7 @@ V = "1.0.0"
 MS = 1_000_000
 DAY0, DAY1 = "2027-01-12T00:00:00.000000000Z", "2027-01-13T00:00:00.000000000Z"
 NOON = "2027-01-12T12:00:00.000000000Z"
-SETTLED = "2027-01-14T00:00:00.000000000Z"
+SETTLED = "2027-01-15T00:00:00.000000000Z"
 OUT: dict[int, list[dict[str, Any]]] = {}
 
 
@@ -135,7 +136,7 @@ def bundle(*pairs: tuple[dict[str, Any], dict[str, Any] | None], probes: list[di
 def probe(passed: tuple[int, int, int] = (700, 500, 900), **over: Any) -> dict[str, Any]:
     doc = {"type": "svt.probe-result", "spec_version": V, "issued_at": SETTLED, "meter": METER, "seller_id": "seller-a", "deployment_id": DID,
            "grade": "G2", "floor_version": "2027.1", "probe_set_version": "2027.1-a",
-           "window": {"start": DAY0, "end": DAY1}, "probes_sent": 3000, "requests_observed": 200000,
+           "window": {"start": DAY0, "end": DAY1}, "probes_sent": 3000, "requests_observed": 200000, "provenance": "measured",
            "scores": {s: {"tested": 1000, "passed": n, "reference_passed": n} for s, n in zip(("mmlu_pro", "gpqa_diamond", "ifeval"), passed, strict=True)},
            "cache_findings": [], "reasoning_audits": [], "timing_bias_ns": 0, "stream_bias_ns": 0, "delivery": delivered(100000, 100000),
            "blind_test": {"correct": 1000, "samples": 2000}, "integrity": None, "preregistration": "https://example.org/prereg/1", **over}
@@ -711,7 +712,24 @@ def s9() -> None:
     add("R-9.17", "Cache findings of an earlier window say nothing about this period", "reconcile",
         bundle(request("r1", GOOD, expected=1000), probes=[probe(), past_find]), {"refund": "0.000000", "codes": ["CACHE_DISPUTED"]}, "R-5.5")
     add("R-9.17", "A result issued after the settlement is refused", "reconcile",
-        bundle(request("r1", GOOD), probes=[probe(issued_at="2027-01-14T00:00:00.000000001Z")]), refuse("not out"))
+        bundle(request("r1", GOOD), probes=[probe(issued_at="2027-01-15T00:00:00.000000001Z")]), refuse("not out"))
+    # Interactive: one hour and the 1 s transit allowance after the period ends.
+    add("R-9.18", "Settled the moment the period closes", "reconcile", bundle(request("r1", GOOD), settled_at="2027-01-13T01:00:01.000000000Z", probes=[
+        probe(issued_at=DAY1)]), {"counts": {"governing": 100}})
+    add("R-9.18", "Settled a nanosecond before it closes: refused", "reconcile", bundle(request("r1", GOOD), settled_at="2027-01-13T01:00:00.999999999Z", probes=[
+        probe(issued_at=DAY1)]), refuse("before its last request"))
+    day = label(service_class="batch", limits={"window_ns": 86_400_000 * MS})
+    # Arrives at 23:00 and is answered ten hours later, on the next day.
+    night = request("r1", [(36_000_000, 100)], base="2027-01-12T23:00:00.000000000Z", cls="batch")
+    add("R-9.18", "Batch work that ends the next day belongs to the day it arrived", "reconcile", bundle(night, lab=day),
+        {"counts": {"seller": 100, "buyer": 100, "governing": 100}, "net_charge": "0.005400", "refund": "0.000000", "codes": []}, "R-3.5")
+    add("R-9.18", "Settling that day before the batch window has run out is refused", "reconcile",
+        bundle(night, lab=day, settled_at="2027-01-14T00:00:00.999999999Z", probes=[probe(issued_at=DAY1)]), refuse("before its last request"))
+    hours = label(service_class="asynchronous", limits={"window_ns": 3_600_000 * MS})
+    # Due in one hour. 60 tokens in time, 40 a second late: 60 + 0.6 x 170 = 162 units x $20/M.
+    later = request("r1", [(3_500_000, 60), (3_601_000, 40)], cls="asynchronous")
+    add("R-9.18", "Asynchronous: the part outside the window is refunded", "reconcile", bundle(later, lab=hours),
+        {"counts": {"governing": 60}, "outcomes": {"OUTSIDE_COMPLETION_WINDOW": 40}, "net_charge": "0.003240", "refund": "0.002160"}, "R-3.5")
     add("R-9.15", "A tie rounds to the even digit, down here", "round", {"numerator": 5, "denominator": 2_000_000}, "0.000002")
     add("R-9.15", "A tie rounds to the even digit, up here", "round", {"numerator": 7, "denominator": 2_000_000}, "0.000004")
 
@@ -889,6 +907,12 @@ def s11() -> None:
     add("R-11.7", "A request that delivered nothing ranks last and has no margin", "cuw",
         {"bundle": gone, "declaration": declaration()},
         {"results": {"aggregate": {"latency_margin": {"ttft_p50": "0.600000", "ttft_p99": None, "tpot_p50": "0.991919", "tpot_p99": None}}}})
+    # Last token at 36,000 s of a 86,400 s window: margin 1 - 0.416667. Cost: 270 units x $20/M over 100 tokens = $54. One request, so a half has no cost.
+    day = label(service_class="batch", limits={"window_ns": 86_400_000 * MS})
+    add("R-11.7", "Batch: one margin, for completion", "cuw",
+        {"bundle": bundle(request("r1", [(36_000_000, 100)], cls="batch"), lab=day), "declaration": declaration()},
+        {"results": {"aggregate": {"latency_margin": {"completion_p50": "0.583333", "completion_p99": "0.583333"},
+                                   "per_served_token": {"cost": "54.000000", "transient": True}}}})
     # r2 delivered one token, so it has no rate. Only r1 is ranked for TPOT.
     single = bundle(request("r1", quick, tokens_in=0), request("r2", [(400, 1)], tokens_in=0))
     add("R-11.7", "A request of one token has no TPOT and is left out of it", "cuw", {"bundle": single, "declaration": declaration()},
@@ -1069,7 +1093,8 @@ def index_print(**over: Any) -> dict[str, Any]:
 
 
 def trades(tier: str, n: int, price: int, volume: int = 100, sellers: int = 4) -> list[dict[str, Any]]:
-    return [{"tier": tier, "seller_group": f"s{i % sellers}", "buyer_group": f"b{i % 3}", "served_tokens": volume, "language_band": "english", "tokenizer_factor": "1.000000",
+    return [{"tier": tier, "seller_group": f"s{i % sellers}", "buyer_group": f"b{i % 3}", "served_tokens": volume, "grade": "G2", "service_class": "interactive", "assurance_level": "A1", "language_band": "english",
+             "tokenizer_factor": "1.000000",
              "served_tokens_per_task": "600.000000",
              "reasoning_tokens_per_task": "0.000000", "reasoning_price_usd_per_million": "0.000000",
              "price_usd_per_msvt": f"{price + i}.000000", "meter_certificate": "CERT-0001" if tier == "settled" else None,
@@ -1101,6 +1126,11 @@ def s17() -> None:
     add("R-17.1", "Quotes have no Buyer: alone they make no print", "index", px(firm), {"withheld": True})
     add("R-17.1", "They fill out the count of inputs beside real trades", "index", px(trades("settled", 6, 20) + firm), {"withheld": False, "inputs_used": 18})
     bare = [{**x, "meter_certificate": "CERT-9999"} for x in settled]
+    add("R-17.11", "The price is the label's when the invoice is at least what the records claim", "input_price",
+        {"label_price": "20.000000", "charged": "0.006000", "gross": "0.005400"}, "20.000000")
+    add("R-17.11", "A quarter off the invoice is a quarter off the price", "input_price",
+        {"label_price": "20.000000", "charged": "0.004050", "gross": "0.005400"}, "15.000000")
+    add("R-17.11", "Inputs of two Grades do not mix", "index", px([{**x, "grade": "G1"} if i == 0 else x for i, x in enumerate(settled)]), refuse("one Grade"), "R-6.7")
     add("R-17.9", "Settled volume without a certified Meter behind it is left out", "index", px(bare), {"withheld": True, "inputs_used": 0})
     add("R-17.4", "The mix is stated by volume: 600 of 1,800 tokens settled", "index",
         px(trades("settled", 6, 20) + trades("executed", 6, 30, 200)), {"mix_by_volume": {"settled": "0.333333", "executed": "0.666667", "quote": "0.000000"}})
@@ -1198,8 +1228,19 @@ def incident(**over: Any) -> dict[str, Any]:
                  "summary": "A signing host was reachable from outside.", "remedy": "Key revoked and replaced.", **over}, KEYS["seller-a"])
 
 
+def mixed_order_key() -> str:
+    """Buyer B's public point plus the point of order 2, (0, -1): a key no generator makes."""
+    from svt.curve import Q, decode, encode
+    from svt.curve import add as plus
+    return b64(encode(plus(decode(public_bytes(KEYS["buyer-b"])), (0, Q - 1))))
+
+
 def s20() -> None:
     kl = key_list()
+    odd = mixed_order_key()
+    raw = base64.urlsafe_b64decode(odd + "=")
+    add("R-8.2", "A public key with a component of small order is refused", "check_key_list",
+        key_list(buyer_b={"public_key": odd, "key_id": key_id(raw)}), refuse("prime order"))
     add("R-20.2", "Keys valid for 365 days", "check_key_list", kl, "ok")
     add("R-20.2", "A key valid for two years is refused", "check_key_list", key_list(seller_a={"not_after": "2029-01-01T00:00:00.000000000Z"}), refuse("366 days"))
     twice = key_list()

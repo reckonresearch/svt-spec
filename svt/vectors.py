@@ -104,6 +104,7 @@ OPS: dict[str, Callable[[dict[str, Any]], Any]] = {
     "capacity_yield": lambda x: convert.capacity_yield(**x),
     "goodput": _goodput,
     "index": lambda x: index.price(x["inputs"], x["register"]),
+    "input_price": lambda x: index.input_price(x["label_price"], x["charged"], x["gross"]),
     "parameter_log": lambda x: _ok(paramlog.check, x["log"], x["head"]),
     "conform": lambda x: _ok(conformance.check_statement, x),
 }

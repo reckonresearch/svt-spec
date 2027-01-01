@@ -24,6 +24,27 @@ TAG = re.compile(r"`\[([^\]·`]+)·([^\]·`]+)·([^\]·`]+)\]`")
 KEYWORD = re.compile(r"\b(MUST NOT|MUST|SHALL NOT|SHALL|SHOULD NOT|SHOULD|REQUIRED|RECOMMENDED|MAY|OPTIONAL)\b")
 
 
+# What each vector operation returns. Its input members are read from the vectors themselves.
+GIVES = {
+    "classify": "The outcome of each token, in order (Section 2)",
+    "reconcile": "The report, plus `codes` and `report_digest`",
+    "cuw": "The figure", "compare": "Which side governs, and by which unit (Section 12)",
+    "validate": "`ok`", "parse": "The parsed value", "canonicalize": "The canonical form and its SHA-256",
+    "verify_signature": "`ok`", "check_key_list": "`ok` (R-8.2, R-20.2, R-20.3)", "check_label": "`ok` (R-3.1, R-5.3, R-6.8)",
+    "deployment_id": "The identifier", "input_equivalents": "Served Token equivalents", "bond": "The bond required",
+    "round": "numerator / denominator, rounded by R-9.15",
+    "reasoning": "The root, the path of leaf `open`, and whether it opens with the right count and with one more",
+    "qualification": "True or false", "floor_verdict": "`pass`, `fail` or `insufficient`", "probe_rate": "True or false",
+    "blind_test": "Accuracy, its upper bound, and whether the set may be used", "gaming": "z and flag of each run, and the finding",
+    "assurance": "The levels supported, and whether the claim is allowed", "floor_current": "True or false (R-6.8)",
+    "material": "True or false (R-6.3)", "material_change": "`ok`", "incident": "`ok`", "change": "`ok`",
+    "consultation": "True when one is needed (R-22.2)", "parameter_log": "`ok`", "conform": "`ok`", "settleable": "`ok`",
+    "reference_tokens": "SVT-RT1 tokens", "tokenizer_factor": "Reference tokens per raw token", "tokens_per_task": "*k* of R-12.5",
+    "capacity_yield": "Served Tokens per unit-hour and per accelerator-hour", "goodput": "The conversion of R-16.1",
+    "rating": "True when complete (R-15.1)", "index": "The print's price, mix and inputs used", "input_price": "The price of R-17.11",
+    "loss": "The four layers and the combined rate", "weakest": "One label", "within_tolerance": "True or false"}
+
+
 def fail(messages: list[str]) -> None:
     if messages:
         sys.exit("\n".join(messages))
@@ -109,6 +130,24 @@ def appendix(params: dict[str, Any]) -> str:
     return "\n".join(out)
 
 
+def operations() -> str:
+    """The table of Appendix C.3: one row per operation, with the members its vectors use."""
+    members: dict[str, list[str]] = {}
+    for f in sorted((ROOT / "vectors").glob("*.json")):
+        for v in json.loads(f.read_text("utf-8"))["vectors"]:
+            x, seen = v["input"], members.setdefault(v["op"], [])
+            if isinstance(x, list):
+                names = ["a list of labels"]
+            elif "type" in x or v["op"] in ("validate", "deployment_id", "loss"):
+                names = ["the document or object itself"]
+            else:
+                names = [f"`{k}`" for k in x]
+            seen += [k for k in names if k not in seen]
+    fail([f"operation {o} is not described" for o in members if o not in GIVES])
+    return "\n".join(["| `op` | Members of `input` | Result when accepted |", "| --- | --- | --- |",
+                      *(f"| `{o}` | {', '.join(members[o])} | {GIVES[o]} |" for o in GIVES if o in members)])
+
+
 def traceability(rules: list[dict[str, Any]]) -> str:
     vectors = [v for f in sorted((ROOT / "vectors").glob("*.json")) for v in json.loads(f.read_text("utf-8"))["vectors"]]
     known = {r["id"] for r in rules}
@@ -138,9 +177,10 @@ def main() -> None:
     params["comment_long"] = "March 6, 2027"
     spec = ROOT / "SPEC.md"
     text = spec.read_text("utf-8")
-    begin, end = "<!-- BEGIN GENERATED: appendix-a (python scripts/build_docs.py) -->", "<!-- END GENERATED: appendix-a -->"
-    head, rest = text.split(begin)
-    text = head + begin + "\n" + appendix(params) + "\n" + end + rest.split(end)[1]
+    for name, build in (("appendix-a", lambda: appendix(params)), ("operations", operations)):
+        begin, end = f"<!-- BEGIN GENERATED: {name} (python scripts/build_docs.py) -->", f"<!-- END GENERATED: {name} -->"
+        head, rest = text.split(begin)
+        text = head + begin + "\n" + build() + "\n" + end + rest.split(end)[1]
     rules = parse_rules(text)
     if "\u2014" in text:
         sys.exit("SPEC.md holds an em-dash")

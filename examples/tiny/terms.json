@@ -1,7 +1,7 @@
 {
   "type": "svt.settlement-terms",
   "spec_version": "1.0.0",
-  "issued_at": "2027-01-14T00:00:00.000000000Z",
+  "issued_at": "2027-01-15T00:00:00.000000000Z",
   "contract_id": "contract-1",
   "seller_id": "seller-a",
   "buyer_id": "buyer-b",
@@ -9,7 +9,7 @@
     "start": "2027-01-12T00:00:00.000000000Z",
     "end": "2027-01-13T00:00:00.000000000Z"
   },
-  "settled_at": "2027-01-14T00:00:00.000000000Z",
+  "settled_at": "2027-01-15T00:00:00.000000000Z",
   "meter": {
     "operator_id": "meter-m",
     "certificate": "REFERENCE-UNCERTIFIED"

@@ -27,7 +27,7 @@ from .served import (
     qualified,
 )
 from .sign import verify
-from .timeutil import parse
+from .timeutil import NS, parse
 
 MILLION = Fraction(1, PPM)
 SIDES = ("seller", "buyer", "meter")
@@ -164,6 +164,12 @@ def check_record(rec: dict[str, Any], terms: dict[str, Any], keys: dict[str, Any
         raise SvtError("arrival time is too far from the time the Buyer signed the request")
 
 
+def closes_at(terms: dict[str, Any]) -> int:
+    """R-9.18: the first moment at which a period may be settled."""
+    longest = terms["price_label"]["limits"].get("window_ns", P["interactive_close_s"] * NS)
+    return parse(terms["period"]["end"]) + longest + P["transit_allowance_ns"]
+
+
 def check_receipt(receipt: dict[str, Any], terms: dict[str, Any], keys: dict[str, Any]) -> None:
     validate(receipt)
     verify(receipt, keys, role="buyer", owner=terms["buyer_id"])
@@ -275,6 +281,8 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
     check_key_list(keys)
     if parse(terms["period"]["start"]) >= parse(terms["period"]["end"]):
         raise SvtError("the period is empty")
+    if parse(terms["settled_at"]) < closes_at(terms):
+        raise SvtError("the period was settled before its last request could finish")
     if label["seller_id"] != terms["seller_id"]:
         raise SvtError("the label belongs to another Seller")
     if any(e["deployment_id"] != deployment_id(e["deployment"]) for e in terms["registry"]):

@@ -24,6 +24,12 @@ def normalize(x: dict[str, Any]) -> dict[str, Any]:
                            + Fraction(x["reasoning_price_usd_per_million"]) * Fraction(x["reasoning_tokens_per_task"])) / PPM}
 
 
+def input_price(label_price: str, charged: str, gross: str) -> str:
+    """R-17.11: the label's price, less any discount on the invoice."""
+    c, g = Fraction(charged), Fraction(gross)
+    return fmt(Fraction(label_price) * (min(Fraction(1), c / g) if g else Fraction(1)))
+
+
 def sufficient(inputs: list[dict[str, Any]]) -> bool:
     m = P["index_minimum"]
     volume: dict[str, Fraction] = defaultdict(Fraction)
@@ -51,6 +57,8 @@ def weighted_median(inputs: list[dict[str, Any]], key: str = "price") -> Fractio
 
 def price(raw: list[dict[str, Any]], certificates: list[str]) -> dict[str, Any]:
     """Settled transactions first; add executed contracts, then quotes, only while inputs fall short."""
+    if len({(x["grade"], x["service_class"], x["assurance_level"]) for x in raw}) > 1:
+        raise SvtError("one print covers one Grade, one Service Class and one Assurance Level")
     # Settled volume counts only when a certified Meter's report stands behind it.
     inputs = [normalize(x) for x in raw if x["tier"] != "settled" or x["meter_certificate"] in certificates]
     inputs = [x for x in inputs if x["seller_group"] != x["buyer_group"]]  # a sale to oneself shows no price

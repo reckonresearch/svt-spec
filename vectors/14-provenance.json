@@ -12,7 +12,7 @@
    "input": {
     "type": "svt.cost-of-useful-work-figure",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "declaration": "abababababababababababababababababababababababababababababababab",
     "declared_at": "2027-01-11T00:00:00.000000000Z",
     "scope": "all traffic",
@@ -179,7 +179,7 @@
    "input": {
     "type": "svt.cost-of-useful-work-figure",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "declaration": "abababababababababababababababababababababababababababababababab",
     "declared_at": "2027-01-11T00:00:00.000000000Z",
     "scope": "all traffic",
@@ -352,7 +352,7 @@
      "terms": {
       "type": "svt.settlement-terms",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "contract_id": "contract-1",
       "seller_id": "seller-a",
       "buyer_id": "buyer-b",
@@ -360,7 +360,7 @@
        "start": "2027-01-12T00:00:00.000000000Z",
        "end": "2027-01-13T00:00:00.000000000Z"
       },
-      "settled_at": "2027-01-14T00:00:00.000000000Z",
+      "settled_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -538,7 +538,7 @@
       {
        "type": "svt.probe-result",
        "spec_version": "1.0.0",
-       "issued_at": "2027-01-14T00:00:00.000000000Z",
+       "issued_at": "2027-01-15T00:00:00.000000000Z",
        "meter": {
         "operator_id": "meter-m",
         "certificate": "REFERENCE-UNCERTIFIED"
@@ -554,6 +554,7 @@
        },
        "probes_sent": 3000,
        "requests_observed": 200000,
+       "provenance": "measured",
        "scores": {
         "mmlu_pro": {
          "tested": 1000,
@@ -589,7 +590,7 @@
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-        "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+        "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
        }
       }
      ],
@@ -726,7 +727,7 @@
     "a": {
      "type": "svt.cost-of-useful-work-figure",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "declaration": "abababababababababababababababababababababababababababababababab",
      "declared_at": "2027-01-11T00:00:00.000000000Z",
      "scope": "all traffic",
@@ -882,7 +883,7 @@
     "b": {
      "type": "svt.cost-of-useful-work-figure",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "declaration": "abababababababababababababababababababababababababababababababab",
      "declared_at": "2027-01-11T00:00:00.000000000Z",
      "scope": "all traffic",
@@ -1051,7 +1052,7 @@
     "a": {
      "type": "svt.cost-of-useful-work-figure",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "declaration": "abababababababababababababababababababababababababababababababab",
      "declared_at": "2027-01-11T00:00:00.000000000Z",
      "scope": "all traffic",
@@ -1207,7 +1208,7 @@
     "b": {
      "type": "svt.cost-of-useful-work-figure",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "declaration": "abababababababababababababababababababababababababababababababab",
      "declared_at": "2027-01-11T00:00:00.000000000Z",
      "scope": "all traffic",

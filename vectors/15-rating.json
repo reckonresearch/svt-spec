@@ -12,7 +12,7 @@
    "input": {
     "type": "svt.reference-rating",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "seller_id": "seller-a",
     "listing": "listing-1",
     "unit": "one 8-device node",
@@ -122,7 +122,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "ID6DqLfwABkYgLWOgVdHGNKODDPsIxD70SQcV9XzqfqHsXI4qO8SQKNHWpvyWgLySLfYjwQTPaMU9SKBwrKDAw"
+     "value": "zg9DJrUBzLa8oOTvwdHnEfkm5c9MHNOMwxLS4O3mqcHPnKNFnT1brmghUt0-FASn1sxswcXcBDQNMc1lZtqjAQ"
     }
    },
    "expect": true
@@ -137,7 +137,7 @@
    "input": {
     "type": "svt.reference-rating",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "seller_id": "seller-a",
     "listing": "listing-1",
     "unit": "one 8-device node",
@@ -236,7 +236,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "ID6DqLfwABkYgLWOgVdHGNKODDPsIxD70SQcV9XzqfqHsXI4qO8SQKNHWpvyWgLySLfYjwQTPaMU9SKBwrKDAw"
+     "value": "zg9DJrUBzLa8oOTvwdHnEfkm5c9MHNOMwxLS4O3mqcHPnKNFnT1brmghUt0-FASn1sxswcXcBDQNMc1lZtqjAQ"
     }
    },
    "expect": false
@@ -251,7 +251,7 @@
    "input": {
     "type": "svt.reference-rating",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "seller_id": "seller-a",
     "listing": "listing-1",
     "unit": "one 8-device node",
@@ -361,7 +361,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "ID6DqLfwABkYgLWOgVdHGNKODDPsIxD70SQcV9XzqfqHsXI4qO8SQKNHWpvyWgLySLfYjwQTPaMU9SKBwrKDAw"
+     "value": "zg9DJrUBzLa8oOTvwdHnEfkm5c9MHNOMwxLS4O3mqcHPnKNFnT1brmghUt0-FASn1sxswcXcBDQNMc1lZtqjAQ"
     }
    },
    "expect": false
@@ -376,7 +376,7 @@
    "input": {
     "type": "svt.reference-rating",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "seller_id": "seller-a",
     "listing": "listing-1",
     "unit": "one 8-device node",
@@ -484,7 +484,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "ID6DqLfwABkYgLWOgVdHGNKODDPsIxD70SQcV9XzqfqHsXI4qO8SQKNHWpvyWgLySLfYjwQTPaMU9SKBwrKDAw"
+     "value": "zg9DJrUBzLa8oOTvwdHnEfkm5c9MHNOMwxLS4O3mqcHPnKNFnT1brmghUt0-FASn1sxswcXcBDQNMc1lZtqjAQ"
     }
    },
    "expect": true
@@ -499,7 +499,7 @@
    "input": {
     "type": "svt.reference-rating",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "seller_id": "seller-a",
     "listing": "listing-1",
     "unit": "one 8-device node",
@@ -609,7 +609,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "ID6DqLfwABkYgLWOgVdHGNKODDPsIxD70SQcV9XzqfqHsXI4qO8SQKNHWpvyWgLySLfYjwQTPaMU9SKBwrKDAw"
+     "value": "zg9DJrUBzLa8oOTvwdHnEfkm5c9MHNOMwxLS4O3mqcHPnKNFnT1brmghUt0-FASn1sxswcXcBDQNMc1lZtqjAQ"
     }
    },
    "expect": false
@@ -624,7 +624,7 @@
    "input": {
     "type": "svt.reference-rating",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "seller_id": "seller-a",
     "listing": "listing-1",
     "unit": "one 8-device node",
@@ -734,7 +734,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "ID6DqLfwABkYgLWOgVdHGNKODDPsIxD70SQcV9XzqfqHsXI4qO8SQKNHWpvyWgLySLfYjwQTPaMU9SKBwrKDAw"
+     "value": "zg9DJrUBzLa8oOTvwdHnEfkm5c9MHNOMwxLS4O3mqcHPnKNFnT1brmghUt0-FASn1sxswcXcBDQNMc1lZtqjAQ"
     }
    },
    "expect": false
@@ -749,7 +749,7 @@
    "input": {
     "type": "svt.reference-rating",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "seller_id": "seller-a",
     "listing": "listing-1",
     "unit": "one 8-device node",
@@ -859,7 +859,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "ID6DqLfwABkYgLWOgVdHGNKODDPsIxD70SQcV9XzqfqHsXI4qO8SQKNHWpvyWgLySLfYjwQTPaMU9SKBwrKDAw"
+     "value": "zg9DJrUBzLa8oOTvwdHnEfkm5c9MHNOMwxLS4O3mqcHPnKNFnT1brmghUt0-FASn1sxswcXcBDQNMc1lZtqjAQ"
     }
    },
    "expect": "ok"
@@ -874,7 +874,7 @@
    "input": {
     "type": "svt.reference-rating",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "seller_id": "seller-a",
     "listing": "listing-1",
     "accelerators_per_unit": 8,
@@ -983,7 +983,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "ID6DqLfwABkYgLWOgVdHGNKODDPsIxD70SQcV9XzqfqHsXI4qO8SQKNHWpvyWgLySLfYjwQTPaMU9SKBwrKDAw"
+     "value": "zg9DJrUBzLa8oOTvwdHnEfkm5c9MHNOMwxLS4O3mqcHPnKNFnT1brmghUt0-FASn1sxswcXcBDQNMc1lZtqjAQ"
     }
    },
    "expect": {
@@ -1001,7 +1001,7 @@
    "input": {
     "type": "svt.reference-rating",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "seller_id": "seller-a",
     "listing": "listing-1",
     "unit": "one 8-device node",
@@ -1107,7 +1107,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "ID6DqLfwABkYgLWOgVdHGNKODDPsIxD70SQcV9XzqfqHsXI4qO8SQKNHWpvyWgLySLfYjwQTPaMU9SKBwrKDAw"
+     "value": "zg9DJrUBzLa8oOTvwdHnEfkm5c9MHNOMwxLS4O3mqcHPnKNFnT1brmghUt0-FASn1sxswcXcBDQNMc1lZtqjAQ"
     }
    },
    "expect": {
@@ -1143,7 +1143,7 @@
    "input": {
     "type": "svt.conformance-statement",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "party_id": "administrator-example",
     "role": "administrator",
     "rules": [

@@ -13,7 +13,7 @@
     "report": {
      "type": "svt.reconciliation-report",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "period": {
       "start": "2027-01-12T00:00:00.000000000Z",
@@ -31,10 +31,10 @@
       "A1"
      ],
      "inputs": {
-      "terms": "49ecb8163cd67064a2ec017eb2ab9cc04d2933b6ed6319931b80186ff7b385e5",
+      "terms": "c27cce41561c55bfc213edcde28244f556a9882dd77ab8baf31d77b5c398bd65",
       "seller_log": "7de2caed55b8950b31bd6bbe65a04372cd2785169b93076101b901fe12d67075",
       "buyer_log": "b17bd146299da8c1f8831797d4d6b5dd20f30717cc6003c954469423831e45e1",
-      "probe_log": "54e15678aa68b87bfea9e00b20cc0bc4b6205cd478775d4d3d5ccf1e6fc024c2",
+      "probe_log": "ababd111e3a0b2d19492b72604aac683bfb83486f93eb8f19eb79780542a7c57",
       "key_list": "63edad19880ffd7140a7220b758ba5ec11627f235c31e50b42a28fa4ca645200"
      },
      "counts": {
@@ -85,7 +85,7 @@
      "signature": {
       "alg": "Ed25519",
       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-      "value": "O5ohR2gyTHarPUkAwHbawZynF_kyCQzjjiNsbfgb4LiUnnocLu43JR5YPcfsaKnf4X7mLUQWZAw-mDmOiZwsCA"
+      "value": "OpSvs-98DONqLpeppV0mxeDSaAtIxJnshWGAzNtJYbEYGMqrjUHVn8kxdkzYlk4aaKreETY943BqydT_9YnLDA"
      }
     },
     "key_list": {
@@ -149,7 +149,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -157,7 +157,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -411,7 +411,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -427,6 +427,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -462,7 +463,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -510,7 +511,7 @@
    "expect": {
     "type": "svt.reconciliation-report",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "contract_id": "contract-1",
     "period": {
      "start": "2027-01-12T00:00:00.000000000Z",
@@ -533,10 +534,10 @@
     },
     "currency": "USD",
     "inputs": {
-     "terms": "49ecb8163cd67064a2ec017eb2ab9cc04d2933b6ed6319931b80186ff7b385e5",
+     "terms": "c27cce41561c55bfc213edcde28244f556a9882dd77ab8baf31d77b5c398bd65",
      "seller_log": "e218fdb45fa2882dab0e405057531fa9e8de58b267f1d8ae4bd1552ba4d86399",
      "buyer_log": "9ecb532b3fa8ec4faf0666da831c79543fd9dd9486a7da0db9dea5ce11b923d9",
-     "probe_log": "54e15678aa68b87bfea9e00b20cc0bc4b6205cd478775d4d3d5ccf1e6fc024c2",
+     "probe_log": "ababd111e3a0b2d19492b72604aac683bfb83486f93eb8f19eb79780542a7c57",
      "key_list": "63edad19880ffd7140a7220b758ba5ec11627f235c31e50b42a28fa4ca645200"
     },
     "counts": {
@@ -588,7 +589,7 @@
      }
     ],
     "findings": [],
-    "report_digest": "aa2ff44d3e96039d5c923e5bf31c6cfb33e3e77b3dd1bb6ffab590fbc4e56b84"
+    "report_digest": "076902fe6c3549cd79b072fa77ac9d3cbb2710c4bb0c08f129a10552b659ad3b"
    }
   },
   {
@@ -602,7 +603,7 @@
     "terms": {
      "type": "svt.settlement-terms",
      "spec_version": "1.0.0",
-     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
      "contract_id": "contract-1",
      "seller_id": "seller-a",
      "buyer_id": "buyer-b",
@@ -610,7 +611,7 @@
       "start": "2027-01-12T00:00:00.000000000Z",
       "end": "2027-01-13T00:00:00.000000000Z"
      },
-     "settled_at": "2027-01-14T00:00:00.000000000Z",
+     "settled_at": "2027-01-15T00:00:00.000000000Z",
      "meter": {
       "operator_id": "meter-m",
       "certificate": "REFERENCE-UNCERTIFIED"
@@ -864,7 +865,7 @@
      {
       "type": "svt.probe-result",
       "spec_version": "1.0.0",
-      "issued_at": "2027-01-14T00:00:00.000000000Z",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
       "meter": {
        "operator_id": "meter-m",
        "certificate": "REFERENCE-UNCERTIFIED"
@@ -880,6 +881,7 @@
       },
       "probes_sent": 3000,
       "requests_observed": 200000,
+      "provenance": "measured",
       "scores": {
        "mmlu_pro": {
         "tested": 1000,
@@ -915,7 +917,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
       }
      }
     ],
@@ -961,7 +963,7 @@
     }
    },
    "expect": {
-    "report_digest": "aa2ff44d3e96039d5c923e5bf31c6cfb33e3e77b3dd1bb6ffab590fbc4e56b84"
+    "report_digest": "076902fe6c3549cd79b072fa77ac9d3cbb2710c4bb0c08f129a10552b659ad3b"
    }
   },
   {
@@ -1200,7 +1202,7 @@
    "input": {
     "type": "svt.conformance-statement",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "party_id": "meter-example",
     "role": "meter",
     "rules": [
@@ -1321,7 +1323,7 @@
    "input": {
     "type": "svt.probe-result",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "meter": {
      "operator_id": "meter-m",
      "certificate": "REFERENCE-UNCERTIFIED"
@@ -1337,6 +1339,7 @@
     },
     "probes_sent": 3000,
     "requests_observed": 200000,
+    "provenance": "measured",
     "scores": {
      "mmlu_pro": {
       "tested": 1000,
@@ -1371,7 +1374,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+     "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
     }
    },
    "expect": {
@@ -1389,7 +1392,7 @@
    "input": {
     "type": "svt.probe-result",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "meter": {
      "operator_id": "meter-m",
      "certificate": "REFERENCE-UNCERTIFIED"
@@ -1404,6 +1407,7 @@
     },
     "probes_sent": 3000,
     "requests_observed": 200000,
+    "provenance": "measured",
     "scores": {
      "mmlu_pro": {
       "tested": 1000,
@@ -1439,7 +1443,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "zdNCMbkFYh09v4xC0kX4-cF7j2FevyozoQk2nXv4uPqKC-LSlTVw5fk2AgYheU8feVLOoIlkIAmylGsSMTA_BA"
+     "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
     }
    },
    "expect": {
@@ -1457,7 +1461,7 @@
    "input": {
     "type": "svt.conformance-statement",
     "spec_version": "1.0.0",
-    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
     "party_id": "meter-example",
     "role": "meter",
     "rules": [

@@ -18,6 +18,7 @@
     "window",
     "probes_sent",
     "requests_observed",
+    "provenance",
     "scores",
     "cache_findings",
     "reasoning_audits",
@@ -71,7 +72,12 @@
     "requests_observed": {
       "type": "integer",
       "minimum": 1,
-      "maximum": 9007199254740991
+      "maximum": 9007199254740991,
+      "description": "Requests of this Deployment in the window, probes included, for which the Meter holds the Seller's record."
+    },
+    "provenance": {
+      "const": "measured",
+      "description": "A probe result is a measurement by a registered method."
     },
     "scores": {
       "type": "object",

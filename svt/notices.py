@@ -5,9 +5,11 @@ import datetime as dt
 from fractions import Fraction
 from typing import Any
 
+from .curve import is_ordinary
 from .errors import SvtError
 from .params import PPM, SUITES, P
 from .served import DEPLOYMENT_FIELDS, deployment_id
+from .sign import unb64
 from .timeutil import NS, parse
 
 DAY = 86400 * NS
@@ -49,6 +51,8 @@ def check_key_list(keys: dict[str, Any]) -> None:
     for k in keys["keys"]:
         if not 0 < parse(k["not_after"]) - parse(k["not_before"]) <= P["key_lifetime_days"] * DAY:
             raise SvtError(f"key {k['key_id']} is valid for no time, or for longer than {P['key_lifetime_days']} days")
+        if not is_ordinary(unb64(k["public_key"])):
+            raise SvtError(f"key {k['key_id']} is not an ordinary Ed25519 key: its point is not of prime order")
         if (k["revoked_at"] is None) != (k["invalid_from"] is None):
             raise SvtError(f"key {k['key_id']}: a revocation states both revoked_at and invalid_from")
         if k["proof"] is not None and k["invalid_from"] is None:
