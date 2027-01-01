@@ -6,12 +6,13 @@ implementation gives and does not bind others.
 """
 from __future__ import annotations
 
+import hashlib
 import pathlib
 from collections.abc import Callable
 from fractions import Fraction
 from typing import Any
 
-from . import canonical, convert, cuw, index, loss, notices, paramlog, probes, provenance, reasoning, reconcile, served, sign
+from . import canonical, convert, cuw, index, loss, notices, paramlog, probes, provenance, reasoning, reconcile, scoring, served, sign
 from . import conform as conformance
 from .errors import SvtError
 from .numbers import fmt
@@ -85,6 +86,8 @@ OPS: dict[str, Callable[[dict[str, Any]], Any]] = {
     "input_equivalents": lambda x: fmt(Fraction(input_equivalents_ppm(x["input_tokens"], x["cached"]), 10**6)),
     "reasoning": _reasoning,
     "qualification": lambda x: probes.qualifies(x["grade"], x["scores"]),
+    "suite_prompt": lambda x: (lambda p: {"prompt": p, "sha256": hashlib.sha256(p.encode()).hexdigest()})(scoring.prompt(**x)),
+    "suite_choice": lambda x: scoring.choice(x["suite"], x["answer"]),
     "floor_current": lambda x: served.floor_current(x["published"], x["on"], x.get("existing_contract", False)),
     "material": lambda x: notices.is_material(x["changed"], x["before"], x["after"]),
     "material_change": lambda x: _ok(notices.check_material_change, x),

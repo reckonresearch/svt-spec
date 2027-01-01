@@ -52,7 +52,7 @@ def sufficient(inputs: list[dict[str, Any]]) -> bool:
         if x["buyer_group"] is not None:
             bought[x["buyer_group"]] += x["volume"]
     total = sum(volume.values())
-    return (len(inputs) >= m["transactions"] and len(volume) >= m["sellers"]
+    return (len({x["evidence_digest"] for x in inputs}) >= m["transactions"] and len(volume) >= m["sellers"]
             and len(bought) >= m["buyers"] and total > 0 and max(bought.values()) * PPM < m["largest_buyer_ppm"] * sum(bought.values())
             and max(volume.values()) * PPM < m["largest_seller_ppm"] * total)
 

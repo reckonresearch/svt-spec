@@ -48,9 +48,13 @@ def capacity_yield(served_tokens: int, seconds: int, units: int, accelerators_pe
 def rating_valid(rating: dict[str, Any]) -> bool:
     """Every panel model at every shape, all measured at the ceilings of its class (R-15.1), with yields that agree (R-15.3)."""
     scores = rating["scores"]
-    if any(x["served_tokens_per_accelerator_hour"] != fmt(Fraction(x["served_tokens_per_unit_hour"]) / rating["accelerators_per_unit"])
-           for x in scores):
-        return False
+    for x in scores:
+        # Both yields are rounded from the exact count, so they may disagree by one in the last place.
+        exact = Fraction(x["served_tokens_per_unit_hour"]) / rating["accelerators_per_unit"]
+        if abs(Fraction(x["served_tokens_per_accelerator_hour"]) - exact) > Fraction(1, PPM):
+            return False
+        if x["assurance_level"] not in (None, "A0") and x["quality_evidence"] is None:
+            return False
     if rating["service_class"] not in ("interactive", "batch") or rating["limits"] != class_ceilings(rating["service_class"]):
         return False
     want = {(m["model"], s["shape"]) for m in P["rating_panel"] for s in P["rating_shapes"]}

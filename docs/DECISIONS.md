@@ -149,3 +149,7 @@ Qualification, the reference run and a Reference Rating cost money too, and ther
 **Convention.** A count of items passed needs one pass or fail per item. IFEval has four scores, and the figures that model makers publish average them. Prompt-level strict judges a whole item, by the suite's stricter check, so the thresholds are set on it: 71% for G1 and 79% for G2 and G3. An earlier draft compared the published averages (80.4 and 87.5) with item counts. A faithful Llama 3.1 8B would have failed G1.
 
 The G2 value rests on an inferred anchor (Table A.2). The first reference runs should replace it.
+
+## D30. The Buyer signs the price
+
+**Convention.** A label carries its own date, and that is the Seller's word. Without more, a Seller could put a dearer label in the settlement terms than the Buyer agreed to, and only the Buyer's own check would show it. So each signed request carries the digest of the label. It costs 64 characters per request. The Buyer's client has to fetch the label once. A Seller that changes its label closes the period first.

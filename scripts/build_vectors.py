@@ -77,6 +77,15 @@ def label(**over: Any) -> dict[str, Any]:
     return sign(doc, KEYS["seller-a"])
 
 
+def resign(doc: dict[str, Any], **over: Any) -> dict[str, Any]:
+    """The same document with some members changed, signed again by the same test key."""
+    who = next(k for k in KEYS.values() if key_id(public_bytes(k)) == doc["signature"]["key_id"])
+    return sign({**{k: v for k, v in doc.items() if k != "signature"}, **over}, who)
+
+
+PRICED = digest(label())
+
+
 def registry(**over: Any) -> dict[str, Any]:
     return {"deployment_id": DID, "deployment": DEP, "grade": "G2", "floor_version": "2027.1",
             "qualified_from": "2027-01-05T00:00:00.000000000Z", "qualified_until": "2028-01-05T00:00:00.000000000Z",
@@ -109,7 +118,7 @@ def request(rid: str, sent: list[tuple[float, int]], *, got: list[tuple[float, i
     common = {"spec_version": V, "request_id": rid, "contract_id": "contract-1"}
     auth = sign({"type": "svt.request-authorization", "issued_at": at(base, signed_ms),
                  "clock": {"source": "NTP", "uncertainty_ns": auth_uncertainty}, "tag": tag, **common, "deployment_id": dep,
-                 "service_class": cls, "input_tokens": tokens_in, "language_band": "english"}, KEYS["buyer-b"]) if authorized else None
+                 "label_digest": PRICED, "service_class": cls, "input_tokens": tokens_in, "language_band": "english"}, KEYS["buyer-b"]) if authorized else None
     root = hashlib.sha256(f"reasoning-{rid}".encode()).hexdigest()
     rec = sign({"type": "svt.token-record", "issued_at": at(base, max([60_000, *(ms for ms, _ in sent)])), **common, "deployment_id": dep,
                 "service_class": cls, "received_at": base, "clock": {"source": "PTP", "uncertainty_ns": uncertainty},
@@ -127,8 +136,20 @@ def request(rid: str, sent: list[tuple[float, int]], *, got: list[tuple[float, i
                       "expected_cached_input_tokens": expected}, KEYS["buyer-b"])
 
 
+def accepted(rec: dict[str, Any], receipt: dict[str, Any] | None, now: str) -> tuple[dict[str, Any], dict[str, Any] | None]:
+    """The same traffic, requested under another label."""
+    if rec["authorization"] is None or rec["authorization"]["label_digest"] != PRICED:
+        return rec, receipt
+    new = resign(rec, authorization=resign(rec["authorization"], label_digest=now))
+    if receipt and receipt["record_digest"] == digest(rec):
+        receipt = resign(receipt, record_digest=digest(new))
+    return new, receipt
+
+
 def bundle(*pairs: tuple[dict[str, Any], dict[str, Any] | None], probes: list[dict[str, Any]] | None = None,
            keys: dict[str, Any] | None = None, **over: Any) -> dict[str, Any]:
+    if over.get("lab") and (now := digest(over["lab"])) != PRICED:
+        pairs = tuple(accepted(rec, receipt, now) for rec, receipt in pairs)
     return {"terms": terms(**over), "seller_log": [r for r, _ in pairs],
             "buyer_log": [b for _, b in pairs if b is not None], "probe_log": [probe()] if probes is None else probes, "keys": keys or key_list()}
 
@@ -139,7 +160,8 @@ def probe(passed: tuple[int, int, int] = (700, 500, 900), **over: Any) -> dict[s
            "window": {"start": DAY0, "end": DAY1}, "probes_sent": 3000, "requests_observed": 200000, "provenance": "measured",
            "scores": {s: {"tested": 1000, "passed": n, "reference_passed": n} for s, n in zip(("mmlu_pro", "gpqa_diamond", "ifeval"), passed, strict=True)},
            "cache_findings": [], "reasoning_audits": [], "timing_bias_ns": 0, "stream_bias_ns": 0, "delivery": delivered(100000, 100000),
-           "blind_test": {"correct": 1000, "samples": 2000}, "integrity": None, "preregistration": "https://example.org/prereg/1", **over}
+           "blind_test": {"correct": 1000, "samples": 2000}, "integrity": None, "preregistration": "https://example.org/prereg/1", "schedule_digest": "cd" * 32, **over}
+    doc.setdefault("items_registered", max(s["tested"] for s in doc["scores"].values()))
     return sign(doc, KEYS["meter-m"])
 
 
@@ -776,6 +798,7 @@ def s10() -> None:
     add("R-10.4", "Such a set cannot give a pass", "floor_verdict", sc(700, 500, 900, blind_test={"correct": 1070, "samples": 2000}), "insufficient")
     # 610 of 1,040 sent: upper bound below 63%. Dropping the 40 that broke off would give 610 of 1,000 and a pass.
     broke = sc(700, 500, 900)["scores"]
+    broke = {k: {**v, "tested": 1040} for k, v in broke.items()}
     broke["mmlu_pro"] = {"tested": 1040, "passed": 610, "reference_passed": 610}
     add("R-10.7", "Items that were not answered count as not passed", "floor_verdict", probe(scores=broke), "fail")
     one_short = sc(0, 0, 0)["scores"]
@@ -1076,7 +1099,7 @@ CEILINGS = {"ttft_base_ns": 2000 * MS, "ttft_per_input_token_ns": 425_000, "tpot
 
 
 def rating() -> dict[str, Any]:
-    scores = [{"model": m["model"], "shape": s["shape"], "grade": "G2", "assurance_level": "A1", "precision": "fp8", "serving_system": "example-serve 1.4",
+    scores = [{"model": m["model"], "shape": s["shape"], "grade": "G1" if "8B" in m["model"] else "G2", "assurance_level": "A1", "quality_evidence": "ef" * 32, "precision": "fp8", "serving_system": "example-serve 1.4",
                "offered_requests_per_s": "4.000000",
                "served_tokens_per_unit_hour": "8000000.000000", "served_tokens_per_accelerator_hour": "1000000.000000", "provenance": "measured"} for m in P["rating_panel"] for s in P["rating_shapes"]]
     return sign({"type": "svt.reference-rating", "spec_version": V, "issued_at": SETTLED, "seller_id": "seller-a", "listing": "listing-1",
@@ -1424,11 +1447,75 @@ def round9() -> None:
     void = {**sold[0], "meter_certificate": None, "tokenizer_factor": "0.000000"}
     add("R-12.5", "An impossible input is refused even where it would be left out", "index", {"inputs": [*sold, void], "register": ["CERT-0001"]}, refuse("positive tokenizer factor"))
     a, b = fig("30.000000"), fig("20.000000")
+    c = copy.deepcopy(b)
+    c["quality_floor"]["assurance_supported"] = ["A0", "A1", "A2"]
+    add("R-12.1", "A2 against A1 is a comparison at A1", "compare", {"a": a, "b": c}, {"assurance_level": "A1", "governing": "b"})
     b["quality_floor"]["assurance_supported"] = ["A0"]
     add("R-12.1", "A probed figure and a declared one are not ranked", "compare", {"a": a, "b": b}, refuse("Assurance Level"), "R-10.11")
     b = copy.deepcopy(b)
     del b["quality_floor"]["assurance_supported"]
     add("R-10.11", "A figure that states a Grade and no level is refused", "validate", b, refuse("assurance_supported"))
+
+
+def round10() -> None:
+    """Gaps that the tenth review found."""
+    rec, receipt = request("r1", GOOD)
+    dear = label(price_per_msvt="40.000000")
+    b = bundle((rec, receipt))
+    b["terms"]["price_label"] = dear
+    add("R-5.6", "A dearer label than the Buyer signed for earns nothing", "reconcile", b,
+        {"counts": {"governing": 0}, "net_charge": "0.000000", "codes": ["SELLER_RECORD_INVALID"]}, "R-8.7")
+    add("R-8.5", "The same traffic signed under the dearer label is owed at its price", "reconcile", bundle((rec, receipt), lab=dear), {"net_charge": "0.010800"})
+    next_year = resign(rec, spec_version="1.1.0")
+    add("R-9.1", "A record of another version is not used", "reconcile", bundle((next_year, None)), {"counts": {"governing": 0}, "codes": ["SELLER_RECORD_INVALID"]}, "R-22.3")
+    add("R-9.1", "A record dated after the settlement is not used", "reconcile",
+        bundle((resign(rec, issued_at="2027-01-15T00:00:00.000000001Z"), None)), {"counts": {"governing": 0}})
+    add("R-9.1", "One dated at the settlement is", "reconcile", bundle((resign(rec, issued_at=SETTLED), None)), {"counts": {"governing": 100}})
+    add("R-9.1", "A countersignature dated after the settlement is not used", "reconcile",
+        bundle((rec, resign(receipt, issued_at="2027-01-15T00:00:00.000000001Z"))), {"codes": ["COUNTERSIGNATURE_INVALID"]})
+    add("R-9.1", "A countersignature of another version is not used", "reconcile", bundle((rec, resign(receipt, spec_version="1.1.0"))), {"codes": ["COUNTERSIGNATURE_INVALID"]})
+    bad = probe((597, 500, 900))
+    add("R-10.7", "1,000 items of 2,000 registered: no verdict, however bad", "floor_verdict", resign(bad, items_registered=2000), "insufficient", "R-10.2")
+    add("R-10.7", "All 1,000 registered: fail", "floor_verdict", bad, "fail", "R-10.2")
+    add("R-10.2", "More items than were registered is impossible", "reconcile",
+        bundle((rec, receipt), probes=[resign(probe(), items_registered=999)]), refuse("impossible"), "R-9.19")
+    for day, want in (("2027-01-12T23:59:59.999999999Z", refuse("before the window closed")), (DAY1, {"requests": 1})):
+        add("R-11.3", f"Task results signed at {day}", "cuw",
+            {"bundle": bundle((rec, receipt)), "declaration": declaration(), "task_results": resign(task_results(r1=True), issued_at=day)},
+            want if "error" in want else {"results": {"aggregate": {"requests": 1}}})
+    one = [{**x, "evidence_digest": "aa" * 32} if i < 4 else x for i, x in enumerate(trades("settled", 12, 20))]
+    add("R-17.2", "Twelve inputs from nine contracts: withheld", "index", {"inputs": one, "register": ["CERT-0001"]}, {"withheld": True})
+    r = rating()
+
+    def cell(**over: Any) -> dict[str, Any]:
+        return {**r, "scores": [{**r["scores"][0], **over}, *r["scores"][1:]]}
+    add("R-15.5", "A level above A0 without evidence: not a rating", "rating", cell(quality_evidence=None), False)
+    add("R-15.5", "A0 needs none", "rating", cell(quality_evidence=None, assurance_level="A0"), True)
+    # 1,058,757 tokens in 1,644 s: 2,318,445.985401... an hour, and half of that is 1,159,222.992700729...
+    halves = {"served_tokens_per_unit_hour": "2318445.985401", "served_tokens_per_accelerator_hour": "1159222.992701"}
+    two = {**r, "accelerators_per_unit": 2, "scores": [{**x, **halves} for x in r["scores"]]}
+    add("R-15.3", "Two yields rounded from one count agree to the last place but one", "rating", two, True)
+    nothing = dict.fromkeys(("grade", "assurance_level", "quality_evidence", "precision", "serving_system"))
+    zero = {"served_tokens_per_unit_hour": "0.000000", "served_tokens_per_accelerator_hour": "0.000000"}
+    add("R-15.2", "A model the unit cannot serve: zero, and no Grade", "validate", cell(**nothing, **zero), "ok")
+    add("R-15.2", "A score without a Grade is refused", "validate", cell(grade=None), refuse("grade"))
+    for suite, answer, want in (("mmlu_pro", "So the answer is (D). I am confident this answer is Correct.", "D"),
+                                ("mmlu_pro", "The answer is (D). Any other answer is Incorrect.", "D"), ("gpqa_diamond", "The answer is **(B)**.", "B"),
+                                ("gpqa_diamond", "the answer is: C", "C"), ("mmlu_pro", "The answer is (A). Wait. The answer is (J).", "J"),
+                                ("gpqa_diamond", "The answer is (E).", None), ("mmlu_pro", "I would pick D.", None),
+                                ("mmlu_pro", "The answer is (b), and another answer is C.", "B")):
+        add("R-6.12", f"Letter given by: {answer}", "suite_choice", {"suite": suite, "answer": answer}, want)
+    ask = ("has one right choice. Reason step by step. Then end with: the answer is (X), where X is the letter of your choice.\n\n")
+    cue = "Answer: Let's think step by step."
+    sums = {"question": "1 + 1?", "options": ["1", "2", "N/A"], "cot_content": "A: Let's think step by step. One and one make two. The answer is (B)."}
+    text = (f"Each question about math {ask}Question:\n1 + 1?\nOptions:\nA. 1\nB. 2\n{cue} One and one make two. The answer is (B).\n\n"
+            f"Question:\n2 + 2?\nOptions:\nA. 3\nB. 4\n{cue}")
+    add("R-6.12", "An MMLU-Pro prompt, byte for byte", "suite_prompt",
+        {"suite": "mmlu_pro", "category": "math", "question": "2 + 2?", "options": ["3", "4", "N/A"], "examples": [sums]},
+        {"prompt": text, "sha256": hashlib.sha256(text.encode()).hexdigest()})
+    # SHA-256 begins: 4e07 for "3", 4b22 for "4", ef2d for "5", e7f6 for "6". So the order is 4, 3, 6, 5.
+    text = f"The question {ask}Question:\n2 + 2?\nOptions:\nA. 4\nB. 3\nC. 6\nD. 5\n{cue}"
+    add("R-6.12", "A GPQA prompt: choices in the order of their hashes", "suite_prompt", {"suite": "gpqa_diamond", "question": "2 + 2?", "options": ["4", "3", "5", "6"]}, {"prompt": text})
 
 
 def edges() -> None:
@@ -1588,7 +1675,7 @@ def example() -> None:
 
 
 def main() -> None:
-    for build in (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s20, s21, s22, edges, round9):
+    for build in (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s20, s21, s22, edges, round9, round10):
         build()
     for old in (ROOT / "vectors").glob("*.json"):
         old.unlink()

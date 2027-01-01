@@ -280,6 +280,7 @@
         "request_id",
         "contract_id",
         "deployment_id",
+        "label_digest",
         "service_class",
         "input_tokens",
         "language_band",
@@ -322,6 +323,10 @@
         },
         "deployment_id": {
           "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/deployment_id"
+        },
+        "label_digest": {
+          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/sha256",
+          "description": "Digest of the price label the Buyer accepts for this request."
         },
         "service_class": {
           "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/service_class"

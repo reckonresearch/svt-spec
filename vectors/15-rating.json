@@ -33,8 +33,9 @@
      {
       "model": "Llama 3.1 8B Instruct",
       "shape": "prefill-heavy",
-      "grade": "G2",
+      "grade": "G1",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -45,8 +46,9 @@
      {
       "model": "Llama 3.1 8B Instruct",
       "shape": "decode-heavy",
-      "grade": "G2",
+      "grade": "G1",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -59,6 +61,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -71,6 +74,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -83,6 +87,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -95,6 +100,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -107,6 +113,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -119,6 +126,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -130,7 +138,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "oKmH_x5F1ji6Tv2VC0qIbRIGDhPxKPSivLEP23xX766qstLnpHzLALJFPgjV2qxfYKsHNOBsJLv9ov0Tu_vTAg"
+     "value": "WpjYg2Lu8o9A3U3T3BsjN1fyyDdv_upSSbDwA3K731s98kCS0gBSxCyWL7a6vzlk9lgbYngtlNQDsMxLvVdHAw"
     }
    },
    "expect": true
@@ -166,8 +174,9 @@
      {
       "model": "Llama 3.1 8B Instruct",
       "shape": "prefill-heavy",
-      "grade": "G2",
+      "grade": "G1",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -178,8 +187,9 @@
      {
       "model": "Llama 3.1 8B Instruct",
       "shape": "decode-heavy",
-      "grade": "G2",
+      "grade": "G1",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -192,6 +202,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -204,6 +215,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -216,6 +228,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -228,6 +241,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -240,6 +254,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -251,7 +266,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "oKmH_x5F1ji6Tv2VC0qIbRIGDhPxKPSivLEP23xX766qstLnpHzLALJFPgjV2qxfYKsHNOBsJLv9ov0Tu_vTAg"
+     "value": "WpjYg2Lu8o9A3U3T3BsjN1fyyDdv_upSSbDwA3K731s98kCS0gBSxCyWL7a6vzlk9lgbYngtlNQDsMxLvVdHAw"
     }
    },
    "expect": false
@@ -287,8 +302,9 @@
      {
       "model": "Llama 3.1 8B Instruct",
       "shape": "prefill-heavy",
-      "grade": "G2",
+      "grade": "G1",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -299,8 +315,9 @@
      {
       "model": "Llama 3.1 8B Instruct",
       "shape": "decode-heavy",
-      "grade": "G2",
+      "grade": "G1",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -313,6 +330,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -325,6 +343,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -337,6 +356,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -349,6 +369,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -361,6 +382,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -371,8 +393,9 @@
      {
       "model": "Llama 3.1 8B Instruct",
       "shape": "prefill-heavy",
-      "grade": "G2",
+      "grade": "G1",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -384,7 +407,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "oKmH_x5F1ji6Tv2VC0qIbRIGDhPxKPSivLEP23xX766qstLnpHzLALJFPgjV2qxfYKsHNOBsJLv9ov0Tu_vTAg"
+     "value": "WpjYg2Lu8o9A3U3T3BsjN1fyyDdv_upSSbDwA3K731s98kCS0gBSxCyWL7a6vzlk9lgbYngtlNQDsMxLvVdHAw"
     }
    },
    "expect": false
@@ -418,8 +441,9 @@
      {
       "model": "Llama 3.1 8B Instruct",
       "shape": "prefill-heavy",
-      "grade": "G2",
+      "grade": "G1",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -430,8 +454,9 @@
      {
       "model": "Llama 3.1 8B Instruct",
       "shape": "decode-heavy",
-      "grade": "G2",
+      "grade": "G1",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -444,6 +469,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -456,6 +482,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -468,6 +495,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -480,6 +508,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -492,6 +521,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -504,6 +534,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -515,7 +546,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "oKmH_x5F1ji6Tv2VC0qIbRIGDhPxKPSivLEP23xX766qstLnpHzLALJFPgjV2qxfYKsHNOBsJLv9ov0Tu_vTAg"
+     "value": "WpjYg2Lu8o9A3U3T3BsjN1fyyDdv_upSSbDwA3K731s98kCS0gBSxCyWL7a6vzlk9lgbYngtlNQDsMxLvVdHAw"
     }
    },
    "expect": true
@@ -551,8 +582,9 @@
      {
       "model": "Llama 3.1 8B Instruct",
       "shape": "prefill-heavy",
-      "grade": "G2",
+      "grade": "G1",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -563,8 +595,9 @@
      {
       "model": "Llama 3.1 8B Instruct",
       "shape": "decode-heavy",
-      "grade": "G2",
+      "grade": "G1",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -577,6 +610,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -589,6 +623,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -601,6 +636,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -613,6 +649,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -625,6 +662,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -637,6 +675,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -648,7 +687,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "oKmH_x5F1ji6Tv2VC0qIbRIGDhPxKPSivLEP23xX766qstLnpHzLALJFPgjV2qxfYKsHNOBsJLv9ov0Tu_vTAg"
+     "value": "WpjYg2Lu8o9A3U3T3BsjN1fyyDdv_upSSbDwA3K731s98kCS0gBSxCyWL7a6vzlk9lgbYngtlNQDsMxLvVdHAw"
     }
    },
    "expect": false
@@ -684,8 +723,9 @@
      {
       "model": "Llama 3.1 8B Instruct",
       "shape": "prefill-heavy",
-      "grade": "G2",
+      "grade": "G1",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -696,8 +736,9 @@
      {
       "model": "Llama 3.1 8B Instruct",
       "shape": "decode-heavy",
-      "grade": "G2",
+      "grade": "G1",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -710,6 +751,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -722,6 +764,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -734,6 +777,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -746,6 +790,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -758,6 +803,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -770,6 +816,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -781,7 +828,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "oKmH_x5F1ji6Tv2VC0qIbRIGDhPxKPSivLEP23xX766qstLnpHzLALJFPgjV2qxfYKsHNOBsJLv9ov0Tu_vTAg"
+     "value": "WpjYg2Lu8o9A3U3T3BsjN1fyyDdv_upSSbDwA3K731s98kCS0gBSxCyWL7a6vzlk9lgbYngtlNQDsMxLvVdHAw"
     }
    },
    "expect": false
@@ -817,8 +864,9 @@
      {
       "model": "Llama 3.1 8B Instruct",
       "shape": "prefill-heavy",
-      "grade": "G2",
+      "grade": "G1",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -829,8 +877,9 @@
      {
       "model": "Llama 3.1 8B Instruct",
       "shape": "decode-heavy",
-      "grade": "G2",
+      "grade": "G1",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -843,6 +892,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -855,6 +905,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -867,6 +918,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -879,6 +931,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -891,6 +944,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -903,6 +957,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -914,7 +969,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "oKmH_x5F1ji6Tv2VC0qIbRIGDhPxKPSivLEP23xX766qstLnpHzLALJFPgjV2qxfYKsHNOBsJLv9ov0Tu_vTAg"
+     "value": "WpjYg2Lu8o9A3U3T3BsjN1fyyDdv_upSSbDwA3K731s98kCS0gBSxCyWL7a6vzlk9lgbYngtlNQDsMxLvVdHAw"
     }
    },
    "expect": "ok"
@@ -949,8 +1004,9 @@
      {
       "model": "Llama 3.1 8B Instruct",
       "shape": "prefill-heavy",
-      "grade": "G2",
+      "grade": "G1",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -961,8 +1017,9 @@
      {
       "model": "Llama 3.1 8B Instruct",
       "shape": "decode-heavy",
-      "grade": "G2",
+      "grade": "G1",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -975,6 +1032,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -987,6 +1045,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -999,6 +1058,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -1011,6 +1071,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -1023,6 +1084,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -1035,6 +1097,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -1046,7 +1109,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "oKmH_x5F1ji6Tv2VC0qIbRIGDhPxKPSivLEP23xX766qstLnpHzLALJFPgjV2qxfYKsHNOBsJLv9ov0Tu_vTAg"
+     "value": "WpjYg2Lu8o9A3U3T3BsjN1fyyDdv_upSSbDwA3K731s98kCS0gBSxCyWL7a6vzlk9lgbYngtlNQDsMxLvVdHAw"
     }
    },
    "expect": {
@@ -1081,8 +1144,9 @@
      {
       "model": "Llama 3.1 8B Instruct",
       "shape": "prefill-heavy",
-      "grade": "G2",
+      "grade": "G1",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -1093,8 +1157,9 @@
      {
       "model": "Llama 3.1 8B Instruct",
       "shape": "decode-heavy",
-      "grade": "G2",
+      "grade": "G1",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -1107,6 +1172,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -1119,6 +1185,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -1131,6 +1198,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -1143,6 +1211,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -1155,6 +1224,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -1167,6 +1237,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -1178,12 +1249,297 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "oKmH_x5F1ji6Tv2VC0qIbRIGDhPxKPSivLEP23xX766qstLnpHzLALJFPgjV2qxfYKsHNOBsJLv9ov0Tu_vTAg"
+     "value": "WpjYg2Lu8o9A3U3T3BsjN1fyyDdv_upSSbDwA3K731s98kCS0gBSxCyWL7a6vzlk9lgbYngtlNQDsMxLvVdHAw"
     }
    },
    "expect": {
     "error": true,
     "reference_message": "meter"
+   }
+  },
+  {
+   "id": "V-15.2-d",
+   "title": "A model the unit cannot serve: zero, and no Grade",
+   "rules": [
+    "R-15.2"
+   ],
+   "op": "validate",
+   "input": {
+    "type": "svt.reference-rating",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
+    "seller_id": "seller-a",
+    "listing": "listing-1",
+    "unit": "one 8-device node",
+    "accelerators_per_unit": 8,
+    "silicon_class": "accelerator-class-x",
+    "panel_year": 2027,
+    "service_class": "interactive",
+    "limits": {
+     "ttft_base_ns": 2000000000,
+     "ttft_per_input_token_ns": 425000,
+     "tpot_ns": 200000000
+    },
+    "meter": {
+     "operator_id": "meter-m",
+     "certificate": "REFERENCE-UNCERTIFIED"
+    },
+    "scores": [
+     {
+      "model": "Llama 3.1 8B Instruct",
+      "shape": "prefill-heavy",
+      "grade": null,
+      "assurance_level": null,
+      "quality_evidence": null,
+      "precision": null,
+      "serving_system": null,
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "0.000000",
+      "served_tokens_per_accelerator_hour": "0.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "Llama 3.1 8B Instruct",
+      "shape": "decode-heavy",
+      "grade": "G1",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "Llama 3.1 405B Instruct",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "Llama 3.1 405B Instruct",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "gpt-oss-120b",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "gpt-oss-120b",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "DeepSeek-R1",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "DeepSeek-R1",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     }
+    ],
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "WpjYg2Lu8o9A3U3T3BsjN1fyyDdv_upSSbDwA3K731s98kCS0gBSxCyWL7a6vzlk9lgbYngtlNQDsMxLvVdHAw"
+    }
+   },
+   "expect": "ok"
+  },
+  {
+   "id": "V-15.2-e",
+   "title": "A score without a Grade is refused",
+   "rules": [
+    "R-15.2"
+   ],
+   "op": "validate",
+   "input": {
+    "type": "svt.reference-rating",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
+    "seller_id": "seller-a",
+    "listing": "listing-1",
+    "unit": "one 8-device node",
+    "accelerators_per_unit": 8,
+    "silicon_class": "accelerator-class-x",
+    "panel_year": 2027,
+    "service_class": "interactive",
+    "limits": {
+     "ttft_base_ns": 2000000000,
+     "ttft_per_input_token_ns": 425000,
+     "tpot_ns": 200000000
+    },
+    "meter": {
+     "operator_id": "meter-m",
+     "certificate": "REFERENCE-UNCERTIFIED"
+    },
+    "scores": [
+     {
+      "model": "Llama 3.1 8B Instruct",
+      "shape": "prefill-heavy",
+      "grade": null,
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "Llama 3.1 8B Instruct",
+      "shape": "decode-heavy",
+      "grade": "G1",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "Llama 3.1 405B Instruct",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "Llama 3.1 405B Instruct",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "gpt-oss-120b",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "gpt-oss-120b",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "DeepSeek-R1",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "DeepSeek-R1",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     }
+    ],
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "WpjYg2Lu8o9A3U3T3BsjN1fyyDdv_upSSbDwA3K731s98kCS0gBSxCyWL7a6vzlk9lgbYngtlNQDsMxLvVdHAw"
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "grade"
    }
   },
   {
@@ -1217,8 +1573,9 @@
      {
       "model": "Llama 3.1 8B Instruct",
       "shape": "prefill-heavy",
-      "grade": "G2",
+      "grade": "G1",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -1229,8 +1586,9 @@
      {
       "model": "Llama 3.1 8B Instruct",
       "shape": "decode-heavy",
-      "grade": "G2",
+      "grade": "G1",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -1243,6 +1601,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -1255,6 +1614,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -1267,6 +1627,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -1279,6 +1640,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -1291,6 +1653,7 @@
       "shape": "prefill-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -1303,6 +1666,7 @@
       "shape": "decode-heavy",
       "grade": "G2",
       "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
       "precision": "fp8",
       "serving_system": "example-serve 1.4",
       "offered_requests_per_s": "4.000000",
@@ -1314,7 +1678,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "oKmH_x5F1ji6Tv2VC0qIbRIGDhPxKPSivLEP23xX766qstLnpHzLALJFPgjV2qxfYKsHNOBsJLv9ov0Tu_vTAg"
+     "value": "WpjYg2Lu8o9A3U3T3BsjN1fyyDdv_upSSbDwA3K731s98kCS0gBSxCyWL7a6vzlk9lgbYngtlNQDsMxLvVdHAw"
     }
    },
    "expect": false
@@ -1371,6 +1735,147 @@
    "expect": {
     "per_unit_hour": "3600.000000"
    }
+  },
+  {
+   "id": "V-15.3-e",
+   "title": "Two yields rounded from one count agree to the last place but one",
+   "rules": [
+    "R-15.3"
+   ],
+   "op": "rating",
+   "input": {
+    "type": "svt.reference-rating",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
+    "seller_id": "seller-a",
+    "listing": "listing-1",
+    "unit": "one 8-device node",
+    "accelerators_per_unit": 2,
+    "silicon_class": "accelerator-class-x",
+    "panel_year": 2027,
+    "service_class": "interactive",
+    "limits": {
+     "ttft_base_ns": 2000000000,
+     "ttft_per_input_token_ns": 425000,
+     "tpot_ns": 200000000
+    },
+    "meter": {
+     "operator_id": "meter-m",
+     "certificate": "REFERENCE-UNCERTIFIED"
+    },
+    "scores": [
+     {
+      "model": "Llama 3.1 8B Instruct",
+      "shape": "prefill-heavy",
+      "grade": "G1",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "2318445.985401",
+      "served_tokens_per_accelerator_hour": "1159222.992701",
+      "provenance": "measured"
+     },
+     {
+      "model": "Llama 3.1 8B Instruct",
+      "shape": "decode-heavy",
+      "grade": "G1",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "2318445.985401",
+      "served_tokens_per_accelerator_hour": "1159222.992701",
+      "provenance": "measured"
+     },
+     {
+      "model": "Llama 3.1 405B Instruct",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "2318445.985401",
+      "served_tokens_per_accelerator_hour": "1159222.992701",
+      "provenance": "measured"
+     },
+     {
+      "model": "Llama 3.1 405B Instruct",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "2318445.985401",
+      "served_tokens_per_accelerator_hour": "1159222.992701",
+      "provenance": "measured"
+     },
+     {
+      "model": "gpt-oss-120b",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "2318445.985401",
+      "served_tokens_per_accelerator_hour": "1159222.992701",
+      "provenance": "measured"
+     },
+     {
+      "model": "gpt-oss-120b",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "2318445.985401",
+      "served_tokens_per_accelerator_hour": "1159222.992701",
+      "provenance": "measured"
+     },
+     {
+      "model": "DeepSeek-R1",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "2318445.985401",
+      "served_tokens_per_accelerator_hour": "1159222.992701",
+      "provenance": "measured"
+     },
+     {
+      "model": "DeepSeek-R1",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "2318445.985401",
+      "served_tokens_per_accelerator_hour": "1159222.992701",
+      "provenance": "measured"
+     }
+    ],
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "WpjYg2Lu8o9A3U3T3BsjN1fyyDdv_upSSbDwA3K731s98kCS0gBSxCyWL7a6vzlk9lgbYngtlNQDsMxLvVdHAw"
+    }
+   },
+   "expect": true
   },
   {
    "id": "V-15.4-a",
@@ -1437,6 +1942,288 @@
     "error": true,
     "reference_message": "R-15.4"
    }
+  },
+  {
+   "id": "V-15.5-a",
+   "title": "A level above A0 without evidence: not a rating",
+   "rules": [
+    "R-15.5"
+   ],
+   "op": "rating",
+   "input": {
+    "type": "svt.reference-rating",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
+    "seller_id": "seller-a",
+    "listing": "listing-1",
+    "unit": "one 8-device node",
+    "accelerators_per_unit": 8,
+    "silicon_class": "accelerator-class-x",
+    "panel_year": 2027,
+    "service_class": "interactive",
+    "limits": {
+     "ttft_base_ns": 2000000000,
+     "ttft_per_input_token_ns": 425000,
+     "tpot_ns": 200000000
+    },
+    "meter": {
+     "operator_id": "meter-m",
+     "certificate": "REFERENCE-UNCERTIFIED"
+    },
+    "scores": [
+     {
+      "model": "Llama 3.1 8B Instruct",
+      "shape": "prefill-heavy",
+      "grade": "G1",
+      "assurance_level": "A1",
+      "quality_evidence": null,
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "Llama 3.1 8B Instruct",
+      "shape": "decode-heavy",
+      "grade": "G1",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "Llama 3.1 405B Instruct",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "Llama 3.1 405B Instruct",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "gpt-oss-120b",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "gpt-oss-120b",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "DeepSeek-R1",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "DeepSeek-R1",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     }
+    ],
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "WpjYg2Lu8o9A3U3T3BsjN1fyyDdv_upSSbDwA3K731s98kCS0gBSxCyWL7a6vzlk9lgbYngtlNQDsMxLvVdHAw"
+    }
+   },
+   "expect": false
+  },
+  {
+   "id": "V-15.5-b",
+   "title": "A0 needs none",
+   "rules": [
+    "R-15.5"
+   ],
+   "op": "rating",
+   "input": {
+    "type": "svt.reference-rating",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
+    "seller_id": "seller-a",
+    "listing": "listing-1",
+    "unit": "one 8-device node",
+    "accelerators_per_unit": 8,
+    "silicon_class": "accelerator-class-x",
+    "panel_year": 2027,
+    "service_class": "interactive",
+    "limits": {
+     "ttft_base_ns": 2000000000,
+     "ttft_per_input_token_ns": 425000,
+     "tpot_ns": 200000000
+    },
+    "meter": {
+     "operator_id": "meter-m",
+     "certificate": "REFERENCE-UNCERTIFIED"
+    },
+    "scores": [
+     {
+      "model": "Llama 3.1 8B Instruct",
+      "shape": "prefill-heavy",
+      "grade": "G1",
+      "assurance_level": "A0",
+      "quality_evidence": null,
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "Llama 3.1 8B Instruct",
+      "shape": "decode-heavy",
+      "grade": "G1",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "Llama 3.1 405B Instruct",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "Llama 3.1 405B Instruct",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "gpt-oss-120b",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "gpt-oss-120b",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "DeepSeek-R1",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "DeepSeek-R1",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "assurance_level": "A1",
+      "quality_evidence": "efefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     }
+    ],
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "WpjYg2Lu8o9A3U3T3BsjN1fyyDdv_upSSbDwA3K731s98kCS0gBSxCyWL7a6vzlk9lgbYngtlNQDsMxLvVdHAw"
+    }
+   },
+   "expect": true
   }
  ]
 }

@@ -431,7 +431,7 @@
  },
  {
   "id": "R-5.6",
-  "text": "The Seller MUST publish the tokenizer, or a free way to count with it, and MUST refuse a request whose signed input length differs from its own count, or whose record could not be used for any other reason in R-9.1 or R-8.12. A record that differs from the signed request in request ID, contract, Deployment, Service Class or input length MUST NOT be used in settlement.",
+  "text": "The Seller MUST publish the tokenizer, or a free way to count with it, and MUST refuse a request whose signed input length differs from its own count, or whose record could not be used for any other reason in R-9.1 or R-8.12. A record that differs from the signed request in request ID, contract, Deployment, Service Class or input length, or whose request was signed under another price label, MUST NOT be used in settlement.",
   "articles": [
    "III.4",
    "V.5",
@@ -579,7 +579,7 @@
  },
  {
   "id": "R-6.12",
-  "text": "A Meter MUST ask and score every qualification, reference run and probe by this manifest, and MUST publish with its preregistration the SHA-256 of each public file it used.",
+  "text": "A Meter MUST ask and score every qualification, reference run and probe by the manifest of Section 6.2.",
   "articles": [
    "V.5",
    "VI.1"
@@ -587,7 +587,7 @@
   "roles": [
    "meter"
   ],
-  "check": "declared"
+  "check": "computed"
  },
  {
   "id": "R-7.1",
@@ -682,7 +682,7 @@
  },
  {
   "id": "R-8.5",
-  "text": "The Buyer's client MUST sign each request before sending it, and MUST countersign what it received: the digest of the Seller's record, and the time and number of tokens in each arrival.",
+  "text": "The Buyer's client MUST sign each request before sending it, with the digest of the price label it accepts, and MUST countersign what it received: the digest of the Seller's record, and the time and number of tokens in each arrival.",
   "articles": [
    "III.5",
    "VII.2"
@@ -706,7 +706,7 @@
  },
  {
   "id": "R-8.7",
-  "text": "A Seller MUST issue a signed price label before any contract is formed, with every field of the `price-label` schema. A contract's first period begins no earlier than the contract. Terms whose label was issued after their period began are refused.",
+  "text": "A Seller MUST issue a signed price label before any contract is formed, with every field of the `price-label` schema. A contract's first period begins no earlier than the contract. Terms whose label was issued after their period began are refused. One label prices a period, so a new label starts a new one.",
   "articles": [
    "III.10",
    "IV.1"
@@ -804,7 +804,7 @@
  },
  {
   "id": "R-9.1",
-  "text": "The Meter MUST exclude a Seller record that fails its schema, its signature or R-3.8; names another class or Deployment; differs from the signed request (R-5.6); arrived too far from the time the request was signed (R-8.5); reports more cached input than input; claims fewer output tokens than it logged as delivered; has times that run backwards, a delivery before the arrival included; has an `issued_at` before its arrival or its last delivery; shares its request ID with a different record (R-8.12); or lacks a request signed by the Buyer. Nothing is owed on an excluded record, and any charge on it is refunded in full.",
+  "text": "The Meter MUST exclude a Seller record that fails its schema, its signature or R-3.8; names another class or Deployment; differs from the signed request (R-5.6); arrived too far from the time the request was signed (R-8.5); reports more cached input than input; claims fewer output tokens than it logged as delivered; has times that run backwards, a delivery before the arrival included; has an `issued_at` before its arrival or its last delivery, or after `settled_at`; follows another version of this Specification than the label; shares its request ID with a different record (R-8.12); or lacks a request signed by the Buyer. Nothing is owed on an excluded record, and any charge on it is refunded in full.",
   "articles": [
    "III.1",
    "III.7",
@@ -1022,6 +1022,18 @@
   "check": "computed"
  },
  {
+  "id": "R-9.19",
+  "text": "A settlement MUST be refused, because no result would mean anything, when its inputs hold any of the following.",
+  "articles": [
+   "V.5",
+   "VII.2"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
   "id": "R-10.1",
   "text": "Probes MUST make up at least 1% of a Deployment's requests in a window. A window with fewer MUST NOT have the verdict `pass`. The Meter MUST watch the rate, and when traffic is about to push it below 1%, close the window at once and open another.",
   "articles": [
@@ -1035,7 +1047,7 @@
  },
  {
   "id": "R-10.2",
-  "text": "The Meter MUST set probe times and items with a cryptographically secure random generator and keep the schedule secret until the window closes.",
+  "text": "The Meter MUST set probe times and items with a cryptographically secure random generator and keep the schedule secret until the window closes. Before the window opens it MUST publish how many items it will score on each suite and the SHA-256 of the sealed schedule and items, and it MUST publish a result for every window it opens.",
   "articles": [
    "IV.1",
    "V.6"
@@ -1047,7 +1059,7 @@
  },
  {
   "id": "R-10.3",
-  "text": "A probe MUST carry no mark and run under the contract of a consenting Buyer and never one the Meter holds, and its items MUST be sealed: new or reworded items, never the text of a published one. Items are calibrated so that the reference run scores the same on them as on the public suite. Length and arrival pattern MUST be drawn to match live traffic, using only the counts and times in token records. Retired items MUST be published with their answers by the next renewal of the floor.",
+  "text": "A probe MUST carry no mark and run under the contract of a consenting Buyer and never one the Meter holds. That Buyer MUST NOT be an Affiliate of the Seller, and MUST be bound not to say which requests were probes. A probe's items MUST be sealed: new or reworded items, never the text of a published one. Items are calibrated so that the reference run scores the same on them as on the public suite. Length and arrival pattern MUST be drawn to match live traffic, using only the counts and times in token records. Retired items MUST be published with their answers by the next renewal of the floor.",
   "articles": [
    "III.6",
    "IV.1",
@@ -1096,7 +1108,7 @@
  },
  {
   "id": "R-10.7",
-  "text": "With fewer than 1,000 distinct scored items on any suite, the verdict MUST be `insufficient`. When the probes logged and received no token at all it MUST NOT be `pass`. An item that was sent and not fully answered within the limits MUST count as tested and not passed, unless the fault was the Meter's. An item asked twice counts once, by its first answer. An insufficient verdict fails no token and supports no claim above A0.",
+  "text": "With fewer than 1,000 distinct scored items on any suite, or fewer than were registered, the verdict MUST be `insufficient`. When the probes logged and received no token at all it MUST NOT be `pass`. An item that was sent and not fully answered within the limits MUST count as tested and not passed, unless the fault was the Meter's. An item asked twice counts once, by its first answer. An insufficient verdict fails no token and supports no claim above A0.",
   "articles": [
    "X.1"
   ],
@@ -1305,7 +1317,7 @@
  },
  {
   "id": "R-12.1",
-  "text": "Two figures MUST NOT be compared unless they share workload, offered load, Service Class, limits, Grade, floor version, supported Assurance Levels, spend basis and currency. They MAY be compared per Served Token alone only when model, version, precision and tokenizer are also equal. Any other comparison MUST use the price per Compliant Task, and is refused when either side lacks one.",
+  "text": "Two figures MUST NOT be compared unless they share workload, offered load, Service Class, limits, Grade, floor version, spend basis and currency, and either both or neither rest on probes. The comparison is made, and MUST be stated, at the highest Assurance Level that both support. They MAY be compared per Served Token alone only when model, version, precision and tokenizer are also equal. Any other comparison MUST use the price per Compliant Task, and is refused when either side lacks one.",
   "articles": [
    "II.9",
    "II.10",
@@ -1465,7 +1477,7 @@
  },
  {
   "id": "R-15.3",
-  "text": "The Administrator MUST publish the yield of Served Tokens per accelerator-hour by Grade and class of silicon: Served Tokens × 3,600 / (seconds × units × accelerators per unit). It MUST publish the yield per unit-hour beside it. In a rating the first is the second divided by the accelerators per unit, and a rating where it is not MUST NOT be published.",
+  "text": "The Administrator MUST publish the yield of Served Tokens per accelerator-hour by Grade and class of silicon: Served Tokens × 3,600 / (seconds × units × accelerators per unit). It MUST publish the yield per unit-hour beside it. In a rating the first is the second divided by the accelerators per unit, give or take 0.000001 for rounding, and a rating where it is not MUST NOT be published.",
   "articles": [
    "II.5",
    "XVII.2"
@@ -1485,6 +1497,19 @@
    "administrator"
   ],
   "check": "declared"
+ },
+ {
+  "id": "R-15.5",
+  "text": "A rating states an Assurance Level for the Grade in each cell, and MUST NOT state one above A0 without the digest of its evidence.",
+  "articles": [
+   "III.3",
+   "X.1"
+  ],
+  "roles": [
+   "seller",
+   "meter"
+  ],
+  "check": "computed"
  },
  {
   "id": "R-16.1",
@@ -1526,7 +1551,7 @@
  },
  {
   "id": "R-17.2",
-  "text": "A print MUST be withheld when its inputs fall below the minimum: 10 inputs, 3 Sellers, 3 Buyers, every Seller below 50% of volume, and every Buyer below 50% of the volume that has a Buyer.",
+  "text": "A print MUST be withheld when its inputs fall below the minimum: 10 inputs with different evidence (`evidence_digest`, so one contract split by language band counts once), 3 Sellers, 3 Buyers, every Seller below 50% of volume, and every Buyer below 50% of the volume that has a Buyer.",
   "articles": [
    "IX.3"
   ],

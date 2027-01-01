@@ -441,7 +441,7 @@
    "unit": "ppm of items correct",
    "article": "VI.1",
    "parameter": "Grade thresholds, floor version 2027.1: MMLU-Pro / GPQA Diamond / IFEval. G1 45% / 28% / 71%; G2 63% / 45% / 79%; G3 80% / 75% / 79%",
-   "rationale": "Set below public anchors, so that a faithful deployment of the anchor model clears each threshold on 1,000 items at least 95% of the time. MMLU-Pro and GPQA Diamond: Llama 3.1 8B (48.3 / 31.8) for G1 and Llama 3.1 70B (66.4 / 48.0) for G2. For G3: 82 to 90 on MMLU-Pro among 2025 reasoning models, and 79.2 on GPQA Diamond for DeepSeek V3.1 Terminus. IFEval: makers report the average of four scores (80.4 for 8B, 87.5 for 70B), and a count of items passed needs one of them, prompt-level strict. For 8B a third party measured 73.4 and 76.2 on it in two runs, and the lower sets G1. For 70B no such score was found: 81.9 is inferred, by taking off the 5.6 points that separate the two measures in the lower 8B run. G3 repeats G2's IFEval threshold. My pick, to be replaced by the first reference runs.",
+   "rationale": "Set below public anchors, so that a faithful deployment of the anchor model clears each threshold on 1,000 items at least 95% of the time. MMLU-Pro and GPQA Diamond: Llama 3.1 8B (48.3 / 31.8) for G1 and Llama 3.1 70B (66.4 / 48.0) for G2. For G3: 82 to 90 on MMLU-Pro among 2025 reasoning models, and 79.2 on GPQA Diamond for DeepSeek V3.1 Terminus. IFEval: makers report the average of four scores (80.4 for 8B, 87.5 for 70B), and a count of items passed needs one of them, prompt-level strict. For 8B a third party measured 73.4 and 76.2 on it in two runs, and the lower sets G1. That run has 541 items, so 73.4 carries a standard error of 1.9 points. If the true score were one error lower, the model would clear 71% about 64% of the time. For 70B no such score was found: 81.9 is inferred, by taking off the 5.6 points that separate the two measures in the lower 8B run. G3 repeats G2's IFEval threshold. My pick, to be replaced by the first reference runs.",
    "source": "Meta, Llama 3.3 model card; DeepSeek-V3.2 report, Table 2; Artificial Analysis, as listed by OpenRouter; Llama 3.1 evaluation details (the IFEval average); Hugging Face, Llama-3.1-8B-Instruct discussion 118 (the four scores)",
    "tier": 2
   },
@@ -452,7 +452,7 @@
    "article": "V.5; VI.1",
    "parameter": "How each suite is asked and scored: items, prompt, output limit, scoring",
    "rationale": "Two Meters that ask differently get different scores, and a verdict moves money. MMLU-Pro and GPQA Diamond follow the setting behind their anchors (five examples and none, both with reasoning). IFEval uses the one of its four scores that gives each item a pass or a fail. The output limit leaves room for a reasoning model. My pick.",
-   "source": "Llama 3.1 evaluation details; MMLU-Pro repository; IFEval paper, arXiv 2311.07911; my pick for the output limit and the GPQA wording",
+   "source": "Llama 3.1 evaluation details; MMLU-Pro repository; IFEval paper, arXiv 2311.07911; my pick for the output limit and the wording of the prompts",
    "tier": 2
   },
   {
@@ -636,7 +636,7 @@
    },
    "unit": "inputs per print",
    "article": "IX.3",
-   "parameter": "Minimum inputs to an Index print: 10 inputs, 3 unaffiliated Sellers, 3 unaffiliated Buyers, every Seller and every Buyer below 50% of volume",
+   "parameter": "Minimum inputs to an Index print: 10 inputs with different evidence, 3 unaffiliated Sellers, 3 unaffiliated Buyers, every Seller and every Buyer below 50% of volume",
    "rationale": "Three is the fewest Sellers with which no one of them can see the others' prices by subtraction from a published aggregate. Keeping every share below half keeps one party's trades from setting the median alone. My pick.",
    "source": "my pick",
    "tier": 3

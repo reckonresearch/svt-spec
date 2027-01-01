@@ -43,7 +43,7 @@ def check_result(r: dict[str, Any]) -> None:
     b, s = r["blind_test"], r["scores"].values()
     if (b["correct"] > b["samples"] or any(max(x["passed"], x["reference_passed"]) > x["tested"] for x in s)
             or (r["integrity"] or {}).get("failures", 0) > (r["integrity"] or {}).get("samples", 0)
-            or r["probes_sent"] > r["requests_observed"]
+            or r["probes_sent"] > r["requests_observed"] or any(x["tested"] > r["items_registered"] for x in s)
             or not parse(r["window"]["start"]) < parse(r["window"]["end"]) <= parse(r["issued_at"])):
         raise SvtError("probe result is impossible: a part exceeds its whole, or the window is empty or not yet over")
 
@@ -58,6 +58,8 @@ def sound(result: dict[str, Any]) -> bool:
 
 def verdict(result: dict[str, Any]) -> str:
     """The verdict of one probe result. Too few probes, or easy ones to spot, cannot pass it, and do not excuse a failure."""
+    if any(x["tested"] < result["items_registered"] for x in result["scores"].values()):
+        return "insufficient"  # stopped early: looking often and stopping on a bad run would fail honest Sellers
     found = floor_verdict(result["grade"], result["scores"])
     return "insufficient" if found == "pass" and not sound(result) else found
 

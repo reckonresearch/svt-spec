@@ -165,6 +165,8 @@ def figure(declaration: dict[str, Any], terms: dict[str, Any], seller_log: list[
         validate(task_results)
         _signed_by_party(task_results, keys, parties)
         tasks = task_results["results"]
+        if parse(task_results["issued_at"]) < end:
+            raise SvtError("task results were signed before the window closed")
         if task_results["contract_id"] != terms["contract_id"] or set(tasks) != {r.request_id for r in s.requests}:
             raise SvtError("task results must cover every request in the window, and no other")
     rows = [Row(r, r.outcomes[side], times_for(r, side), r.received_at is None or r.received_at < mid,
@@ -215,12 +217,16 @@ def compare(a: dict[str, Any], b: dict[str, Any]) -> dict[str, Any]:
     for f in (a, b):
         validate(f)
     for name, get in (("Grade and floor version", lambda f: (f["quality_floor"]["grade"], f["quality_floor"]["floor_version"])),
-                      ("supported Assurance Level", lambda f: f["quality_floor"]["assurance_supported"]),
                       ("Service Class and limits", lambda f: f["objective"]), ("workload", lambda f: f["workload"]),
                       ("offered load", lambda f: f["offered_load"]), ("spend basis", lambda f: f["spend_basis"]),
                       ("currency", lambda f: f["currency"])):
         if get(a) != get(b):
             raise SvtError(f"figures with a different {name} are not comparable")
+
+    shared = set(a["quality_floor"]["assurance_supported"]) & set(b["quality_floor"]["assurance_supported"])
+    level = max(shared)
+    if level == "A0" and any(len(f["quality_floor"]["assurance_supported"]) > 1 for f in (a, b)):
+        raise SvtError("one figure's quality was probed and the other's was only declared: they have no Assurance Level in common above A0")
 
     def cheaper(key: str) -> str | None:
         x, y = (f["results"]["aggregate"][key] for f in (a, b))
@@ -235,7 +241,7 @@ def compare(a: dict[str, Any], b: dict[str, Any]) -> dict[str, Any]:
         raise SvtError("different models: a comparison needs the price per Compliant Task on both sides")
     differ = by_task is not None and by_token != by_task
     task_governs = not same or differ  # where the two rankings differ, the task price governs, in one model too
-    return {"same_model": same, "cheaper_by_served_token": by_token, "cheaper_by_compliant_task": by_task,
+    return {"same_model": same, "assurance_level": level, "cheaper_by_served_token": by_token, "cheaper_by_compliant_task": by_task,
             "rankings_differ": differ, "governing_unit": "compliant_task" if task_governs else "served_token",
             "governing": by_task if task_governs else by_token,
             "provenance": weakest([a["provenance"], b["provenance"]])}

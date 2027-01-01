@@ -135,10 +135,18 @@ def _check_clock(doc: dict[str, Any]) -> None:
         raise SvtError("declared clock uncertainty is above the limit")
 
 
-def check_record(rec: dict[str, Any], terms: dict[str, Any], keys: dict[str, Any]) -> None:
-    """Raise unless this Seller record may be used in settlement (R-9.1)."""
+def _check_edition(doc: dict[str, Any], terms: dict[str, Any]) -> None:
+    if doc["spec_version"] != terms["price_label"]["spec_version"]:
+        raise SvtError("document follows another version of the Specification than the contract")
+    if parse(doc["issued_at"]) > parse(terms["settled_at"]):
+        raise SvtError("document is dated after the settlement")
+
+
+def check_record(rec: dict[str, Any], terms: dict[str, Any], keys: dict[str, Any], priced: str) -> None:
+    """Raise unless this Seller record may be used in settlement (R-9.1). `priced` is the digest of the label."""
     validate(rec)
     verify(rec, keys, role="seller", owner=terms["seller_id"])
+    _check_edition(rec, terms)
     label = terms["price_label"]
     for name in ("service_class", "deployment_id"):
         if rec[name] != label[name]:
@@ -159,6 +167,8 @@ def check_record(rec: dict[str, Any], terms: dict[str, Any], keys: dict[str, Any
     for name in ("request_id", "contract_id", "deployment_id", "service_class", "input_tokens"):
         if auth[name] != rec[name]:
             raise SvtError(f"record {name} differs from the Buyer's signed request")
+    if auth["label_digest"] != priced:
+        raise SvtError("the Buyer signed this request under another price label")
     _check_clock(auth)
     slack = P["transit_allowance_ns"] + auth["clock"]["uncertainty_ns"] + rec["clock"]["uncertainty_ns"]
     upload = P["upload_allowance_per_input_token_ns"] * rec["input_tokens"]
@@ -175,6 +185,7 @@ def closes_at(terms: dict[str, Any]) -> int:
 def check_receipt(receipt: dict[str, Any], terms: dict[str, Any], keys: dict[str, Any]) -> None:
     validate(receipt)
     verify(receipt, keys, role="buyer", owner=terms["buyer_id"])
+    _check_edition(receipt, terms)
     _check_clock(receipt)
     if sum(c["tokens"] for c in receipt["receipts"]) > P["max_output_tokens"]:
         raise SvtError("countersignature holds more tokens than a request may have")
@@ -339,6 +350,7 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
 
     audits = {a["request_id"] for d in now for a in d["reasoning_audits"]
               if not a["passed"] and a["contract_id"] == terms["contract_id"]}
+    priced = digest(label)
     for rid in sorted(records):
         docs, receipt = records[rid], receipts.get(rid)
         code = note = ""
@@ -346,7 +358,7 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
             code, note = "CONFLICTING_SELLER_RECORDS", "different documents carry this request ID"
         else:
             try:
-                check_record(docs[0], terms, keys)
+                check_record(docs[0], terms, keys, priced)
                 if not _authorized(docs[0], terms, keys):
                     code, note = "REQUEST_NOT_AUTHORIZED", "the Buyer did not sign this request"
             except (SvtError, SignatureError) as exc:
