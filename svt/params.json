@@ -466,6 +466,26 @@
    "tier": 1
   },
   {
+   "id": "reference_runs",
+   "value": 4,
+   "unit": "runs on the same items",
+   "article": "IV.1; VI.1",
+   "parameter": "Reference runs behind one reference score",
+   "rationale": "One run is a sample too. With one, a faithful Deployment is flagged in up to 9% of windows, and with four in at most about 3% (scripts/false_alarms.py). My pick.",
+   "source": "my pick; simulation",
+   "tier": 3
+  },
+  {
+   "id": "registry_entry_days",
+   "value": 366,
+   "unit": "days",
+   "article": "VI.2",
+   "parameter": "Longest life of a registry entry",
+   "rationale": "A floor version may be used for 12 months, and no entry should outlast the test behind it. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
    "id": "material_quality_ppm",
    "value": 10000,
    "unit": "ppm (1%) relative",
@@ -592,6 +612,16 @@
    "article": "IV.1",
    "parameter": "Indistinguishability test: largest upper bound on a classifier's accuracy at telling probes from traffic",
    "rationale": "50% is a coin toss. At 55% on balanced samples, a Seller that spares everything its best classifier might call a probe can degrade at most about 10% of live traffic unseen. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "blind_control_ppm",
+   "value": 950000,
+   "unit": "ppm (95%)",
+   "article": "IV.1; V.6",
+   "parameter": "Indistinguishability test: smallest accuracy the classifier must reach on probes that carry a mark",
+   "rationale": "A classifier that cannot find a marked probe proves nothing by missing an unmarked one. My pick.",
    "source": "my pick",
    "tier": 3
   },

@@ -307,11 +307,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "pq22odWIaGe9r8L4bWX-hXQBoAnhzNMlloSK7cP4K2igw8GYE0PW22-TJg0RrG-aWSugTXzbTyTVc-dJTYJkBQ"
+       "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
       }
      }
     ],
@@ -965,11 +966,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "pq22odWIaGe9r8L4bWX-hXQBoAnhzNMlloSK7cP4K2igw8GYE0PW22-TJg0RrG-aWSugTXzbTyTVc-dJTYJkBQ"
+       "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
       }
      }
     ],
@@ -1401,11 +1403,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "pq22odWIaGe9r8L4bWX-hXQBoAnhzNMlloSK7cP4K2igw8GYE0PW22-TJg0RrG-aWSugTXzbTyTVc-dJTYJkBQ"
+       "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
       }
      }
     ],
@@ -1817,11 +1820,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "pq22odWIaGe9r8L4bWX-hXQBoAnhzNMlloSK7cP4K2igw8GYE0PW22-TJg0RrG-aWSugTXzbTyTVc-dJTYJkBQ"
+       "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
       }
      }
     ],
@@ -3038,11 +3042,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "pq22odWIaGe9r8L4bWX-hXQBoAnhzNMlloSK7cP4K2igw8GYE0PW22-TJg0RrG-aWSugTXzbTyTVc-dJTYJkBQ"
+       "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
       }
      }
     ],
@@ -3131,6 +3136,11 @@
       "id": "R-4.4",
       "met": true,
       "evidence": "https://example.org/evidence/R-4.4"
+     },
+     {
+      "id": "R-6.14",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.14"
      },
      {
       "id": "R-8.6",
@@ -3462,11 +3472,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "svw5yY4bYIBIIHDvta2Tcw-oRdhHOp2D5KUPSmvoAkGF-73XHqZV6ISslm294XmWg7ECE1ngl1hSGZNhkGttBQ"
+       "value": "dtMy9juuI1MCPAOmCY9EmGRAXqGMbipOOuKeoziFx5bLoaTFH2fVt6ZmavP6m9fLUAICtn8erkDyTtbkwWpTAQ"
       }
      },
      {
@@ -3522,11 +3533,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "pq22odWIaGe9r8L4bWX-hXQBoAnhzNMlloSK7cP4K2igw8GYE0PW22-TJg0RrG-aWSugTXzbTyTVc-dJTYJkBQ"
+       "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
       }
      }
     ],
@@ -3825,11 +3837,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "w-U76GrIxxKVI1rb0YEvxLDt1WiY67E3CzMLPGmRIq1yI_7zvBZdOtlSNHc6fiTEEhSSxoZwbLxjl5anVkOEAw"
+       "value": "STivGyixrxo7lwi2iqUxmIXLL4yY0EGJKsScD7mKPvC6V2YfM4tDsQwY2Q37Gwv0VMfQBKxFkBy3HiwfkW1EBQ"
       }
      },
      {
@@ -3885,11 +3898,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "pq22odWIaGe9r8L4bWX-hXQBoAnhzNMlloSK7cP4K2igw8GYE0PW22-TJg0RrG-aWSugTXzbTyTVc-dJTYJkBQ"
+       "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
       }
      }
     ],
@@ -4188,11 +4202,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "svw5yY4bYIBIIHDvta2Tcw-oRdhHOp2D5KUPSmvoAkGF-73XHqZV6ISslm294XmWg7ECE1ngl1hSGZNhkGttBQ"
+       "value": "dtMy9juuI1MCPAOmCY9EmGRAXqGMbipOOuKeoziFx5bLoaTFH2fVt6ZmavP6m9fLUAICtn8erkDyTtbkwWpTAQ"
       }
      },
      {
@@ -4248,11 +4263,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "pq22odWIaGe9r8L4bWX-hXQBoAnhzNMlloSK7cP4K2igw8GYE0PW22-TJg0RrG-aWSugTXzbTyTVc-dJTYJkBQ"
+       "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
       }
      }
     ],
@@ -4573,11 +4589,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "pq22odWIaGe9r8L4bWX-hXQBoAnhzNMlloSK7cP4K2igw8GYE0PW22-TJg0RrG-aWSugTXzbTyTVc-dJTYJkBQ"
+       "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
       }
      }
     ],
@@ -4898,11 +4915,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "pq22odWIaGe9r8L4bWX-hXQBoAnhzNMlloSK7cP4K2igw8GYE0PW22-TJg0RrG-aWSugTXzbTyTVc-dJTYJkBQ"
+       "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
       }
      }
     ],
@@ -5239,11 +5257,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "pq22odWIaGe9r8L4bWX-hXQBoAnhzNMlloSK7cP4K2igw8GYE0PW22-TJg0RrG-aWSugTXzbTyTVc-dJTYJkBQ"
+       "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
       }
      }
     ],
@@ -5565,11 +5584,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "pq22odWIaGe9r8L4bWX-hXQBoAnhzNMlloSK7cP4K2igw8GYE0PW22-TJg0RrG-aWSugTXzbTyTVc-dJTYJkBQ"
+       "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
       }
      }
     ],
@@ -5891,11 +5911,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "pq22odWIaGe9r8L4bWX-hXQBoAnhzNMlloSK7cP4K2igw8GYE0PW22-TJg0RrG-aWSugTXzbTyTVc-dJTYJkBQ"
+       "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
       }
      }
     ],
@@ -6285,11 +6306,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "pq22odWIaGe9r8L4bWX-hXQBoAnhzNMlloSK7cP4K2igw8GYE0PW22-TJg0RrG-aWSugTXzbTyTVc-dJTYJkBQ"
+       "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
       }
      }
     ],
@@ -6598,11 +6620,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "pq22odWIaGe9r8L4bWX-hXQBoAnhzNMlloSK7cP4K2igw8GYE0PW22-TJg0RrG-aWSugTXzbTyTVc-dJTYJkBQ"
+       "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
       }
      }
     ],
@@ -6907,11 +6930,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "pq22odWIaGe9r8L4bWX-hXQBoAnhzNMlloSK7cP4K2igw8GYE0PW22-TJg0RrG-aWSugTXzbTyTVc-dJTYJkBQ"
+       "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
       }
      }
     ],
@@ -7216,11 +7240,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "pq22odWIaGe9r8L4bWX-hXQBoAnhzNMlloSK7cP4K2igw8GYE0PW22-TJg0RrG-aWSugTXzbTyTVc-dJTYJkBQ"
+       "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
       }
      }
     ],
@@ -7273,6 +7298,167 @@
   },
   {
    "id": "V-6.12-a",
+   "title": "A meter's statement that leaves out R-6.12 is refused",
+   "rules": [
+    "R-6.12"
+   ],
+   "op": "conform",
+   "input": {
+    "type": "svt.conformance-statement",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
+    "party_id": "meter-example",
+    "role": "meter",
+    "rules": [
+     {
+      "id": "R-1.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.4"
+     },
+     {
+      "id": "R-1.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.5"
+     },
+     {
+      "id": "R-1.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.6"
+     },
+     {
+      "id": "R-2.8",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-2.8"
+     },
+     {
+      "id": "R-4.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-4.6"
+     },
+     {
+      "id": "R-6.13",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.13"
+     },
+     {
+      "id": "R-6.14",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.14"
+     },
+     {
+      "id": "R-8.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.6"
+     },
+     {
+      "id": "R-9.17",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.17"
+     },
+     {
+      "id": "R-10.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.1"
+     },
+     {
+      "id": "R-10.2",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.2"
+     },
+     {
+      "id": "R-10.3",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.3"
+     },
+     {
+      "id": "R-10.8",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.8"
+     },
+     {
+      "id": "R-10.10",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.10"
+     },
+     {
+      "id": "R-10.15",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.15"
+     },
+     {
+      "id": "R-11.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-11.4"
+     },
+     {
+      "id": "R-18.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-18.6"
+     },
+     {
+      "id": "R-18.8",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-18.8"
+     },
+     {
+      "id": "R-19.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.1"
+     },
+     {
+      "id": "R-19.2",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.2"
+     },
+     {
+      "id": "R-19.3",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.3"
+     },
+     {
+      "id": "R-19.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.4"
+     },
+     {
+      "id": "R-19.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.5"
+     },
+     {
+      "id": "R-20.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-20.1"
+     },
+     {
+      "id": "R-20.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-20.5"
+     },
+     {
+      "id": "R-22.3",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-22.3"
+     }
+    ],
+    "vectors": {
+     "suite_digest": "29a6a5e3c39862766d200557894f42fe0afed05234816b0ca9cbb59bbc1d6023",
+     "passed": 1,
+     "failed": 0
+    },
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "R-6.12"
+   }
+  },
+  {
+   "id": "V-6.12-b",
    "title": "Letter given by: So the answer is (D). I am confident this answer is Correct.",
    "rules": [
     "R-6.12"
@@ -7285,7 +7471,7 @@
    "expect": "D"
   },
   {
-   "id": "V-6.12-b",
+   "id": "V-6.12-c",
    "title": "Letter given by: The answer is (D). Any other answer is Incorrect.",
    "rules": [
     "R-6.12"
@@ -7298,7 +7484,7 @@
    "expect": "D"
   },
   {
-   "id": "V-6.12-c",
+   "id": "V-6.12-d",
    "title": "Letter given by: The answer is **(B)**.",
    "rules": [
     "R-6.12"
@@ -7311,7 +7497,7 @@
    "expect": "B"
   },
   {
-   "id": "V-6.12-d",
+   "id": "V-6.12-e",
    "title": "Letter given by: the answer is: C",
    "rules": [
     "R-6.12"
@@ -7324,7 +7510,7 @@
    "expect": "C"
   },
   {
-   "id": "V-6.12-e",
+   "id": "V-6.12-f",
    "title": "Letter given by: The answer is (A). Wait. The answer is (J).",
    "rules": [
     "R-6.12"
@@ -7337,7 +7523,7 @@
    "expect": "J"
   },
   {
-   "id": "V-6.12-f",
+   "id": "V-6.12-g",
    "title": "Letter given by: The answer is (E).",
    "rules": [
     "R-6.12"
@@ -7350,7 +7536,7 @@
    "expect": null
   },
   {
-   "id": "V-6.12-g",
+   "id": "V-6.12-h",
    "title": "Letter given by: I would pick D.",
    "rules": [
     "R-6.12"
@@ -7363,7 +7549,7 @@
    "expect": null
   },
   {
-   "id": "V-6.12-h",
+   "id": "V-6.12-i",
    "title": "Letter given by: The answer is (b), and another answer is C.",
    "rules": [
     "R-6.12"
@@ -7376,7 +7562,7 @@
    "expect": "B"
   },
   {
-   "id": "V-6.12-i",
+   "id": "V-6.12-j",
    "title": "Letter given by: ANSWER IS D",
    "rules": [
     "R-6.12"
@@ -7389,7 +7575,7 @@
    "expect": "D"
   },
   {
-   "id": "V-6.12-j",
+   "id": "V-6.12-k",
    "title": "Letter given by: The answer is I’d say D",
    "rules": [
     "R-6.12"
@@ -7402,7 +7588,7 @@
    "expect": null
   },
   {
-   "id": "V-6.12-k",
+   "id": "V-6.12-l",
    "title": "Letter given by: The answer is I'd say D",
    "rules": [
     "R-6.12"
@@ -7415,7 +7601,7 @@
    "expect": null
   },
   {
-   "id": "V-6.12-l",
+   "id": "V-6.12-m",
    "title": "Letter given by: The answer is B2",
    "rules": [
     "R-6.12"
@@ -7428,7 +7614,7 @@
    "expect": null
   },
   {
-   "id": "V-6.12-m",
+   "id": "V-6.12-n",
    "title": "Letter given by: The answer is **C**",
    "rules": [
     "R-6.12"
@@ -7441,7 +7627,7 @@
    "expect": "C"
   },
   {
-   "id": "V-6.12-n",
+   "id": "V-6.12-o",
    "title": "Letter given by: The answer is _C_",
    "rules": [
     "R-6.12"
@@ -7454,7 +7640,7 @@
    "expect": "C"
   },
   {
-   "id": "V-6.12-o",
+   "id": "V-6.12-p",
    "title": "Letter given by: The answer is _C",
    "rules": [
     "R-6.12"
@@ -7467,7 +7653,7 @@
    "expect": "C"
   },
   {
-   "id": "V-6.12-p",
+   "id": "V-6.12-q",
    "title": "Letter given by: The answer is a mix of both effects.",
    "rules": [
     "R-6.12"
@@ -7480,7 +7666,7 @@
    "expect": null
   },
   {
-   "id": "V-6.12-q",
+   "id": "V-6.12-r",
    "title": "Letter given by: The answer is İ",
    "rules": [
     "R-6.12"
@@ -7493,7 +7679,7 @@
    "expect": null
   },
   {
-   "id": "V-6.12-r",
+   "id": "V-6.12-s",
    "title": "Letter given by: The anſwer is (C)",
    "rules": [
     "R-6.12"
@@ -7506,7 +7692,7 @@
    "expect": null
   },
   {
-   "id": "V-6.12-s",
+   "id": "V-6.12-t",
    "title": "An MMLU-Pro prompt, byte for byte",
    "rules": [
     "R-6.12"
@@ -7539,7 +7725,7 @@
    }
   },
   {
-   "id": "V-6.12-t",
+   "id": "V-6.12-u",
    "title": "One choice is no question",
    "rules": [
     "R-6.12"
@@ -7559,7 +7745,7 @@
    }
   },
   {
-   "id": "V-6.12-u",
+   "id": "V-6.12-v",
    "title": "GPQA shows no examples",
    "rules": [
     "R-6.12"
@@ -7590,7 +7776,7 @@
    }
   },
   {
-   "id": "V-6.12-v",
+   "id": "V-6.12-w",
    "title": "Examples in file order, and white space kept as in the file",
    "rules": [
     "R-6.12"
@@ -7629,7 +7815,7 @@
    }
   },
   {
-   "id": "V-6.12-w",
+   "id": "V-6.12-x",
    "title": "A GPQA prompt: choices in the order of their hashes",
    "rules": [
     "R-6.12"
@@ -7647,6 +7833,293 @@
    },
    "expect": {
     "prompt": "The question has one right choice. Reason step by step. Then end with: the answer is (X), where X is the letter of your choice.\n\nQuestion:\n2 + 2?\nOptions:\nA. 4\nB. 3\nC. 6\nD. 5\nAnswer: Let's think step by step."
+   }
+  },
+  {
+   "id": "V-6.13-a",
+   "title": "A meter's statement that leaves out R-6.13 is refused",
+   "rules": [
+    "R-6.13"
+   ],
+   "op": "conform",
+   "input": {
+    "type": "svt.conformance-statement",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
+    "party_id": "meter-example",
+    "role": "meter",
+    "rules": [
+     {
+      "id": "R-1.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.4"
+     },
+     {
+      "id": "R-1.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.5"
+     },
+     {
+      "id": "R-1.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.6"
+     },
+     {
+      "id": "R-2.8",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-2.8"
+     },
+     {
+      "id": "R-4.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-4.6"
+     },
+     {
+      "id": "R-6.12",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.12"
+     },
+     {
+      "id": "R-6.14",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.14"
+     },
+     {
+      "id": "R-8.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.6"
+     },
+     {
+      "id": "R-9.17",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.17"
+     },
+     {
+      "id": "R-10.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.1"
+     },
+     {
+      "id": "R-10.2",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.2"
+     },
+     {
+      "id": "R-10.3",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.3"
+     },
+     {
+      "id": "R-10.8",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.8"
+     },
+     {
+      "id": "R-10.10",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.10"
+     },
+     {
+      "id": "R-10.15",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.15"
+     },
+     {
+      "id": "R-11.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-11.4"
+     },
+     {
+      "id": "R-18.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-18.6"
+     },
+     {
+      "id": "R-18.8",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-18.8"
+     },
+     {
+      "id": "R-19.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.1"
+     },
+     {
+      "id": "R-19.2",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.2"
+     },
+     {
+      "id": "R-19.3",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.3"
+     },
+     {
+      "id": "R-19.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.4"
+     },
+     {
+      "id": "R-19.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.5"
+     },
+     {
+      "id": "R-20.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-20.1"
+     },
+     {
+      "id": "R-20.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-20.5"
+     },
+     {
+      "id": "R-22.3",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-22.3"
+     }
+    ],
+    "vectors": {
+     "suite_digest": "29a6a5e3c39862766d200557894f42fe0afed05234816b0ca9cbb59bbc1d6023",
+     "passed": 1,
+     "failed": 0
+    },
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "R-6.13"
+   }
+  },
+  {
+   "id": "V-6.14-a",
+   "title": "A seller's statement that leaves out R-6.14 is refused",
+   "rules": [
+    "R-6.14"
+   ],
+   "op": "conform",
+   "input": {
+    "type": "svt.conformance-statement",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
+    "party_id": "seller-example",
+    "role": "seller",
+    "rules": [
+     {
+      "id": "R-1.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.4"
+     },
+     {
+      "id": "R-1.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.6"
+     },
+     {
+      "id": "R-2.8",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-2.8"
+     },
+     {
+      "id": "R-3.7",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-3.7"
+     },
+     {
+      "id": "R-4.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-4.4"
+     },
+     {
+      "id": "R-6.10",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.10"
+     },
+     {
+      "id": "R-8.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.6"
+     },
+     {
+      "id": "R-8.13",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.13"
+     },
+     {
+      "id": "R-8.14",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.14"
+     },
+     {
+      "id": "R-9.11",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.11"
+     },
+     {
+      "id": "R-9.13",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.13"
+     },
+     {
+      "id": "R-9.16",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.16"
+     },
+     {
+      "id": "R-10.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.5"
+     },
+     {
+      "id": "R-10.14",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.14"
+     },
+     {
+      "id": "R-11.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-11.4"
+     },
+     {
+      "id": "R-17.10",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-17.10"
+     },
+     {
+      "id": "R-19.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.4"
+     },
+     {
+      "id": "R-20.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-20.1"
+     },
+     {
+      "id": "R-22.3",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-22.3"
+     }
+    ],
+    "vectors": {
+     "suite_digest": "29a6a5e3c39862766d200557894f42fe0afed05234816b0ca9cbb59bbc1d6023",
+     "passed": 1,
+     "failed": 0
+    },
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "R-6.14"
    }
   }
  ]

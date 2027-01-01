@@ -256,11 +256,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "pq22odWIaGe9r8L4bWX-hXQBoAnhzNMlloSK7cP4K2igw8GYE0PW22-TJg0RrG-aWSugTXzbTyTVc-dJTYJkBQ"
+       "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
       }
      }
     ],
@@ -565,11 +566,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "pq22odWIaGe9r8L4bWX-hXQBoAnhzNMlloSK7cP4K2igw8GYE0PW22-TJg0RrG-aWSugTXzbTyTVc-dJTYJkBQ"
+       "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
       }
      }
     ],
@@ -705,6 +707,11 @@
       "id": "R-6.10",
       "met": true,
       "evidence": "https://example.org/evidence/R-6.10"
+     },
+     {
+      "id": "R-6.14",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.14"
      },
      {
       "id": "R-8.6",
@@ -1224,11 +1231,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "h76XYS7KreHgE0cstDmdssSaZ5tWjmFnoSbIK845uMoMNiGExgd4EgztkH1w3VUU8Y5ak9Zg-x5dojDQONLDAQ"
+       "value": "iNtsYGlvlkEOPJmQf1kpOmJHv3vRftKD2PwrZmS8qHU9_DUeYBBrwGEfhQtwBNeKZEC1_oUwc38wUaEbnhT_Bw"
       }
      }
     ],
@@ -1541,11 +1549,12 @@
       "integrity": null,
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "closed_by": "complete",
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "cAUi0dubkpFmDKiiJ8hHPWR9iE4iqfIcNzF4yGt4s2tysEyMm-4ZoLuafu6UysXs8MFvyfkxHh778akdtXjLBA"
+       "value": "CTUzNOsonITmUAa4mEP7j8Pbiy05W8_WorDK0-E4YTuIwGIgagU3KS3uhy0pxFOhjkOKQSA7tImRK7GdGNikBw"
       }
      }
     ],
@@ -1630,9 +1639,34 @@
       "evidence": "https://example.org/evidence/R-2.8"
      },
      {
+      "id": "R-6.12",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.12"
+     },
+     {
+      "id": "R-6.13",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.13"
+     },
+     {
+      "id": "R-6.14",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.14"
+     },
+     {
       "id": "R-8.6",
       "met": true,
       "evidence": "https://example.org/evidence/R-8.6"
+     },
+     {
+      "id": "R-9.17",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.17"
+     },
+     {
+      "id": "R-10.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.1"
      },
      {
       "id": "R-10.2",
@@ -1645,9 +1679,19 @@
       "evidence": "https://example.org/evidence/R-10.3"
      },
      {
+      "id": "R-10.8",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.8"
+     },
+     {
       "id": "R-10.10",
       "met": true,
       "evidence": "https://example.org/evidence/R-10.10"
+     },
+     {
+      "id": "R-10.15",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.15"
      },
      {
       "id": "R-11.4",

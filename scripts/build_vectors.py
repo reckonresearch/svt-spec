@@ -160,7 +160,7 @@ def probe(passed: tuple[int, int, int] = (700, 500, 900), **over: Any) -> dict[s
            "window": {"start": DAY0, "end": DAY1}, "probes_sent": 3000, "requests_observed": 200000, "provenance": "measured",
            "scores": {s: {"tested": 1000, "passed": n, "reference_passed": n} for s, n in zip(("mmlu_pro", "gpqa_diamond", "ifeval"), passed, strict=True)},
            "cache_findings": [], "reasoning_audits": [], "timing_bias_ns": 0, "stream_bias_ns": 0, "delivery": delivered(100000, 100000),
-           "blind_test": {"correct": 1000, "samples": 2000}, "integrity": None, "preregistration": "https://example.org/prereg/1", "schedule_digest": "cd" * 32, **over}
+           "blind_test": {"correct": 1000, "samples": 2000}, "integrity": None, "preregistration": "https://example.org/prereg/1", "schedule_digest": "cd" * 32, "closed_by": "complete", **over}
     doc.setdefault("items_registered", max(1000, *(s["tested"] for s in doc["scores"].values())))
     return sign(doc, KEYS["meter-m"])
 
@@ -1383,7 +1383,7 @@ def s1() -> None:
     all_rules = rules()
 
     def statement(role: str, skip: str = "") -> dict[str, Any]:
-        mine = [r["id"] for r in all_rules if r["check"] == "declared" and role in r["roles"] and r["id"] != skip]
+        mine = [r["id"] for r in all_rules if "declared" in r["check"] and role in r["roles"] and r["id"] != skip]
         return {"type": "svt.conformance-statement", "spec_version": V, "issued_at": SETTLED, "party_id": f"{role}-example", "role": role,
                 "rules": [{"id": i, "met": True, "evidence": f"https://example.org/evidence/{i}"} for i in mine],
                 "vectors": {"suite_digest": suite, "passed": 1, "failed": 0}, "signature": {
@@ -1404,7 +1404,7 @@ def s1() -> None:
     add("R-1.3", "An unknown type is refused", "validate", {"type": "svt.receipt"}, refuse("unknown document type"))
     add("R-1.3", "An unknown field is refused", "validate", {**request("r1", GOOD)[0], "note": "x"}, refuse("note"))
     for r in all_rules:
-        if r["check"] == "declared":
+        if "declared" in r["check"]:
             role = r["roles"][0]
             add(r["id"], f"{'An' if role[0] == 'a' else 'A'} {role}'s statement that leaves out {r['id']} is refused", "conform", statement(role, r["id"]), refuse(r["id"]))
 
@@ -1455,6 +1455,49 @@ def round9() -> None:
     b = copy.deepcopy(b)
     del b["quality_floor"]["assurance_supported"]
     add("R-10.11", "A figure that states a Grade and no level is refused", "validate", b, refuse("assurance_supported"))
+
+
+def round12() -> None:
+    """Gaps that the twelfth review found."""
+    late, receipt = request("r1", [(1101, 100)])
+    junk = {"request_id": "", "contract_id": "contract-1"}
+    for log in ("seller_log", "buyer_log"):
+        b = bundle((late, receipt))
+        b[log].append(junk)
+        add("R-9.1", f"An empty request ID in the {log.split('_')[0]}'s log cannot stop a refund", "reconcile", b,
+            {"refund": "0.005400", "codes": [], "requests": [{"request_id": "r1"}]}, "R-9.14")
+    rec, receipt = request("r1", GOOD)
+    names = ("mmlu_pro", "gpqa_diamond", "ifeval")
+
+    def part(*tested: int) -> dict[str, Any]:
+        return {s: {"tested": n, "passed": n * 3 // 10, "reference_passed": n * 9 // 10} for s, n in zip(names, tested, strict=True)}
+    month = {"start": "2026-12-13T00:00:00.000000000Z", "end": DAY1}
+    cut = {"scores": part(1100, 1100, 1099), "items_registered": 1100, "probes_sent": 3300}
+    add("R-10.7", "One suite one item short of its registered count: no verdict", "floor_verdict", probe(closed_by="time", window=month, **cut), "insufficient")
+    add("R-10.2", "One suite scored one item more than registered", "reconcile",
+        bundle((rec, receipt), probes=[probe(scores=part(1100, 1100, 1101), items_registered=1100, probes_sent=3301)]), refuse("impossible"), "R-9.19")
+    add("R-10.1", "A Meter that stops a failing window early is refused", "reconcile", bundle((rec, receipt), probes=[probe(**cut)]), refuse("closed before"))
+    add("R-10.1", "nor can it say that the time was up", "reconcile", bundle((rec, receipt), probes=[probe(closed_by="time", **cut)]), refuse("closed before"))
+    add("R-10.1", "After 31 days it is accepted, and says nothing", "reconcile", bundle((rec, receipt), probes=[probe(closed_by="time", window=month, **cut)]),
+        {"counts": {"governing": 100}, "assurance_supported": ["A0"]})
+    ended = probe(closed_by="deployment_ended", window={"start": DAY0, "end": NOON}, **cut)
+    add("R-10.1", "A window that ended with a Deployment that did not end is refused", "reconcile", bundle((rec, receipt), probes=[ended]), refuse("did not end then"))
+    gone = change_notice(effective_at=NOON, issued_at="2027-01-11T00:00:00.000000000Z")
+    add("R-10.1", "With a notice for that moment it is accepted, and fails no token", "reconcile", bundle((rec, receipt), probes=[ended], material_changes=[gone]),
+        {"counts": {"governing": 100}})
+    add("R-10.1", "and with a registry entry that ended then", "reconcile",
+        bundle((rec, receipt), probes=[ended], registry=[registry(qualified_until=NOON)]), {"counts": {"governing": 100}})
+    b = bundle((rec, receipt))
+    b["terms"]["spec_version"] = "1.7.0"
+    add("R-9.19", "Terms of another version than the label", "reconcile", b, refuse("another version"))
+    b = bundle((rec, receipt))
+    b["keys"]["spec_version"] = "1.7.0"
+    add("R-9.19", "A key list of another version than the label", "reconcile", b, refuse("another version"))
+    add("R-9.17", "A failed result of another version is left out", "reconcile", bundle((rec, receipt), probes=[probe(), probe((597, 500, 900), spec_version="1.7.0")]),
+        {"counts": {"governing": 100}, "assurance_supported": ["A0", "A1"]})
+    long = registry(qualified_until="2028-01-06T00:00:00.000000001Z")
+    add("R-9.19", "A registry entry of 366 days and a nanosecond", "reconcile", bundle((rec, receipt), registry=[long]), refuse("366 days"))
+    add("R-9.19", "One of 366 days", "reconcile", bundle((rec, receipt), registry=[registry(qualified_until="2028-01-06T00:00:00.000000000Z")]), {"counts": {"governing": 100}})
 
 
 def strict() -> None:
@@ -1750,7 +1793,7 @@ def example() -> None:
 
 
 def main() -> None:
-    for build in (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s20, s21, s22, edges, round9, round10, strict):
+    for build in (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s20, s21, s22, edges, round9, round10, round12, strict):
         build()
     for old in (ROOT / "vectors").glob("*.json"):
         old.unlink()

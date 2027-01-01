@@ -48,6 +48,15 @@ def check_result(r: dict[str, Any]) -> None:
             or parse(r["window"]["end"]) - parse(r["window"]["start"]) > P["probe_window_max_days"] * 86400 * NS
             or not parse(r["window"]["start"]) < parse(r["window"]["end"]) <= parse(r["issued_at"])):
         raise SvtError("probe result is impossible: a part exceeds its whole, or the window is empty, too long or not yet over")
+    check_close(r)
+
+
+def check_close(r: dict[str, Any]) -> None:
+    """R-10.1: a window ends when its items are scored, after 31 days, or with its Deployment. Nothing else closes it."""
+    scored = all(x["tested"] == r["items_registered"] for x in r["scores"].values())
+    full = parse(r["window"]["end"]) - parse(r["window"]["start"]) == P["probe_window_max_days"] * 86400 * NS
+    if (r["closed_by"] == "complete" and not scored) or (r["closed_by"] == "time" and not full):
+        raise SvtError("a probe window was closed before its items were scored or its time was up")
 
 
 def sound(result: dict[str, Any]) -> bool:

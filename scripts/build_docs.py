@@ -18,7 +18,7 @@ from typing import Any
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ROLES = {"seller", "buyer", "meter", "venue", "administrator"}
-CHECKS = {"computed", "schema", "declared"}
+CHECKS = {"computed", "schema", "declared", "computed and declared"}
 RULE = re.compile(r"^\*\*(R-(\d+)\.(\d+))\*\* (.+)$")
 TAG = re.compile(r"`\[([^\]·`]+)·([^\]·`]+)·([^\]·`]+)\]`")
 KEYWORD = re.compile(r"\b(MUST NOT|MUST|SHALL NOT|SHALL|SHOULD NOT|SHOULD|REQUIRED|RECOMMENDED|MAY|OPTIONAL)\b")

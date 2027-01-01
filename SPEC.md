@@ -16,9 +16,10 @@ Each rule has the form: **number**, text, then a tag that states the Articles it
 
 - `computed`: a test vector runs the rule.
 - `schema`: a JSON Schema enforces the rule.
+- `computed and declared`: a vector runs part of the rule, and the party states that it meets the rest.
 - `declared`: no record can prove the rule. The party states that it meets it, with evidence, in a conformance statement (R-1.1). A certifier inspects the evidence.
 
-Capitalized terms have the meaning given in Article I, Section 1 of the Constitution. Numbers fixed by the Constitution are in Table A.1. Every other number a rule relies on is **provisional** and is in Tables A.2 and A.3 with its rationale and source. "ppm" means parts per million. All times are integers in nanoseconds. All arithmetic is exact until the final rounding (R-9.15).
+Capitalized terms have the meaning given in Article I, Section 1 of the Constitution. Numbers fixed by the Constitution are in Table A.1. Every other number a rule relies on is **provisional** and is in Tables A.2 and A.3 with its rationale and source, except sizes that only fix a format, such as the 16 bytes of a salt, which stand in their rule. "ppm" means parts per million. All times are integers in nanoseconds. All arithmetic is exact until the final rounding (R-9.15).
 
 ---
 
@@ -295,9 +296,17 @@ The public suites have fewer than 1,000 items each in some cases, so the sealed 
 
 Article VII, Section 6 suspends "a Seller", and not one Deployment. Tokens inside the failed window fail D2 only for the Deployment that was tested.
 
-**R-6.12** A Meter MUST ask and score every qualification, and the reference run beside it, by the manifest of Section 6.2. A probe MUST NOT carry the manifest's wording. For each probe item the sealed file (R-10.2) MUST hold the exact message sent, the right answer and the pattern or check that reads it, and the reference run MUST be asked the same message and scored the same way. An item used in a qualification MUST NOT be used in a probe. `[IV.1; V.5; VI.1 · meter · computed]`
+**R-6.12** A Meter MUST ask and score every qualification, and the reference run beside it, by the manifest of Section 6.2. A probe MUST NOT carry the manifest's wording. For each probe item the sealed file (R-10.2) MUST hold the exact message sent, the right answer, the pattern or check that reads it, the output limit and the send time. The reference runs MUST be asked the same message and scored the same way. The Meter MUST keep every answer, the Deployment's and the reference runs', and give them with the sealed file to the panel in a dispute at once (Article VII, Section 5), and to everyone when the items retire (R-10.3). An item used in a qualification MUST NOT be used in a probe. `[IV.1; V.5; VI.1 · meter · computed and declared]`
 
-Qualification is open, so its wording can be public, and it must be, so that two Meters agree. A probe is hidden, and one fixed sentence in every probe would mark it. So its wording is sealed first and published afterwards. Anyone can then score the answers again and get the same numbers.
+Qualification is open, so its wording can be public, and it must be, so that two Meters agree. A probe is hidden, and one fixed sentence in every probe would mark it. So its wording is sealed first and published afterwards. Anyone can then score the answers again and get the same numbers. Until the items retire, which can take up to 12 months, only a dispute opens the file. The same holds for the sealed items that fill up a qualification.
+
+**R-6.13** Before a qualification the Meter MUST publish the number of items on each suite and the SHA-256 of their list, drawn with a cryptographically secure random generator, in equal numbers per `category` on MMLU-Pro, give or take one. It MUST publish the result of every attempt, and MUST NOT stop one early. `[V.6; VI.1 · meter · declared]`
+
+Without this, a Deployment one point short of a threshold could try until chance let it in: about one try in four succeeds.
+
+**R-6.14** While a Seller is suspended for gaming or for an unrestored bond, its Affiliates MUST NOT register a Deployment in that Grade, and the Meter MUST NOT register one for them. `[IV.2; VII.6 · seller, meter · declared]`
+
+The registry and the code know a Seller by its identifier. Whether two identifiers belong to one owner is a fact that no record shows.
 
 ---
 
@@ -416,7 +425,7 @@ The inputs are the settlement terms, the key list, the Seller's log, the Buyer's
 
 *What belongs to the settlement.* A line of the Seller's or the Buyer's log that is not a JSON object, repeats a key (R-1.3), or has no canonical form, is dropped before anything else. Such a line in the probe log stops the settlement. Lines of another contract leave next. Conflicts are then judged over everything in the two logs, and last the period decides what is reported. Periods are `[start, end)`.
 
-- A line that is not of this contract, or whose `request_id` is not a string, is left out.
+- A line that is not of this contract, or whose `request_id` is not a string or is empty, is left out.
 - A record belongs to the period that holds its `received_at`. One with no readable `received_at` stays in.
 - A countersignature goes with the record of the same request ID. With no such record among this contract's lines in the Seller's log, it belongs to the period that holds its `issued_at`, and to this one if that cannot be read. Conflicting ones belong here if any of them does.
 
@@ -506,11 +515,13 @@ Why: a Seller that always overcounts by 0.09% stays inside the tolerance and sti
 
 **R-9.16** A Seller MUST admit an audit by any certified Meter a Buyer chooses, and MUST bear its cost when it finds a breach beyond tolerance. `[III.13 · seller · declared]`
 
-**R-9.17** A period MUST NOT be settled before the result of every probe window that overlaps it is published. The probe log MUST hold every published result, from every Meter on the register and from no other, on any Deployment the Seller offers in the label's Grade, whose window ends at or after the earliest `qualified_from` in the terms. The terms MUST hold every registry entry of the Seller in that Grade, for every Deployment, with its suspensions, and every Material Change notice for the label's Deployment. The Meter MUST NOT choose among them. `[V.5; V.6; VII.2 · meter · computed]`
+**R-9.17** A period MUST NOT be settled before the result of every probe window that overlaps it is published. The probe log MUST hold every published result, from every Meter on the register and from no other, on any Deployment the Seller offers in the label's Grade, whose window ends at or after the earliest `qualified_from` in the terms. The terms MUST hold every registry entry of the Seller in that Grade, for every Deployment, with its suspensions, and every Material Change notice for the label's Deployment. The Meter MUST NOT choose among them. A result MUST be published in the version of this Specification of every contract it bears on, and one in another version is left out. `[V.5; V.6; VII.2 · meter · computed and declared]`
 
 The Meter refuses a probe result that was issued, or whose window ended, after `settled_at`. A failed window counts whenever it fell (R-6.11). Cache findings, reasoning audits and recounts count only from results whose window overlaps the period. A result published later does not reopen a settled period, and is ground for a dispute if it contradicts one.
 
 **R-9.18** A period MUST NOT be settled before it closes: its end, plus the label's completion window or, for the interactive class, 1 hour, plus the transit allowance. Terms with an earlier `settled_at` are refused. The Seller's log and the Buyer's log MUST each hold every document of the contract since it began. An invoice covers the requests that arrived in its period, whenever they finished. `[III.1; III.7; VII.2; VII.4 · seller, buyer, meter · computed]`
+
+With probes the wait can be longer: a probe window may run up to 31 days past the period, and R-9.17 waits for its result. A Buyer that prepaid can see its refund a month late.
 
 A batch request that arrives in the last hour of a day may be answered on the next. Settled too early, its period shows nothing, and the next one refunds its charge because the request is not its own. When a record of a closed period reaches the log after all, the period is settled again on the fuller logs, and the later report replaces the earlier one. Older documents are needed because a request ID may not return in a later period (R-8.12). A Meter can keep an index of them in place of the lines, as long as the report is the same.
 
@@ -518,10 +529,10 @@ Disputes follow Article VII, Section 5.
 
 **R-9.19** A settlement MUST be refused, because no result would mean anything, when its inputs hold any of the following. `[V.5; VII.2 · meter · computed]`
 
-- a price label, key list, probe result or terms document that fails its schema, or its signature if it is a signed document, or a label that R-3.1 or R-5.3 refuses, follows a version of this Specification that the Meter does not implement, names another Seller, names an unknown floor version or whose UTC issue date is before that version's publication date or more than 12 months after it
+- a price label, key list, probe result or terms document that fails its schema, or its signature if it is a signed document, or a label that R-3.1 or R-5.3 refuses, follows a version of this Specification that the Meter does not implement or another than the terms and the key list, names another Seller, names an unknown floor version or whose UTC issue date is before that version's publication date or more than 12 months after it
 - a key list with a key listed twice, valid for no time or for more than 366 days, revoked with only one of its two dates or with `invalid_from` after `revoked_at`, given a `proof` and no `invalid_from`, or holding a public key that R-8.2 refuses
-- a probe result in which a part exceeds its whole, that scored more items than were registered (R-10.2), in which more items were scored than probes sent, whose window is empty or longer than 31 days, or that was issued before its window ended or after `settled_at`
-- terms whose period is empty, began before the label was issued (R-8.7) or was settled before it closed (R-9.18), or a registry entry whose identifier is not the hash of its six fields
+- a probe result in which a part exceeds its whole, that scored more items than were registered (R-10.2), in which more items were scored than probes sent, whose window is empty, longer than 31 days or closed for a reason that does not hold (R-10.1), or that was issued before its window ended or after `settled_at`
+- terms whose period is empty, began before the label was issued (R-8.7) or was settled before it closed (R-9.18), or a registry entry whose identifier is not the hash of its six fields, or that lasts for no time or for more than 366 days
 - a Material Change notice that fails its schema or signature, or names another Seller. One whose `to_deployment_id` is wrong still ends the entry
 
 ---
@@ -532,11 +543,13 @@ Disputes follow Article VII, Section 5.
 
 ### 10.1 Mixing
 
-**R-10.1** Probes MUST make up at least 1% of a Deployment's requests in a window. A window with fewer MUST NOT have the verdict `pass`. The Meter MUST watch the rate and send more probes when it falls. It MUST keep a window open until the registered items (R-10.2) are scored, or for 31 days if that comes first. `[IV.1; X.1 · meter · computed]`
+**R-10.1** Probes MUST make up at least 1% of a Deployment's requests in a window. A window with fewer MUST NOT have the verdict `pass`. The Meter MUST watch the rate and send more probes when it falls. A window MUST end at the first of three moments, and the result MUST say which in `closed_by`: the last registered item (R-10.2) is finished (`complete`); 31 days have passed (`time`); the Deployment ends, by a Material Change or with its registry entry (`deployment_ended`). Items not sent by then are not scored. A result that names a reason its own numbers or the terms do not bear out stops the settlement. `[IV.1; X.1 · meter · computed and declared]`
 
-Both numbers count the same traffic: requests to the Deployment in the window for which the Meter holds the Seller's record, probes included. Traffic that no Meter sees is in neither. A Seller could add traffic to push the rate down. That can cost the window its `pass`. It cannot stop a `fail`, because the window stays open until its items are scored.
+Both numbers count the same traffic: requests to the Deployment in the window for which the Meter holds the Seller's record, probes included. Traffic that no Meter sees is in neither. A Seller could add traffic to push the rate down. That can cost the window its `pass`. It cannot stop a `fail`, because the window stays open until its items are scored. A Meter cannot stop one either: a result cut short after a bad start is refused.
 
-**R-10.2** The Meter MUST set probe times and items with a cryptographically secure random generator and keep the schedule secret until the window closes. Before the window opens it MUST publish how many items it will score on each suite, from 1,000 to 10,000, and the SHA-256 of the sealed schedule and items, and it MUST publish a result for every window it opens. `[IV.1; V.6 · meter · declared]`
+A replaced Deployment is not failed for probes it was never there to answer. A window that ends with its Deployment before all items are scored is `insufficient` (R-10.7).
+
+**R-10.2** The Meter MUST set probe times and items with a cryptographically secure random generator and keep the schedule secret until the window closes. Before the window opens it MUST publish how many items it will score on each suite, from 1,000 to 10,000, and the SHA-256 of the sealed file, in canonical form (R-8.1), and it MUST publish a result for every window it opens. `[IV.1; V.6 · meter · declared]`
 
 **R-10.3** A probe MUST carry no mark and run under the contract of a consenting Buyer and never one the Meter holds. That Buyer MUST NOT be an Affiliate of the Seller, and MUST be bound not to say which requests were probes. A probe's items MUST be sealed: new or reworded items, never the text of a published one, in wording that varies from probe to probe. Items are calibrated so that the reference run scores the same on them as on the public suite. Length and arrival pattern MUST be drawn to match live traffic, using only the counts and times in token records. Retired items MUST be published with their answers by the next renewal of the floor. `[III.6; IV.1; V.5; VI.1 · meter · declared]`
 
@@ -556,17 +569,21 @@ The comparison traffic is public or given with consent. The Meter does not read 
 
 ### 10.2 The floor verdict
 
-**R-10.6** The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference run's score on the same items. The bound is the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128. Otherwise the verdict is `pass`, if R-10.1, R-10.4 and R-10.7 allow it. A low probe rate, a failed R-10.4 or probes that moved no token do not stand in the way of a `fail`: a Seller that does badly on probes it could recognize has still done badly. Too few scored items do (R-10.7). Scores under another Grade or floor version give no verdict for the contract. `[III.3; X.1 · meter · computed]`
+**R-10.6** The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference score on the same items. The reference score MUST be the mean number of items passed over at least four reference runs, rounded down. The bound is the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128. Otherwise the verdict is `pass`, if R-10.1, R-10.4 and R-10.7 allow it. A low probe rate, a failed R-10.4 or probes that moved no token do not stand in the way of a `fail`: a Seller that does badly on probes it could recognize has still done badly. Too few scored items do (R-10.7). Scores under another Grade or floor version give no verdict for the contract. `[III.3; X.1 · meter · computed]`
 
-The three suites together flag a Deployment that sits exactly on its floor about 5% of the time. That holds only when the number of items is fixed first. A Meter that looked every 100 items, up to 5,000, and stopped at the first failure would fail about 22% of them (`scripts/stopping.py`). So a window that stops short of its registered items has no verdict. The 5% is for one window. Over 30 daily windows such a Deployment is flagged at least once about 79% of the time, and one flag suspends it, because Article VII, Section 6 suspends a Seller that fails one audit. A Seller needs headroom above its Grade. The reference score on the same items is taken as known. It is not, quite, so a faithful Deployment with a strong reference is flagged more often than the 5% suggests. The pilot measures how often (Section 24). The 99% test runs in every window, so a strong model cannot be cut back to its Grade's threshold unseen.
+The three suites together flag a Deployment that sits exactly on its floor about 5% of the time. That holds only when the number of items is fixed first. A Meter that looked every 100 items, up to 5,000, and stopped at the first failure would fail about 22% of them (`scripts/stopping.py`). So a window that stops short of its registered items has no verdict. The 5% is for one window. Over 30 daily windows such a Deployment is flagged at least once about 79% of the time, and one flag suspends it, because Article VII, Section 6 suspends a Seller that fails one audit. A Seller needs headroom above its Grade. A suspension covers the whole Grade, so the risk also grows with the number of Deployments: ten on their floors give a 40% chance in each round of windows.
 
-**R-10.7** With fewer than 1,000 distinct scored items on any suite, or fewer than were registered, the verdict MUST be `insufficient`. When the probes logged and received no token at all it MUST NOT be `pass`. An item that was sent and not fully answered within the limits MUST count as tested and not passed, unless the fault was the Meter's. An item asked twice counts once, by its first answer. An insufficient verdict fails no token and supports no claim above A0. `[X.1 · meter · computed]`
+Headroom does not help against the 99% test, whose floor moves with the model. There the error lies in the reference score, which is a sample too. With a single reference run, a faithful Deployment would be flagged in up to 9% of windows. With four it is at most about 3%, and 0.1% to 0.2% if half the variance lies between items (`scripts/false_alarms.py`). The pilot measures the true rate (Section 24). The 99% test runs in every window, so a strong model cannot be cut back to its Grade's threshold unseen.
+
+**R-10.7** With fewer than 1,000 distinct scored items on any suite, or fewer than were registered, the verdict MUST be `insufficient`. When the probes logged and received no token at all it MUST NOT be `pass`. An item that was sent and never fully answered MUST count as tested and not passed. A complete answer that came late MUST be scored on its content. An item that failed through a fault of the Meter or of the Buyer that carries the probes, or that the Seller had to refuse (R-5.6), MUST be sent again and not counted. An item asked twice counts once, by its first answer. An insufficient verdict fails no token and supports no claim above A0. `[X.1 · meter · computed]`
+
+Late tokens already fail D3, for probes and live requests alike. Counting a late answer as a wrong one too would suspend Sellers for quality they did not lose.
 
 What this can see: at 1,000 items, a shortfall of 3.8 to 4.7 points is found with 80% power, depending on the threshold. A smaller one needs more items. Section 23, problem 2, states this limit.
 
 ### 10.3 The gaming test
 
-**R-10.8** A test for gaming MUST be registered before it runs, and MUST use this protocol. `[IV.2; V.6 · meter · computed]`
+**R-10.8** A test for gaming MUST be registered before it runs, and MUST use this protocol. `[IV.2; V.6 · meter · computed and declared]`
 
 - **Arms.** One pool of sealed items is split at random. Arm P sends its half as ordinary probes, from accounts that carry probes. Arm C wraps its half in the format of a consenting Buyer's own workload and sends it from accounts that have never carried a probe, at times unrelated to the probe schedule. Account, timing and wrapping are what a Seller could use to spot a probe, and the arms differ in all three.
 - **Fairness.** Wrapping can change a score by itself. The run is valid only if the reference run, which answers every item of both arms, is not flagged by the same statistic in either direction.
@@ -592,11 +609,17 @@ A3 does not require A2, so a model with closed weights can reach A3.
 
 **R-10.11** Every claim of quality, label and print MUST state its Assurance Level. `[III.3; X.1 · seller, meter, venue, administrator · schema]`
 
-**R-10.12** A claim MUST NOT state a level its evidence does not support. When a label claims such a level, the Meter MUST report `ASSURANCE_NOT_SUPPORTED`, and the Index MUST NOT use that traffic at the claimed level. `[X.1 · seller, meter, venue, administrator · computed]`
+**R-10.12** A claim MUST NOT state a level its evidence does not support. When a label claims such a level, the Meter MUST report `ASSURANCE_NOT_SUPPORTED`, which changes no charge, and the Index MUST NOT use that traffic at the claimed level. `[X.1 · seller, meter, venue, administrator · computed]`
+
+The finding says that evidence is missing, and not that the tokens were bad. A label that claims a level it never had is a false label, and the Buyer's remedy is a dispute (Article VII, Section 5).
 
 **R-10.13** A claim of verified integrity MUST rest on A2 or A3. `[III.3 · seller, meter, venue · computed]`
 
 **R-10.14** A Seller that claims A3 MUST publish the weight hash and attestation report, and renew both after every Material Change. `[IV.1 · seller · declared]`
+
+**R-10.15** The Meter MUST publish the classifier of R-10.4 and the data it was trained on, and MUST first show that it finds at least 95% of the same items when they are asked in the open wording of Section 6.2. `[IV.1; V.6 · meter · declared]`
+
+A coin toss would pass R-10.4. This shows that the classifier can see a mark where there is one.
 
 ---
 
@@ -725,7 +748,7 @@ An accelerator is one processor package as its maker sells it. The Constitution'
 
 **R-15.5** The Assurance Level of a rating MUST be A0. `[III.3; X.1 · seller, meter · schema]`
 
-Article X, Section 1 reserves A1 and above for unmarked probes, and a rated unit has no live traffic to hide one in. The Meter can still test the Grade in the open, by R-6.6, at the load of the score. The digest of that test goes in `quality_evidence`, and the Meter publishes it.
+Article X, Section 1 reserves A1 and above for unmarked probes, and a rated unit has no live traffic to hide one in. The Meter can still test the Grade in the open, by R-6.6, at the load of the score. The digest of that test goes in `quality_evidence`, and the Meter publishes it: a JSON object in canonical form with the member `scores`, as in a probe result. Where `quality_evidence` is null, the Grade is the word of whoever offers the unit, and so is the claim that its tokens would be Served Tokens.
 
 | Panel model, 2027 | What limits it |
 | --- | --- |
@@ -900,7 +923,7 @@ The nine problems come from the paper. Each has its current answer and its statu
 | # | Problem | Answer in v1.0 | Status |
 | --- | --- | --- | --- |
 | 1 | Training output | None. The candidate is a trained token: one token of training data consumed in a step that reaches a durable checkpoint within a declared step time, with loss parity as the floor | **Open** |
-| 2 | Cost of checking the floor | Sampled probes with a stated error rate (Section 10). At 1,000 items per suite they miss shortfalls under 3.8 to 4.7 points, so a light quantization can pass. Each window risks a false alarm, and the risk adds up over many Whether sealed test items can pass for live traffic when the text is visible (R-10.4) is not yet known. The hash tree of Section 4 proves a count and not usefulness | **Partial** |
+| 2 | Cost of checking the floor | Sampled probes with a stated error rate (Section 10). At 1,000 items per suite they miss shortfalls under 3.8 to 4.7 points, so a light quantization can pass. Each window risks a false alarm, and the risk adds up over many windows. Whether sealed test items can pass for live traffic when the text is visible (R-10.4) is not yet known. The hash tree of Section 4 proves a count and not usefulness | **Partial** |
 | 3 | Input and prefill | Published weights in two context bands (Section 5), set from list prices until a prefill study measures cost | **Addressed**, values provisional |
 | 4 | Tokenizer inflation | A byte-based reference tokenizer with measured language bands (Section 7). Code and mixed-language text have no band of their own | **Addressed**, values provisional |
 | 5 | Fungibility across models | Three Grades on three public suites, with the price per Compliant Task governing across models (Sections 6 and 12). Whether three suites capture what Buyers value is untested | **Partial** |
@@ -993,6 +1016,8 @@ Used exactly as the Schedule of Parameters fixes them. This Specification cannot
 | VI.1 | Grade thresholds, floor version 2027.1: MMLU-Pro / GPQA Diamond / IFEval. G1 45% / 28% / 71%; G2 63% / 45% / 79%; G3 80% / 75% / 79% | stated at left | Set below public anchors, so that a faithful deployment of the anchor model clears each threshold on 1,000 items at least 95% of the time. MMLU-Pro and GPQA Diamond: Llama 3.1 8B (48.3 / 31.8) for G1 and Llama 3.1 70B (66.4 / 48.0) for G2. For G3: 82 to 90 on MMLU-Pro among 2025 reasoning models, and 79.2 on GPQA Diamond for DeepSeek V3.1 Terminus. IFEval: makers report the average of four scores (80.4 for 8B, 87.5 for 70B), and a count of items passed needs one of them, prompt-level strict. For 8B a third party measured 73.4 and 76.2 on it in two runs, and the lower sets G1. That run has 541 items, so 73.4 carries a standard error of 1.9 points. If the true score were one error lower, the model would clear 71% about 64% of the time. For 70B no such score was found: 81.9 is inferred, by taking off the 5.6 points that separate the two measures in the lower 8B run. G3 repeats G2's IFEval threshold. My pick, to be replaced by the first reference runs. | Meta, Llama 3.3 model card; DeepSeek-V3.2 report, Table 2; Artificial Analysis, as listed by OpenRouter; Llama 3.1 evaluation details (the IFEval average); Hugging Face, Llama-3.1-8B-Instruct discussion 118 (the four scores) | 2 |
 | V.5; VI.1 | How each suite is asked and scored in the open: items, prompt, output limit, scoring | see Section 6.2  | Two Meters that ask differently get different scores, and a verdict moves money. MMLU-Pro and GPQA Diamond follow the setting behind their anchors (five examples and none, both with reasoning). IFEval uses the one of its four scores that gives each item a pass or a fail. The output limit leaves room for a reasoning model. My pick. | Llama 3.1 evaluation details; MMLU-Pro repository; IFEval paper, arXiv 2311.07911; my pick for the output limit and the wording of the prompts | 2 |
 | IV.1; VI.1 | Smallest share of the reference run's score, on the same items, that a Deployment must keep on every suite | 990,000 ppm (99%) | MLPerf's accuracy gate. A Grade threshold alone would let a strong model be degraded down to the threshold unseen. | MLCommons inference rules | 1 |
+| IV.1; VI.1 | Reference runs behind one reference score | 4 runs on the same items | One run is a sample too. With one, a faithful Deployment is flagged in up to 9% of windows, and with four in at most about 3% (scripts/false_alarms.py). My pick. | my pick; simulation | 3 |
+| VI.2 | Longest life of a registry entry | 366 days | A floor version may be used for 12 months, and no entry should outlast the test behind it. My pick. | my pick | 3 |
 | I.1 | Material Change: smallest relative movement in any suite score | 10,000 ppm (1%) relative | The complement of the 99% fidelity gate. | MLCommons inference rules | 1 |
 | I.1 | Material Change: smallest relative movement in the 99th percentile of time to first token or time per output token | 50,000 ppm (5%) relative | Large enough to sit above ordinary daily variation, small enough to catch a change of hardware or batching. My pick, to be replaced by measured session drift. | my pick | 3 |
 | VI.4 | Reference tokenizer SVT-RT1: size of one reference token in English | 4 UTF-8 bytes of English | A convention that keeps one reference token close to one token of common English tokenizers. Its size cancels in any comparison, so it favors no model. My pick. | my pick | 3 |
@@ -1006,6 +1031,7 @@ Used exactly as the Schedule of Parameters fixes them. This Specification cannot
 | II.3 | Reasoning Token commitment: leaves opened at random on audit | 32 leaves per audited request, or all if fewer | If 10% of the leaves hold something other than a row of the embedding table, 32 openings find one with 96.6% probability. It does not find leaves that hold real rows the model never generated. My pick. | my pick; exact binomial | 3 |
 | IV.1 | Indistinguishability test: sample size | 2,000 samples, half of them probes | A classifier guessing at chance then has a 95% upper bound of 52.2%, clear of the 55% limit. My pick. | my pick | 3 |
 | IV.1 | Indistinguishability test: largest upper bound on a classifier's accuracy at telling probes from traffic | 550,000 ppm (55%) | 50% is a coin toss. At 55% on balanced samples, a Seller that spares everything its best classifier might call a probe can degrade at most about 10% of live traffic unseen. My pick. | my pick | 3 |
+| IV.1; V.6 | Indistinguishability test: smallest accuracy the classifier must reach on probes that carry a mark | 950,000 ppm (95%) | A classifier that cannot find a marked probe proves nothing by missing an unmarked one. My pick. | my pick | 3 |
 | X.1 | A2: outputs checked by verifiable computation | 300 outputs per window, with no failure | With no failure in 300, the share of outputs from other weights is below 1.0% at 95% confidence, since 0.99^300 is about 0.05. My pick. | my pick; exact binomial | 3 |
 | IV.2 | Gaming test: smallest sample per arm | 867 items per arm | Finds a 5-point gap, 95% against 90%, with 94.9% power per run, and so 90% power over the two runs a finding needs, at a 1% false-positive rate per run. By the two-proportion formula. My pick. | my pick; two-proportion sample-size formula | 3 |
 | IV.2 | Gaming test: critical value, a one-sided 1% false-positive rate per run | 2.3263478740408408 standard normal quantile | The penalty is 12 months without a Grade, so the test is strict, and a finding needs two independent runs: 1 in 10,000 if the runs are independent. My pick. | my pick | 3 |

@@ -579,7 +579,7 @@
  },
  {
   "id": "R-6.12",
-  "text": "A Meter MUST ask and score every qualification, and the reference run beside it, by the manifest of Section 6.2. A probe MUST NOT carry the manifest's wording. For each probe item the sealed file (R-10.2) MUST hold the exact message sent, the right answer and the pattern or check that reads it, and the reference run MUST be asked the same message and scored the same way. An item used in a qualification MUST NOT be used in a probe.",
+  "text": "A Meter MUST ask and score every qualification, and the reference run beside it, by the manifest of Section 6.2. A probe MUST NOT carry the manifest's wording. For each probe item the sealed file (R-10.2) MUST hold the exact message sent, the right answer, the pattern or check that reads it, the output limit and the send time. The reference runs MUST be asked the same message and scored the same way. The Meter MUST keep every answer, the Deployment's and the reference runs', and give them with the sealed file to the panel in a dispute at once (Article VII, Section 5), and to everyone when the items retire (R-10.3). An item used in a qualification MUST NOT be used in a probe.",
   "articles": [
    "IV.1",
    "V.5",
@@ -588,7 +588,32 @@
   "roles": [
    "meter"
   ],
-  "check": "computed"
+  "check": "computed and declared"
+ },
+ {
+  "id": "R-6.13",
+  "text": "Before a qualification the Meter MUST publish the number of items on each suite and the SHA-256 of their list, drawn with a cryptographically secure random generator, in equal numbers per `category` on MMLU-Pro, give or take one. It MUST publish the result of every attempt, and MUST NOT stop one early.",
+  "articles": [
+   "V.6",
+   "VI.1"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-6.14",
+  "text": "While a Seller is suspended for gaming or for an unrestored bond, its Affiliates MUST NOT register a Deployment in that Grade, and the Meter MUST NOT register one for them.",
+  "articles": [
+   "IV.2",
+   "VII.6"
+  ],
+  "roles": [
+   "seller",
+   "meter"
+  ],
+  "check": "declared"
  },
  {
   "id": "R-7.1",
@@ -995,7 +1020,7 @@
  },
  {
   "id": "R-9.17",
-  "text": "A period MUST NOT be settled before the result of every probe window that overlaps it is published. The probe log MUST hold every published result, from every Meter on the register and from no other, on any Deployment the Seller offers in the label's Grade, whose window ends at or after the earliest `qualified_from` in the terms. The terms MUST hold every registry entry of the Seller in that Grade, for every Deployment, with its suspensions, and every Material Change notice for the label's Deployment. The Meter MUST NOT choose among them.",
+  "text": "A period MUST NOT be settled before the result of every probe window that overlaps it is published. The probe log MUST hold every published result, from every Meter on the register and from no other, on any Deployment the Seller offers in the label's Grade, whose window ends at or after the earliest `qualified_from` in the terms. The terms MUST hold every registry entry of the Seller in that Grade, for every Deployment, with its suspensions, and every Material Change notice for the label's Deployment. The Meter MUST NOT choose among them. A result MUST be published in the version of this Specification of every contract it bears on, and one in another version is left out.",
   "articles": [
    "V.5",
    "V.6",
@@ -1004,7 +1029,7 @@
   "roles": [
    "meter"
   ],
-  "check": "computed"
+  "check": "computed and declared"
  },
  {
   "id": "R-9.18",
@@ -1036,7 +1061,7 @@
  },
  {
   "id": "R-10.1",
-  "text": "Probes MUST make up at least 1% of a Deployment's requests in a window. A window with fewer MUST NOT have the verdict `pass`. The Meter MUST watch the rate and send more probes when it falls. It MUST keep a window open until the registered items (R-10.2) are scored, or for 31 days if that comes first.",
+  "text": "Probes MUST make up at least 1% of a Deployment's requests in a window. A window with fewer MUST NOT have the verdict `pass`. The Meter MUST watch the rate and send more probes when it falls. A window MUST end at the first of three moments, and the result MUST say which in `closed_by`: the last registered item (R-10.2) is finished (`complete`); 31 days have passed (`time`); the Deployment ends, by a Material Change or with its registry entry (`deployment_ended`). Items not sent by then are not scored. A result that names a reason its own numbers or the terms do not bear out stops the settlement.",
   "articles": [
    "IV.1",
    "X.1"
@@ -1044,11 +1069,11 @@
   "roles": [
    "meter"
   ],
-  "check": "computed"
+  "check": "computed and declared"
  },
  {
   "id": "R-10.2",
-  "text": "The Meter MUST set probe times and items with a cryptographically secure random generator and keep the schedule secret until the window closes. Before the window opens it MUST publish how many items it will score on each suite, from 1,000 to 10,000, and the SHA-256 of the sealed schedule and items, and it MUST publish a result for every window it opens.",
+  "text": "The Meter MUST set probe times and items with a cryptographically secure random generator and keep the schedule secret until the window closes. Before the window opens it MUST publish how many items it will score on each suite, from 1,000 to 10,000, and the SHA-256 of the sealed file, in canonical form (R-8.1), and it MUST publish a result for every window it opens.",
   "articles": [
    "IV.1",
    "V.6"
@@ -1097,7 +1122,7 @@
  },
  {
   "id": "R-10.6",
-  "text": "The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference run's score on the same items. The bound is the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128. Otherwise the verdict is `pass`, if R-10.1, R-10.4 and R-10.7 allow it. A low probe rate, a failed R-10.4 or probes that moved no token do not stand in the way of a `fail`: a Seller that does badly on probes it could recognize has still done badly. Too few scored items do (R-10.7). Scores under another Grade or floor version give no verdict for the contract.",
+  "text": "The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference score on the same items. The reference score MUST be the mean number of items passed over at least four reference runs, rounded down. The bound is the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128. Otherwise the verdict is `pass`, if R-10.1, R-10.4 and R-10.7 allow it. A low probe rate, a failed R-10.4 or probes that moved no token do not stand in the way of a `fail`: a Seller that does badly on probes it could recognize has still done badly. Too few scored items do (R-10.7). Scores under another Grade or floor version give no verdict for the contract.",
   "articles": [
    "III.3",
    "X.1"
@@ -1109,7 +1134,7 @@
  },
  {
   "id": "R-10.7",
-  "text": "With fewer than 1,000 distinct scored items on any suite, or fewer than were registered, the verdict MUST be `insufficient`. When the probes logged and received no token at all it MUST NOT be `pass`. An item that was sent and not fully answered within the limits MUST count as tested and not passed, unless the fault was the Meter's. An item asked twice counts once, by its first answer. An insufficient verdict fails no token and supports no claim above A0.",
+  "text": "With fewer than 1,000 distinct scored items on any suite, or fewer than were registered, the verdict MUST be `insufficient`. When the probes logged and received no token at all it MUST NOT be `pass`. An item that was sent and never fully answered MUST count as tested and not passed. A complete answer that came late MUST be scored on its content. An item that failed through a fault of the Meter or of the Buyer that carries the probes, or that the Seller had to refuse (R-5.6), MUST be sent again and not counted. An item asked twice counts once, by its first answer. An insufficient verdict fails no token and supports no claim above A0.",
   "articles": [
    "X.1"
   ],
@@ -1128,7 +1153,7 @@
   "roles": [
    "meter"
   ],
-  "check": "computed"
+  "check": "computed and declared"
  },
  {
   "id": "R-10.9",
@@ -1171,7 +1196,7 @@
  },
  {
   "id": "R-10.12",
-  "text": "A claim MUST NOT state a level its evidence does not support. When a label claims such a level, the Meter MUST report `ASSURANCE_NOT_SUPPORTED`, and the Index MUST NOT use that traffic at the claimed level.",
+  "text": "A claim MUST NOT state a level its evidence does not support. When a label claims such a level, the Meter MUST report `ASSURANCE_NOT_SUPPORTED`, which changes no charge, and the Index MUST NOT use that traffic at the claimed level.",
   "articles": [
    "X.1"
   ],
@@ -1204,6 +1229,18 @@
   ],
   "roles": [
    "seller"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-10.15",
+  "text": "The Meter MUST publish the classifier of R-10.4 and the data it was trained on, and MUST first show that it finds at least 95% of the same items when they are asked in the open wording of Section 6.2.",
+  "articles": [
+   "IV.1",
+   "V.6"
+  ],
+  "roles": [
+   "meter"
   ],
   "check": "declared"
  },

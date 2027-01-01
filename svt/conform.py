@@ -22,7 +22,7 @@ def rules() -> list[dict[str, Any]]:
 
 
 def declared_rules(role: str) -> set[str]:
-    return {r["id"] for r in rules() if r["check"] == "declared" and role in r["roles"]}
+    return {r["id"] for r in rules() if "declared" in r["check"] and role in r["roles"]}
 
 
 def check_statement(doc: dict[str, Any]) -> None:

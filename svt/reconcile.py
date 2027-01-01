@@ -250,6 +250,8 @@ def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[
     if len(_digests(probe_log)) != len(probe_log):
         raise SvtError("a line of the probe log is not a document")
     for pr in _distinct(probe_log):
+        if pr.get("spec_version") != label["spec_version"]:
+            continue  # the Meter publishes each result in the version of every contract it bears on (R-9.17)
         validate(pr)
         verify(pr, keys, role="meter", owner=pr["meter"]["operator_id"])
         check_result(pr)
@@ -257,6 +259,11 @@ def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[
             raise SvtError("a probe result was not out when the period was settled")
         if pr["seller_id"] != terms["seller_id"]:
             continue
+        if pr["closed_by"] == "deployment_ended" and pr["deployment_id"] == label["deployment_id"]:
+            ends = {n["effective_at"] for n in terms["material_changes"] if n["from_deployment_id"] == label["deployment_id"]}
+            ends |= {e["qualified_until"] for e in terms["registry"] if e["deployment_id"] == label["deployment_id"]}
+            if parse(pr["window"]["end"]) not in {parse(t) for t in ends}:
+                raise SvtError("a probe window was closed for the end of a Deployment that did not end then")
         same_floor = pr["grade"] == label["grade"] and pr["floor_version"] == label["floor_version"]
         logged, got = pr["delivery"]["tokens_logged"], pr["delivery"]["tokens_received"]
         heard = sound(pr)  # only such probes speak for delivery and time
@@ -306,6 +313,12 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
         raise SvtError("the period was settled before its last request could finish")
     if label["seller_id"] != terms["seller_id"]:
         raise SvtError("the label belongs to another Seller")
+    for doc in (terms, keys):
+        if doc["spec_version"] != label["spec_version"]:
+            raise SvtError(f"{doc['type']} follows another version of the Specification than the contract")
+    longest = P["registry_entry_days"] * 86400 * NS
+    if any(not 0 < parse(e["qualified_until"]) - parse(e["qualified_from"]) <= longest for e in terms["registry"]):
+        raise SvtError(f"a registry entry lasts for no time, or for longer than {P['registry_entry_days']} days")
     if any(e["deployment_id"] != deployment_id(e["deployment"]) for e in terms["registry"]):
         raise SvtError("a registry entry's identifier is not the hash of its six fields")
     changes, late = [], False
@@ -330,7 +343,8 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
         out.find("MATERIAL_CHANGE_LATE", "", "a Material Change was announced after it took effect")
 
     def ours(log: list[dict[str, Any]]) -> list[dict[str, Any]]:
-        return [d for d in _distinct(log) if d.get("contract_id") == terms["contract_id"] and isinstance(d.get("request_id"), str)]
+        return [d for d in _distinct(log) if d.get("contract_id") == terms["contract_id"]
+                and isinstance(d.get("request_id"), str) and d["request_id"]]
 
     def inside(doc: dict[str, Any], name: str) -> bool:
         t = _time(doc, name)

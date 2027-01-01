@@ -18,6 +18,7 @@
     "window",
     "items_registered",
     "schedule_digest",
+    "closed_by",
     "probes_sent",
     "requests_observed",
     "provenance",
@@ -74,7 +75,15 @@
     },
     "schedule_digest": {
       "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/sha256",
-      "description": "Digest of the sealed schedule and items, published before the window opened."
+      "description": "Digest of the sealed file (R-10.2), published before the window opened."
+    },
+    "closed_by": {
+      "enum": [
+        "complete",
+        "time",
+        "deployment_ended"
+      ],
+      "description": "Why the window ended (R-10.1)."
     },
     "probes_sent": {
       "type": "integer",
@@ -124,7 +133,7 @@
               "type": "integer",
               "minimum": 0,
               "maximum": 9007199254740991,
-              "description": "Items the reference run passed, of the same items."
+              "description": "Mean number of the same items that the reference runs passed, rounded down (R-10.6)."
             }
           }
         },
@@ -152,7 +161,7 @@
               "type": "integer",
               "minimum": 0,
               "maximum": 9007199254740991,
-              "description": "Items the reference run passed, of the same items."
+              "description": "Mean number of the same items that the reference runs passed, rounded down (R-10.6)."
             }
           }
         },
@@ -180,7 +189,7 @@
               "type": "integer",
               "minimum": 0,
               "maximum": 9007199254740991,
-              "description": "Items the reference run passed, of the same items."
+              "description": "Mean number of the same items that the reference runs passed, rounded down (R-10.6)."
             }
           }
         }
