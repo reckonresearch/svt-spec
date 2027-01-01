@@ -83,7 +83,7 @@ The count runs over each request's output tokens in order, from 1 to *n*. Here *
 
 Why exact limits: if uncertainty widened a limit, a Seller could loosen its own deadline by declaring a worse clock. R-3.8 caps the uncertainty instead.
 
-**R-2.8** An output token MUST be counted as one token, in the model's own tokenizer, that contributes bytes to what the Buyer receives. End-of-sequence and other control tokens that contribute none MUST NOT be counted. The Seller MUST state the number of output tokens in each arrival it sends, and the Buyer's client counts by adding those numbers. `[II.1; IV.1; VII.2 · seller, buyer, meter · declared]`
+**R-2.8** An output token MUST be counted as one token, in the model's own tokenizer, that the Deployment's model generated for this request and that contributes bytes to what the Buyer receives. A Seller MUST NOT insert tokens of its own. End-of-sequence and other control tokens that contribute none MUST NOT be counted. The Seller MUST state the number of output tokens in each arrival it sends, and the Buyer's client counts by adding those numbers. `[II.1; IV.1; VII.2 · seller, buyer, meter · declared]`
 
 Text encoded again need not give the tokens that were generated, so the client does not count by encoding what it received. It can still check the stated total against the published tokenizer (R-5.6). A gap above 1% is ground for a dispute.
 
@@ -119,7 +119,7 @@ A known effect: a model that reasons before it answers, and does not stream the 
 
 Why a schedule and not a gap: this gives each token its own due time. Servers that send tokens in groups, such as those using speculative decoding, are late only when the tokens in the group are late. A test on each gap would charge them for the shape of their delivery and would favor some architectures (Article VI, Section 5).
 
-The first token starts the schedule, so a first token sent early and followed by a pause costs more than the same pause before it. A server can gain by holding its first token back, up to the first-token limit. That gains nothing in the time of the whole answer.
+The first token starts the schedule, and that has two effects. While the first-token limit is not at risk, a pause after an early first token costs more than the same pause before it, so a server can gain by holding the first token back. Where the limit would be missed, one early token saves the rest: of 1,000 tokens that start after 10 s, at the class ceilings, none is served, and with one token sent at 100 ms 947 of 1,001 are. R-2.8 bars a token inserted for that purpose. The Meter looks for one in the answers to its own probes, and a Buyer can see it in its own. A first token that the model did generate counts, however long the pause that follows ([DECISIONS](docs/DECISIONS.md), D2).
 
 **R-3.4** The aggregate TPOT of a request is `(T(n) - T(1)) / (n - 1)`. A Meter MUST use it only to report latency margins (R-11.7), and MUST NOT use it in place of R-3.3. `[II.2; II.10 · meter · computed]`
 
@@ -300,7 +300,7 @@ The divisor of a band is 4 bytes times the median length of the band's languages
 | Probe result, reconciliation report, Reference Rating | Meter | `probe-result`, `reconciliation-report`, `reference-rating` |
 | Figure declaration, task results | Seller, Buyer or Meter of the contract | `figure-declaration`, `task-results` |
 | Conformance statement | The party that makes it | `conformance-statement` |
-| Index print | Administrator, or Reckon Research for a reference print | `index-print` |
+| Index print | Reckon Research, for a reference print. The schema changes when an Administrator is appointed | `index-print` |
 | Key list, settlement terms | No signature | `key-list`, `settlement-terms` |
 | Cost-of-useful-work figure | No signature. It can be computed again from its inputs | `cost-of-useful-work-figure` |
 
@@ -409,6 +409,17 @@ When the Buyer's count and the reconstruction differ on a countersigned request,
 
 The limits of this rule: a loss that strikes one Buyer and no probe is not borne out. A receipt is credited whole or not at all, so one that asks for more than the limit leaves gets nothing. Section 23, problem 8, lists both.
 
+*An example.* Three requests of 100 tokens each, all countersigned. Probes logged 100,000 tokens and received 98,000, so the loss rate is 2%. The receipts are short by 1, 4 and 100 tokens.
+
+| | Request c | Request b | Request a | Total |
+| --- | --- | --- | --- | --- |
+| Standing log | 100 | 100 | 100 | 300 |
+| Receipt asks for | 1 | 4 | 100 | |
+| Running sum, limit 2 × 2% × 300 = 12 | 1, credited | 5, credited | 105, refused | |
+| Reconstruction | 99 | 96 | 100 | 295 |
+
+The Seller's count is 300 and the Buyer's 195. They differ by more than 0.1%, so 295 governs. The Buyer is 100 away from it and the Seller 5, so the Buyer bears the cost (R-9.7). This is vector V-9.6-e.
+
 **R-9.7** The party whose count lies further from the reconstruction MUST bear its cost. If both lie equally far, they share it equally. `[VII.2 · seller, buyer, meter · computed]`
 
 **Step 5. Settle.**
@@ -435,7 +446,7 @@ Why: a Seller that always overcounts by 0.09% stays inside the tolerance and sti
 
 **R-9.16** A Seller MUST admit an audit by any certified Meter a Buyer chooses, and MUST bear its cost when it finds a breach beyond tolerance. `[III.13 · seller · declared]`
 
-**R-9.17** A period MUST NOT be settled before the result of every probe window that overlaps it is published. The probe log MUST hold every published result, from every Meter on the register and from no other, on any Deployment the Seller offers in the label's Grade, whose window ends after the earliest `qualified_from` in the terms. The Meter MUST NOT choose among them. `[V.5; V.6; VII.2 · meter · computed]`
+**R-9.17** A period MUST NOT be settled before the result of every probe window that overlaps it is published. The probe log MUST hold every published result, from every Meter on the register and from no other, on any Deployment the Seller offers in the label's Grade, whose window ends at or after the earliest `qualified_from` in the terms. The terms MUST hold every registry entry of the Seller in that Grade, for every Deployment, with its suspensions, and every Material Change notice for the label's Deployment. The Meter MUST NOT choose among them. `[V.5; V.6; VII.2 · meter · computed]`
 
 The Meter refuses a probe result that was issued, or whose window ended, after `settled_at`. A failed window counts whenever it fell (R-6.11). Cache findings, reasoning audits and recounts count only from results whose window overlaps the period. A result published later does not reopen a settled period, and is ground for a dispute if it contradicts one.
 
@@ -496,7 +507,7 @@ What this can see: at 1,000 items, a shortfall of 3.5 to 4.7 points is found wit
 - **Sample size.** At least 867 items per arm. This finds a gap of 95% against 90% with 94.9% power in one run, and 90% power over the two runs of R-10.9.
 - **False-positive rate.** 1% per run, one-sided. The run is flagged when z exceeds the value in Table A.2, about 2.326. An unanswered item counts as not passed in both arms.
 
-**R-10.9** A finding of gaming MUST rest on two consecutive independent runs, both flagged. A Seller so found loses its Grade for 12 months. `[IV.2 · meter · computed]`
+**R-10.9** A finding of gaming MUST rest on two consecutive independent runs, both flagged. Runs that were not valid are left out first, and a later clean run does not undo a finding. A Seller so found loses its Grade for 12 months. `[IV.2 · meter · computed]`
 
 **R-10.10** The Meter MUST publish the protocol, the data and the final finding, after any appeal. It MUST also publish every failure of its own accuracy claims. `[IV.2; V.6; VIII.6 · meter · declared]`
 
@@ -677,7 +688,7 @@ Both factors on the right are measured at the same load. The conversion fails ac
 
 **R-17.1** A print MUST draw first on settled transactions. It adds executed contracts only if those fall short of the minimum, and firm quotes only if the two together still do. `[IX.3 · administrator · computed]`
 
-A quote's volume is the number of tokens it is firm for. It has no Buyer yet. It counts toward the inputs and the Sellers, and not toward the Buyers. So at least three Buyers must stand behind every print.
+A quote's volume is the number of tokens it is firm for. It has no Buyer yet, and naming one is refused. It counts toward the inputs and the Sellers, and not toward the Buyers. So at least three Buyers must stand behind every print. An executed contract's volume is the Served Tokens it commits to and has not yet settled, so nothing is counted twice.
 
 **R-17.2** A print MUST be withheld when its inputs fall below the minimum: 10 inputs, 3 Sellers, 3 Buyers, every Seller below 50% of volume, and every Buyer below 50% of the volume that has a Buyer. `[IX.3 · administrator · computed]`
 
@@ -703,9 +714,11 @@ Tokens of probes are taken out of a transaction's volume first, because a Meter 
 
 **R-17.10** A contract that references an Index MUST name its fallback, and its label carries the name in `fallback_index`. `[XVII.3 · seller, buyer, venue · declared]`
 
-**R-17.11** The price of an input MUST be the label's price per million Served Tokens times the amount charged over the gross charge (R-9.8), when that is below 1. For a contract or quote not yet settled it is the label's price. Every input MUST have the print's Grade, Service Class and Assurance Level. `[VI.1; IX.3; IX.4 · administrator · computed]`
+**R-17.11** The prices of a settled input, for Served Tokens and for Reasoning Tokens, MUST be the label's, each times what the Buyer paid over what it owed when that is below 1. Paid is the amount charged, less the refund, plus the additional charge. Owed is the net charge (R-9.8). For a contract or quote not yet settled they are the label's prices. Every input MUST have the print's Grade, Service Class and Assurance Level. `[VI.1; IX.3; IX.4 · administrator · computed]`
 
-Without this, a Seller could print a high price and give the difference back on the invoice.
+Without this, a Seller could print a high price and give the difference back on the invoice. The ratio uses what was owed and not what was claimed, because a Seller that leaves a late token off its invoice gives no discount.
+
+A reservation fee is not in the price. A Seller can ask little per token and much for the reservation, and its token price then looks low. Each print states the share of its volume that carries such a fee, so that a reader can see it.
 
 ---
 
@@ -717,7 +730,7 @@ Without this, a Seller could print a high price and give the difference back on 
 
 The Meter that signs a report answers for every probe result it used (R-9.17).
 
-**R-18.2** A Meter MUST expose the reference harness interface: a command that takes a bundle and prints the report as canonical JSON. Files are UTF-8 without a byte order mark. Empty lines are ignored. A `.jsonl` file holds one document per line, and only a line feed ends a line. Apart from `meter`, `issued_at` and `signature`, its bytes MUST equal the reference implementation's. Appendix C defines every member. `[V.5; X.2 · meter · computed]`
+**R-18.2** A Meter MUST expose the reference harness interface: a command that takes a bundle and prints the report as canonical JSON. Files are UTF-8 without a byte order mark. Lines that hold nothing, or only spaces, tabs and carriage returns, are ignored. A `.jsonl` file holds one document per line, and only a line feed ends a line. Apart from `meter`, `issued_at` and `signature`, its bytes MUST equal the reference implementation's. Appendix C defines every member. `[V.5; X.2 · meter · computed]`
 
 ```
 <meter> reconcile BUNDLE --json     BUNDLE holds terms.json, keys.json,
@@ -780,7 +793,7 @@ The interface test is exact because it is arithmetic. The live test has a tolera
 
 The Schedule begins energy disclosure with version 1.1. The fields are defined now so that records need no new format: `energy_j` in the token record (joules for the request at the rented unit's power input), and `energy_j_per_thousand_svt` in the price label.
 
-**R-21.1** In version 1.0 the two fields are optional. A document MUST NOT be refused because an energy field is absent, null or filled. `[IV.1 · seller, meter, venue, administrator · schema]`
+**R-21.1** In version 1.0 the two fields are optional. A document MUST NOT be refused because an energy field is absent, null or filled with a valid value. `[IV.1 · seller, meter, venue, administrator · schema]`
 
 ---
 
@@ -790,7 +803,7 @@ The Schedule begins energy disclosure with version 1.1. The fields are defined n
 
 Versions follow semantic versioning. A major version changes a numbered rule so that documents or counts under the old one are no longer valid. A minor version changes a value in Table A.2 or A.3, a Grade, a panel or a suite, or adds an optional field. A patch changes no measurement. A contract keeps its version, so no change reaches back into one (R-22.3).
 
-**R-22.1** A change other than an emergency patch (R-22.4) MUST carry a version number, a changelog entry, 60 days of public comment before adoption, adoption under Article XV, Sections 3 and 5, and an effective date at least 30 days after adoption. `[XV.2; XV.3; XV.4; XV.5 · administrator · computed]`
+**R-22.1** A change other than an emergency patch (R-22.4) MUST carry a version number, a changelog entry, 60 days of public comment before adoption, and an effective date at least 30 days after adoption. `[XV.2; XV.4 · administrator · computed]`
 
 **R-22.2** A change that the Administrator estimates would move any Grade's Index level by more than 1% MUST also have a public consultation. `[VI.6 · administrator · computed]`
 
@@ -799,6 +812,8 @@ Versions follow semantic versioning. A major version changes a numbered rule so 
 **R-22.4** An emergency patch MUST be adopted by two-thirds of the Steering Group with its reasons published, take effect within 72 hours of adoption, expire within 90 days of taking effect unless ratified, and narrow no right in Article III. `[XIV.1; XIV.2 · administrator · computed]`
 
 **R-22.5** Every public comment MUST receive a published answer. `[III.14; XV.2 · administrator · declared]`
+
+**R-22.6** A change other than an emergency patch MUST be adopted by the votes that Article XV, Section 3 requires, and one that narrows a Buyer's right also by both Buyer seats. `[XV.3; XV.5 · administrator · declared]`
 
 Until the Steering Group is seated, Reckon Research maintains this text in public, accepts every comment and publishes every answer (Article VIII, Section 10).
 
@@ -817,7 +832,7 @@ The nine problems come from the paper. Each has its current answer and its statu
 | 5 | Fungibility across models | Three Grades on three public suites, with the price per Compliant Task governing across models (Sections 6 and 12). Whether three suites capture what Buyers value is untested | **Partial** |
 | 6 | Non-text workloads | None. R-1.6 bars settling them in Served Tokens | **Open** |
 | 7 | Raw capacity rentals | A Reference Rating on four models at two shapes, in full (Section 15) | **Addressed**, panel provisional |
-| 8 | Metering without reading content | Two signed logs, with unmarked probes to judge between them (Sections 8 to 10). A loss that strikes one Buyer and no probe cannot be proved, and a receipt that asks for more than the limit gets nothing. Without sound probes a Buyer can deny delivery. A Seller that states up to 1% too many tokens is not seen. A Buyer that disputes honest delivery pays for the reconstruction when sound probes hold the traffic, and the Seller pays when none do (R-9.7). Not yet run in the field | **Partial** |
+| 8 | Metering without reading content | Two signed logs, with unmarked probes to judge between them (Sections 8 to 10). A loss that strikes one Buyer and no probe cannot be proved, and a receipt that asks for more than the limit gets nothing. Without sound probes a Buyer can deny delivery. A Seller that states up to 1% too many tokens is not seen, and one that inserts a first token is seen only by reading an answer. A Buyer that disputes honest delivery pays for the reconstruction when sound probes hold the traffic, and the Seller pays when none do (R-9.7). Not yet run in the field | **Partial** |
 | 9 | Reservation and readiness | A reservation fee beside the token price, with availability as a term of the fee (Section 9) | **Addressed** |
 
 ---
@@ -1070,7 +1085,7 @@ Each file in `vectors/` holds `section`, `spec_version` and `vectors`. A vector 
 | `goodput` | `loads`, `seconds`, `attainment_ppm`, `measure` | The conversion of R-16.1 |
 | `rating` | the document or object itself | True when complete (R-15.1) |
 | `index` | `inputs`, `register` | The print's price, mix and inputs used |
-| `input_price` | `label_price`, `charged`, `gross` | The price of R-17.11 |
+| `input_price` | `label_price`, `charged`, `refund`, `additional_charge`, `net_charge` | The price of R-17.11 |
 | `loss` | the document or object itself | The four layers and the combined rate |
 | `weakest` | a list of labels | One label |
 | `within_tolerance` | `count`, `reference`, `tolerance_ppm` | True or false |

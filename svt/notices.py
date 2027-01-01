@@ -21,7 +21,8 @@ PRESUMED = frozenset({*DEPLOYMENT_FIELDS, "weights", "kv_cache_precision", "draf
 
 def is_material(changed: list[str], before: dict[str, int] | None, after: dict[str, int] | None) -> bool:
     """R-6.3. A listed change is always material. Any other is, unless a before-and-after test clears it."""
-    if PRESUMED & set(changed) or before is None or after is None:
+    if (PRESUMED & set(changed) or before is None or after is None
+            or min(before["items_per_suite"], after["items_per_suite"]) < P["probe_min_items"]):
         return True
 
     def moved(key: str, ppm: int) -> bool:

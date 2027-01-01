@@ -1176,6 +1176,11 @@
       "id": "R-22.5",
       "met": true,
       "evidence": "https://example.org/evidence/R-22.5"
+     },
+     {
+      "id": "R-22.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-22.6"
      }
     ],
     "vectors": {

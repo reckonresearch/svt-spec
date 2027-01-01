@@ -171,7 +171,7 @@
  },
  {
   "id": "R-2.8",
-  "text": "An output token MUST be counted as one token, in the model's own tokenizer, that contributes bytes to what the Buyer receives. End-of-sequence and other control tokens that contribute none MUST NOT be counted. The Seller MUST state the number of output tokens in each arrival it sends, and the Buyer's client counts by adding those numbers.",
+  "text": "An output token MUST be counted as one token, in the model's own tokenizer, that the Deployment's model generated for this request and that contributes bytes to what the Buyer receives. A Seller MUST NOT insert tokens of its own. End-of-sequence and other control tokens that contribute none MUST NOT be counted. The Seller MUST state the number of output tokens in each arrival it sends, and the Buyer's client counts by adding those numbers.",
   "articles": [
    "II.1",
    "IV.1",
@@ -982,7 +982,7 @@
  },
  {
   "id": "R-9.17",
-  "text": "A period MUST NOT be settled before the result of every probe window that overlaps it is published. The probe log MUST hold every published result, from every Meter on the register and from no other, on any Deployment the Seller offers in the label's Grade, whose window ends after the earliest `qualified_from` in the terms. The Meter MUST NOT choose among them.",
+  "text": "A period MUST NOT be settled before the result of every probe window that overlaps it is published. The probe log MUST hold every published result, from every Meter on the register and from no other, on any Deployment the Seller offers in the label's Grade, whose window ends at or after the earliest `qualified_from` in the terms. The terms MUST hold every registry entry of the Seller in that Grade, for every Deployment, with its suspensions, and every Material Change notice for the label's Deployment. The Meter MUST NOT choose among them.",
   "articles": [
    "V.5",
    "V.6",
@@ -1107,7 +1107,7 @@
  },
  {
   "id": "R-10.9",
-  "text": "A finding of gaming MUST rest on two consecutive independent runs, both flagged. A Seller so found loses its Grade for 12 months.",
+  "text": "A finding of gaming MUST rest on two consecutive independent runs, both flagged. Runs that were not valid are left out first, and a later clean run does not undo a finding. A Seller so found loses its Grade for 12 months.",
   "articles": [
    "IV.2"
   ],
@@ -1618,7 +1618,7 @@
  },
  {
   "id": "R-17.11",
-  "text": "The price of an input MUST be the label's price per million Served Tokens times the amount charged over the gross charge (R-9.8), when that is below 1. For a contract or quote not yet settled it is the label's price. Every input MUST have the print's Grade, Service Class and Assurance Level.",
+  "text": "The prices of a settled input, for Served Tokens and for Reasoning Tokens, MUST be the label's, each times what the Buyer paid over what it owed when that is below 1. Paid is the amount charged, less the refund, plus the additional charge. Owed is the net charge (R-9.8). For a contract or quote not yet settled they are the label's prices. Every input MUST have the print's Grade, Service Class and Assurance Level.",
   "articles": [
    "VI.1",
    "IX.3",
@@ -1643,7 +1643,7 @@
  },
  {
   "id": "R-18.2",
-  "text": "A Meter MUST expose the reference harness interface: a command that takes a bundle and prints the report as canonical JSON. Files are UTF-8 without a byte order mark. Empty lines are ignored. A `.jsonl` file holds one document per line, and only a line feed ends a line. Apart from `meter`, `issued_at` and `signature`, its bytes MUST equal the reference implementation's. Appendix C defines every member.",
+  "text": "A Meter MUST expose the reference harness interface: a command that takes a bundle and prints the report as canonical JSON. Files are UTF-8 without a byte order mark. Lines that hold nothing, or only spaces, tabs and carriage returns, are ignored. A `.jsonl` file holds one document per line, and only a line feed ends a line. Apart from `meter`, `issued_at` and `signature`, its bytes MUST equal the reference implementation's. Appendix C defines every member.",
   "articles": [
    "V.5",
    "X.2"
@@ -1856,7 +1856,7 @@
  },
  {
   "id": "R-21.1",
-  "text": "In version 1.0 the two fields are optional. A document MUST NOT be refused because an energy field is absent, null or filled.",
+  "text": "In version 1.0 the two fields are optional. A document MUST NOT be refused because an energy field is absent, null or filled with a valid value.",
   "articles": [
    "IV.1"
   ],
@@ -1870,12 +1870,10 @@
  },
  {
   "id": "R-22.1",
-  "text": "A change other than an emergency patch (R-22.4) MUST carry a version number, a changelog entry, 60 days of public comment before adoption, adoption under Article XV, Sections 3 and 5, and an effective date at least 30 days after adoption.",
+  "text": "A change other than an emergency patch (R-22.4) MUST carry a version number, a changelog entry, 60 days of public comment before adoption, and an effective date at least 30 days after adoption.",
   "articles": [
    "XV.2",
-   "XV.3",
-   "XV.4",
-   "XV.5"
+   "XV.4"
   ],
   "roles": [
    "administrator"
@@ -1923,6 +1921,18 @@
   "articles": [
    "III.14",
    "XV.2"
+  ],
+  "roles": [
+   "administrator"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-22.6",
+  "text": "A change other than an emergency patch MUST be adopted by the votes that Article XV, Section 3 requires, and one that narrows a Buyer's right also by both Buyer seats.",
+  "articles": [
+   "XV.3",
+   "XV.5"
   ],
   "roles": [
    "administrator"

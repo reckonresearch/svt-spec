@@ -24,10 +24,16 @@ def normalize(x: dict[str, Any]) -> dict[str, Any]:
                            + Fraction(x["reasoning_price_usd_per_million"]) * Fraction(x["reasoning_tokens_per_task"])) / PPM}
 
 
-def input_price(label_price: str, charged: str, gross: str) -> str:
-    """R-17.11: the label's price, less any discount on the invoice."""
-    c, g = Fraction(charged), Fraction(gross)
-    return fmt(Fraction(label_price) * (min(Fraction(1), c / g) if g else Fraction(1)))
+def input_price(label_price: str, charged: str, refund: str, additional_charge: str, net_charge: str) -> str:
+    """R-17.11: a price on the label, less any discount, from the members of a reconciliation report.
+
+    Paid over owed, not charged over claimed: a Seller that rightly leaves late tokens off its invoice gives no discount.
+    """
+    net = Fraction(net_charge)
+    if net == 0:
+        raise SvtError("nothing was owed, so there is no price")
+    paid = Fraction(charged) - Fraction(refund) + Fraction(additional_charge)
+    return fmt(Fraction(label_price) * min(Fraction(1), paid / net))
 
 
 def sufficient(inputs: list[dict[str, Any]]) -> bool:
@@ -37,7 +43,7 @@ def sufficient(inputs: list[dict[str, Any]]) -> bool:
         volume[x["seller_group"]] += x["volume"]
     bought: dict[str, Fraction] = defaultdict(Fraction)
     for x in inputs:
-        if x["buyer_group"] is not None:  # a firm quote has no Buyer yet
+        if x["buyer_group"] is not None:
             bought[x["buyer_group"]] += x["volume"]
     total = sum(volume.values())
     return (len(inputs) >= m["transactions"] and len(volume) >= m["sellers"]
@@ -59,6 +65,8 @@ def price(raw: list[dict[str, Any]], certificates: list[str]) -> dict[str, Any]:
     """Settled transactions first; add executed contracts, then quotes, only while inputs fall short."""
     if len({(x["grade"], x["service_class"], x["assurance_level"]) for x in raw}) > 1:
         raise SvtError("one print covers one Grade, one Service Class and one Assurance Level")
+    if any((x["tier"] == "quote") != (x["buyer_group"] is None) for x in raw):
+        raise SvtError("a trade names its Buyer, and a quote has none")
     # Settled volume counts only when a certified Meter's report stands behind it.
     inputs = [normalize(x) for x in raw if x["tier"] != "settled" or x["meter_certificate"] in certificates]
     inputs = [x for x in inputs if x["seller_group"] != x["buyer_group"]]  # a sale to oneself shows no price
@@ -71,7 +79,9 @@ def price(raw: list[dict[str, Any]], certificates: list[str]) -> dict[str, Any]:
     total = sum((x["volume"] for x in used), Fraction(0))
     mix = {t: fmt(sum((x["volume"] for x in used if x["tier"] == t), Fraction(0)) / total) if total else None
            for t in TIERS}
+    fee = fmt(sum((x["volume"] for x in used if x["has_reservation_fee"]), Fraction(0)) / total) if total else None
     return {"withheld": withheld, "price_usd_per_msvt": None if withheld else fmt(weighted_median(used)),
             "price_usd_per_compliant_task": None if withheld else fmt(weighted_median(used, "task_price")),
-            "inputs_used": len(used), "mix_by_volume": mix}
+            "inputs_used": len(used),
+            "volume_with_reservation_fee": fee, "mix_by_volume": mix}
 

@@ -70,26 +70,33 @@ def blind_test(correct: int, n: int) -> dict[str, Any]:
             "indistinguishable": upper <= dec(Fraction(P["blind_max_accuracy_ppm"], PPM))}
 
 
-def gaming_run(probe: tuple[int, int], control: tuple[int, int]) -> dict[str, Any]:
-    """One run of the two-proportion z test. Arms are (passed, tested).
-
-    The control arm is sealed items sent through consenting Buyers' accounts. Scoring higher on
-    probes than on controls is the signature of a Seller that recognizes probes.
-    """
-    (x1, n1), (x2, n2) = probe, control
-    if min(n1, n2) < P["gaming_n_per_arm"]:
-        raise SvtError(f"each arm needs {P['gaming_n_per_arm']} items")
+def _pooled_z(a: tuple[int, int], b: tuple[int, int]) -> Decimal:
+    (x1, n1), (x2, n2) = a, b
     pooled = Fraction(x1 + x2, n1 + n2)
     var = pooled * (1 - pooled) * (Fraction(1, n1) + Fraction(1, n2))
     diff = Fraction(x1, n1) - Fraction(x2, n2)
-    z = Decimal(0) if var == 0 else CTX.divide(dec(diff), CTX.sqrt(dec(var)))
-    return {"z": fmt(z), "flagged": z > Decimal(P["gaming_z"])}
+    return Decimal(0) if var == 0 else CTX.divide(dec(diff), CTX.sqrt(dec(var)))
+
+
+def gaming_run(probe: tuple[int, int], control: tuple[int, int], reference_probe: tuple[int, int],
+               reference_control: tuple[int, int]) -> dict[str, Any]:
+    """One run of the two-proportion z test. Arms are (passed, tested).
+
+    Scoring higher on ordinary probes than on wrapped ones is the signature of a Seller that recognizes probes.
+    The reference run answers both arms too: where it shows a gap, the wrapping did it, and the run says nothing.
+    """
+    if min(probe[1], control[1]) < P["gaming_n_per_arm"]:
+        raise SvtError(f"each arm needs {P['gaming_n_per_arm']} items")
+    z, limit = _pooled_z(probe, control), Decimal(P["gaming_z"])
+    valid = abs(_pooled_z(reference_probe, reference_control)) <= limit
+    return {"z": fmt(z), "valid": valid, "flagged": valid and z > limit}
 
 
 def gaming_finding(runs: list[dict[str, Any]]) -> bool:
-    """A finding needs consecutive independent runs, all flagged."""
+    """A finding needs consecutive independent runs, all flagged. A later clean run does not undo it."""
     need = P["gaming_runs"]
-    return len(runs) >= need and all(r["flagged"] for r in runs[-need:])
+    flags = [r["flagged"] for r in runs if r["valid"]]
+    return any(all(flags[i:i + need]) for i in range(len(flags) - need + 1))
 
 
 def supported_levels(results: list[dict[str, Any]], label: dict[str, Any]) -> set[str]:

@@ -1635,6 +1635,73 @@
   },
   {
    "id": "V-10.7-b",
+   "title": "One suite short of items is enough for no verdict",
+   "rules": [
+    "R-10.7"
+   ],
+   "op": "floor_verdict",
+   "input": {
+    "type": "svt.probe-result",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
+    "meter": {
+     "operator_id": "meter-m",
+     "certificate": "REFERENCE-UNCERTIFIED"
+    },
+    "seller_id": "seller-a",
+    "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+    "grade": "G2",
+    "floor_version": "2027.1",
+    "probe_set_version": "2027.1-a",
+    "window": {
+     "start": "2027-01-12T00:00:00.000000000Z",
+     "end": "2027-01-13T00:00:00.000000000Z"
+    },
+    "probes_sent": 3000,
+    "requests_observed": 200000,
+    "provenance": "measured",
+    "scores": {
+     "mmlu_pro": {
+      "tested": 1000,
+      "passed": 0,
+      "reference_passed": 0
+     },
+     "gpqa_diamond": {
+      "tested": 1000,
+      "passed": 0,
+      "reference_passed": 0
+     },
+     "ifeval": {
+      "tested": 999,
+      "passed": 900,
+      "reference_passed": 900
+     }
+    },
+    "cache_findings": [],
+    "reasoning_audits": [],
+    "timing_bias_ns": 0,
+    "stream_bias_ns": 0,
+    "delivery": {
+     "tokens_logged": 100000,
+     "tokens_received": 100000,
+     "tokens_recounted": 100000
+    },
+    "blind_test": {
+     "correct": 1000,
+     "samples": 2000
+    },
+    "integrity": null,
+    "preregistration": "https://example.org/prereg/1",
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "fgG1xaeOwhy3bdkzjwgxI2wDZGtpTPso3WOlDIjNHEMjRdL4aSTNqLJkshm9skrTTl1mSLr3OIGwmzP3jptuCg"
+    }
+   },
+   "expect": "insufficient"
+  },
+  {
+   "id": "V-10.7-c",
    "title": "999 items give no verdict, however bad",
    "rules": [
     "R-10.7"
@@ -1717,6 +1784,14 @@
       "control": [
        780,
        867
+      ],
+      "reference_probe": [
+       824,
+       867
+      ],
+      "reference_control": [
+       824,
+       867
       ]
      }
     ]
@@ -1725,6 +1800,7 @@
     "runs": [
      {
       "z": "4.012392",
+      "valid": true,
       "flagged": true
      }
     ],
@@ -1746,6 +1822,14 @@
        867
       ],
       "control": [
+       824,
+       867
+      ],
+      "reference_probe": [
+       824,
+       867
+      ],
+      "reference_control": [
        824,
        867
       ]
@@ -1778,6 +1862,14 @@
       "control": [
        780,
        867
+      ],
+      "reference_probe": [
+       824,
+       867
+      ],
+      "reference_control": [
+       824,
+       867
       ]
      }
     ]
@@ -1785,6 +1877,67 @@
    "expect": {
     "error": true,
     "reference_message": "867 items"
+   }
+  },
+  {
+   "id": "V-10.8-d",
+   "title": "Where the reference shows the same gap, the wrapping did it",
+   "rules": [
+    "R-10.8"
+   ],
+   "op": "gaming",
+   "input": {
+    "runs": [
+     {
+      "probe": [
+       824,
+       867
+      ],
+      "control": [
+       780,
+       867
+      ],
+      "reference_probe": [
+       824,
+       867
+      ],
+      "reference_control": [
+       780,
+       867
+      ]
+     },
+     {
+      "probe": [
+       824,
+       867
+      ],
+      "control": [
+       780,
+       867
+      ],
+      "reference_probe": [
+       824,
+       867
+      ],
+      "reference_control": [
+       780,
+       867
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "runs": [
+     {
+      "valid": false,
+      "flagged": false
+     },
+     {
+      "valid": false,
+      "flagged": false
+     }
+    ],
+    "finding": false
    }
   },
   {
@@ -1804,6 +1957,14 @@
       "control": [
        780,
        867
+      ],
+      "reference_probe": [
+       824,
+       867
+      ],
+      "reference_control": [
+       824,
+       867
       ]
      },
      {
@@ -1813,6 +1974,14 @@
       ],
       "control": [
        780,
+       867
+      ],
+      "reference_probe": [
+       824,
+       867
+      ],
+      "reference_control": [
+       824,
        867
       ]
      }
@@ -1839,6 +2008,14 @@
       "control": [
        780,
        867
+      ],
+      "reference_probe": [
+       824,
+       867
+      ],
+      "reference_control": [
+       824,
+       867
       ]
      },
      {
@@ -1847,6 +2024,14 @@
        867
       ],
       "control": [
+       824,
+       867
+      ],
+      "reference_probe": [
+       824,
+       867
+      ],
+      "reference_control": [
        824,
        867
       ]
@@ -1859,12 +2044,158 @@
       "control": [
        780,
        867
+      ],
+      "reference_probe": [
+       824,
+       867
+      ],
+      "reference_control": [
+       824,
+       867
       ]
      }
     ]
    },
    "expect": {
     "finding": false
+   }
+  },
+  {
+   "id": "V-10.9-c",
+   "title": "A clean run after them does not undo the finding",
+   "rules": [
+    "R-10.9"
+   ],
+   "op": "gaming",
+   "input": {
+    "runs": [
+     {
+      "probe": [
+       824,
+       867
+      ],
+      "control": [
+       780,
+       867
+      ],
+      "reference_probe": [
+       824,
+       867
+      ],
+      "reference_control": [
+       824,
+       867
+      ]
+     },
+     {
+      "probe": [
+       824,
+       867
+      ],
+      "control": [
+       780,
+       867
+      ],
+      "reference_probe": [
+       824,
+       867
+      ],
+      "reference_control": [
+       824,
+       867
+      ]
+     },
+     {
+      "probe": [
+       824,
+       867
+      ],
+      "control": [
+       824,
+       867
+      ],
+      "reference_probe": [
+       824,
+       867
+      ],
+      "reference_control": [
+       824,
+       867
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "finding": true
+   }
+  },
+  {
+   "id": "V-10.9-d",
+   "title": "A run that was not valid is left out",
+   "rules": [
+    "R-10.9"
+   ],
+   "op": "gaming",
+   "input": {
+    "runs": [
+     {
+      "probe": [
+       824,
+       867
+      ],
+      "control": [
+       780,
+       867
+      ],
+      "reference_probe": [
+       824,
+       867
+      ],
+      "reference_control": [
+       824,
+       867
+      ]
+     },
+     {
+      "probe": [
+       824,
+       867
+      ],
+      "control": [
+       780,
+       867
+      ],
+      "reference_probe": [
+       824,
+       867
+      ],
+      "reference_control": [
+       780,
+       867
+      ]
+     },
+     {
+      "probe": [
+       824,
+       867
+      ],
+      "control": [
+       780,
+       867
+      ],
+      "reference_probe": [
+       824,
+       867
+      ],
+      "reference_control": [
+       824,
+       867
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "finding": true
    }
   },
   {
@@ -2745,6 +3076,541 @@
   },
   {
    "id": "V-10.12-f",
+   "title": "A2 needs its checks in every window",
+   "rules": [
+    "R-10.12"
+   ],
+   "op": "assurance",
+   "input": {
+    "claim": "A2",
+    "verified_integrity": false,
+    "label": {
+     "type": "svt.price-label",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-05T00:00:00.000000000Z",
+     "offer_id": "offer-1",
+     "seller_id": "seller-a",
+     "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+     "deployment": {
+      "model": "example-70b",
+      "version": "2026-11",
+      "precision": "fp8",
+      "tokenizer": "example-tok-1",
+      "serving_system": "example-serve 1.4",
+      "silicon_class": "accelerator-class-x"
+     },
+     "service_class": "interactive",
+     "limits": {
+      "ttft_base_ns": 1000000000,
+      "ttft_per_input_token_ns": 100000,
+      "tpot_ns": 50000000
+     },
+     "grade": "G2",
+     "floor_version": "2027.1",
+     "assurance_level": "A1",
+     "currency": "USD",
+     "price_per_msvt": "20.000000",
+     "reservation_fee": "0.000000",
+     "reservation": null,
+     "open_weights": true,
+     "weights_sha256": "abababababababababababababababababababababababababababababababab",
+     "reasoning_price_per_million": "10.000000",
+     "input_weights": [
+      {
+       "band": "C1",
+       "max_input_tokens": 200000,
+       "input_ppm": 170000,
+       "cached_ppm": 17000
+      },
+      {
+       "band": "C2",
+       "max_input_tokens": null,
+       "input_ppm": 340000,
+       "cached_ppm": 34000
+      }
+     ],
+     "cache_policy": {
+      "minimum_prefix_tokens": 1024,
+      "lifetime_s": 300
+     },
+     "fallback_index": null,
+     "plain_language": "You pay $20 for each million tokens that arrive on time and at grade G2. Late or low-quality tokens are free.",
+     "signature": {
+      "alg": "Ed25519",
+      "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+      "value": "5qvZ1w1wqomR4arCecGkRqBiY9rFdeUhh5pGPxPTse4LSEa7km2MyG6-GwqyFM5bxm2cVEXnjXSpY2dWm6I7AA"
+     }
+    },
+    "probe_results": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "seller_id": "seller-a",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "provenance": "measured",
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "reasoning_audits": [],
+      "timing_bias_ns": 0,
+      "stream_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": {
+       "kind": "verifiable-computation",
+       "method": "example-method",
+       "samples": 300,
+       "failures": 0
+      },
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "UwMePkhXbunkobEyPJNQUjQtKLrJ91k5jLvxdLJM8pekDfekpqJ9zsijPTKnSMfIarxAVEiD_ruHL82gJetiAQ"
+      }
+     },
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "seller_id": "seller-a",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "provenance": "measured",
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "reasoning_audits": [],
+      "timing_bias_ns": 0,
+      "stream_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "supported": [
+     "A0",
+     "A1"
+    ]
+   }
+  },
+  {
+   "id": "V-10.12-g",
+   "title": "So does A3",
+   "rules": [
+    "R-10.12"
+   ],
+   "op": "assurance",
+   "input": {
+    "claim": "A3",
+    "verified_integrity": false,
+    "label": {
+     "type": "svt.price-label",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-05T00:00:00.000000000Z",
+     "offer_id": "offer-1",
+     "seller_id": "seller-a",
+     "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+     "deployment": {
+      "model": "example-70b",
+      "version": "2026-11",
+      "precision": "fp8",
+      "tokenizer": "example-tok-1",
+      "serving_system": "example-serve 1.4",
+      "silicon_class": "accelerator-class-x"
+     },
+     "service_class": "interactive",
+     "limits": {
+      "ttft_base_ns": 1000000000,
+      "ttft_per_input_token_ns": 100000,
+      "tpot_ns": 50000000
+     },
+     "grade": "G2",
+     "floor_version": "2027.1",
+     "assurance_level": "A1",
+     "currency": "USD",
+     "price_per_msvt": "20.000000",
+     "reservation_fee": "0.000000",
+     "reservation": null,
+     "open_weights": true,
+     "weights_sha256": "abababababababababababababababababababababababababababababababab",
+     "reasoning_price_per_million": "10.000000",
+     "input_weights": [
+      {
+       "band": "C1",
+       "max_input_tokens": 200000,
+       "input_ppm": 170000,
+       "cached_ppm": 17000
+      },
+      {
+       "band": "C2",
+       "max_input_tokens": null,
+       "input_ppm": 340000,
+       "cached_ppm": 34000
+      }
+     ],
+     "cache_policy": {
+      "minimum_prefix_tokens": 1024,
+      "lifetime_s": 300
+     },
+     "fallback_index": null,
+     "plain_language": "You pay $20 for each million tokens that arrive on time and at grade G2. Late or low-quality tokens are free.",
+     "signature": {
+      "alg": "Ed25519",
+      "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+      "value": "5qvZ1w1wqomR4arCecGkRqBiY9rFdeUhh5pGPxPTse4LSEa7km2MyG6-GwqyFM5bxm2cVEXnjXSpY2dWm6I7AA"
+     }
+    },
+    "probe_results": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "seller_id": "seller-a",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "provenance": "measured",
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "reasoning_audits": [],
+      "timing_bias_ns": 0,
+      "stream_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": {
+       "kind": "attestation",
+       "weights_sha256": "abababababababababababababababababababababababababababababababab",
+       "report_sha256": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+      },
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "KuMtR47xffIZCf_ox7Lu8_jspQWJT5pgelxMLyyKb_T5_gcZHKGxFtX1MiiWolHFf5bfnhfJLRFOEwVfsYC1Bg"
+      }
+     },
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "seller_id": "seller-a",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "provenance": "measured",
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "reasoning_audits": [],
+      "timing_bias_ns": 0,
+      "stream_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": null,
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "-s3_38uhDn74QNSY6_9LJ07ekhqoS9jJrfi5cdj7fVN2GD3FXe10JaYxDr1Ok28a_hgk4cxI5PdAwBqxcBfXCA"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "supported": [
+     "A0",
+     "A1"
+    ]
+   }
+  },
+  {
+   "id": "V-10.12-h",
+   "title": "299 checked outputs are too few",
+   "rules": [
+    "R-10.12"
+   ],
+   "op": "assurance",
+   "input": {
+    "claim": "A2",
+    "verified_integrity": false,
+    "label": {
+     "type": "svt.price-label",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-05T00:00:00.000000000Z",
+     "offer_id": "offer-1",
+     "seller_id": "seller-a",
+     "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+     "deployment": {
+      "model": "example-70b",
+      "version": "2026-11",
+      "precision": "fp8",
+      "tokenizer": "example-tok-1",
+      "serving_system": "example-serve 1.4",
+      "silicon_class": "accelerator-class-x"
+     },
+     "service_class": "interactive",
+     "limits": {
+      "ttft_base_ns": 1000000000,
+      "ttft_per_input_token_ns": 100000,
+      "tpot_ns": 50000000
+     },
+     "grade": "G2",
+     "floor_version": "2027.1",
+     "assurance_level": "A1",
+     "currency": "USD",
+     "price_per_msvt": "20.000000",
+     "reservation_fee": "0.000000",
+     "reservation": null,
+     "open_weights": true,
+     "weights_sha256": "abababababababababababababababababababababababababababababababab",
+     "reasoning_price_per_million": "10.000000",
+     "input_weights": [
+      {
+       "band": "C1",
+       "max_input_tokens": 200000,
+       "input_ppm": 170000,
+       "cached_ppm": 17000
+      },
+      {
+       "band": "C2",
+       "max_input_tokens": null,
+       "input_ppm": 340000,
+       "cached_ppm": 34000
+      }
+     ],
+     "cache_policy": {
+      "minimum_prefix_tokens": 1024,
+      "lifetime_s": 300
+     },
+     "fallback_index": null,
+     "plain_language": "You pay $20 for each million tokens that arrive on time and at grade G2. Late or low-quality tokens are free.",
+     "signature": {
+      "alg": "Ed25519",
+      "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+      "value": "5qvZ1w1wqomR4arCecGkRqBiY9rFdeUhh5pGPxPTse4LSEa7km2MyG6-GwqyFM5bxm2cVEXnjXSpY2dWm6I7AA"
+     }
+    },
+    "probe_results": [
+     {
+      "type": "svt.probe-result",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-15T00:00:00.000000000Z",
+      "meter": {
+       "operator_id": "meter-m",
+       "certificate": "REFERENCE-UNCERTIFIED"
+      },
+      "seller_id": "seller-a",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "probe_set_version": "2027.1-a",
+      "window": {
+       "start": "2027-01-12T00:00:00.000000000Z",
+       "end": "2027-01-13T00:00:00.000000000Z"
+      },
+      "probes_sent": 3000,
+      "requests_observed": 200000,
+      "provenance": "measured",
+      "scores": {
+       "mmlu_pro": {
+        "tested": 1000,
+        "passed": 700,
+        "reference_passed": 700
+       },
+       "gpqa_diamond": {
+        "tested": 1000,
+        "passed": 500,
+        "reference_passed": 500
+       },
+       "ifeval": {
+        "tested": 1000,
+        "passed": 900,
+        "reference_passed": 900
+       }
+      },
+      "cache_findings": [],
+      "reasoning_audits": [],
+      "timing_bias_ns": 0,
+      "stream_bias_ns": 0,
+      "delivery": {
+       "tokens_logged": 100000,
+       "tokens_received": 100000,
+       "tokens_recounted": 100000
+      },
+      "blind_test": {
+       "correct": 1000,
+       "samples": 2000
+      },
+      "integrity": {
+       "kind": "verifiable-computation",
+       "method": "example-method",
+       "samples": 299,
+       "failures": 0
+      },
+      "preregistration": "https://example.org/prereg/1",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "value": "6cqG-O3Ij79qg1D3TbdG2UkxPFWR8TAXPMA4ArAePt8mREu1XJx8Q5r4G-jEMj-mRp5bErjiPNcfE6BsMKflCA"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "supported": [
+     "A0",
+     "A1"
+    ]
+   }
+  },
+  {
+   "id": "V-10.12-i",
    "title": "Closed weights reach A3 by attestation, and not A2",
    "rules": [
     "R-10.12"
@@ -2885,7 +3751,7 @@
    }
   },
   {
-   "id": "V-10.12-g",
+   "id": "V-10.12-j",
    "title": "An attested hash that is not the published one supports nothing",
    "rules": [
     "R-10.12",
@@ -3026,7 +3892,7 @@
    }
   },
   {
-   "id": "V-10.12-h",
+   "id": "V-10.12-k",
    "title": "A report says when a label claims more than its probes support",
    "rules": [
     "R-10.12"
@@ -3331,7 +4197,7 @@
    }
   },
   {
-   "id": "V-10.12-i",
+   "id": "V-10.12-l",
    "title": "A window too small for a verdict does not undo one that passed",
    "rules": [
     "R-10.12"
@@ -3691,7 +4557,7 @@
    }
   },
   {
-   "id": "V-10.12-j",
+   "id": "V-10.12-m",
    "title": "By itself it supports nothing",
    "rules": [
     "R-10.12"
@@ -3991,7 +4857,7 @@
    }
   },
   {
-   "id": "V-10.12-k",
+   "id": "V-10.12-n",
    "title": "A failed window does, beside one that passed",
    "rules": [
     "R-10.12"
@@ -4352,7 +5218,7 @@
    }
   },
   {
-   "id": "V-10.12-l",
+   "id": "V-10.12-o",
    "title": "More failures than samples is impossible",
    "rules": [
     "R-10.12"

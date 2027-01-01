@@ -23,7 +23,7 @@ def read_jsonl(path: pathlib.Path, skip_bad: bool = False) -> list[Any]:
     """One document per line. Only a line feed ends a line: U+2028 may stand inside a string."""
     out = []
     for n, line in enumerate(path.read_bytes().split(b"\n"), 1):
-        if not line.strip():
+        if not line.strip(b" \t\r"):
             continue
         try:
             out.append(loads(line))

@@ -26,6 +26,7 @@
     "task_panel",
     "inputs",
     "inputs_used",
+    "volume_with_reservation_fee",
     "mix_by_volume",
     "samples_uri",
     "provenance",
@@ -130,6 +131,7 @@
           "reasoning_tokens_per_task",
           "reasoning_price_usd_per_million",
           "price_usd_per_msvt",
+          "has_reservation_fee",
           "meter_certificate",
           "evidence_digest"
         ],
@@ -198,6 +200,10 @@
           "price_usd_per_msvt": {
             "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money"
           },
+          "has_reservation_fee": {
+            "type": "boolean",
+            "description": "True when the contract also carries a reservation fee, which the price leaves out."
+          },
           "meter_certificate": {
             "anyOf": [
               {
@@ -212,13 +218,50 @@
           "evidence_digest": {
             "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/sha256"
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "tier": {
+                  "const": "quote"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "buyer_group": {
+                  "type": "null"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "buyer_group": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
       }
     },
     "inputs_used": {
       "type": "integer",
       "minimum": 0,
       "maximum": 9007199254740991
+    },
+    "volume_with_reservation_fee": {
+      "anyOf": [
+        {
+          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Share of the volume used whose contracts also carry a reservation fee."
     },
     "mix_by_volume": {
       "type": "object",

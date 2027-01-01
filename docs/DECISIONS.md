@@ -17,6 +17,8 @@ Each entry says whether the choice follows from a **constraint** (the Constituti
 
 **Convention.** If it failed one token, the TTFT limit would cost a Seller almost nothing to miss. The price of this rule is a cliff: 1 ms decides the whole response. Comment is invited on a graded alternative.
 
+The same rule can be turned around: one early token starts the schedule and saves an answer that comes late. A token the Seller inserts is barred (R-2.8). One the model generated, followed by a long pause, is not. A limit on the time of the whole answer would close that gap, and is the likeliest change for v1.1.
+
 ## D3. Each later token has a due time, and gaps are not tested
 
 **Constraint, in effect.** Testing gaps would penalize systems that send tokens in groups, which depends on architecture (Article VI, Section 5). The schedule `(i - 1) × TPOT` after the first token does not. A Seller that runs ahead may then pause without losing tokens. That is intended, because a token on time is on time.

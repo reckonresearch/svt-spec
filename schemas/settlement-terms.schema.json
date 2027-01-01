@@ -127,7 +127,8 @@
             }
           }
         }
-      }
+      },
+      "description": "Every registry entry of this Seller in the label's Grade, for every Deployment (R-9.17)."
     },
     "charges_prepaid": {
       "type": "boolean"
@@ -158,7 +159,7 @@
       "items": {
         "$ref": "https://github.com/reckonresearch/svt-spec/schemas/material-change.schema.json"
       },
-      "description": "Every notice that names the label's Deployment as the one changed."
+      "description": "Every Material Change notice this Seller issued for the label's Deployment (R-9.17)."
     }
   }
 }

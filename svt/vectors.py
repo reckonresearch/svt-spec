@@ -58,7 +58,7 @@ def _goodput(x: dict[str, Any]) -> Any:
 
 
 def _gaming(x: dict[str, Any]) -> Any:
-    runs = [probes.gaming_run(tuple(r["probe"]), tuple(r["control"])) for r in x["runs"]]
+    runs = [probes.gaming_run(*(tuple(r[k]) for k in ("probe", "control", "reference_probe", "reference_control"))) for r in x["runs"]]
     return {"runs": runs, "finding": probes.gaming_finding(runs)}
 
 
@@ -104,7 +104,7 @@ OPS: dict[str, Callable[[dict[str, Any]], Any]] = {
     "capacity_yield": lambda x: convert.capacity_yield(**x),
     "goodput": _goodput,
     "index": lambda x: index.price(x["inputs"], x["register"]),
-    "input_price": lambda x: index.input_price(x["label_price"], x["charged"], x["gross"]),
+    "input_price": lambda x: index.input_price(**x),
     "parameter_log": lambda x: _ok(paramlog.check, x["log"], x["head"]),
     "conform": lambda x: _ok(conformance.check_statement, x),
 }

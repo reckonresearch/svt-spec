@@ -434,6 +434,11 @@
       "id": "R-20.5",
       "met": true,
       "evidence": "https://example.org/evidence/R-20.5"
+     },
+     {
+      "id": "R-22.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-22.6"
      }
     ],
     "vectors": {
@@ -450,6 +455,72 @@
    "expect": {
     "error": true,
     "reference_message": "R-22.5"
+   }
+  },
+  {
+   "id": "V-22.6-a",
+   "title": "A administrator's statement that leaves out R-22.6 is refused",
+   "rules": [
+    "R-22.6"
+   ],
+   "op": "conform",
+   "input": {
+    "type": "svt.conformance-statement",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
+    "party_id": "administrator-example",
+    "role": "administrator",
+    "rules": [
+     {
+      "id": "R-1.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.4"
+     },
+     {
+      "id": "R-1.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.5"
+     },
+     {
+      "id": "R-15.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-15.4"
+     },
+     {
+      "id": "R-19.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.4"
+     },
+     {
+      "id": "R-20.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-20.1"
+     },
+     {
+      "id": "R-20.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-20.5"
+     },
+     {
+      "id": "R-22.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-22.5"
+     }
+    ],
+    "vectors": {
+     "suite_digest": "29a6a5e3c39862766d200557894f42fe0afed05234816b0ca9cbb59bbc1d6023",
+     "passed": 1,
+     "failed": 0
+    },
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "R-22.6"
    }
   }
  ]
