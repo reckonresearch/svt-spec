@@ -48,6 +48,9 @@
     },
     "spend_basis": "billed",
     "currency": "USD",
+    "fixed_spend": "0.000000",
+    "reservation_fee": "0.000000",
+    "reservation": null,
     "results": {
      "aggregate": {
       "spend": "0.009000",
@@ -212,6 +215,9 @@
     },
     "spend_basis": "billed",
     "currency": "USD",
+    "fixed_spend": "0.000000",
+    "reservation_fee": "0.000000",
+    "reservation": null,
     "results": {
      "aggregate": {
       "spend": "0.009000",
@@ -755,6 +761,9 @@
      },
      "spend_basis": "billed",
      "currency": "USD",
+     "fixed_spend": "0.000000",
+     "reservation_fee": "0.000000",
+     "reservation": null,
      "results": {
       "aggregate": {
        "spend": "0.009000",
@@ -908,6 +917,9 @@
      },
      "spend_basis": "billed",
      "currency": "USD",
+     "fixed_spend": "0.000000",
+     "reservation_fee": "0.000000",
+     "reservation": null,
      "results": {
       "aggregate": {
        "spend": "0.009000",
@@ -1074,6 +1086,9 @@
      },
      "spend_basis": "billed",
      "currency": "USD",
+     "fixed_spend": "0.000000",
+     "reservation_fee": "0.000000",
+     "reservation": null,
      "results": {
       "aggregate": {
        "spend": "0.009000",
@@ -1227,6 +1242,9 @@
      },
      "spend_basis": "billed",
      "currency": "USD",
+     "fixed_spend": "0.000000",
+     "reservation_fee": "0.000000",
+     "reservation": null,
      "results": {
       "aggregate": {
        "spend": "0.009000",

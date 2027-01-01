@@ -2024,6 +2024,9 @@
      },
      "spend_basis": "billed",
      "currency": "USD",
+     "fixed_spend": "0.000000",
+     "reservation_fee": "0.000000",
+     "reservation": null,
      "results": {
       "aggregate": {
        "spend": "0.009000",
@@ -2177,6 +2180,9 @@
      },
      "spend_basis": "billed",
      "currency": "USD",
+     "fixed_spend": "0.000000",
+     "reservation_fee": "0.000000",
+     "reservation": null,
      "results": {
       "aggregate": {
        "spend": "0.009000",
@@ -2325,6 +2331,21 @@
   },
   {
    "id": "V-6.8-c",
+   "title": "It still serves to requalify for a contract that names it",
+   "rules": [
+    "R-6.8",
+    "R-6.9"
+   ],
+   "op": "floor_current",
+   "input": {
+    "published": "2027-01-05",
+    "on": "2028-02-01",
+    "existing_contract": true
+   },
+   "expect": true
+  },
+  {
+   "id": "V-6.8-d",
    "title": "A label issued more than 12 months after its floor was published is refused",
    "rules": [
     "R-6.8"

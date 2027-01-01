@@ -21,6 +21,9 @@
     "window",
     "spend_basis",
     "currency",
+    "fixed_spend",
+    "reservation_fee",
+    "reservation",
     "results",
     "provenance"
   ],
@@ -153,6 +156,43 @@
     },
     "currency": {
       "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/currency"
+    },
+    "fixed_spend": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money",
+      "description": "As declared."
+    },
+    "reservation_fee": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money",
+      "description": "From the label, so that a reader can see whether fixed_spend covers it."
+    },
+    "reservation": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "period",
+            "capacity"
+          ],
+          "properties": {
+            "period": {
+              "enum": [
+                "hour",
+                "day",
+                "month",
+                "year"
+              ]
+            },
+            "capacity": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
     },
     "results": {
       "type": "object",

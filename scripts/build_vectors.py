@@ -418,6 +418,8 @@ def s6() -> None:
     add("R-6.7", "Figures from two grades are not ranked", "compare", {"a": a, "b": b}, refuse("different Grade"))
     add("R-6.8", "Twelve months after publication the floor still serves", "floor_current", {"published": "2027-01-05", "on": "2028-01-05"}, True)
     add("R-6.8", "A day later it does not", "floor_current", {"published": "2027-01-05", "on": "2028-01-06"}, False)
+    add("R-6.8", "It still serves to requalify for a contract that names it", "floor_current",
+        {"published": "2027-01-05", "on": "2028-02-01", "existing_contract": True}, True, "R-6.9")
     add("R-6.8", "A label issued more than 12 months after its floor was published is refused", "check_label",
         label(issued_at="2028-01-06T00:00:00.000000000Z"), refuse("12 months"))
     add("R-6.9", "A registry entry under another floor version does not qualify", "reconcile",
@@ -688,6 +690,12 @@ def s9() -> None:
     add("R-9.14", "A certified and signed report may settle", "settleable", settle_report("CERT-0001"), "ok")
     add("R-9.14", "An altered report may not", "settleable", (r := settle_report("CERT-0001")) | {"report": {**r["report"], "refund": "0.000001"}},
         refuse("does not match"))
+    week = {"start": "2027-01-04T00:00:00.000000000Z", "end": "2027-01-05T00:00:00.000000000Z"}
+    past_find = probe(window=week, cache_findings=[finding("x", 2000, 0, "contract-9")])
+    add("R-9.17", "Cache findings of an earlier window say nothing about this period", "reconcile",
+        bundle(request("r1", GOOD, expected=1000), probes=[probe(), past_find]), {"refund": "0.000000", "codes": ["CACHE_DISPUTED"]}, "R-5.5")
+    add("R-9.17", "A result issued after the settlement is refused", "reconcile",
+        bundle(request("r1", GOOD), probes=[probe(issued_at="2027-01-14T00:00:00.000000001Z")]), refuse("not out"))
     add("R-9.15", "A tie rounds to the even digit, down here", "round", {"numerator": 5, "denominator": 2_000_000}, "0.000002")
     add("R-9.15", "A tie rounds to the even digit, up here", "round", {"numerator": 7, "denominator": 2_000_000}, "0.000004")
 
@@ -745,9 +753,13 @@ def s10() -> None:
         claim("A3", [probe(integrity={**at_, "weights_sha256": "ee" * 32})]), {"supported": ["A0", "A1"], "allowed": False}, "R-10.14")
     add("R-10.12", "A report says when a label claims more than its probes support", "reconcile", bundle(request("r1", GOOD), lab=label(assurance_level="A2")),
         {"assurance_claimed": "A2", "assurance_supported": ["A0", "A1"], "codes": ["ASSURANCE_NOT_SUPPORTED"]})
-    add("R-10.12", "Every window that holds a request must pass, not just one", "reconcile",
-        bundle(request("r1", GOOD), probes=[probe(), probe(probes_sent=100, window={"start": DAY0, "end": NOON})]),
-        {"assurance_supported": ["A0"], "codes": ["ASSURANCE_NOT_SUPPORTED"]})
+    small = probe(probes_sent=100, window={"start": DAY0, "end": NOON})
+    add("R-10.12", "A window too small for a verdict does not undo one that passed", "reconcile",
+        bundle(request("r1", GOOD), probes=[probe(), small]), {"assurance_supported": ["A0", "A1"], "codes": []})
+    add("R-10.12", "By itself it supports nothing", "reconcile", bundle(request("r1", GOOD), probes=[small]), {"assurance_supported": ["A0"]})
+    add("R-10.12", "A failed window does, beside one that passed", "reconcile",
+        bundle(request("r1", GOOD), probes=[probe(), probe((597, 500, 900), window={"start": DAY0, "end": NOON})]),
+        {"assurance_supported": ["A0"], "outcomes": {"BELOW_GRADE_FLOOR": 100}})
     add("R-10.6", "A window that tested another Grade neither supports nor blocks this one", "reconcile",
         bundle(request("r1", GOOD), probes=[probe(), probe(grade="G3")]), {"counts": {"governing": 100}, "assurance_supported": ["A0", "A1"]}, "R-10.12")
     add("R-10.6", "A result in which a part exceeds its whole stops the settlement", "reconcile",
@@ -889,6 +901,14 @@ def s11() -> None:
     cheap = bundle(request("r1", [(500, 10)], tag="a"), request("r2", [(500, 10)], tokens_in=100_000), amount_charged="0.017190")
     add("R-11.1", "An invoice below the records scales every request alike", "cuw", {"bundle": cheap, "declaration": declaration("a")},
         {"results": {"aggregate": {"spend": "0.017190"}, "by_scope": {"a": {"spend": "0.000180"}, "other": {"spend": "0.017010"}}}})
+    # Owed and claimed $0.0054 each for r1 and r2, half of it charged.
+    half_off = bundle(request("r1", GOOD), request("r2", GOOD), amount_charged="0.005400")
+    add("R-11.1", "On the settled basis too, a discount is not spend", "cuw", {"bundle": half_off, "declaration": declaration(spend_basis="settled")},
+        {"results": {"aggregate": {"spend": "0.005400", "per_served_token": {"cost": "27.000000"}}}})
+    # r1 is late: $0.0054 refundable. Charged $0.0081 of $0.0108: refund $0.0027, so $0.0054 was paid, which is what is owed.
+    part = bundle(request("r1", [(1101, 100)]), request("r2", GOOD), amount_charged="0.008100")
+    add("R-11.1", "A refund that restores the owed amount leaves nothing to scale", "cuw", {"bundle": part, "declaration": declaration(spend_basis="settled")},
+        {"results": {"aggregate": {"spend": "0.005400"}}})
     short = copy.deepcopy(f)
     short["results"]["aggregate"]["per_served_token"]["curve"].pop()
     add("R-11.9", "A curve of four objectives is refused", "validate", short, refuse("curve"), "R-11.6")
@@ -910,7 +930,7 @@ def fig(cost: str, task: str | None = None, **model: str) -> dict[str, Any]:
             "placement": {"serving_system": DEP["serving_system"], "silicon_class": DEP["silicon_class"], "deployment_id": DID},
             "offered_load": "4 requests in 24 hours", "objective": {"service_class": "interactive", "limits": LIMITS},
             "quality_floor": {"grade": "G2", "floor_version": "2027.1", "share_tested": "0.010000"}, "window": {"start": DAY0, "end": DAY1},
-            "spend_basis": "billed", "currency": "USD", "results": {"aggregate": r, "by_scope": {"all": copy.deepcopy(r)}}, "provenance": "measured"}
+            "spend_basis": "billed", "currency": "USD", "fixed_spend": "0.000000", "reservation_fee": "0.000000", "reservation": None, "results": {"aggregate": r, "by_scope": {"all": copy.deepcopy(r)}}, "provenance": "measured"}
 
 
 def s12() -> None:
@@ -1029,6 +1049,7 @@ def index_print(**over: Any) -> dict[str, Any]:
 def trades(tier: str, n: int, price: int, volume: int = 100, sellers: int = 4) -> list[dict[str, Any]]:
     return [{"tier": tier, "seller_group": f"s{i % sellers}", "buyer_group": f"b{i % 3}", "served_tokens": volume, "language_band": "english", "tokenizer_factor": "1.000000",
              "served_tokens_per_task": "600.000000",
+             "reasoning_tokens_per_task": "0.000000", "reasoning_price_usd_per_million": "0.000000",
              "price_usd_per_msvt": f"{price + i}.000000", "meter_certificate": "CERT-0001" if tier == "settled" else None,
              "evidence_digest": hashlib.sha256(f"{tier}-{i}".encode()).hexdigest()} for i in range(n)]
 
@@ -1065,6 +1086,12 @@ def s17() -> None:
         {"price_usd_per_compliant_task": "0.015000"}, "R-12.4")
     terse = [{**x, "served_tokens_per_task": "300.000000"} if i < 6 else x for i, x in enumerate(settled)]
     add("R-12.5", "Models that need fewer tokens per task lower it", "index", px(terse), {"price_usd_per_msvt": "25.000000", "price_usd_per_compliant_task": "0.007500"})
+    # 100 answer tokens at $20 and 5,000 hidden ones at $20 cost what 5,100 streamed ones do: $0.102.
+    level = [{**x, "price_usd_per_msvt": "20.000000"} for x in settled]
+    hidden = [{**x, "served_tokens_per_task": "100.000000", "reasoning_tokens_per_task": "5000.000000", "reasoning_price_usd_per_million": "20.000000"} for x in level]
+    for title, inputs in (("Hidden reasoning is in the price per task", hidden),
+                          ("and gives the same price as the same tokens streamed", [{**x, "served_tokens_per_task": "5100.000000"} for x in level])):
+        add("R-12.5", title, "index", px(inputs), {"price_usd_per_msvt": "20.000000", "price_usd_per_compliant_task": "0.102000"})
     wild = [*settled[:-1], {**settled[-1], "price_usd_per_msvt": "9999.000000"}]
     add("R-17.5", "One absurd price does not move it", "index", px(wild), {"price_usd_per_msvt": "25.000000"})
     same = [{**x, "seller_group": "holding-1" if x["seller_group"] in ("s0", "s1", "s2") else x["seller_group"]} for x in settled]

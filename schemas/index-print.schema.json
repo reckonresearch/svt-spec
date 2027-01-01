@@ -124,6 +124,8 @@
           "language_band",
           "tokenizer_factor",
           "served_tokens_per_task",
+          "reasoning_tokens_per_task",
+          "reasoning_price_usd_per_million",
           "price_usd_per_msvt",
           "meter_certificate",
           "evidence_digest"
@@ -173,6 +175,13 @@
           },
           "served_tokens_per_task": {
             "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
+          },
+          "reasoning_tokens_per_task": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal",
+            "description": "Billed Reasoning Tokens per Compliant Task. Zero when none are billed."
+          },
+          "reasoning_price_usd_per_million": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money"
           },
           "price_usd_per_msvt": {
             "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money"

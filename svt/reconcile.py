@@ -229,6 +229,8 @@ def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[
         validate(pr)
         verify(pr, keys, role="meter", owner=pr["meter"]["operator_id"])
         check_result(pr)
+        if max(parse(pr["issued_at"]), parse(pr["window"]["end"])) > parse(terms["settled_at"]):
+            raise SvtError("a probe result was not out when the period was settled")
         if pr["seller_id"] != terms["seller_id"]:
             continue
         same_floor = pr["grade"] == label["grade"] and pr["floor_version"] == label["floor_version"]
@@ -238,7 +240,7 @@ def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[
         apart = heard and not within_tolerance(logged, got)
         out.append({"start": parse(pr["window"]["start"]), "end": parse(pr["window"]["end"]), "doc": pr,
                     "own": pr["deployment_id"] == label["deployment_id"],
-                    "heard": heard, "same_floor": same_floor, "verdict": verdict(pr) if same_floor else "insufficient",
+                    "heard": heard, "verdict": verdict(pr) if same_floor else "insufficient",
                     "loss": Fraction(logged - got, logged) if apart and got < logged else Fraction(0),
                     "unlogged": (Fraction(got - logged, logged) if logged else Fraction(1)) if apart and got > logged else Fraction(0)})
     return out
@@ -321,7 +323,7 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
         except (SvtError, SignatureError) as exc:
             out.find("COUNTERSIGNATURE_INVALID", rid, str(exc))
 
-    audits = {a["request_id"] for w in own for a in w["doc"]["reasoning_audits"]
+    audits = {a["request_id"] for d in now for a in d["reasoning_audits"]
               if not a["passed"] and a["contract_id"] == terms["contract_id"]}
     for rid in sorted(records):
         docs, receipt = records[rid], receipts.get(rid)
@@ -369,7 +371,7 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
     out.requests.sort(key=lambda r: r.request_id)
 
     usable = [r for r in out.requests if r.record is not None]
-    _settle_cache(out, usable, own, terms["contract_id"])
+    _settle_cache(out, usable, now, terms["contract_id"])
     _weigh_receipts(usable)
     for r in out.requests:
         for side in SIDES:
@@ -379,7 +381,7 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
             out.find("RECEIPT_CONTRADICTS_RECORD", r.request_id, "probes do not bear out the Buyer's receipt")
     if any(not r.probed for r in usable):
         out.find("NO_PROBE_EVIDENCE", "", "no sound probe window holds some requests")
-    graded = [w for w in own if w["same_floor"]]  # a test for another Grade says nothing about this one
+    graded = [w for w in own if w["verdict"] != "insufficient"]  # a test without a verdict says nothing either way
     covered = bool(usable) and all(any(w["start"] <= r.received_at < w["end"] for w in graded) for r in usable)
     near_any = [w["doc"] for w in graded if any(w["start"] <= r.received_at < w["end"] for r in usable)]
     out.levels = supported_levels(near_any if covered else [], label)
@@ -416,12 +418,12 @@ def _weigh_receipts(usable: list[Request]) -> None:
         r.receipt_holds = r.receipt_holds or r.request_id in taken
 
 
-def _settle_cache(out: Settlement, usable: list[Request], own: list[dict[str, Any]], contract: str) -> None:
+def _settle_cache(out: Settlement, usable: list[Request], results: list[dict[str, Any]], contract: str) -> None:
     """Correct cached input where probes prove that records understate it (R-5.5)."""
     # A probe may run under any contract on this Deployment, so findings are named by contract and request.
     found: dict[tuple[str, str], tuple[int, int]] = {}
-    for w in own:
-        for c in w["doc"]["cache_findings"]:  # two findings on one request: the larger figure holds
+    for doc in results:
+        for c in doc["cache_findings"]:  # two findings on one request: the larger figure holds
             at = (c["contract_id"], c["request_id"])
             found[at] = max(found.get(at, (0, 0)), (c["cached_input_tokens"], c["recorded_cached_input_tokens"]))
     known = sum(fact for fact, _ in found.values())
@@ -490,6 +492,28 @@ def owed(r: Request, served: int, label: dict[str, Any]) -> Fraction:
     return Fraction(0) if r.record is None else charge(r.record, served, label, r.cached, r.reasoning_ok, r.produced)
 
 
+@dataclass
+class Totals:
+    """Sums over requests, and what the Seller charged."""
+    gross: Fraction
+    net: Fraction
+    refund: Fraction
+    extra: Fraction
+    charged: Fraction
+
+
+def totals(s: Settlement, basis: str, terms: dict[str, Any]) -> Totals:
+    gross = net = refund = extra = Fraction(0)
+    for r in s.requests:
+        n = owed(r, r.outcomes[basis].count(SERVED), terms["price_label"])
+        gross, net = gross + r.gross, net + n
+        # Kept apart per request: an undercharge on one never cancels a refund due on another.
+        refund, extra = refund + max(Fraction(0), r.gross - n), extra + max(Fraction(0), n - r.gross)
+    # What was charged may differ from what the records claim. The difference is settled too.
+    charged = gross if terms["amount_charged"] is None else Fraction(terms["amount_charged"])
+    return Totals(gross, net, max(Fraction(0), refund + charged - gross), extra, charged)
+
+
 def reconcile(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: list[dict[str, Any]],
               probe_log: list[dict[str, Any]], keys: dict[str, Any], notes: list[str] | None = None) -> dict[str, Any]:
     """Return the reconciliation report, unsigned. Equal inputs give an equal report.
@@ -504,23 +528,16 @@ def reconcile(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log
         off_s, off_b = abs(counts["seller"] - counts["meter"]), abs(counts["buyer"] - counts["meter"])
         bearer = "seller" if off_s > off_b else "buyer" if off_b > off_s else "split"
 
-    gross = net = refund = extra_due = Fraction(0)
+    t = totals(s, basis, terms)
     reasons: Counter[str] = Counter()
     rows = []
     for r in s.requests:
         served = r.outcomes[basis].count(SERVED)
         reasons.update(r.outcomes[basis])
-        n = owed(r, served, label)
-        gross, net = gross + r.gross, net + n
-        # Kept apart per request: an undercharge on one never cancels a refund due on another.
-        refund, extra_due = refund + max(Fraction(0), r.gross - n), extra_due + max(Fraction(0), n - r.gross)
         rows.append({"request_id": r.request_id, "claimed": r.claimed, **{w: r.outcomes[w].count(SERVED) for w in SIDES},
-                     "governing": served, "net_charge": fmt(n)})
-    # What was charged may differ from what the records claim. The difference is settled too.
-    charged = gross if terms["amount_charged"] is None else Fraction(terms["amount_charged"])
-    refund = max(Fraction(0), refund + charged - gross)
+                     "governing": served, "net_charge": fmt(owed(r, served, label))})
     prepaid, bond = terms["charges_prepaid"], Fraction(terms["bond_balance"])
-    draw = min(refund, bond) if prepaid else Fraction(0)
+    draw = min(t.refund, bond) if prepaid else Fraction(0)
     signed = [r for r in s.requests if r.receipt is not None]
     both = {side: sum(r.outcomes[side].count(SERVED) for r in signed) for side in ("seller", "buyer")}
     countersigned = {"difference": both["seller"] - both["buyer"], "seller_count": both["seller"]}
@@ -538,9 +555,9 @@ def reconcile(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log
         "counts": {**counts, "governing": counts[basis]}, "countersigned": countersigned,
         "within_tolerance": basis == "seller", "tolerance_ppm": P["acceptance_tolerance_ppm"], "governing_record": basis,
         "reconstruction_cost_borne_by": bearer, "outcomes": {k: reasons[k] for k in OUTCOMES}, "currency": label["currency"],
-        "charged": fmt(charged), "gross_charge": fmt(gross), "net_charge": fmt(net), "refund": fmt(refund),
-        "additional_charge": fmt(extra_due), "refund_from_bond": fmt(draw),
-        "refund_unfunded": fmt(refund - draw if prepaid else Fraction(0)),
+        "charged": fmt(t.charged), "gross_charge": fmt(t.gross), "net_charge": fmt(t.net), "refund": fmt(t.refund),
+        "additional_charge": fmt(t.extra), "refund_from_bond": fmt(draw),
+        "refund_unfunded": fmt(t.refund - draw if prepaid else Fraction(0)),
         "requests": rows, "findings": sorted(s.findings, key=lambda f: (f["request_id"], f["code"])),
     }
 

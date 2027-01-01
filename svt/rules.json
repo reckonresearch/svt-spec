@@ -344,7 +344,7 @@
  },
  {
   "id": "R-4.5",
-  "text": "On audit, the Meter MUST choose 32 leaves at random, or all if there are fewer, and check each against the signed root and count, and that each fingerprint equals a row of the named model's embedding table, bit for bit. It reports each audited request under `reasoning_audits` in its probe result. If any opening fails, the request's Reasoning Tokens MUST NOT be billed, and the Meter reports `REASONING_AUDIT_FAILED`.",
+  "text": "On audit, the Meter MUST choose 32 leaves at random, or all if there are fewer, and check each against the signed root and count, and that each fingerprint equals a row of the named model's embedding table, bit for bit. It reports each audited request under `reasoning_audits` in its probe result. If any opening fails, the request's Reasoning Tokens MUST NOT be billed, and the Meter reports `REASONING_AUDIT_FAILED`. Other requests keep their charge: a failed audit is evidence about them, and the remedy is a wider audit (R-9.16).",
   "articles": [
    "II.3"
   ],
@@ -532,7 +532,7 @@
  },
  {
   "id": "R-6.8",
-  "text": "A floor version MUST NOT be used for a new qualification, or named on a new price label, more than 12 months after it was published.",
+  "text": "A floor version MUST NOT be used for a new qualification, or named on a new price label, more than 12 months after it was published. To requalify a Deployment for a contract whose label already names the version, it MAY be used until the contract expires.",
   "articles": [
    "VI.2"
   ],
@@ -874,7 +874,7 @@
  },
  {
   "id": "R-9.8",
-  "text": "The gross charge of a request is what its record claims: `(tokens claimed + input equivalents as recorded) × price + Reasoning Tokens × their price`, or zero when no output is claimed. The charge owed is `(Served Tokens + served share × input equivalents) × price + served share × Reasoning Tokens × their price`, with cached input as corrected by R-5.5. The refund MUST be the sum, over requests, of gross less owed, wherever that is positive, plus the amount charged less the total of the gross charges, and never below zero. The amount charged is stated in the settlement terms. When it is null, the Seller charged what its records claim. Undercharges are totaled apart and MUST NOT reduce a refund.",
+  "text": "The gross charge of a request is what its record claims: `(tokens claimed + input equivalents as recorded) × price + Reasoning Tokens × their price`, or zero when no output is claimed. The charge owed is `(Served Tokens + served share × input equivalents) × price + served share × Reasoning Tokens × their price`, with cached input as corrected by R-5.5. The refund MUST be the sum, over requests, of gross less owed, wherever that is positive, plus the amount charged less the total of the gross charges, and never below zero. The amount charged is stated in the settlement terms and leaves out the reservation fee. When it is null, the Seller charged what its records claim. Undercharges are totaled apart and MUST NOT reduce a refund.",
   "articles": [
    "III.1",
    "III.7",
@@ -979,6 +979,19 @@
    "seller"
   ],
   "check": "declared"
+ },
+ {
+  "id": "R-9.17",
+  "text": "A period MUST NOT be settled before the result of every probe window that overlaps it is published. The probe log MUST hold every published result, from every Meter on the register, on any Deployment the Seller offers in the label's Grade, whose window ends after the earliest `qualified_from` in the terms. The Meter MUST NOT choose among them.",
+  "articles": [
+   "V.5",
+   "V.6",
+   "VII.2"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
  },
  {
   "id": "R-10.1",
@@ -1315,7 +1328,7 @@
  },
  {
   "id": "R-12.5",
-  "text": "The price per Compliant Task of an Index input MUST be its price per million Served Tokens × *k* / 1,000,000. *k* is the model's Served Tokens per Compliant Task: the plain mean, over the suites of the task panel, of Served Tokens delivered divided by Compliant Tasks on that suite. The print's figure is the volume-weighted median of these prices (R-17.5).",
+  "text": "The price per Compliant Task of an Index input MUST be (its price per million Served Tokens × *k* + its price per million Reasoning Tokens × *q*) / 1,000,000. *k* is the model's Served Tokens per Compliant Task: the plain mean, over the suites of the task panel, of Served Tokens delivered divided by Compliant Tasks on that suite. *q* is the same mean for the Reasoning Tokens it bills, and zero if it bills none. The print's figure is the volume-weighted median of these prices (R-17.5).",
   "articles": [
    "II.9"
   ],
@@ -1438,8 +1451,7 @@
   "id": "R-15.4",
   "text": "The panel MUST be reviewed and rotated at least every 12 months under Section 22.",
   "articles": [
-   "II.5",
-   "VI.6"
+   "II.5"
   ],
   "roles": [
    "administrator"
@@ -1638,7 +1650,7 @@
  },
  {
   "id": "R-18.5",
-  "text": "Every entry MUST name at least two approvers, and no change takes effect without both. A change made by an automated agent needs them too.",
+  "text": "Every entry MUST name at least two approvers, and no change takes effect without both. The approvers are different people, and an automated agent is not one. A change made by an automated agent needs them too.",
   "articles": [
    "XI.4"
   ],

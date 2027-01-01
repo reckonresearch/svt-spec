@@ -135,3 +135,7 @@ The Constitution sets when the duty to disclose begins. It does not forbid discl
 ## D27. A broken answer carries no input charge
 
 **Convention.** When an answer breaks off, the Buyer asks again and pays for the input again. v1.0 charges only the tokens served. The Seller states why an answer ended, so a dishonest one can write `stop`. Buyers see that the answer is broken, and the record is signed.
+
+## D28. "More than one party" approves a change
+
+**Reading of the Constitution, open for comment.** Article XI, Section 4 wants approval "by more than one party". v1.0 asks for two different people and does not ask that they work for different organizations. The log is open to every member, who can see who approved what.

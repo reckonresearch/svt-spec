@@ -2031,6 +2031,8 @@
       "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
+      "reasoning_tokens_per_task": "0.000000",
+      "reasoning_price_usd_per_million": "0.000000",
       "price_usd_per_msvt": "20.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "2554fa50c486178a023cae535a25caafb256765cfc426e0e528125f1d1dd9385"
@@ -2043,6 +2045,8 @@
       "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
+      "reasoning_tokens_per_task": "0.000000",
+      "reasoning_price_usd_per_million": "0.000000",
       "price_usd_per_msvt": "21.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "b3d89656b77628e357fbd5b36447e09506b7a8b1b079b03fecda87c46185d797"
@@ -2055,6 +2059,8 @@
       "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
+      "reasoning_tokens_per_task": "0.000000",
+      "reasoning_price_usd_per_million": "0.000000",
       "price_usd_per_msvt": "22.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "a5be9993cdee4df49bd9c422ef72c30a1ceedaa622c8afcdfd909eb255a26d85"
@@ -2067,6 +2073,8 @@
       "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
+      "reasoning_tokens_per_task": "0.000000",
+      "reasoning_price_usd_per_million": "0.000000",
       "price_usd_per_msvt": "23.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "565c1c5745eee12a0676af5a23b27e51985d0967e0c1a078c82288c781591016"
@@ -2079,6 +2087,8 @@
       "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
+      "reasoning_tokens_per_task": "0.000000",
+      "reasoning_price_usd_per_million": "0.000000",
       "price_usd_per_msvt": "24.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "9c03536ec1fb1fc00044ea7e98df0de47c01fecd1e8bb393a15ee06eca145c41"
@@ -2091,6 +2101,8 @@
       "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
+      "reasoning_tokens_per_task": "0.000000",
+      "reasoning_price_usd_per_million": "0.000000",
       "price_usd_per_msvt": "25.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "5fe0b9bb6b6d8124a8335be43ffea421e6255f58482785e81c254eda5591f846"
@@ -2103,6 +2115,8 @@
       "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
+      "reasoning_tokens_per_task": "0.000000",
+      "reasoning_price_usd_per_million": "0.000000",
       "price_usd_per_msvt": "26.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "4272f39ac6dce8555774c0d2bcd8314291bc18efba5181470b94e0fa4f02a302"
@@ -2115,6 +2129,8 @@
       "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
+      "reasoning_tokens_per_task": "0.000000",
+      "reasoning_price_usd_per_million": "0.000000",
       "price_usd_per_msvt": "27.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "957ad5376314720985de1f8388404ef68af293ac96166885db0663b3e368fab7"
@@ -2127,6 +2143,8 @@
       "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
+      "reasoning_tokens_per_task": "0.000000",
+      "reasoning_price_usd_per_million": "0.000000",
       "price_usd_per_msvt": "28.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "93d14e897b2b4547fd3ca172dc8af673e08d4fa8056fcb198c932257ae77b7ee"
@@ -2139,6 +2157,8 @@
       "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
+      "reasoning_tokens_per_task": "0.000000",
+      "reasoning_price_usd_per_million": "0.000000",
       "price_usd_per_msvt": "29.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "84b1e3a84f1170477ca7e9cd3692e2d28c149072bbe76ee12b09ae965c2e8bd9"
@@ -2151,6 +2171,8 @@
       "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
+      "reasoning_tokens_per_task": "0.000000",
+      "reasoning_price_usd_per_million": "0.000000",
       "price_usd_per_msvt": "30.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "af5d14d142d66bb5b23cb832993746671989a1d13715f592e8badc530cae9ba5"
@@ -2163,6 +2185,8 @@
       "language_band": "english",
       "tokenizer_factor": "1.000000",
       "served_tokens_per_task": "600.000000",
+      "reasoning_tokens_per_task": "0.000000",
+      "reasoning_price_usd_per_million": "0.000000",
       "price_usd_per_msvt": "31.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "d7904585b1e9f6eb3a046d1e944c2922b572c389d83d1d7819ec2e23047f4c04"
@@ -2183,7 +2207,7 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "9Y9HqVXHJossV-ZuwXkhzA4EWsM4KUFoR_gkzKU_FuHy1Nd4lDeVroOhHp9UixQOGaVZH4z-b5mcSyqHMGVPDQ"
+     "value": "6Eju2faOYDCS0P51kwbwsQzoSSKStSiZOSP1gDVQ3eMeZFdMFNwf3Mh8GKtYcsl7VdS9KvQHRVqBQ-aqqK70DQ"
     }
    },
    "expect": {

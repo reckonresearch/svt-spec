@@ -20,7 +20,8 @@ def normalize(x: dict[str, Any]) -> dict[str, Any]:
     if x["tier"] not in TIERS or x["served_tokens"] <= 0 or factor <= 0:
         raise SvtError("an input needs a known tier, positive volume and a positive tokenizer factor")
     return {**x, "volume": x["served_tokens"] * factor, "price": Fraction(x["price_usd_per_msvt"]) / factor,
-            "task_price": Fraction(x["price_usd_per_msvt"]) * Fraction(x["served_tokens_per_task"]) / PPM}
+            "task_price": (Fraction(x["price_usd_per_msvt"]) * Fraction(x["served_tokens_per_task"])
+                           + Fraction(x["reasoning_price_usd_per_million"]) * Fraction(x["reasoning_tokens_per_task"])) / PPM}
 
 
 def sufficient(inputs: list[dict[str, Any]]) -> bool:

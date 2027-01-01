@@ -237,7 +237,7 @@
       "type": "integer",
       "minimum": 0,
       "maximum": 9007199254740991,
-      "description": "By how much the Seller's recorded time from arrival to delivery falls short of the truth, measured on probes."
+      "description": "The median shortfall of the Seller's recorded time to first token, by the method of Section 9. Zero if negative."
     },
     "delivery": {
       "type": "object",

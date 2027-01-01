@@ -247,7 +247,7 @@
    "unit": "ns (1 s)",
    "article": "VII.2",
    "parameter": "Time allowed between the Seller's edge and the Buyer's client before the gap counts as evidence against the Seller's timestamp",
-   "rationale": "Several times a long intercontinental round trip, so an honest Seller is not charged for the Buyer's network. Without probes, a Seller can hide up to this much lateness at each end of a request, about 2 s in all. Probes measure such a bias directly. My pick.",
+   "rationale": "Several times a long intercontinental round trip, so an honest Seller is not charged for the Buyer's network. Without probes, a Seller can hide up to this much lateness at each end of a request, about 2 s in all, plus the upload allowance below. Probes measure such a bias directly. My pick.",
    "source": "my pick",
    "tier": 3
   },
@@ -268,6 +268,16 @@
    "article": "V.5",
    "parameter": "Most output tokens one record may claim, or one countersignature hold",
    "rationale": "Without a limit, one false number could exhaust any implementation that looks at each token. Longer work is sent as several requests. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "bias_estimator",
+   "value": "median",
+   "unit": "over the probes of a window",
+   "article": "V.5; VII.2",
+   "parameter": "Timing bias: statistic over a window's probes",
+   "rationale": "One slow network path cannot move a median, so an honest Seller is not charged for an outlier. The price is that backdating fewer than half the requests is not seen. My pick.",
    "source": "my pick",
    "tier": 3
   },

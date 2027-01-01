@@ -78,7 +78,7 @@ OPS: dict[str, Callable[[dict[str, Any]], Any]] = {
     "input_equivalents": lambda x: fmt(Fraction(input_equivalents_ppm(x["input_tokens"], x["cached"]), 10**6)),
     "reasoning": _reasoning,
     "qualification": lambda x: probes.qualifies(x["grade"], x["scores"]),
-    "floor_current": lambda x: served.floor_current(x["published"], x["on"]),
+    "floor_current": lambda x: served.floor_current(x["published"], x["on"], x.get("existing_contract", False)),
     "material": lambda x: notices.is_material(x["changed"], x["before"], x["after"]),
     "material_change": lambda x: _ok(notices.check_material_change, x),
     "incident": lambda x: _ok(notices.check_incident, x),

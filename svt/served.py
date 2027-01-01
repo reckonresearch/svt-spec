@@ -45,10 +45,11 @@ def _add_months(day: dt.date, months: int) -> dt.date:
     return dt.date(y, m + 1, min(day.day, last))
 
 
-def floor_current(published: str, on: str) -> bool:
-    """A floor version may be used for new qualifications and labels for at most 12 months."""
+def floor_current(published: str, on: str, existing_contract: bool = False) -> bool:
+    """A floor version serves new qualifications and labels for 12 months, and a contract that names it until it ends."""
     first = dt.date.fromisoformat(published)
-    return first <= dt.date.fromisoformat(on) <= _add_months(first, P["floor_renewal_months"])
+    day = dt.date.fromisoformat(on)
+    return first <= day and (existing_contract or day <= _add_months(first, P["floor_renewal_months"]))
 
 
 def class_ceilings(service_class: str) -> dict[str, int]:
