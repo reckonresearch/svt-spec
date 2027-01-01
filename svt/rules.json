@@ -1536,7 +1536,7 @@
  },
  {
   "id": "R-17.4",
-  "text": "Each print MUST state its mix of inputs by volume.",
+  "text": "Each print MUST state its mix of inputs by volume, or null when no input is left.",
   "articles": [
    "IX.3"
   ],
@@ -1618,7 +1618,7 @@
  },
  {
   "id": "R-17.11",
-  "text": "The prices of a settled input, for Served Tokens and for Reasoning Tokens, MUST be the label's, each times what the Buyer paid over what it owed when that is below 1. Paid is the amount charged, less the refund, plus the additional charge. Owed is the net charge (R-9.8). For a contract or quote not yet settled they are the label's prices. Every input MUST have the print's Grade, Service Class and Assurance Level.",
+  "text": "The prices of a settled input, for Served Tokens and for Reasoning Tokens, MUST be the label's, each times what the Buyer paid over what it owed when that is below 1. Paid is the amount charged, less the refund, plus the additional charge. Owed is the net charge (R-9.8). All are taken as the report prints them, and a shortfall of at most 0.000002 is rounding and counts as none. For a contract or quote not yet settled they are the label's prices. Every input MUST have the print's Grade, Service Class and Assurance Level.",
   "articles": [
    "VI.1",
    "IX.3",

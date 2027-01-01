@@ -188,10 +188,12 @@
             "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
           },
           "served_tokens_per_task": {
-            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
+            "type": "string",
+            "pattern": "^(?!0+\\.0+$)[0-9]+\\.[0-9]{6}$",
+            "description": "Above zero."
           },
           "reasoning_tokens_per_task": {
-            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal",
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money",
             "description": "Billed Reasoning Tokens per Compliant Task. Zero when none are billed."
           },
           "reasoning_price_usd_per_million": {

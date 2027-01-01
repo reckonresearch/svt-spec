@@ -6663,6 +6663,57 @@
   },
   {
    "id": "V-17.11-h",
+   "title": "Rounding in the report is no discount",
+   "rules": [
+    "R-17.11"
+   ],
+   "op": "input_price",
+   "input": {
+    "label_price": "20.000000",
+    "charged": "0.117332",
+    "refund": "0.011147",
+    "additional_charge": "0.000000",
+    "net_charge": "0.106186"
+   },
+   "expect": "20.000000"
+  },
+  {
+   "id": "V-17.11-i",
+   "title": "A shortfall beyond rounding is one",
+   "rules": [
+    "R-17.11"
+   ],
+   "op": "input_price",
+   "input": {
+    "label_price": "20.000000",
+    "charged": "0.099997",
+    "refund": "0.000000",
+    "additional_charge": "0.000000",
+    "net_charge": "0.100000"
+   },
+   "expect": "19.999400"
+  },
+  {
+   "id": "V-17.11-j",
+   "title": "More refunded than charged is no report",
+   "rules": [
+    "R-17.11"
+   ],
+   "op": "input_price",
+   "input": {
+    "label_price": "20.000000",
+    "charged": "0.001000",
+    "refund": "0.002000",
+    "additional_charge": "0.000000",
+    "net_charge": "0.005000"
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "no report holds"
+   }
+  },
+  {
+   "id": "V-17.11-k",
    "title": "The share of volume with a reservation fee is stated",
    "rules": [
     "R-17.11",
@@ -6897,7 +6948,7 @@
    }
   },
   {
-   "id": "V-17.11-i",
+   "id": "V-17.11-l",
    "title": "Inputs of two Grades do not mix",
    "rules": [
     "R-17.11",
@@ -7133,7 +7184,7 @@
    }
   },
   {
-   "id": "V-17.11-j",
+   "id": "V-17.11-m",
    "title": "A discount beside a refund",
    "rules": [
     "R-17.11"
@@ -7149,7 +7200,7 @@
    "expect": "10.000000"
   },
   {
-   "id": "V-17.11-k",
+   "id": "V-17.11-n",
    "title": "A discount beside a charge still due",
    "rules": [
     "R-17.11"

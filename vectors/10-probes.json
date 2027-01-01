@@ -2905,6 +2905,74 @@
    }
   },
   {
+   "id": "V-10.8-e",
+   "title": "A reference run on fewer items is refused",
+   "rules": [
+    "R-10.8"
+   ],
+   "op": "gaming",
+   "input": {
+    "runs": [
+     {
+      "probe": [
+       824,
+       867
+      ],
+      "control": [
+       780,
+       867
+      ],
+      "reference_probe": [
+       10,
+       10
+      ],
+      "reference_control": [
+       8,
+       10
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "every item"
+   }
+  },
+  {
+   "id": "V-10.8-f",
+   "title": "An arm that passed more than it holds is refused",
+   "rules": [
+    "R-10.8"
+   ],
+   "op": "gaming",
+   "input": {
+    "runs": [
+     {
+      "probe": [
+       868,
+       867
+      ],
+      "control": [
+       780,
+       867
+      ],
+      "reference_probe": [
+       824,
+       867
+      ],
+      "reference_control": [
+       824,
+       867
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "cannot pass more"
+   }
+  },
+  {
    "id": "V-10.9-a",
    "title": "Two flagged runs in a row are a finding",
    "rules": [

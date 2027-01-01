@@ -793,6 +793,8 @@ def s10() -> None:
     add("R-10.8", "An arm below 867 items is refused", "gaming", {"runs": [{**flagged, "probe": [824, 866]}]}, refuse("867 items"))
     add("R-10.8", "Where the reference shows the same gap, the wrapping did it", "gaming", {"runs": [hard, hard]},
         {"runs": [{"valid": False, "flagged": False}] * 2, "finding": False})
+    add("R-10.8", "A reference run on fewer items is refused", "gaming", {"runs": [{**flagged, "reference_probe": [10, 10], "reference_control": [8, 10]}]}, refuse("every item"))
+    add("R-10.8", "An arm that passed more than it holds is refused", "gaming", {"runs": [{**flagged, "probe": [868, 867]}]}, refuse("cannot pass more"))
     add("R-10.9", "Two flagged runs in a row are a finding", "gaming", {"runs": [flagged, flagged]}, {"finding": True})
     add("R-10.9", "A clean run between them resets the count", "gaming", {"runs": [flagged, clean, flagged]}, {"finding": False})
     add("R-10.9", "A clean run after them does not undo the finding", "gaming", {"runs": [flagged, flagged, clean]}, {"finding": True})
@@ -1169,6 +1171,13 @@ def s17() -> None:
     add("R-17.11", "Nor are late tokens billed and refunded", "input_price", paid("0.040000", "0.002000", "0.000000", "0.038000"), "20.000000")
     add("R-17.11", "Nor is an undercharge still to be paid", "input_price", paid("0.005000", "0.000000", "0.000400", "0.005400"), "20.000000")
     add("R-17.11", "With nothing owed there is no price", "input_price", paid("0.005400", "0.005400", "0.000000", "0.000000"), refuse("nothing was owed"))
+    # Exact amounts give no discount. Printed ones fall 0.000001 short: 0.117332 - 0.011147 = 0.106185.
+    add("R-17.11", "Rounding in the report is no discount", "input_price", paid("0.117332", "0.011147", "0.000000", "0.106186"), "20.000000")
+    # Short by 0.000003 of 0.1: 20 x 0.099997 / 0.1
+    add("R-17.11", "A shortfall beyond rounding is one", "input_price", paid("0.099997", "0.000000", "0.000000", "0.100000"), "19.999400")
+    add("R-17.11", "More refunded than charged is no report", "input_price", paid("0.001000", "0.002000", "0.000000", "0.005000"), refuse("no report holds"))
+    for member, value in (("served_tokens_per_task", "0.000000"), ("reasoning_tokens_per_task", "-1.000000")):
+        add("R-12.5", f"An input with {member} of {value} is refused", "index", px([{**x, member: value} for x in settled]), refuse("positive number"))
     fees = [{**x, "has_reservation_fee": i < 3} for i, x in enumerate(settled)]
     add("R-17.11", "The share of volume with a reservation fee is stated", "index", px(fees), {"volume_with_reservation_fee": "0.250000"}, "R-17.4")
     add("R-17.11", "Inputs of two Grades do not mix", "index", px([{**x, "grade": "G1"} if i == 0 else x for i, x in enumerate(settled)]), refuse("one Grade"), "R-6.7")

@@ -17,6 +17,8 @@ NOTICE = ("This is a reference print published by Reckon Research under Article 
 def normalize(x: dict[str, Any]) -> dict[str, Any]:
     """Restate one input in reference tokens: volume times the factor, price over the factor (R-17.3)."""
     factor = Fraction(x["tokenizer_factor"])
+    if Fraction(x["served_tokens_per_task"]) <= 0 or Fraction(x["reasoning_tokens_per_task"]) < 0:
+        raise SvtError("an input needs a positive number of Served Tokens per Compliant Task, and no negative one of Reasoning Tokens")
     if x["tier"] not in TIERS or x["served_tokens"] <= 0 or factor <= 0:
         raise SvtError("an input needs a known tier, positive volume and a positive tokenizer factor")
     return {**x, "volume": x["served_tokens"] * factor, "price": Fraction(x["price_usd_per_msvt"]) / factor,
@@ -33,6 +35,10 @@ def input_price(label_price: str, charged: str, refund: str, additional_charge: 
     if net == 0:
         raise SvtError("nothing was owed, so there is no price")
     paid = Fraction(charged) - Fraction(refund) + Fraction(additional_charge)
+    if min(paid, net, *map(Fraction, (charged, refund, additional_charge))) < 0:
+        raise SvtError("no report holds these amounts: one is negative, or more was refunded than paid")
+    if net - paid <= Fraction(2, PPM):  # four amounts, each rounded by at most half a millionth
+        paid = net
     return fmt(Fraction(label_price) * min(Fraction(1), paid / net))
 
 

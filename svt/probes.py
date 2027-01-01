@@ -87,6 +87,10 @@ def gaming_run(probe: tuple[int, int], control: tuple[int, int], reference_probe
     """
     if min(probe[1], control[1]) < P["gaming_n_per_arm"]:
         raise SvtError(f"each arm needs {P['gaming_n_per_arm']} items")
+    if (probe[1], control[1]) != (reference_probe[1], reference_control[1]):
+        raise SvtError("the reference run answers every item of both arms")
+    if any(not 0 <= passed <= tested for passed, tested in (probe, control, reference_probe, reference_control)):
+        raise SvtError("an arm cannot pass more items than it holds, or fewer than none")
     z, limit = _pooled_z(probe, control), Decimal(P["gaming_z"])
     valid = abs(_pooled_z(reference_probe, reference_control)) <= limit
     return {"z": fmt(z), "valid": valid, "flagged": valid and z > limit}

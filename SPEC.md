@@ -501,7 +501,7 @@ What this can see: at 1,000 items, a shortfall of 3.5 to 4.7 points is found wit
 **R-10.8** A test for gaming MUST be registered before it runs, and MUST use this protocol. `[IV.2; V.6 · meter · computed]`
 
 - **Arms.** One pool of sealed items is split at random. Arm P sends its half as ordinary probes, from accounts that carry probes. Arm C wraps its half in the format of a consenting Buyer's own workload and sends it from accounts that have never carried a probe, at times unrelated to the probe schedule. Account, timing and wrapping are what a Seller could use to spot a probe, and the arms differ in all three.
-- **Fairness.** Wrapping can change a score by itself. The run is valid only if the reference run, given both arms, is not flagged by the same statistic in either direction.
+- **Fairness.** Wrapping can change a score by itself. The run is valid only if the reference run, which answers every item of both arms, is not flagged by the same statistic in either direction.
 - **Hypothesis.** A Seller that does not recognize probes scores the same on both.
 - **Statistic.** The pooled two-proportion z, `(p_P - p_C) / sqrt(p(1 - p)(1/n_P + 1/n_C))`.
 - **Sample size.** At least 867 items per arm. This finds a gap of 95% against 90% with 94.9% power in one run, and 90% power over the two runs of R-10.9.
@@ -698,7 +698,7 @@ Each input covers one tokenizer and one language band, and states the band. A co
 
 A Grade holds many models. Without this step, a tokenizer that splits text finely would add volume and lower its price per token with no more content.
 
-**R-17.4** Each print MUST state its mix of inputs by volume. `[IX.3 · administrator · computed]`
+**R-17.4** Each print MUST state its mix of inputs by volume, or null when no input is left. `[IX.3 · administrator · computed]`
 
 **R-17.5** The price MUST be the volume-weighted median: the lowest price at which the inputs at or below it hold at least half the volume. `[IX.4 · administrator · computed]`
 
@@ -714,7 +714,7 @@ Tokens of probes are taken out of a transaction's volume first, because a Meter 
 
 **R-17.10** A contract that references an Index MUST name its fallback, and its label carries the name in `fallback_index`. `[XVII.3 · seller, buyer, venue · declared]`
 
-**R-17.11** The prices of a settled input, for Served Tokens and for Reasoning Tokens, MUST be the label's, each times what the Buyer paid over what it owed when that is below 1. Paid is the amount charged, less the refund, plus the additional charge. Owed is the net charge (R-9.8). For a contract or quote not yet settled they are the label's prices. Every input MUST have the print's Grade, Service Class and Assurance Level. `[VI.1; IX.3; IX.4 · administrator · computed]`
+**R-17.11** The prices of a settled input, for Served Tokens and for Reasoning Tokens, MUST be the label's, each times what the Buyer paid over what it owed when that is below 1. Paid is the amount charged, less the refund, plus the additional charge. Owed is the net charge (R-9.8). All are taken as the report prints them, and a shortfall of at most 0.000002 is rounding and counts as none. For a contract or quote not yet settled they are the label's prices. Every input MUST have the print's Grade, Service Class and Assurance Level. `[VI.1; IX.3; IX.4 · administrator · computed]`
 
 Without this, a Seller could print a high price and give the difference back on the invoice. The ratio uses what was owed and not what was claimed, because a Seller that leaves a late token off its invoice gives no discount.
 
