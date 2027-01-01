@@ -576,6 +576,16 @@
    "tier": 3
   },
   {
+   "id": "probe_publish_days",
+   "value": 7,
+   "unit": "days",
+   "article": "V.6; VII.2",
+   "parameter": "Time a Meter has to publish a probe result after its window ends",
+   "rationale": "A result that never comes would hold up every refund of a Seller. A week is enough to score the last answers. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
    "id": "probe_z",
    "value": "2.128045234184984",
    "unit": "standard normal quantile",

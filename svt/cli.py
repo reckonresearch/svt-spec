@@ -1,6 +1,6 @@
 """Command line: svt validate, count, reconcile, cuw, vectors.
 
-A bundle is a folder with terms.json, keys.json, seller.jsonl, buyer.jsonl and probes.jsonl.
+A bundle is a folder with terms.json, keys.json, seller.jsonl, buyer.jsonl, probes.jsonl and notices.jsonl.
 Output is canonical JSON with --json, so two runs can be compared byte for byte.
 """
 from __future__ import annotations
@@ -41,7 +41,8 @@ def parse_jsonl(data: bytes, name: str, skip_bad: bool = False) -> list[Any]:
 def read_bundle(folder: str) -> dict[str, Any]:
     d = pathlib.Path(folder)
     return {"terms": read_json(d / "terms.json"), "seller_log": read_jsonl(d / "seller.jsonl", skip_bad=True),
-            "buyer_log": read_jsonl(d / "buyer.jsonl", skip_bad=True), "probe_log": read_jsonl(d / "probes.jsonl"),
+            "buyer_log": read_jsonl(d / "buyer.jsonl", skip_bad=True), "probe_log": read_jsonl(d / "probes.jsonl", skip_bad=True),
+            "notice_log": read_jsonl(d / "notices.jsonl", skip_bad=True),
             "keys": read_json(d / "keys.json")}
 
 

@@ -157,3 +157,13 @@ The G2 value rests on an inferred anchor (Table A.2). The first reference runs s
 ## D31. Open tests have public wording, probes do not
 
 **Constraint.** A qualification has to give the same score whoever runs it, so its prompt is fixed to the byte. An earlier draft fixed the prompt of probes too. Every probe then held the same sentence, and a one-line filter could find them all, which Article IV, Section 1 and Article X, Section 1 rule out. So a probe's wording is sealed before the window and published afterwards. The same draft called an open test of a rented unit "A1". It is A0 with its evidence attached.
+
+## D32. Only the contract's own papers can stop a settlement
+
+**Constraint.** Article III, Section 7 and Article VII, Section 4 make refunds automatic. Earlier drafts stopped the settlement on a faulty probe result or a faulty notice, which let one party, or one Meter's mistake, hold up every refund. Now only the terms, the label and the key list can stop it. Everything else is used, or ignored and reported.
+
+| Choice | Who can abuse it |
+| --- | --- |
+| A faulty document stops the settlement | The party that wrote it, to avoid a refund |
+| It is ignored in silence | A Meter, to hide a failed probe |
+| It is ignored and reported, with its log's digest in the report (chosen) | A Meter still, but in the open |

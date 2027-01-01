@@ -106,9 +106,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -703,9 +703,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -1298,9 +1298,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -1725,9 +1725,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -2311,9 +2311,9 @@
       "charges_prepaid": true,
       "amount_charged": "0.009000",
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -2900,9 +2900,9 @@
       "charges_prepaid": true,
       "amount_charged": "0.017190",
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -3313,9 +3313,9 @@
       "charges_prepaid": true,
       "amount_charged": "0.005400",
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -3735,9 +3735,9 @@
       "charges_prepaid": true,
       "amount_charged": "0.008100",
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -4146,9 +4146,9 @@
       "charges_prepaid": true,
       "amount_charged": "0.003400",
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -4480,9 +4480,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -4811,9 +4811,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -5416,9 +5416,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -6004,9 +6004,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -6602,9 +6602,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -7191,9 +7191,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -7584,9 +7584,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -8184,9 +8184,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [],
      "buyer_log": [],
      "probe_log": [
@@ -8428,9 +8428,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -9034,9 +9034,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -9434,9 +9434,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -9780,9 +9780,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -10129,9 +10129,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -10460,9 +10460,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -10932,9 +10932,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -11533,9 +11533,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -11956,9 +11956,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -12750,9 +12750,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -13365,9 +13365,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -13985,9 +13985,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -14582,9 +14582,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -14986,9 +14986,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -15319,9 +15319,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -15734,9 +15734,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -16332,9 +16332,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -16757,9 +16757,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -17181,9 +17181,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -17606,9 +17606,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -18031,9 +18031,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -18452,9 +18452,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -21375,9 +21375,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",

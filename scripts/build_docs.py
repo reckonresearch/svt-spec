@@ -35,7 +35,7 @@ GIVES = {
     "round": "numerator / denominator, rounded by R-9.15",
     "reasoning": "The root, the path of leaf `open`, and whether it opens with the right count and with one more",
     "qualification": "True or false", "floor_verdict": "`pass`, `fail` or `insufficient`", "probe_rate": "True or false",
-    "blind_test": "Accuracy, its upper bound, and whether the set may be used", "gaming": "z and flag of each run, and the finding",
+    "blind_test": "Accuracy, its two bounds, and whether the set may be used", "gaming": "z and flag of each run, and the finding",
     "assurance": "The levels supported, and whether the claim is allowed", "floor_current": "True or false (R-6.8)",
     "material": "True or false (R-6.3)", "material_change": "`ok`", "incident": "`ok`", "change": "`ok`",
     "consultation": "True when one is needed (R-22.2)", "parameter_log": "`ok`", "conform": "`ok`", "settleable": "`ok`",

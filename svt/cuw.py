@@ -142,7 +142,7 @@ def _signed_by_party(doc: dict[str, Any], keys: dict[str, Any], parties: set[tup
 
 
 def figure(declaration: dict[str, Any], terms: dict[str, Any], seller_log: list[dict[str, Any]],
-           buyer_log: list[dict[str, Any]], probe_log: list[dict[str, Any]], keys: dict[str, Any],
+           buyer_log: list[dict[str, Any]], probe_log: list[dict[str, Any]], notice_log: list[dict[str, Any]], keys: dict[str, Any],
            task_results: dict[str, Any] | None = None) -> dict[str, Any]:
     """Compute a complete cost-of-useful-work figure from the logs and a declaration made beforehand."""
     validate(declaration, "svt.figure-declaration")
@@ -159,7 +159,7 @@ def figure(declaration: dict[str, Any], terms: dict[str, Any], seller_log: list[
         raise SvtError("the declaration belongs to another contract")
     if any(d is not None and d["spec_version"] != terms["price_label"]["spec_version"] for d in (declaration, task_results)):
         raise SvtError("the declaration or the task results follow another version of the Specification than the contract")
-    s = load(terms, seller_log, buyer_log, probe_log, keys)
+    s = load(terms, seller_log, buyer_log, probe_log, notice_log, keys)
     if not s.requests:
         raise SvtError("no request fell in the window, so there is no figure")
     side, _ = governing_side(s)

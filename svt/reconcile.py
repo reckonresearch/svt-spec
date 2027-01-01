@@ -28,7 +28,7 @@ from .served import (
     qualified,
 )
 from .sign import verify
-from .timeutil import NS, parse
+from .timeutil import NS, months_later, parse
 
 MILLION = Fraction(1, PPM)
 SIDES = ("seller", "buyer", "meter")
@@ -245,14 +245,14 @@ def _excluded(rid: str, docs: list[dict[str, Any]], terms: dict[str, Any]) -> Re
     return Request(rid, claimed, gross, min((t for t in (_time(d, "received_at") for d in docs) if t is not None), default=None))
 
 
-def _notices(terms: dict[str, Any], keys: dict[str, Any]) -> tuple[list[dict[str, Any]], int]:
+def _notices(terms: dict[str, Any], notice_log: list[dict[str, Any]], keys: dict[str, Any]) -> tuple[list[dict[str, Any]], int]:
     """R-6.4: the usable Material Change notices, and how many others there are.
 
     The Seller writes these. So none of them may stop a settlement, and one in another version, or with a
     fault in a member that is not read here, still ends its entry.
     """
     good, bad = [], 0
-    for n in terms["material_changes"]:
+    for n in _distinct(notice_log):
         try:
             if n["type"] != "svt.material-change" or n["seller_id"] != terms["seller_id"] or not isinstance(n["from_deployment_id"], str):
                 raise SvtError("not a Material Change notice of this Seller")
@@ -266,58 +266,72 @@ def _notices(terms: dict[str, Any], keys: dict[str, Any]) -> tuple[list[dict[str
     return good, bad
 
 
-def _deployment_ends(terms: dict[str, Any], notices: list[dict[str, Any]]) -> tuple[set[int], set[int]]:
-    """When the label's Deployment ended: as known beforehand, and in fact. A late notice ends it and was not known."""
+def _deployment_ends(terms: dict[str, Any], notices: list[dict[str, Any]]) -> set[int]:
+    """When the label's Deployment ended: at a Material Change, or as an entry ran out that no other entry continues."""
     label = terms["price_label"]
-    mine = [n for n in notices if n["from_deployment_id"] == label["deployment_id"]]
     entries = [(parse(e["qualified_from"]), parse(e["qualified_until"])) for e in terms["registry"]
                if all(e[k] == label[k] for k in ("deployment_id", "grade", "floor_version"))]
-    expired = {until for _, until in entries if not any(a <= until < b for a, b in entries)}
-    timely = {parse(n["effective_at"]) for n in mine if parse(n["issued_at"]) < parse(n["effective_at"])}
-    return expired | timely, expired | {parse(n["effective_at"]) for n in mine}
+    return ({until for _, until in entries if not any(a <= until < b for a, b in entries)}
+            | {parse(n["effective_at"]) for n in notices if n["from_deployment_id"] == label["deployment_id"]})
+
+
+def _without_reference(pr: dict[str, Any]) -> dict[str, Any]:
+    return {**pr, "scores": {k: {**v, "reference_passed": None} for k, v in pr["scores"].items()}}
 
 
 def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[str, Any],
-             notices: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
-    """Probe results on this Seller, with their verdicts, and how many were left out for their version.
+             notices: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int, int]:
+    """Probe results on this Seller, with their verdicts. Also how many were of another version, and how many unusable.
 
-    `own` marks those on this Deployment.
+    `own` marks those on this Deployment. One Meter's fault must not freeze every refund of a Seller, so a
+    faulty result is ignored and reported. It stays in the log, whose digest is in the report.
     """
-    label, out, skipped = terms["price_label"], [], 0
-    announced, ends = _deployment_ends(terms, notices)
-    if len(_digests(probe_log)) != len(probe_log):
-        raise SvtError("a line of the probe log is not a document")
+    label, out, skipped, unusable = terms["price_label"], [], 0, 0
+    ends = _deployment_ends(terms, notices)
+    weights = {label["deployment_id"]: label["open_weights"]}
+    for e in terms["registry"]:  # the Meters' word, and open if any of them says so
+        mine = [x["open_weights"] for x in terms["registry"] if x["deployment_id"] == e["deployment_id"]]
+        weights[e["deployment_id"]] = any(mine)
     for pr in _distinct(probe_log):
         version = pr.get("spec_version")
         if (pr.get("type") == "svt.probe-result" and isinstance(version, str) and version != label["spec_version"]
                 and re.fullmatch(r"(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}", version, re.ASCII)):
             skipped += 1
             continue  # the Meter publishes each result in the version of every contract it bears on (R-9.17)
-        validate(pr, "svt.probe-result")
-        verify(pr, keys, role="meter", owner=pr["meter"]["operator_id"])
-        check_result(pr)
-        if max(parse(pr["issued_at"]), parse(pr["window"]["end"])) > parse(terms["settled_at"]):
-            raise SvtError("a probe result was not out when the period was settled")
+        try:
+            validate(pr, "svt.probe-result")
+            verify(pr, keys, role="meter", owner=pr["meter"]["operator_id"])
+            check_result(pr)
+            if parse(pr["issued_at"]) > parse(terms["settled_at"]):
+                raise SvtError("a probe result was not out when the period was settled")
+            if weights.get(pr["deployment_id"]) and any(x["reference_passed"] is None for x in pr["scores"].values()):
+                raise SvtError("a probe result on open weights has no reference score")
+        except SvtError:
+            unusable += 1
+            continue
         if pr["seller_id"] != terms["seller_id"]:
             continue
         opened, closed = parse(pr["window"]["start"]), parse(pr["window"]["end"])
         same_floor = pr["grade"] == label["grade"] and pr["floor_version"] == label["floor_version"]
-        found = verdict(pr) if same_floor else "insufficient"
-        if own := pr["deployment_id"] == label["deployment_id"]:
-            if same_floor and pr["closed_by"] == "deployment_ended" and closed not in announced:
-                raise SvtError("a probe window was closed for the end of a Deployment that did not end then")
-            if label["open_weights"] and any(x["reference_passed"] is None for x in pr["scores"].values()):
-                raise SvtError("a probe result on open weights has no reference score")
-            if found != "fail":  # it says nothing for what came after its Deployment. A failure stands whole.
-                closed = min([closed, *(t for t in ends if opened < t)])
+        judged = pr if weights.get(pr["deployment_id"], True) else _without_reference(pr)
+        found = verdict(judged) if same_floor else "insufficient"
+        own = pr["deployment_id"] == label["deployment_id"]
+        if own and found != "fail":  # it says nothing for what came after its Deployment. A failure stands whole.
+            closed = min([closed, *(t for t in ends if opened < t)])
         logged, got = pr["delivery"]["tokens_logged"], pr["delivery"]["tokens_received"]
         heard = sound(pr)  # only such probes speak for delivery and time
         apart = heard and not within_tolerance(logged, got)
-        out.append({"start": opened, "end": closed, "doc": pr, "own": own,
+        out.append({"start": opened, "end": closed, "doc": judged, "own": own,
                     "heard": heard, "verdict": found,
                     "loss": Fraction(logged - got, logged) if apart and got < logged else Fraction(0),
                     "unlogged": (Fraction(got - logged, logged) if logged else Fraction(1)) if apart and got > logged else Fraction(0)})
-    return out, skipped
+    return out, skipped, unusable
+
+
+def _ban_ends(s: dict[str, Any]) -> int:
+    """One for gaming lasts the Schedule's 12 months at least, whatever shorter date was published."""
+    until = parse(s["to"])
+    return max(until, months_later(parse(s["from"]), P["gaming_loss_months"])) if s["reason"] == "gaming" else until
 
 
 def _is_qualified(terms: dict[str, Any], windows: list[dict[str, Any]], changes: list[int], at: int) -> bool:
@@ -329,7 +343,7 @@ def _is_qualified(terms: dict[str, Any], windows: list[dict[str, Any]], changes:
             continue
         began = parse(entry["qualified_from"])
         # Requalifying lifts a suspension for a failed audit. One for gaming or an unrestored bond runs to its end.
-        if any(parse(s["from"]) <= at and (s["to"] is None or at < parse(s["to"]))
+        if any(parse(s["from"]) <= at and (s["to"] is None or at < _ban_ends(s))
                and (s["reason"] != "failed_audit" or began <= parse(s["from"])) for s in bans):
             continue
         if (not any(w["verdict"] == "fail" and began <= w["end"] <= at for w in windows)
@@ -339,7 +353,7 @@ def _is_qualified(terms: dict[str, Any], windows: list[dict[str, Any]], changes:
 
 
 def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: list[dict[str, Any]],
-         probe_log: list[dict[str, Any]], keys: dict[str, Any]) -> Settlement:
+         probe_log: list[dict[str, Any]], notice_log: list[dict[str, Any]], keys: dict[str, Any]) -> Settlement:
     """Steps 1 to 3: validate every document, pair the logs, and apply Section 2 three times."""
     validate(terms, "svt.settlement-terms")
     validate(keys, "svt.key-list")
@@ -366,12 +380,12 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
     if any(e["deployment_id"] != deployment_id(e["deployment"]) for e in terms["registry"]):
         raise SvtError("a registry entry's identifier is not the hash of its six fields")
     changes, late = [], False
-    notices, unusable = _notices(terms, keys)
+    notices, faulty = _notices(terms, notice_log, keys)
     for notice in notices:
         if notice["from_deployment_id"] == label["deployment_id"]:
             changes.append(parse(notice["effective_at"]))
             late = late or parse(notice["issued_at"]) >= changes[-1]
-    windows, skipped = _windows(terms, probe_log, keys, notices)
+    windows, skipped, unusable = _windows(terms, probe_log, keys, notices)
     own = [w for w in windows if w["own"]]
     start, end = parse(terms["period"]["start"]), parse(terms["period"]["end"])
     now = [w["doc"] for w in own if w["start"] < end and start < w["end"]]
@@ -381,8 +395,10 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
     if any((d["delivery"]["tokens_received"] - d["delivery"]["tokens_recounted"]) * PPM
            > P["recount_tolerance_ppm"] * d["delivery"]["tokens_recounted"] for d in now):
         out.find("TOKEN_COUNT_INFLATED", "", "the Seller states more tokens than its published tokenizer gives for the same text")
+    if faulty:
+        out.find("MATERIAL_CHANGE_UNUSABLE", "", "the notice log holds a document that cannot be read or was not signed by this Seller")
     if unusable:
-        out.find("MATERIAL_CHANGE_UNUSABLE", "", "the terms hold a notice that cannot be read or was not signed by this Seller")
+        out.find("PROBE_RESULT_UNUSABLE", "", "a line of the probe log is no valid probe result, and was ignored")
     if skipped:
         out.find("PROBE_RESULT_LEFT_OUT", "", "a probe result follows another version of the Specification")
     if late:
@@ -619,12 +635,13 @@ def totals(s: Settlement, basis: str, terms: dict[str, Any]) -> Totals:
 
 
 def reconcile(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: list[dict[str, Any]],
-              probe_log: list[dict[str, Any]], keys: dict[str, Any], notes: list[str] | None = None) -> dict[str, Any]:
+              probe_log: list[dict[str, Any]], notice_log: list[dict[str, Any]], keys: dict[str, Any],
+              notes: list[str] | None = None) -> dict[str, Any]:
     """Return the reconciliation report, unsigned. Equal inputs give an equal report.
 
     `notes`, if given, collects readable explanations. They are not part of the report.
     """
-    s = load(terms, seller_log, buyer_log, probe_log, keys)
+    s = load(terms, seller_log, buyer_log, probe_log, notice_log, keys)
     label = terms["price_label"]
     basis, counts = governing_side(s)
     bearer = "none"
@@ -655,7 +672,7 @@ def reconcile(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log
         "meter": terms["meter"], "service_class": label["service_class"], "grade": label["grade"],
         "assurance_claimed": label["assurance_level"], "assurance_supported": sorted(s.levels),
         "inputs": {"terms": digest(terms), "seller_log": log_digest(seller_log), "buyer_log": log_digest(buyer_log),
-                   "probe_log": log_digest(probe_log), "key_list": digest(keys)},
+                   "probe_log": log_digest(probe_log), "notice_log": log_digest(notice_log), "key_list": digest(keys)},
         "counts": {**counts, "governing": counts[basis]}, "countersigned": countersigned,
         "within_tolerance": basis == "seller", "tolerance_ppm": P["acceptance_tolerance_ppm"], "governing_record": basis,
         "reconstruction_cost_borne_by": bearer, "outcomes": {k: reasons[k] for k in OUTCOMES}, "currency": label["currency"],

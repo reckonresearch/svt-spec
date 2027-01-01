@@ -20,8 +20,7 @@
     "charges_prepaid",
     "amount_charged",
     "bond_balance",
-    "prior_periods",
-    "material_changes"
+    "prior_periods"
   ],
   "properties": {
     "type": {
@@ -158,14 +157,6 @@
         "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/countersigned"
       },
       "description": "`countersigned` of earlier reports, oldest first."
-    },
-    "material_changes": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "description": "Any JSON objects: one that is no usable notice is reported and ignored, so that no notice can stop a settlement (R-6.4)."
-      },
-      "description": "Every Material Change notice this Seller issued for the label's Deployment (R-9.17)."
     }
   }
 }

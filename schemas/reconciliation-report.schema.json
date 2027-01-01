@@ -86,6 +86,7 @@
         "seller_log",
         "buyer_log",
         "probe_log",
+        "notice_log",
         "key_list"
       ],
       "properties": {
@@ -99,6 +100,9 @@
           "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/sha256"
         },
         "probe_log": {
+          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/sha256"
+        },
+        "notice_log": {
           "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/sha256"
         },
         "key_list": {
@@ -322,6 +326,7 @@
               "PROBE_WINDOW_UNFINISHED",
               "MATERIAL_CHANGE_UNUSABLE",
               "PROBE_RESULT_LEFT_OUT",
+              "PROBE_RESULT_UNUSABLE",
               "REASONING_AUDIT_FAILED",
               "RECEIPT_CONTRADICTS_RECORD",
               "RECORD_DIGEST_MISMATCH",

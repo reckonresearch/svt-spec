@@ -241,10 +241,10 @@ def test_no_document_in_the_wrong_place_crashes_and_no_party_can_stop_a_settleme
         elif place == "label":
             b["terms"]["price_label"] = doc
         elif place == "notice":
-            b["terms"]["material_changes"] = [doc]
+            b["notice_log"] = [doc]
         else:
             b[place].append(doc)
         try:
             validate(reconcile(**b), "svt.reconciliation-report")
         except SvtError:
-            assert place in ("probe_log", "keys", "terms", "label"), (place, doc)
+            assert place in ("keys", "terms", "label"), (place, doc)

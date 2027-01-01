@@ -1,6 +1,7 @@
 """RFC 3339 UTC timestamps with exactly nine fractional digits, as integer nanoseconds."""
 from __future__ import annotations
 
+import calendar
 import datetime as dt
 import functools
 import re
@@ -29,3 +30,13 @@ def parse(ts: str) -> int:
 def render(ns: int) -> str:
     sec, frac = divmod(ns, NS)
     return f"{_EPOCH + dt.timedelta(seconds=sec):%Y-%m-%dT%H:%M:%S}.{frac:09d}Z"
+
+
+def months_later(ns: int, months: int) -> int:
+    """The same day and time of day so many calendar months on, or the last day of that month if it is shorter."""
+    days, rest = divmod(ns, 86400 * NS)
+    day = dt.date(1970, 1, 1) + dt.timedelta(days=days)
+    n = day.month - 1 + months
+    year, month = day.year + n // 12, n % 12 + 1
+    there = dt.date(year, month, min(day.day, calendar.monthrange(year, month)[1]))
+    return (there - dt.date(1970, 1, 1)).days * 86400 * NS + rest

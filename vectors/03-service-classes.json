@@ -648,9 +648,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -1050,9 +1050,9 @@
       "charges_prepaid": true,
       "amount_charged": null,
       "bond_balance": "10000.000000",
-      "prior_periods": [],
-      "material_changes": []
+      "prior_periods": []
      },
+     "notice_log": [],
      "seller_log": [
       {
        "type": "svt.token-record",
@@ -1744,9 +1744,9 @@
      "charges_prepaid": true,
      "amount_charged": null,
      "bond_balance": "10000.000000",
-     "prior_periods": [],
-     "material_changes": []
+     "prior_periods": []
     },
+    "notice_log": [],
     "seller_log": [
      {
       "type": "svt.token-record",
@@ -2054,37 +2054,37 @@
      "charges_prepaid": true,
      "amount_charged": null,
      "bond_balance": "10000.000000",
-     "prior_periods": [],
-     "material_changes": [
-      {
-       "type": "svt.material-change",
-       "spec_version": "1.0.0",
-       "issued_at": "2027-01-12T00:00:00.000000000Z",
-       "seller_id": "seller-a",
-       "from_deployment_id": "dep:0000000000000000000000000000000000000000000000000000000000000000",
-       "to_deployment": {
-        "model": "example-70b",
-        "version": "2026-11",
-        "precision": "fp4",
-        "tokenizer": "example-tok-1",
-        "serving_system": "example-serve 1.4",
-        "silicon_class": "accelerator-class-x"
-       },
-       "to_deployment_id": "dep:05bd6e425d0a8e9dcc8737bf01f690586cc60de2848e35f3cfaa4f432fab7318",
-       "changed": [
-        "precision"
-       ],
-       "effective_at": "2027-02-30T00:00:00.000000000Z",
-       "description": "Weights move from fp8 to fp4.",
-       "requalification": "pending",
-       "signature": {
-        "alg": "Ed25519",
-        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-        "value": "NUn8b9khm7AgTJ3MvD2WuKV3KfZCFu9EpBvTv7iTPhWGOQA2DaTvmO00uVQfZu6ZATSboSjWbBtstJLb6zlhBg"
-       }
-      }
-     ]
+     "prior_periods": []
     },
+    "notice_log": [
+     {
+      "type": "svt.material-change",
+      "spec_version": "1.0.0",
+      "issued_at": "2027-01-12T00:00:00.000000000Z",
+      "seller_id": "seller-a",
+      "from_deployment_id": "dep:0000000000000000000000000000000000000000000000000000000000000000",
+      "to_deployment": {
+       "model": "example-70b",
+       "version": "2026-11",
+       "precision": "fp4",
+       "tokenizer": "example-tok-1",
+       "serving_system": "example-serve 1.4",
+       "silicon_class": "accelerator-class-x"
+      },
+      "to_deployment_id": "dep:05bd6e425d0a8e9dcc8737bf01f690586cc60de2848e35f3cfaa4f432fab7318",
+      "changed": [
+       "precision"
+      ],
+      "effective_at": "2027-02-30T00:00:00.000000000Z",
+      "description": "Weights move from fp8 to fp4.",
+      "requalification": "pending",
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "value": "NUn8b9khm7AgTJ3MvD2WuKV3KfZCFu9EpBvTv7iTPhWGOQA2DaTvmO00uVQfZu6ZATSboSjWbBtstJLb6zlhBg"
+      }
+     }
+    ],
     "seller_log": [
      {
       "type": "svt.token-record",
@@ -2521,9 +2521,9 @@
      "charges_prepaid": true,
      "amount_charged": null,
      "bond_balance": "10000.000000",
-     "prior_periods": [],
-     "material_changes": []
+     "prior_periods": []
     },
+    "notice_log": [],
     "seller_log": [
      {
       "type": "svt.token-record",
@@ -2835,9 +2835,9 @@
      "charges_prepaid": true,
      "amount_charged": null,
      "bond_balance": "10000.000000",
-     "prior_periods": [],
-     "material_changes": []
+     "prior_periods": []
     },
+    "notice_log": [],
     "seller_log": [
      {
       "type": "svt.token-record",

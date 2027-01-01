@@ -374,7 +374,29 @@
   },
   {
    "id": "V-22.4-a",
-   "title": "In effect at 72 hours, gone at 90 days",
+   "title": "In effect two calendar days later, gone at 90 days",
+   "rules": [
+    "R-22.4"
+   ],
+   "op": "change",
+   "input": {
+    "kind": "emergency",
+    "version": "1.0.1",
+    "changelog": "Close a replay.",
+    "proposed": "2027-02-01",
+    "adopted": "2027-02-01",
+    "effective": "2027-02-03",
+    "expires": "2027-05-04",
+    "narrows_buyer_right": false,
+    "votes_for": 5,
+    "seats": 7,
+    "reasons": "A captured request could be replayed."
+   },
+   "expect": "ok"
+  },
+  {
+   "id": "V-22.4-b",
+   "title": "In effect three calendar days later, which can be up to 96 hours",
    "rules": [
     "R-22.4"
    ],
@@ -386,29 +408,7 @@
     "proposed": "2027-02-01",
     "adopted": "2027-02-01",
     "effective": "2027-02-04",
-    "expires": "2027-05-05",
-    "narrows_buyer_right": false,
-    "votes_for": 5,
-    "seats": 7,
-    "reasons": "A captured request could be replayed."
-   },
-   "expect": "ok"
-  },
-  {
-   "id": "V-22.4-b",
-   "title": "In effect after 4 days",
-   "rules": [
-    "R-22.4"
-   ],
-   "op": "change",
-   "input": {
-    "kind": "emergency",
-    "version": "1.0.1",
-    "changelog": "Close a replay.",
-    "proposed": "2027-02-01",
-    "adopted": "2027-02-01",
-    "effective": "2027-02-05",
-    "expires": "2027-05-05",
+    "expires": "2027-05-04",
     "narrows_buyer_right": false,
     "votes_for": 5,
     "seats": 7,
@@ -432,8 +432,8 @@
     "changelog": "Close a replay.",
     "proposed": "2027-02-01",
     "adopted": "2027-02-01",
-    "effective": "2027-02-04",
-    "expires": "2027-05-06",
+    "effective": "2027-02-03",
+    "expires": "2027-05-05",
     "narrows_buyer_right": false,
     "votes_for": 5,
     "seats": 7,
@@ -457,8 +457,8 @@
     "changelog": "Close a replay.",
     "proposed": "2027-02-01",
     "adopted": "2027-02-01",
-    "effective": "2027-02-04",
-    "expires": "2027-05-05",
+    "effective": "2027-02-03",
+    "expires": "2027-05-04",
     "narrows_buyer_right": false,
     "votes_for": 4,
     "seats": 7,
@@ -482,8 +482,8 @@
     "changelog": "Close a replay.",
     "proposed": "2027-02-01",
     "adopted": "2027-02-01",
-    "effective": "2027-02-04",
-    "expires": "2027-05-05",
+    "effective": "2027-02-03",
+    "expires": "2027-05-04",
     "narrows_buyer_right": false,
     "votes_for": 5,
     "seats": 7,
@@ -507,8 +507,8 @@
     "changelog": "Close a replay.",
     "proposed": "2027-02-01",
     "adopted": "2027-02-01",
-    "effective": "2027-02-04",
-    "expires": "2027-05-05",
+    "effective": "2027-02-03",
+    "expires": "2027-05-04",
     "narrows_buyer_right": true,
     "votes_for": 5,
     "seats": 7,
