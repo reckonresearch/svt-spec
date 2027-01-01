@@ -76,6 +76,7 @@
           "model",
           "shape",
           "grade",
+          "assurance_level",
           "precision",
           "serving_system",
           "offered_requests_per_s",
@@ -96,6 +97,10 @@
           },
           "grade": {
             "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/grade"
+          },
+          "assurance_level": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/assurance_level",
+            "description": "Level the evidence for the Grade supports."
           },
           "precision": {
             "type": "string",

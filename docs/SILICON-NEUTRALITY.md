@@ -8,7 +8,8 @@ Article VI, Section 5: "No conversion, Grade or Index shall favor a vendor, an a
 
 1. **By computation.** `tests/test_properties.py::test_silicon_neutrality` settles the same traffic for seven classes of silicon. It changes only the class name. Every count, charge and finding is identical.
 2. **By shape of delivery.** `test_sending_a_token_sooner_never_hurts_once_the_first_is_out` checks 300 random streams. Once the first token is out, sending the others in earlier groups never lowers the count. Sending the first token itself earlier can, because it starts the schedule (Section 3). That holds for every class of silicon alike.
-3. **By reading.** Each rule and parameter that touches hardware was read against three questions. Does it name a vendor? Does it assume a device count or a memory size? Does it reward a way of computing over what was delivered?
+3. **By speed and grouping.** `test_delivery_patterns_of_different_silicon_are_billed_alike` settles one answer delivered in five patterns: many slow streams, few fast ones, groups from speculative decoding, whole-rack bursts, and uneven batching. Each keeps the same limits. Counts and charges are identical.
+4. **By reading.** Each rule and parameter that touches hardware was read against three questions. Does it name a vendor? Does it assume a device count or a memory size? Does it reward a way of computing over what was delivered?
 
 ## Rules and parameters reviewed
 

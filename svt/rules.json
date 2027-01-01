@@ -578,6 +578,18 @@
   "check": "computed"
  },
  {
+  "id": "R-6.12",
+  "text": "A Meter MUST ask and score every qualification, reference run and probe by this manifest, and MUST publish with its preregistration the SHA-256 of each public file it used.",
+  "articles": [
+   "V.5",
+   "VI.1"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "declared"
+ },
+ {
   "id": "R-7.1",
   "text": "A figure or Index that spans models MUST count output in SVT-RT1 reference tokens.",
   "articles": [
@@ -603,7 +615,7 @@
  },
  {
   "id": "R-7.3",
-  "text": "A Meter MUST convert live counts with a factor measured for each tokenizer and band on a published corpus: total reference tokens divided by total raw tokens. It MUST NOT read a Buyer's output to do so. The band is the one the Buyer's client states in its signed request. Requests without one stay out of figures that span models.",
+  "text": "A Meter MUST convert live counts with a factor measured for each tokenizer and band on the corpus named in Table A.2: total reference tokens divided by total raw tokens. It MUST NOT read a Buyer's output to do so. The band is the one the Buyer's client states in its signed request. Requests without one stay out of figures that span models.",
   "articles": [
    "III.6",
    "VI.4"
@@ -694,7 +706,7 @@
  },
  {
   "id": "R-8.7",
-  "text": "A Seller MUST issue a signed price label before any contract is formed, with every field of the `price-label` schema.",
+  "text": "A Seller MUST issue a signed price label before any contract is formed, with every field of the `price-label` schema. A contract's first period begins no earlier than the contract. Terms whose label was issued after their period began are refused.",
   "articles": [
    "III.10",
    "IV.1"
@@ -702,7 +714,7 @@
   "roles": [
    "seller"
   ],
-  "check": "schema"
+  "check": "computed"
  },
  {
   "id": "R-8.8",
@@ -792,7 +804,7 @@
  },
  {
   "id": "R-9.1",
-  "text": "The Meter MUST exclude a Seller record that fails its schema, its signature or R-3.8; names another class or Deployment; differs from the signed request (R-5.6); arrived too far from the time the request was signed (R-8.5); reports more cached input than input; claims fewer output tokens than it logged as delivered; has times that run backwards, a delivery before the arrival included; shares its request ID with a different record (R-8.12); or lacks a request signed by the Buyer. Nothing is owed on an excluded record, and any charge on it is refunded in full.",
+  "text": "The Meter MUST exclude a Seller record that fails its schema, its signature or R-3.8; names another class or Deployment; differs from the signed request (R-5.6); arrived too far from the time the request was signed (R-8.5); reports more cached input than input; claims fewer output tokens than it logged as delivered; has times that run backwards, a delivery before the arrival included; has an `issued_at` before the last time it holds; shares its request ID with a different record (R-8.12); or lacks a request signed by the Buyer. Nothing is owed on an excluded record, and any charge on it is refunded in full.",
   "articles": [
    "III.1",
    "III.7",
@@ -1278,7 +1290,7 @@
  },
  {
   "id": "R-11.9",
-  "text": "A figure MUST state the workload; the model with its version, precision and tokenizer; the placement and offered load; the service-level objective; the quality floor and the share of output tested; the window; and everything this section requires. The share tested is the probes sent over the requests observed, summed over the Deployment's probe results whose window overlaps the period. A figure that lacks any of these is not valid.",
+  "text": "A figure MUST state the workload; the model with its version, precision and tokenizer; the placement and offered load; the service-level objective; the quality floor, the Assurance Level claimed, the levels supported (R-10.12) and the share of output tested; the window; and everything this section requires. The share tested is the probes sent over the requests observed, summed over the Deployment's probe results whose window overlaps the period. A figure that lacks any of these is not valid.",
   "articles": [
    "II.10"
   ],
@@ -1293,7 +1305,7 @@
  },
  {
   "id": "R-12.1",
-  "text": "Two figures MUST NOT be compared unless they share workload, offered load, Service Class, limits, Grade, floor version, spend basis and currency. They MAY be compared per Served Token alone only when model, version, precision and tokenizer are also equal. Any other comparison MUST use the price per Compliant Task, and is refused when either side lacks one.",
+  "text": "Two figures MUST NOT be compared unless they share workload, offered load, Service Class, limits, Grade, floor version, supported Assurance Levels, spend basis and currency. They MAY be compared per Served Token alone only when model, version, precision and tokenizer are also equal. Any other comparison MUST use the price per Compliant Task, and is refused when either side lacks one.",
   "articles": [
    "II.9",
    "II.10",
@@ -1440,7 +1452,7 @@
  },
  {
   "id": "R-15.2",
-  "text": "A rating MUST name the unit it rates, which is whatever the listing rents by the hour: a device, a slice or a system. It MUST state the accelerators in that unit, the precision, serving system and load behind each score, and the Meter that measured it.",
+  "text": "A rating MUST name the unit it rates, which is whatever the listing rents by the hour: a device, a slice or a system. It MUST state the accelerators in that unit, the Assurance Level, precision, serving system and load behind each score, and the Meter that measured it.",
   "articles": [
    "II.5",
    "VI.5"
@@ -1453,7 +1465,7 @@
  },
  {
   "id": "R-15.3",
-  "text": "The Administrator MUST publish the yield of Served Tokens per accelerator-hour by Grade and class of silicon: Served Tokens × 3,600 / (seconds × units × accelerators per unit). It MUST publish the yield per unit-hour beside it.",
+  "text": "The Administrator MUST publish the yield of Served Tokens per accelerator-hour by Grade and class of silicon: Served Tokens × 3,600 / (seconds × units × accelerators per unit). It MUST publish the yield per unit-hour beside it. In a rating the first is the second divided by the accelerators per unit, and a rating where it is not MUST NOT be published.",
   "articles": [
    "II.5",
    "XVII.2"
@@ -1728,7 +1740,7 @@
  },
  {
   "id": "R-19.1",
-  "text": "A Meter MUST NOT read, receive or store a Buyer's prompts or outputs. It sees counts, times and its own probes.",
+  "text": "Except as R-19.2 allows, a Meter MUST NOT read, receive or store a Buyer's prompts or outputs. It sees counts, times and its own probes.",
   "articles": [
    "III.6"
   ],
@@ -1901,7 +1913,7 @@
    "seller",
    "meter"
   ],
-  "check": "schema"
+  "check": "declared"
  },
  {
   "id": "R-22.4",

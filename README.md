@@ -92,7 +92,7 @@ See [COMMENTING.md](COMMENTING.md).
 - **It binds no one yet.** The Constitution is a draft, and this text takes effect only through contracts after it is ratified.
 - **No meter is certified.** The reference implementation computes. It does not measure live traffic. The harness that does is due January 12, 2027.
 - **The provisional numbers are proposals.** The input weights come from list prices, and the Grade thresholds from published scores. Neither has been tested in settlement.
-- **Probes find large faults.** At the minimum sample they miss a quality drop under 3.5 to 4.7 points, depending on the grade threshold. Whether sealed test items can pass for live traffic is the question the pilot study answers.
+- **Probes find large faults.** At the minimum sample they miss a quality drop under 3.8 to 4.7 points, depending on the grade threshold. Whether sealed test items can pass for live traffic is the question the pilot study answers.
 - **A loss that strikes one buyer and no probe cannot be proved.** Probes decide when the two logs disagree, and a buyer's receipt is credited up to twice the loss they saw. Where there are no probes, a seller cannot prove delivery ([D17](docs/DECISIONS.md)).
 - **The author has an interest.** Reckon Research wrote this text and operates a meter (Constitution, Article V, Section 9).
 

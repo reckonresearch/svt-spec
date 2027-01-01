@@ -21,8 +21,12 @@ def read_json(path: pathlib.Path) -> Any:
 
 def read_jsonl(path: pathlib.Path, skip_bad: bool = False) -> list[Any]:
     """One document per line. Only a line feed ends a line: U+2028 may stand inside a string."""
+    return parse_jsonl(path.read_bytes(), str(path), skip_bad)
+
+
+def parse_jsonl(data: bytes, name: str, skip_bad: bool = False) -> list[Any]:
     out = []
-    for n, line in enumerate(path.read_bytes().split(b"\n"), 1):
+    for n, line in enumerate(data.split(b"\n"), 1):
         if not line.strip(b" \t\r"):
             continue
         try:
@@ -30,7 +34,7 @@ def read_jsonl(path: pathlib.Path, skip_bad: bool = False) -> list[Any]:
         except SvtError as exc:
             if not skip_bad:
                 raise
-            print(f"svt: {path}:{n} is not a document and is left out: {exc}", file=sys.stderr)
+            print(f"svt: {name}:{n} is not a document and is left out: {exc}", file=sys.stderr)
     return out
 
 

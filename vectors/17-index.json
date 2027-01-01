@@ -6527,6 +6527,11 @@
       "id": "R-20.1",
       "met": true,
       "evidence": "https://example.org/evidence/R-20.1"
+     },
+     {
+      "id": "R-22.3",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-22.3"
      }
     ],
     "vectors": {

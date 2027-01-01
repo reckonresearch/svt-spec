@@ -151,6 +151,8 @@ def check_record(rec: dict[str, Any], terms: dict[str, Any], keys: dict[str, Any
     times = [parse(rec["received_at"])] + [parse(d["at"]) for d in rec["deliveries"]]
     if times != sorted(times):
         raise SvtError("record timestamps run backwards")
+    if parse(rec["issued_at"]) < times[-1]:  # else a stolen key could date a record before its own traffic
+        raise SvtError("record is dated before the last time it holds")
     auth = rec["authorization"]
     if auth is None:
         return  # R-9.1 reports a missing request signature under its own code
@@ -179,6 +181,8 @@ def check_receipt(receipt: dict[str, Any], terms: dict[str, Any], keys: dict[str
     times = [parse(c["at"]) for c in receipt["receipts"]]
     if times != sorted(times):
         raise SvtError("countersignature timestamps run backwards")
+    if times and parse(receipt["issued_at"]) < times[-1]:
+        raise SvtError("countersignature is dated before the last time it holds")
 
 
 def _authorized(rec: dict[str, Any], terms: dict[str, Any], keys: dict[str, Any]) -> bool:
@@ -281,6 +285,8 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
     check_key_list(keys)
     if parse(terms["period"]["start"]) >= parse(terms["period"]["end"]):
         raise SvtError("the period is empty")
+    if parse(label["issued_at"]) > parse(terms["period"]["start"]):
+        raise SvtError("the label was issued after the period it prices began")
     if parse(terms["settled_at"]) < closes_at(terms):
         raise SvtError("the period was settled before its last request could finish")
     if label["seller_id"] != terms["seller_id"]:

@@ -111,6 +111,127 @@
   },
   {
    "id": "V-22.3-a",
+   "title": "A seller's statement that leaves out R-22.3 is refused",
+   "rules": [
+    "R-22.3"
+   ],
+   "op": "conform",
+   "input": {
+    "type": "svt.conformance-statement",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
+    "party_id": "seller-example",
+    "role": "seller",
+    "rules": [
+     {
+      "id": "R-1.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.4"
+     },
+     {
+      "id": "R-1.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.6"
+     },
+     {
+      "id": "R-2.8",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-2.8"
+     },
+     {
+      "id": "R-3.7",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-3.7"
+     },
+     {
+      "id": "R-4.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-4.4"
+     },
+     {
+      "id": "R-6.10",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.10"
+     },
+     {
+      "id": "R-8.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.6"
+     },
+     {
+      "id": "R-8.13",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.13"
+     },
+     {
+      "id": "R-8.14",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.14"
+     },
+     {
+      "id": "R-9.11",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.11"
+     },
+     {
+      "id": "R-9.13",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.13"
+     },
+     {
+      "id": "R-9.16",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.16"
+     },
+     {
+      "id": "R-10.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.5"
+     },
+     {
+      "id": "R-10.14",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.14"
+     },
+     {
+      "id": "R-11.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-11.4"
+     },
+     {
+      "id": "R-17.10",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-17.10"
+     },
+     {
+      "id": "R-19.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.4"
+     },
+     {
+      "id": "R-20.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-20.1"
+     }
+    ],
+    "vectors": {
+     "suite_digest": "29a6a5e3c39862766d200557894f42fe0afed05234816b0ca9cbb59bbc1d6023",
+     "passed": 1,
+     "failed": 0
+    },
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "R-22.3"
+   }
+  },
+  {
+   "id": "V-22.3-b",
    "title": "A record without a version is refused",
    "rules": [
     "R-22.3"
@@ -177,7 +298,7 @@
    }
   },
   {
-   "id": "V-22.3-b",
+   "id": "V-22.3-c",
    "title": "A record under version 2 is refused by version 1",
    "rules": [
     "R-22.3"
@@ -440,7 +561,7 @@
   },
   {
    "id": "V-22.5-a",
-   "title": "A administrator's statement that leaves out R-22.5 is refused",
+   "title": "An administrator's statement that leaves out R-22.5 is refused",
    "rules": [
     "R-22.5"
    ],
@@ -506,7 +627,7 @@
   },
   {
    "id": "V-22.6-a",
-   "title": "A administrator's statement that leaves out R-22.6 is refused",
+   "title": "An administrator's statement that leaves out R-22.6 is refused",
    "rules": [
     "R-22.6"
    ],

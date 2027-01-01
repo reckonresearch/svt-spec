@@ -423,27 +423,37 @@
      "grade": "G1",
      "mmlu_pro_ppm": 450000,
      "gpqa_diamond_ppm": 280000,
-     "ifeval_ppm": 770000
+     "ifeval_ppm": 710000
     },
     {
      "grade": "G2",
      "mmlu_pro_ppm": 630000,
      "gpqa_diamond_ppm": 450000,
-     "ifeval_ppm": 850000
+     "ifeval_ppm": 790000
     },
     {
      "grade": "G3",
      "mmlu_pro_ppm": 800000,
      "gpqa_diamond_ppm": 750000,
-     "ifeval_ppm": 850000
+     "ifeval_ppm": 790000
     }
    ],
    "unit": "ppm of items correct",
    "article": "VI.1",
-   "parameter": "Grade thresholds, floor version 2027.1: MMLU-Pro / GPQA Diamond / IFEval. G1 45% / 28% / 77%; G2 63% / 45% / 85%; G3 80% / 75% / 85%",
-   "rationale": "Set below public anchors, so that a faithful deployment of the anchor model clears its Grade on 1,000 items per suite at least 95% of the time: Llama 3.1 8B (48.3 / 31.8 / 80.4) for G1 and Llama 3.1 70B (66.4 / 48.0 / 87.5) for G2. For G3: 82 to 90 on MMLU-Pro among 2025 reasoning models, and 79.2 on GPQA Diamond for DeepSeek V3.1 Terminus. G3's IFEval threshold has no anchor of its own and repeats G2's. My pick.",
-   "source": "Meta, Llama 3.3 model card; DeepSeek-V3.2 report, Table 2; Artificial Analysis, as listed by OpenRouter",
-   "tier": 1
+   "parameter": "Grade thresholds, floor version 2027.1: MMLU-Pro / GPQA Diamond / IFEval. G1 45% / 28% / 71%; G2 63% / 45% / 79%; G3 80% / 75% / 79%",
+   "rationale": "Set below public anchors, so that a faithful deployment of the anchor model clears each threshold on 1,000 items at least 95% of the time. MMLU-Pro and GPQA Diamond: Llama 3.1 8B (48.3 / 31.8) for G1 and Llama 3.1 70B (66.4 / 48.0) for G2. For G3: 82 to 90 on MMLU-Pro among 2025 reasoning models, and 79.2 on GPQA Diamond for DeepSeek V3.1 Terminus. IFEval: makers report the average of four scores (80.4 for 8B, 87.5 for 70B), and a count of items passed needs one of them, prompt-level strict. For 8B a third party measured 73.4 and 76.2 on it in two runs, and the lower sets G1. For 70B no such score was found: 81.9 is inferred, by taking off the 5.6 points that separate the two measures in the lower 8B run. G3 repeats G2's IFEval threshold. My pick, to be replaced by the first reference runs.",
+   "source": "Meta, Llama 3.3 model card; DeepSeek-V3.2 report, Table 2; Artificial Analysis, as listed by OpenRouter; Llama 3.1 evaluation details (the IFEval average); Hugging Face, Llama-3.1-8B-Instruct discussion 118 (the four scores)",
+   "tier": 2
+  },
+  {
+   "id": "floor_manifest",
+   "value": "see Section 6.2",
+   "unit": "",
+   "article": "V.5; VI.1",
+   "parameter": "How each suite is asked and scored: items, prompt, output limit, scoring",
+   "rationale": "Two Meters that ask differently get different scores, and a verdict moves money. MMLU-Pro and GPQA Diamond follow the setting behind their anchors (five examples and none, both with reasoning). IFEval uses the one of its four scores that gives each item a pass or a fail. The output limit leaves room for a reasoning model. My pick.",
+   "source": "Llama 3.1 evaluation details; MMLU-Pro repository; IFEval paper, arXiv 2311.07911; my pick for the output limit and the GPQA wording",
+   "tier": 2
   },
   {
    "id": "fidelity_ppm",
@@ -496,6 +506,16 @@
    "tier": 1
   },
   {
+   "id": "factor_corpus",
+   "value": "npm udhr 6.0.0",
+   "unit": "(the translations listed for each band in data/udhr_bytes.json)",
+   "article": "VI.4",
+   "parameter": "Corpus on which a tokenizer's factor is measured",
+   "rationale": "One named corpus gives one factor per tokenizer and band, whoever measures it. It is the text that set the divisors, so the two cannot disagree. It is short and formal, so a longer corpus of ordinary text should replace it. My pick.",
+   "source": "Universal Declaration of Human Rights, npm udhr 6.0.0, as prepared by scripts/measure_bands.py; my pick",
+   "tier": 3
+  },
+  {
    "id": "probe_rate_ppm",
    "value": 10000,
    "unit": "ppm (1%) of requests",
@@ -511,7 +531,7 @@
    "unit": "distinct items per suite per window",
    "article": "X.1",
    "parameter": "Smallest sample on which a floor verdict may be given",
-   "rationale": "At 1,000 distinct items a shortfall of 3.5 to 4.7 points is found with 80% power, depending on the threshold. Smaller shortfalls need more items. Some public suites are smaller than this, so the sealed pool must extend them. My pick.",
+   "rationale": "At 1,000 distinct items a shortfall of 3.8 to 4.7 points is found with 80% power, depending on the threshold. Smaller shortfalls need more items. Some public suites are smaller than this, so the sealed pool must extend them. My pick.",
    "source": "my pick; exact binomial power",
    "tier": 3
   },

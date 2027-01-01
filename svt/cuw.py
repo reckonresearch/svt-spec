@@ -199,7 +199,8 @@ def figure(declaration: dict[str, Any], terms: dict[str, Any], seller_log: list[
                       "deployment_id": label["deployment_id"]},
         "offered_load": declaration["offered_load"],
         "objective": {"service_class": label["service_class"], "limits": label["limits"]},
-        "quality_floor": {"grade": label["grade"], "floor_version": label["floor_version"], "share_tested": fmt(s.share_tested)},
+        "quality_floor": {"grade": label["grade"], "floor_version": label["floor_version"], "share_tested": fmt(s.share_tested),
+                          "assurance_claimed": label["assurance_level"], "assurance_supported": sorted(s.levels)},
         "window": terms["period"], "spend_basis": basis, "currency": label["currency"],
         "fixed_spend": fmt(fixed), "reservation_fee": label["reservation_fee"], "reservation": label["reservation"],
         "results": {"aggregate": _result(rows, spread, basis, label, tasks is not None, discount),
@@ -214,6 +215,7 @@ def compare(a: dict[str, Any], b: dict[str, Any]) -> dict[str, Any]:
     for f in (a, b):
         validate(f)
     for name, get in (("Grade and floor version", lambda f: (f["quality_floor"]["grade"], f["quality_floor"]["floor_version"])),
+                      ("supported Assurance Level", lambda f: f["quality_floor"]["assurance_supported"]),
                       ("Service Class and limits", lambda f: f["objective"]), ("workload", lambda f: f["workload"]),
                       ("offered load", lambda f: f["offered_load"]), ("spend basis", lambda f: f["spend_basis"]),
                       ("currency", lambda f: f["currency"])):

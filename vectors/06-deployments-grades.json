@@ -1979,8 +1979,8 @@
      },
      "ifeval": {
       "tested": 1000,
-      "passed": 849,
-      "reference_passed": 849
+      "passed": 789,
+      "reference_passed": 789
      }
     }
    },
@@ -2066,8 +2066,8 @@
      },
      "ifeval": {
       "tested": 1000,
-      "passed": 850,
-      "reference_passed": 850
+      "passed": 790,
+      "reference_passed": 790
      }
     }
    },
@@ -2112,7 +2112,12 @@
      "quality_floor": {
       "grade": "G2",
       "floor_version": "2027.1",
-      "share_tested": "0.010000"
+      "share_tested": "0.010000",
+      "assurance_claimed": "A1",
+      "assurance_supported": [
+       "A0",
+       "A1"
+      ]
      },
      "window": {
       "start": "2027-01-12T00:00:00.000000000Z",
@@ -2268,7 +2273,12 @@
      "quality_floor": {
       "grade": "G1",
       "floor_version": "2027.1",
-      "share_tested": "0.010000"
+      "share_tested": "0.010000",
+      "assurance_claimed": "A1",
+      "assurance_supported": [
+       "A0",
+       "A1"
+      ]
      },
      "window": {
       "start": "2027-01-12T00:00:00.000000000Z",
@@ -3134,6 +3144,11 @@
       "id": "R-20.1",
       "met": true,
       "evidence": "https://example.org/evidence/R-20.1"
+     },
+     {
+      "id": "R-22.3",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-22.3"
      }
     ],
     "vectors": {
@@ -7164,6 +7179,137 @@
     "counts": {
      "governing": 0
     }
+   }
+  },
+  {
+   "id": "V-6.12-a",
+   "title": "A meter's statement that leaves out R-6.12 is refused",
+   "rules": [
+    "R-6.12"
+   ],
+   "op": "conform",
+   "input": {
+    "type": "svt.conformance-statement",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-15T00:00:00.000000000Z",
+    "party_id": "meter-example",
+    "role": "meter",
+    "rules": [
+     {
+      "id": "R-1.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.4"
+     },
+     {
+      "id": "R-1.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.5"
+     },
+     {
+      "id": "R-1.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.6"
+     },
+     {
+      "id": "R-2.8",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-2.8"
+     },
+     {
+      "id": "R-4.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-4.6"
+     },
+     {
+      "id": "R-8.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.6"
+     },
+     {
+      "id": "R-10.2",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.2"
+     },
+     {
+      "id": "R-10.3",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.3"
+     },
+     {
+      "id": "R-10.10",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.10"
+     },
+     {
+      "id": "R-11.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-11.4"
+     },
+     {
+      "id": "R-18.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-18.6"
+     },
+     {
+      "id": "R-18.8",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-18.8"
+     },
+     {
+      "id": "R-19.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.1"
+     },
+     {
+      "id": "R-19.2",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.2"
+     },
+     {
+      "id": "R-19.3",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.3"
+     },
+     {
+      "id": "R-19.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.4"
+     },
+     {
+      "id": "R-19.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.5"
+     },
+     {
+      "id": "R-20.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-20.1"
+     },
+     {
+      "id": "R-20.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-20.5"
+     },
+     {
+      "id": "R-22.3",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-22.3"
+     }
+    ],
+    "vectors": {
+     "suite_digest": "29a6a5e3c39862766d200557894f42fe0afed05234816b0ca9cbb59bbc1d6023",
+     "passed": 1,
+     "failed": 0
+    },
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "R-6.12"
    }
   }
  ]

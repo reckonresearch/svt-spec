@@ -40,7 +40,12 @@
     "quality_floor": {
      "grade": "G2",
      "floor_version": "2027.1",
-     "share_tested": "0.010000"
+     "share_tested": "0.010000",
+     "assurance_claimed": "A1",
+     "assurance_supported": [
+      "A0",
+      "A1"
+     ]
     },
     "window": {
      "start": "2027-01-12T00:00:00.000000000Z",
@@ -207,7 +212,12 @@
     "quality_floor": {
      "grade": "G2",
      "floor_version": "2027.1",
-     "share_tested": "0.010000"
+     "share_tested": "0.010000",
+     "assurance_claimed": "A1",
+     "assurance_supported": [
+      "A0",
+      "A1"
+     ]
     },
     "window": {
      "start": "2027-01-12T00:00:00.000000000Z",
@@ -755,7 +765,12 @@
      "quality_floor": {
       "grade": "G2",
       "floor_version": "2027.1",
-      "share_tested": "0.010000"
+      "share_tested": "0.010000",
+      "assurance_claimed": "A1",
+      "assurance_supported": [
+       "A0",
+       "A1"
+      ]
      },
      "window": {
       "start": "2027-01-12T00:00:00.000000000Z",
@@ -911,7 +926,12 @@
      "quality_floor": {
       "grade": "G2",
       "floor_version": "2027.1",
-      "share_tested": "0.010000"
+      "share_tested": "0.010000",
+      "assurance_claimed": "A1",
+      "assurance_supported": [
+       "A0",
+       "A1"
+      ]
      },
      "window": {
       "start": "2027-01-12T00:00:00.000000000Z",
@@ -1080,7 +1100,12 @@
      "quality_floor": {
       "grade": "G2",
       "floor_version": "2027.1",
-      "share_tested": "0.010000"
+      "share_tested": "0.010000",
+      "assurance_claimed": "A1",
+      "assurance_supported": [
+       "A0",
+       "A1"
+      ]
      },
      "window": {
       "start": "2027-01-12T00:00:00.000000000Z",
@@ -1236,7 +1261,12 @@
      "quality_floor": {
       "grade": "G2",
       "floor_version": "2027.1",
-      "share_tested": "0.010000"
+      "share_tested": "0.010000",
+      "assurance_claimed": "A1",
+      "assurance_supported": [
+       "A0",
+       "A1"
+      ]
      },
      "window": {
       "start": "2027-01-12T00:00:00.000000000Z",

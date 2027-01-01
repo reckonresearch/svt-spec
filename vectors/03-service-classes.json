@@ -1045,7 +1045,7 @@
      "seller_log": [
       {
        "type": "svt.token-record",
-       "issued_at": "2027-01-12T00:01:00.000000000Z",
+       "issued_at": "2027-01-12T13:53:20.000000000Z",
        "spec_version": "1.0.0",
        "request_id": "r1",
        "contract_id": "contract-1",
@@ -1092,18 +1092,18 @@
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-        "value": "bf1KNT6-Uk6IwrDnIQlKMo0gT2kEIaYaLa_gG8WHBQ7i0uCd8s9rXqp_WAYYE2-3iC8JfPiOb9qxtMaQsJr1Dg"
+        "value": "fmtqMjrW3efxxHivvEIz0NwVt4sR8dhY4jUb0KWcjh1tLlGF-uedTCjdvZb-bAowXemMIeSOuqt2rtaxncL1CA"
        }
       }
      ],
      "buyer_log": [
       {
        "type": "svt.countersignature",
-       "issued_at": "2027-01-12T00:01:30.000000000Z",
+       "issued_at": "2027-01-12T13:53:20.040000000Z",
        "spec_version": "1.0.0",
        "request_id": "r1",
        "contract_id": "contract-1",
-       "record_digest": "e3b1537a1a19c58db5afdac314170ce1bcae6965df0f84051dd01b17171d6a7d",
+       "record_digest": "4bc47d07d25c8433165e456684890bf168ea8107bb9f2d7ffa776badc3628ade",
        "receipts": [
         {
          "at": "2027-01-12T13:53:20.040000000Z",
@@ -1118,7 +1118,7 @@
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "BuvQiyN0J7nG6nfDPZr_-z62pyOzXXUqZ_mDBAIaKQk_kDpBjG45L7sZZpbDQN9dMO9lRUzWOh_sVp60qShVBQ"
+        "value": "lJdmT4yLIVuIgpUifSZzzbyNrlbhS99C7xac-tqzdguSf2MdyA1EwcEq8goIxoYQqu_lqb7jvQDk-rEnOIM2Ag"
        }
       }
      ],
@@ -2341,6 +2341,11 @@
       "id": "R-20.1",
       "met": true,
       "evidence": "https://example.org/evidence/R-20.1"
+     },
+     {
+      "id": "R-22.3",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-22.3"
      }
     ],
     "vectors": {

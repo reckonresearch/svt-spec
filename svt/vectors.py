@@ -62,6 +62,12 @@ def _gaming(x: dict[str, Any]) -> Any:
     return {"runs": runs, "finding": probes.gaming_finding(runs)}
 
 
+def _log(x: dict[str, Any]) -> Any:
+    from .cli import parse_jsonl
+    docs = parse_jsonl(x["text"].encode(), "log", skip_bad=True)
+    return {"documents": len(docs), "digest": reconcile.log_digest(docs)}
+
+
 OPS: dict[str, Callable[[dict[str, Any]], Any]] = {
     "classify": _classify,
     "reconcile": _reconcile,
@@ -69,6 +75,7 @@ OPS: dict[str, Callable[[dict[str, Any]], Any]] = {
     "compare": lambda x: cuw.compare(x["a"], x["b"]),
     "validate": lambda x: _ok(validate, x),
     "parse": lambda x: canonical.loads(x["text"]),
+    "log": _log,
     "canonicalize": lambda x: {"canonical": canonical.canonicalize(canonical.loads(x["json"])).decode(),
                                "sha256": canonical.digest(canonical.loads(x["json"]))},
     "verify_signature": lambda x: _ok(sign.verify, x["document"], x["key_list"], x["role"]),

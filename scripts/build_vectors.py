@@ -111,7 +111,7 @@ def request(rid: str, sent: list[tuple[float, int]], *, got: list[tuple[float, i
                  "clock": {"source": "NTP", "uncertainty_ns": auth_uncertainty}, "tag": tag, **common, "deployment_id": dep,
                  "service_class": cls, "input_tokens": tokens_in, "language_band": "english"}, KEYS["buyer-b"]) if authorized else None
     root = hashlib.sha256(f"reasoning-{rid}".encode()).hexdigest()
-    rec = sign({"type": "svt.token-record", "issued_at": at(base, 60_000), **common, "deployment_id": dep,
+    rec = sign({"type": "svt.token-record", "issued_at": at(base, max([60_000, *(ms for ms, _ in sent)])), **common, "deployment_id": dep,
                 "service_class": cls, "received_at": base, "clock": {"source": "PTP", "uncertainty_ns": uncertainty},
                 "input_tokens": tokens_in, "cached_input_tokens": cached,
                 "output_tokens": sum(n for _, n in sent) if claimed is None else claimed,
@@ -121,7 +121,7 @@ def request(rid: str, sent: list[tuple[float, int]], *, got: list[tuple[float, i
     if got is None:
         return rec, None
     parts = [(ms + transit_ms, n) for ms, n in sent] if got == "same" else got
-    return rec, sign({"type": "svt.countersignature", "issued_at": at(base, 90_000), **common,
+    return rec, sign({"type": "svt.countersignature", "issued_at": at(base, max([90_000, *(ms for ms, _ in parts)])), **common,
                       "record_digest": digest(rec), "receipts": chunks(base, parts),
                       "clock": {"source": "NTP", "uncertainty_ns": MS},
                       "expected_cached_input_tokens": expected}, KEYS["buyer-b"])
@@ -424,7 +424,7 @@ def s6() -> None:
         return {"grade": "G2", "scores": {k: {"tested": 1000, "passed": n, "reference_passed": m} for k, n, m in zip(
             ("mmlu_pro", "gpqa_diamond", "ifeval"), (a, b, c), refs, strict=True)}}
     add("R-6.6", "Meets G2 on every suite and matches its reference", "qualification", q(664, 480, 875), True)
-    add("R-6.6", "One item short of a threshold", "qualification", q(664, 480, 849), False)
+    add("R-6.6", "One item short of a threshold", "qualification", q(664, 480, 789), False)
     # 760 of 1,000 has an upper bound of 0.787527. The reference scored 800, and 99% of it is 0.792.
     add("R-6.6", "Clears the 63% threshold, provably worse than its own reference", "qualification", q(760, 480, 875, (800, 480, 875)), False)
     add("R-6.6", "A gap to the reference that chance explains does not disqualify", "qualification", q(790, 480, 875, (800, 480, 875)), True)
@@ -1008,7 +1008,7 @@ def fig(cost: str, task: str | None = None, **model: str) -> dict[str, Any]:
             "declared_at": "2027-01-11T00:00:00.000000000Z", "scope": "all traffic", "workload": "synthetic chat", "model": {**{f: DEP[f] for f in ("model", "version", "precision", "tokenizer")}, **model},
             "placement": {"serving_system": DEP["serving_system"], "silicon_class": DEP["silicon_class"], "deployment_id": DID},
             "offered_load": "4 requests in 24 hours", "objective": {"service_class": "interactive", "limits": LIMITS},
-            "quality_floor": {"grade": "G2", "floor_version": "2027.1", "share_tested": "0.010000"}, "window": {"start": DAY0, "end": DAY1},
+            "quality_floor": {"grade": "G2", "floor_version": "2027.1", "share_tested": "0.010000", "assurance_claimed": "A1", "assurance_supported": ["A0", "A1"]}, "window": {"start": DAY0, "end": DAY1},
             "spend_basis": "billed", "currency": "USD", "fixed_spend": "0.000000", "reservation_fee": "0.000000", "reservation": None, "results": {"aggregate": r, "by_scope": {"all": copy.deepcopy(r)}}, "provenance": "measured"}
 
 
@@ -1076,7 +1076,7 @@ CEILINGS = {"ttft_base_ns": 2000 * MS, "ttft_per_input_token_ns": 425_000, "tpot
 
 
 def rating() -> dict[str, Any]:
-    scores = [{"model": m["model"], "shape": s["shape"], "grade": "G2", "precision": "fp8", "serving_system": "example-serve 1.4",
+    scores = [{"model": m["model"], "shape": s["shape"], "grade": "G2", "assurance_level": "A1", "precision": "fp8", "serving_system": "example-serve 1.4",
                "offered_requests_per_s": "4.000000",
                "served_tokens_per_unit_hour": "8000000.000000", "served_tokens_per_accelerator_hour": "1000000.000000", "provenance": "measured"} for m in P["rating_panel"] for s in P["rating_shapes"]]
     return sign({"type": "svt.reference-rating", "spec_version": V, "issued_at": SETTLED, "seller_id": "seller-a", "listing": "listing-1",
@@ -1093,6 +1093,10 @@ def s15() -> None:
     add("R-15.1", "The same panel at the batch ceiling: a batch rating", "rating", batch, True)
     add("R-15.1", "An interactive rating does not pass as a batch one", "rating", {**r, "service_class": "batch"}, False)
     add("R-15.1", "Measured at limits of the rater's own choice: not a rating", "rating", {**r, "limits": LIMITS}, False)
+    off = [{**r["scores"][0], "served_tokens_per_accelerator_hour": "1000001.000000"}, *r["scores"][1:]]
+    add("R-15.3", "A rating whose yield per accelerator is not its yield per unit over 8", "rating", {**r, "scores": off}, False)
+    add("R-10.11", "A rating that states a Grade and no Assurance Level is refused", "validate",
+        {**r, "scores": [{k: v for k, v in x.items() if k != "assurance_level"} for x in r["scores"]]}, refuse("assurance_level"))
     add("R-15.2", "A complete rating validates", "validate", r, "ok")
     add("R-15.2", "A rating that does not name its unit is refused", "validate", {k: v for k, v in r.items() if k != "unit"}, refuse("unit"))
     add("R-15.2", "A rating without its Meter is refused", "validate", {k: v for k, v in r.items() if k != "meter"}, refuse("meter"))
@@ -1362,18 +1366,60 @@ def s1() -> None:
                 "vectors": {"suite_digest": suite, "passed": 1, "failed": 0}, "signature": {
                     "alg": "Ed25519", "key_id": key_id(public_bytes(KEYS["meter-m"])), "value": "A" * 86}}
     for role in ("seller", "buyer", "meter", "venue", "administrator"):
-        add("R-1.1", f"A complete statement for a {role}", "conform", statement(role), "ok")
+        add("R-1.1", f"A complete statement for {'an' if role[0] == 'a' else 'a'} {role}", "conform", statement(role), "ok")
     add("R-1.1", "A statement that says a rule is not met is refused", "conform",
         {**(s := statement("meter")), "rules": [{**s["rules"][0], "met": False}, *s["rules"][1:]]}, refuse(s["rules"][0]["id"]))
     add("R-1.2", "A statement that reports a failing vector is refused", "conform",
         {**s, "vectors": {"suite_digest": suite, "passed": 200, "failed": 1}}, refuse("failing or missing"))
     add("R-1.3", "A repeated key is refused", "parse", {"text": '{"output_tokens":10,"output_tokens":1000}'}, refuse("duplicate key"))
+    lines = ['{"a":1}', '{"a":1,"a":2}', "", '\ufeff{"a":3}', "[1]", '{"b":[1, 2]}']
+    # The digest of a log is that of the sorted digests of its documents (Appendix C.1), here by hashlib alone.
+    kept = sorted(hashlib.sha256(x).hexdigest() for x in (b'{"a":1}', b'{"b":[1,2]}'))
+    whole = hashlib.sha256(json.dumps(kept, separators=(",", ":")).encode()).hexdigest()
+    add("R-1.3", "A log line that repeats a key, starts with a byte order mark or is no object is dropped", "log",
+        {"text": "\n".join(lines)}, {"digest": whole}, "R-9.1")
     add("R-1.3", "An unknown type is refused", "validate", {"type": "svt.receipt"}, refuse("unknown document type"))
     add("R-1.3", "An unknown field is refused", "validate", {**request("r1", GOOD)[0], "note": "x"}, refuse("note"))
     for r in all_rules:
         if r["check"] == "declared":
             role = r["roles"][0]
-            add(r["id"], f"A {role}'s statement that leaves out {r['id']} is refused", "conform", statement(role, r["id"]), refuse(r["id"]))
+            add(r["id"], f"{'An' if role[0] == 'a' else 'A'} {role}'s statement that leaves out {r['id']} is refused", "conform", statement(role, r["id"]), refuse(r["id"]))
+
+
+def round9() -> None:
+    """Gaps that the ninth review found."""
+    def resigned(doc: dict[str, Any], who: str, **over: Any) -> dict[str, Any]:
+        return sign({**{k: v for k, v in doc.items() if k != "signature"}, **over}, KEYS[who])
+    rec, receipt = request("r1", GOOD)
+    last = at(T, 540)
+    early = resigned(rec, "seller-a", issued_at=at(T, 539))
+    gone = {"counts": {"governing": 0}, "refund": "0.005400"}
+    add("R-9.1", "A record dated before its own last delivery is not used", "reconcile", bundle((early, None)),
+        {**gone, "codes": ["SELLER_RECORD_INVALID"]}, "R-20.3")
+    add("R-9.1", "One dated at its last delivery is", "reconcile", bundle((resigned(rec, "seller-a", issued_at=last), None)), {"counts": {"governing": 100}})
+    add("R-9.1", "A countersignature dated before its last receipt is not used", "reconcile",
+        bundle((rec, resigned(receipt, "buyer-b", issued_at=at(T, 579)))), {"counts": {"governing": 100}, "codes": ["COUNTERSIGNATURE_INVALID"]}, "R-20.3")
+    add("R-9.1", "One dated at its last receipt is", "reconcile", bundle((rec, resigned(receipt, "buyer-b", issued_at=at(T, 580)))),
+        {"counts": {"governing": 100}, "codes": []})
+    add("R-8.7", "A label issued after the period began prices none of it", "reconcile",
+        bundle((rec, receipt), lab=label(issued_at="2027-01-12T00:00:00.000000001Z")), refuse("after the period"))
+    add("R-8.7", "One issued at the moment it began does", "reconcile", bundle((rec, receipt), lab=label(issued_at=DAY0)), {"counts": {"governing": 100}})
+    add("R-10.7", "A probe result issued before its window ended is impossible", "reconcile",
+        bundle((rec, receipt), probes=[probe(issued_at="2027-01-12T23:59:59.999999999Z")]), refuse("not yet over"))
+    # The classifier found 60% of these probes, so they say nothing about delivery, whatever they lost.
+    spotted = probe(blind_test={"correct": 1200, "samples": 2000}, delivery=loss(50))
+    add("R-9.6", "An unsound window with a large loss lends a false receipt nothing", "reconcile",
+        bundle(request("r1", GOOD, got=[]), probes=[probe(), spotted]), {"counts": {"buyer": 0, "governing": 100}})
+    for title, probes, levels in (("with a passing window", [probe()], ["A0", "A1"]), ("with no probe", [], ["A0"])):
+        add("R-10.11", f"A figure {title} says which levels it supports", "cuw",
+            {"bundle": bundle((rec, receipt), probes=probes), "declaration": declaration()},
+            {"quality_floor": {"grade": "G2", "assurance_claimed": "A1", "assurance_supported": levels}}, "R-11.9")
+    a, b = fig("30.000000"), fig("20.000000")
+    b["quality_floor"]["assurance_supported"] = ["A0"]
+    add("R-12.1", "A probed figure and a declared one are not ranked", "compare", {"a": a, "b": b}, refuse("Assurance Level"), "R-10.11")
+    b = copy.deepcopy(b)
+    del b["quality_floor"]["assurance_supported"]
+    add("R-10.11", "A figure that states a Grade and no level is refused", "validate", b, refuse("assurance_supported"))
 
 
 def edges() -> None:
@@ -1401,7 +1447,7 @@ def edges() -> None:
     add("R-5.5", "An expectation equal to the record is no dispute", "reconcile", bundle(request("r1", GOOD, cached=500, expected=500)), {"codes": []})
     add("R-6.1", "An extra field is refused", "deployment_id", {**DEP, "region": "us-east"}, refuse("region"))
     add("R-6.6", "Exactly at each threshold qualifies", "qualification",
-        {"grade": "G2", "scores": {k: {"tested": 1000, "passed": n, "reference_passed": n} for k, n in (("mmlu_pro", 630), ("gpqa_diamond", 450), ("ifeval", 850))}}, True)
+        {"grade": "G2", "scores": {k: {"tested": 1000, "passed": n, "reference_passed": n} for k, n in (("mmlu_pro", 630), ("gpqa_diamond", 450), ("ifeval", 790))}}, True)
     add("R-6.8", "Twelve months from February 29 end on February 28", "floor_current", {"published": "2028-02-29", "on": "2029-02-28"}, True)
     add("R-6.8", "and not on March 1", "floor_current", {"published": "2028-02-29", "on": "2029-03-01"}, False)
     # 110 units claimed on a record that cannot be used: 100 x $20/M + 10 x $10/M.
@@ -1533,7 +1579,7 @@ def example() -> None:
 
 
 def main() -> None:
-    for build in (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s20, s21, s22, edges):
+    for build in (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s20, s21, s22, edges, round9):
         build()
     for old in (ROOT / "vectors").glob("*.json"):
         old.unlink()

@@ -41,7 +41,12 @@
      "quality_floor": {
       "grade": "G2",
       "floor_version": "2027.1",
-      "share_tested": "0.010000"
+      "share_tested": "0.010000",
+      "assurance_claimed": "A1",
+      "assurance_supported": [
+       "A0",
+       "A1"
+      ]
      },
      "window": {
       "start": "2027-01-12T00:00:00.000000000Z",
@@ -197,7 +202,12 @@
      "quality_floor": {
       "grade": "G2",
       "floor_version": "2027.1",
-      "share_tested": "0.010000"
+      "share_tested": "0.010000",
+      "assurance_claimed": "A1",
+      "assurance_supported": [
+       "A0",
+       "A1"
+      ]
      },
      "window": {
       "start": "2027-01-12T00:00:00.000000000Z",
@@ -368,7 +378,12 @@
      "quality_floor": {
       "grade": "G2",
       "floor_version": "2027.1",
-      "share_tested": "0.010000"
+      "share_tested": "0.010000",
+      "assurance_claimed": "A1",
+      "assurance_supported": [
+       "A0",
+       "A1"
+      ]
      },
      "window": {
       "start": "2027-01-12T00:00:00.000000000Z",
@@ -524,7 +539,12 @@
      "quality_floor": {
       "grade": "G2",
       "floor_version": "2027.1",
-      "share_tested": "0.010000"
+      "share_tested": "0.010000",
+      "assurance_claimed": "A1",
+      "assurance_supported": [
+       "A0",
+       "A1"
+      ]
      },
      "window": {
       "start": "2027-01-12T00:00:00.000000000Z",
@@ -694,7 +714,12 @@
      "quality_floor": {
       "grade": "G2",
       "floor_version": "2027.1",
-      "share_tested": "0.010000"
+      "share_tested": "0.010000",
+      "assurance_claimed": "A1",
+      "assurance_supported": [
+       "A0",
+       "A1"
+      ]
      },
      "window": {
       "start": "2027-01-12T00:00:00.000000000Z",
@@ -850,7 +875,12 @@
      "quality_floor": {
       "grade": "G2",
       "floor_version": "2027.1",
-      "share_tested": "0.010000"
+      "share_tested": "0.010000",
+      "assurance_claimed": "A1",
+      "assurance_supported": [
+       "A0",
+       "A1"
+      ]
      },
      "window": {
       "start": "2027-01-12T00:00:00.000000000Z",
@@ -1020,7 +1050,12 @@
      "quality_floor": {
       "grade": "G2",
       "floor_version": "2027.1",
-      "share_tested": "0.010000"
+      "share_tested": "0.010000",
+      "assurance_claimed": "A1",
+      "assurance_supported": [
+       "A0",
+       "A1"
+      ]
      },
      "window": {
       "start": "2027-01-12T00:00:00.000000000Z",
@@ -1176,7 +1211,12 @@
      "quality_floor": {
       "grade": "G2",
       "floor_version": "2027.1",
-      "share_tested": "0.010000"
+      "share_tested": "0.010000",
+      "assurance_claimed": "A1",
+      "assurance_supported": [
+       "A0",
+       "A1"
+      ]
      },
      "window": {
       "start": "2027-01-12T00:00:00.000000000Z",
@@ -1305,6 +1345,342 @@
    "expect": {
     "error": true,
     "reference_message": "spend basis"
+   }
+  },
+  {
+   "id": "V-12.1-e",
+   "title": "A probed figure and a declared one are not ranked",
+   "rules": [
+    "R-12.1",
+    "R-10.11"
+   ],
+   "op": "compare",
+   "input": {
+    "a": {
+     "type": "svt.cost-of-useful-work-figure",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
+     "declaration": "abababababababababababababababababababababababababababababababab",
+     "declared_at": "2027-01-11T00:00:00.000000000Z",
+     "scope": "all traffic",
+     "workload": "synthetic chat",
+     "model": {
+      "model": "example-70b",
+      "version": "2026-11",
+      "precision": "fp8",
+      "tokenizer": "example-tok-1"
+     },
+     "placement": {
+      "serving_system": "example-serve 1.4",
+      "silicon_class": "accelerator-class-x",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666"
+     },
+     "offered_load": "4 requests in 24 hours",
+     "objective": {
+      "service_class": "interactive",
+      "limits": {
+       "ttft_base_ns": 1000000000,
+       "ttft_per_input_token_ns": 100000,
+       "tpot_ns": 50000000
+      }
+     },
+     "quality_floor": {
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "share_tested": "0.010000",
+      "assurance_claimed": "A1",
+      "assurance_supported": [
+       "A0",
+       "A1"
+      ]
+     },
+     "window": {
+      "start": "2027-01-12T00:00:00.000000000Z",
+      "end": "2027-01-13T00:00:00.000000000Z"
+     },
+     "spend_basis": "billed",
+     "currency": "USD",
+     "fixed_spend": "0.000000",
+     "reservation_fee": "0.000000",
+     "reservation": null,
+     "results": {
+      "aggregate": {
+       "spend": "0.009000",
+       "requests": 4,
+       "latency_margin": {
+        "ttft_p50": "0.600000"
+       },
+       "per_served_token": {
+        "unit": "million Served Tokens",
+        "attempted": 400,
+        "compliant": 300,
+        "compliance_rate": "0.750000",
+        "cost": "30.000000",
+        "interval": {
+         "confidence": "95%",
+         "method": "wilson",
+         "trials": "4.000000",
+         "lower": "0.000001",
+         "upper": "99.000000"
+        },
+        "curve": [
+         {
+          "multiplier": "0.500000",
+          "compliance_rate": "0.750000",
+          "cost": "30.000000"
+         },
+         {
+          "multiplier": "0.750000",
+          "compliance_rate": "0.750000",
+          "cost": "30.000000"
+         },
+         {
+          "multiplier": "1.000000",
+          "compliance_rate": "0.750000",
+          "cost": "30.000000"
+         },
+         {
+          "multiplier": "1.500000",
+          "compliance_rate": "0.750000",
+          "cost": "30.000000"
+         },
+         {
+          "multiplier": "2.000000",
+          "compliance_rate": "0.750000",
+          "cost": "30.000000"
+         }
+        ],
+        "halves": [
+         "30.000000",
+         "30.000000"
+        ],
+        "transient": false
+       },
+       "per_compliant_task": null
+      },
+      "by_scope": {
+       "all": {
+        "spend": "0.009000",
+        "requests": 4,
+        "latency_margin": {
+         "ttft_p50": "0.600000"
+        },
+        "per_served_token": {
+         "unit": "million Served Tokens",
+         "attempted": 400,
+         "compliant": 300,
+         "compliance_rate": "0.750000",
+         "cost": "30.000000",
+         "interval": {
+          "confidence": "95%",
+          "method": "wilson",
+          "trials": "4.000000",
+          "lower": "0.000001",
+          "upper": "99.000000"
+         },
+         "curve": [
+          {
+           "multiplier": "0.500000",
+           "compliance_rate": "0.750000",
+           "cost": "30.000000"
+          },
+          {
+           "multiplier": "0.750000",
+           "compliance_rate": "0.750000",
+           "cost": "30.000000"
+          },
+          {
+           "multiplier": "1.000000",
+           "compliance_rate": "0.750000",
+           "cost": "30.000000"
+          },
+          {
+           "multiplier": "1.500000",
+           "compliance_rate": "0.750000",
+           "cost": "30.000000"
+          },
+          {
+           "multiplier": "2.000000",
+           "compliance_rate": "0.750000",
+           "cost": "30.000000"
+          }
+         ],
+         "halves": [
+          "30.000000",
+          "30.000000"
+         ],
+         "transient": false
+        },
+        "per_compliant_task": null
+       }
+      }
+     },
+     "provenance": "measured"
+    },
+    "b": {
+     "type": "svt.cost-of-useful-work-figure",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-15T00:00:00.000000000Z",
+     "declaration": "abababababababababababababababababababababababababababababababab",
+     "declared_at": "2027-01-11T00:00:00.000000000Z",
+     "scope": "all traffic",
+     "workload": "synthetic chat",
+     "model": {
+      "model": "example-70b",
+      "version": "2026-11",
+      "precision": "fp8",
+      "tokenizer": "example-tok-1"
+     },
+     "placement": {
+      "serving_system": "example-serve 1.4",
+      "silicon_class": "accelerator-class-x",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666"
+     },
+     "offered_load": "4 requests in 24 hours",
+     "objective": {
+      "service_class": "interactive",
+      "limits": {
+       "ttft_base_ns": 1000000000,
+       "ttft_per_input_token_ns": 100000,
+       "tpot_ns": 50000000
+      }
+     },
+     "quality_floor": {
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "share_tested": "0.010000",
+      "assurance_claimed": "A1",
+      "assurance_supported": [
+       "A0"
+      ]
+     },
+     "window": {
+      "start": "2027-01-12T00:00:00.000000000Z",
+      "end": "2027-01-13T00:00:00.000000000Z"
+     },
+     "spend_basis": "billed",
+     "currency": "USD",
+     "fixed_spend": "0.000000",
+     "reservation_fee": "0.000000",
+     "reservation": null,
+     "results": {
+      "aggregate": {
+       "spend": "0.009000",
+       "requests": 4,
+       "latency_margin": {
+        "ttft_p50": "0.600000"
+       },
+       "per_served_token": {
+        "unit": "million Served Tokens",
+        "attempted": 400,
+        "compliant": 300,
+        "compliance_rate": "0.750000",
+        "cost": "20.000000",
+        "interval": {
+         "confidence": "95%",
+         "method": "wilson",
+         "trials": "4.000000",
+         "lower": "0.000001",
+         "upper": "99.000000"
+        },
+        "curve": [
+         {
+          "multiplier": "0.500000",
+          "compliance_rate": "0.750000",
+          "cost": "20.000000"
+         },
+         {
+          "multiplier": "0.750000",
+          "compliance_rate": "0.750000",
+          "cost": "20.000000"
+         },
+         {
+          "multiplier": "1.000000",
+          "compliance_rate": "0.750000",
+          "cost": "20.000000"
+         },
+         {
+          "multiplier": "1.500000",
+          "compliance_rate": "0.750000",
+          "cost": "20.000000"
+         },
+         {
+          "multiplier": "2.000000",
+          "compliance_rate": "0.750000",
+          "cost": "20.000000"
+         }
+        ],
+        "halves": [
+         "20.000000",
+         "20.000000"
+        ],
+        "transient": false
+       },
+       "per_compliant_task": null
+      },
+      "by_scope": {
+       "all": {
+        "spend": "0.009000",
+        "requests": 4,
+        "latency_margin": {
+         "ttft_p50": "0.600000"
+        },
+        "per_served_token": {
+         "unit": "million Served Tokens",
+         "attempted": 400,
+         "compliant": 300,
+         "compliance_rate": "0.750000",
+         "cost": "20.000000",
+         "interval": {
+          "confidence": "95%",
+          "method": "wilson",
+          "trials": "4.000000",
+          "lower": "0.000001",
+          "upper": "99.000000"
+         },
+         "curve": [
+          {
+           "multiplier": "0.500000",
+           "compliance_rate": "0.750000",
+           "cost": "20.000000"
+          },
+          {
+           "multiplier": "0.750000",
+           "compliance_rate": "0.750000",
+           "cost": "20.000000"
+          },
+          {
+           "multiplier": "1.000000",
+           "compliance_rate": "0.750000",
+           "cost": "20.000000"
+          },
+          {
+           "multiplier": "1.500000",
+           "compliance_rate": "0.750000",
+           "cost": "20.000000"
+          },
+          {
+           "multiplier": "2.000000",
+           "compliance_rate": "0.750000",
+           "cost": "20.000000"
+          }
+         ],
+         "halves": [
+          "20.000000",
+          "20.000000"
+         ],
+         "transient": false
+        },
+        "per_compliant_task": null
+       }
+      }
+     },
+     "provenance": "measured"
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "Assurance Level"
    }
   },
   {
@@ -2367,7 +2743,12 @@
      "quality_floor": {
       "grade": "G2",
       "floor_version": "2027.1",
-      "share_tested": "0.010000"
+      "share_tested": "0.010000",
+      "assurance_claimed": "A1",
+      "assurance_supported": [
+       "A0",
+       "A1"
+      ]
      },
      "window": {
       "start": "2027-01-12T00:00:00.000000000Z",
@@ -2613,7 +2994,12 @@
      "quality_floor": {
       "grade": "G2",
       "floor_version": "2027.1",
-      "share_tested": "0.010000"
+      "share_tested": "0.010000",
+      "assurance_claimed": "A1",
+      "assurance_supported": [
+       "A0",
+       "A1"
+      ]
      },
      "window": {
       "start": "2027-01-12T00:00:00.000000000Z",
@@ -2877,7 +3263,12 @@
      "quality_floor": {
       "grade": "G2",
       "floor_version": "2027.1",
-      "share_tested": "0.010000"
+      "share_tested": "0.010000",
+      "assurance_claimed": "A1",
+      "assurance_supported": [
+       "A0",
+       "A1"
+      ]
      },
      "window": {
       "start": "2027-01-12T00:00:00.000000000Z",
@@ -3123,7 +3514,12 @@
      "quality_floor": {
       "grade": "G2",
       "floor_version": "2027.1",
-      "share_tested": "0.010000"
+      "share_tested": "0.010000",
+      "assurance_claimed": "A1",
+      "assurance_supported": [
+       "A0",
+       "A1"
+      ]
      },
      "window": {
       "start": "2027-01-12T00:00:00.000000000Z",

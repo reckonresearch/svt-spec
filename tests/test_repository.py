@@ -103,3 +103,15 @@ def test_cli_output_validates_and_repeats(capsys):
         validate(json.loads(text))
     assert cli.main(["validate", str(ROOT / "examples/tiny")]) == 0
     assert cli.main(["count", str(ROOT / "no-such-folder")]) == 2
+
+
+def test_a_repeated_key_in_a_log_file_drops_the_line(tmp_path, capsys):
+    """From raw bytes, which no vector of parsed JSON can test: the record is missing, not invalid (R-1.3, Section 9)."""
+    for f in (ROOT / "examples/tiny").iterdir():
+        (tmp_path / f.name).write_bytes(f.read_bytes())
+    log = tmp_path / "seller.jsonl"
+    first, rest = log.read_bytes().split(b"\n", 1)
+    log.write_bytes(b'{"type":"svt.token-record",' + first[1:] + b"\n" + rest)
+    assert cli.main(["reconcile", str(tmp_path), "--json"]) == 0
+    codes = [f["code"] for f in json.loads(capsys.readouterr().out)["findings"]]
+    assert "SELLER_RECORD_MISSING" in codes and "SELLER_RECORD_INVALID" not in codes

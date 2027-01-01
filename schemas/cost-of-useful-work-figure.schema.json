@@ -129,7 +129,9 @@
       "required": [
         "grade",
         "floor_version",
-        "share_tested"
+        "share_tested",
+        "assurance_claimed",
+        "assurance_supported"
       ],
       "properties": {
         "grade": {
@@ -142,6 +144,18 @@
         "share_tested": {
           "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal",
           "description": "Probes sent over requests observed, from the probe log."
+        },
+        "assurance_claimed": {
+          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/assurance_level",
+          "description": "From the label."
+        },
+        "assurance_supported": {
+          "type": "array",
+          "items": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/assurance_level"
+          },
+          "minItems": 1,
+          "description": "Every level the probes support, sorted, as in the reconciliation report."
         }
       }
     },

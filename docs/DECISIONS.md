@@ -134,6 +134,8 @@ The Constitution sets when the duty to disclose begins. It does not forbid discl
 
 **Reading of the Constitution, open for comment.** Article V, Section 1 says no Meter Operator shall "buy" the capacity it measures. Article IV, Section 1 tells Sellers to admit unmarked probes. A probe costs something, and a probe marked as free is marked. v1.0 reads "capacity" as capacity for use or resale. The Meter holds no contract with the Seller. It repays the Buyer whose account carried the probe. Probe tokens never enter the Index. **It should be confirmed in comment on the Constitution.**
 
+Qualification, the reference run and a Reference Rating cost money too, and there is no Buyer's account to repay. The same section bars payment from a Seller. That leaves the Buyers who choose the Meter, or the charter body's dues (Article XIII, Section 1). **v1.0 does not choose, and asks for comment.**
+
 ## D27. A broken answer carries no input charge
 
 **Convention.** When an answer breaks off, the Buyer asks again and pays for the input again. v1.0 charges only the tokens served. The Seller states why an answer ended, so a dishonest one can write `stop`. Buyers see that the answer is broken, and the record is signed.
@@ -141,3 +143,9 @@ The Constitution sets when the duty to disclose begins. It does not forbid discl
 ## D28. "More than one party" approves a change
 
 **Reading of the Constitution, open for comment.** Article XI, Section 4 wants approval "by more than one party". v1.0 asks for two different people and does not ask that they work for different organizations. The log is open to every member, who can see who approved what.
+
+## D29. One way to ask and score each suite
+
+**Convention.** A count of items passed needs one pass or fail per item. IFEval has four scores, and the figures that model makers publish average them. Prompt-level strict judges a whole item, by the suite's stricter check, so the thresholds are set on it: 71% for G1 and 79% for G2 and G3. An earlier draft compared the published averages (80.4 and 87.5) with item counts. A faithful Llama 3.1 8B would have failed G1.
+
+The G2 value rests on an inferred anchor (Table A.2). The first reference runs should replace it.

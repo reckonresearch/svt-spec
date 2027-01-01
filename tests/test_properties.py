@@ -73,6 +73,20 @@ def test_silicon_neutrality(silicon):
     assert settle(silicon) == settle("accelerator-class-x")
 
 
+def test_delivery_patterns_of_different_silicon_are_billed_alike():
+    """Article VI, Section 5: how a class of silicon times its tokens does not matter, so long as each is on time."""
+    patterns = {"many slow streams": [(900 + 50 * i, 1) for i in range(64)],
+                "few fast streams": [(120 + 2 * i, 1) for i in range(64)],
+                "speculative groups": [(400, 1), *((410 + 150 * i, 7) for i in range(9))],
+                "whole-rack burst": [(300, 64)],
+                "uneven batching": [(700 + 50 * i - (i % 3) * 15, 1) for i in range(64)]}
+    reports = []
+    for sent in patterns.values():
+        r = reconcile(**bv.bundle(bv.request("r1", sent)))
+        reports.append({k: v for k, v in r.items() if k != "inputs"})
+    assert reports[0]["counts"]["governing"] == 64 and all(r == reports[0] for r in reports)
+
+
 def test_no_receipt_a_buyer_can_sign_lowers_an_honest_bill():
     """With probes that lost nothing, false receipts never take a token from the Seller."""
     rng = random.Random(6)  # noqa: S311

@@ -1232,6 +1232,11 @@
       "evidence": "https://example.org/evidence/R-4.6"
      },
      {
+      "id": "R-6.12",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.12"
+     },
+     {
       "id": "R-8.6",
       "met": true,
       "evidence": "https://example.org/evidence/R-8.6"
@@ -1295,6 +1300,11 @@
       "id": "R-20.5",
       "met": true,
       "evidence": "https://example.org/evidence/R-20.5"
+     },
+     {
+      "id": "R-22.3",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-22.3"
      }
     ],
     "vectors": {
@@ -1491,6 +1501,11 @@
       "evidence": "https://example.org/evidence/R-4.6"
      },
      {
+      "id": "R-6.12",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.12"
+     },
+     {
       "id": "R-8.6",
       "met": true,
       "evidence": "https://example.org/evidence/R-8.6"
@@ -1554,6 +1569,11 @@
       "id": "R-20.5",
       "met": true,
       "evidence": "https://example.org/evidence/R-20.5"
+     },
+     {
+      "id": "R-22.3",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-22.3"
      }
     ],
     "vectors": {
