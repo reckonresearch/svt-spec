@@ -418,7 +418,7 @@ The limits of this rule: a loss that strikes one Buyer and no probe is not borne
 | Running sum, limit 2 × 2% × 300 = 12 | 1, credited | 5, credited | 105, refused | |
 | Reconstruction | 99 | 96 | 100 | 295 |
 
-The Seller's count is 300 and the Buyer's 195. They differ by more than 0.1%, so 295 governs. The Buyer is 100 away from it and the Seller 5, so the Buyer bears the cost (R-9.7). This is vector V-9.6-e.
+The Seller's count is 300 and the Buyer's 195. They differ by more than 0.1%, so 295 governs. The Buyer is 100 away from it and the Seller 5, so the Buyer bears the cost (R-9.7). The vector titled "Credit stops at twice the loss the probes saw" runs it.
 
 **R-9.7** The party whose count lies further from the reconstruction MUST bear its cost. If both lie equally far, they share it equally. `[VII.2 · seller, buyer, meter · computed]`
 

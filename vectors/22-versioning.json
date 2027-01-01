@@ -392,6 +392,53 @@
    }
   },
   {
+   "id": "V-22.4-g",
+   "title": "In effect the same day, on exactly two-thirds",
+   "rules": [
+    "R-22.4"
+   ],
+   "op": "change",
+   "input": {
+    "kind": "emergency",
+    "version": "1.0.1",
+    "changelog": "Close a replay.",
+    "proposed": "2027-02-01",
+    "adopted": "2027-02-01",
+    "effective": "2027-02-01",
+    "expires": "2027-05-02",
+    "narrows_buyer_right": false,
+    "votes_for": 6,
+    "seats": 9,
+    "reasons": "A captured request could be replayed."
+   },
+   "expect": "ok"
+  },
+  {
+   "id": "V-22.4-h",
+   "title": "In effect before it was adopted",
+   "rules": [
+    "R-22.4"
+   ],
+   "op": "change",
+   "input": {
+    "kind": "emergency",
+    "version": "1.0.1",
+    "changelog": "Close a replay.",
+    "proposed": "2027-02-01",
+    "adopted": "2027-02-01",
+    "effective": "2027-01-31",
+    "expires": "2027-05-02",
+    "narrows_buyer_right": false,
+    "votes_for": 6,
+    "seats": 9,
+    "reasons": "A captured request could be replayed."
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "72 hours"
+   }
+  },
+  {
    "id": "V-22.5-a",
    "title": "A administrator's statement that leaves out R-22.5 is refused",
    "rules": [

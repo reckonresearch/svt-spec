@@ -63,7 +63,7 @@ def survives(job: tuple[str, int, str, str]) -> str | None:
             shutil.copytree(ROOT / name, pathlib.Path(tmp) / name, ignore=shutil.ignore_patterns("__pycache__"))
         (pathlib.Path(tmp) / f"svt/{module}.py").write_text(source, "utf-8")
         try:
-            done = subprocess.run([sys.executable, "-m", "svt.cli", "vectors"], cwd=tmp, capture_output=True, timeout=120, check=False)  # noqa: S603
+            done = subprocess.run([sys.executable, "-m", "svt.cli", "vectors"], cwd=tmp, capture_output=True, timeout=120, check=False)
         except subprocess.TimeoutExpired:
             return None
     return f"svt/{module}.py:{line}: {what}" if done.returncode == 0 else None

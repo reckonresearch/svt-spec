@@ -156,11 +156,16 @@ def finding(rid: str, true: int, stated: int, contract: str = "contract-1") -> d
     return {"contract_id": contract, "request_id": rid, "cached_input_tokens": true, "recorded_cached_input_tokens": stated}
 
 
+def letters(n: int) -> str:
+    """a to z, then aa to az, and so on."""
+    return (letters(n // 26 - 1) if n > 25 else "") + chr(97 + n % 26)
+
+
 def add(rule: str, title: str, op: str, inp: Any, expect: Any, *also: str) -> None:
     sec = int(rule[2:].split(".")[0])
     items = OUT.setdefault(sec, [])
     n = sum(v["rules"][0] == rule for v in items)
-    items.append({"id": f"V-{rule[2:]}-{chr(97 + n)}", "title": title, "rules": [rule, *also], "op": op,
+    items.append({"id": f"V-{rule[2:]}-{letters(n)}", "title": title, "rules": [rule, *also], "op": op,
                   "input": inp, "expect": expect})
 
 
@@ -1362,6 +1367,128 @@ def s1() -> None:
             add(r["id"], f"A {role}'s statement that leaves out {r['id']} is refused", "conform", statement(role, r["id"]), refuse(r["id"]))
 
 
+def edges() -> None:
+    """Values exactly on a boundary. Each was added because scripts/mutate.py showed that no vector noticed a change there."""
+    noon_on, until_noon = {"start": NOON, "end": DAY1}, {"start": DAY0, "end": NOON}
+    at_noon = request("r1", GOOD, base=NOON)
+    add("R-2.2", "Qualified from the moment of arrival: counts", "reconcile", bundle(at_noon, registry=[registry(qualified_from=NOON)]), {"counts": {"governing": 100}})
+    for to, n in ((NOON, 100), ("2027-01-12T12:00:00.000000001Z", 0)):
+        ban = {"from": T, "to": to, "reason": "bond"}
+        add("R-6.11", f"Suspended until {to[11:]}, request at noon", "reconcile", bundle(at_noon, registry=[registry(suspensions=[ban])]), {"counts": {"governing": n}})
+    ban = {"from": NOON, "to": None, "reason": "bond"}
+    add("R-6.11", "Suspended from the moment of arrival", "reconcile", bundle(at_noon, registry=[registry(suspensions=[ban])]), {"counts": {"governing": 0}})
+    add("R-3.5", "On the curve a batch window is scaled: 50,000 s is late at half of 86,400 s", "cuw",
+        {"bundle": bundle(request("r1", [(50_000_000, 100)], tokens_in=0, cls="batch", base=DAY0),
+                          lab=label(service_class="batch", limits={"window_ns": 86_400_000 * MS})), "declaration": declaration()},
+        {"results": {"aggregate": {"per_served_token": {"curve": [{"compliance_rate": "0.000000", "cost": None}, *[{"compliance_rate": "1.000000", "cost": "20.000000"}] * 4]}}}}, "R-11.6")
+    # Probes received 20,000 tokens and the Seller logged none: rate 1.
+    hidden = request("r1", [(500, 10)], got=[(540, 10), (9540, 10)])
+    add("R-5.4", "Probes of which the Seller logged nothing have an unlogged rate of 1", "reconcile",
+        bundle(hidden, probes=[probe(delivery=delivered(0, 20000))]), {"net_charge": "0.001900"})
+    # Share 500 of 2,000 = 25%, so the limit is half of the 1,000 expected. The record states 500: the dispute asks for 500.
+    add("R-5.5", "A dispute asks only for what the record left out", "reconcile",
+        bundle(request("p1", GOOD, tokens_in=2000, cached=1500), request("r2", GOOD, tokens_in=2000, cached=500, expected=1000),
+               probes=[probe(cache_findings=[finding("p1", 2000, 1500)])]), {"codes": ["CACHE_MISREPORTED", "CACHE_CORRECTED"]})
+    add("R-5.5", "An expectation equal to the record is no dispute", "reconcile", bundle(request("r1", GOOD, cached=500, expected=500)), {"codes": []})
+    add("R-6.1", "An extra field is refused", "deployment_id", {**DEP, "region": "us-east"}, refuse("region"))
+    add("R-6.6", "Exactly at each threshold qualifies", "qualification",
+        {"grade": "G2", "scores": {k: {"tested": 1000, "passed": n, "reference_passed": n} for k, n in (("mmlu_pro", 630), ("gpqa_diamond", 450), ("ifeval", 850))}}, True)
+    add("R-6.8", "Twelve months from February 29 end on February 28", "floor_current", {"published": "2028-02-29", "on": "2029-02-28"}, True)
+    add("R-6.8", "and not on March 1", "floor_current", {"published": "2028-02-29", "on": "2029-03-01"}, False)
+    # 110 units claimed on a record that cannot be used: 100 x $20/M + 10 x $10/M.
+    add("R-9.1", "An unusable record's reasoning charge is refunded too", "reconcile", bundle(request("r1", GOOD, tokens_in=0, reasoning=10, signer="stranger")),
+        {"gross_charge": "0.002100", "refund": "0.002100"})
+    bad = request("r1", GOOD, signer="stranger")[0]
+    for what, doc in (("a word for its reasoning count", {**bad, "reasoning": {"count": "ten"}}), ("no reasoning member", {k: v for k, v in bad.items() if k != "reasoning"})):
+        add("R-9.1", f"A record with {what} states no claim", "reconcile", {**bundle(), "seller_log": [doc]}, {"gross_charge": "0.000000", "requests": [{"claimed": 0}]})
+    add("R-9.1", "1,000,000 tokens is still a claim", "reconcile", bundle(request("r1", GOOD, tokens_in=0, claimed=1_000_000, signer="stranger")),
+        {"gross_charge": "20.000000", "requests": [{"claimed": 1_000_000}]})
+    add("R-9.1", "A request at the first moment of the period belongs to it", "reconcile", bundle(request("r1", GOOD, base=DAY0)), {"counts": {"governing": 100}})
+    add("R-9.1", "A period that ends as it starts is empty", "reconcile", bundle(at_noon, period={"start": DAY0, "end": DAY0}), refuse("period is empty"))
+    one, two = request("r1", GOOD)[1], request("r1", GOOD, base=DAY1)[1]
+    add("R-9.1", "Conflicting countersignatures with no record, one of this period", "reconcile", {**bundle(), "buyer_log": [one, two]}, {"codes": ["CONFLICTING_BUYER_RECORDS"]})
+    short = request("r1", GOOD, base=NOON, got=[])
+    add("R-9.6", "A window holds the request that arrives as it opens", "reconcile", bundle(short, probes=[probe(window=noon_on)]),
+        {"counts": {"governing": 100}, "assurance_supported": ["A0", "A1"]}, "R-10.12")
+    add("R-9.6", "and not the one that arrives as it closes", "reconcile", bundle(short, probes=[probe(window=until_noon)]),
+        {"counts": {"governing": 0}, "assurance_supported": ["A0"]}, "R-10.12")
+    even = request("r1", [(500 + 50 * i, 1) for i in range(10)])
+    add("R-9.3", "In overlapping windows the larger stream bias counts", "reconcile",
+        bundle(even, probes=[probe(stream_bias_ns=200 * MS, probe_set_version="a"), probe(probe_set_version="b")]), {"counts": {"governing": 1}})
+
+    def lean(*d: int) -> dict[str, Any]:
+        """This period: 2,000 sent and 1,999 received, a difference of 1."""
+        return bundle(request("r1", [(500, 1), (540, 1999)], got=[(540, 1), (580, 1998)]), prior_periods=[{"difference": x, "seller_count": 2000} for x in d],
+                      probes=[probe(delivery=loss(1))])
+    add("R-9.12", "A sum of exactly half the tolerance is no finding", "reconcile", lean(2, 2, 2, 2, 2, 0, 0, -1, 0), {"codes": []})
+    add("R-9.12", "One token more is", "reconcile", lean(2, 2, 2, 2, 2, 0, 0, 0, 0), {"codes": ["ONE_SIDED_DIFFERENCES"]})
+    wide = [{"difference": -1, "seller_count": 10**6}] * 9
+    add("R-9.12", "Ten periods in the Buyer's favor are reported too", "reconcile",
+        bundle(request("r1", [(500, 1), (540, 1999)], got=[(540, 1), (580, 2000)]), prior_periods=wide), {"codes": ["ONE_SIDED_DIFFERENCES", "TOKENS_NOT_LOGGED"]})
+    add("R-9.17", "Findings of a window that opens as the period ends are of the next one", "reconcile",
+        bundle(request("r1", GOOD, expected=1000), probes=[probe(), probe(window={"start": DAY1, "end": "2027-01-13T12:00:00.000000000Z"},
+                                                                        cache_findings=[finding("x", 2000, 0, "contract-9")])]), {"codes": ["CACHE_DISPUTED"]}, "R-5.5")
+    good = probe()["scores"]
+    for title, over in (("A reference that passed more than was tested", {"scores": {**good, "ifeval": {"tested": 1000, "passed": 900, "reference_passed": 1001}}}),
+                        ("A window that ends as it starts", {"window": {"start": NOON, "end": NOON}}), ("More probes than requests", {"requests_observed": 2999})):
+        add("R-10.6", f"{title} stops the settlement", "reconcile", bundle(request("r1", GOOD), probes=[probe(**over)]), refuse("impossible"))
+    add("R-10.1", "Every request may be a probe", "floor_verdict", probe(requests_observed=3000), "pass")
+    # Claimed 170 tokens each; input 1,100 and 900 tokens, so 357 and 323 units. Costs 42 and 38, whole 40: exactly 10% apart.
+    edge = bundle(request("r1", [(400, 170)], tokens_in=1100), request("r2", [(400, 170)], tokens_in=900, base="2027-01-12T18:00:00.000000000Z"))
+    add("R-11.8", "Halves exactly 10% apart are steady", "cuw", {"bundle": edge, "declaration": declaration()},
+        {"results": {"aggregate": {"per_served_token": {"halves": ["42.000000", "38.000000"], "cost": "40.000000", "transient": False}}}})
+    some = bundle(request("r1", [(400, 100)], tokens_in=0, tag="chat"), request("r2", [], got=[], tokens_in=0))
+    add("R-11.3", "A group that attempted nothing carries no shared spend while another did", "cuw",
+        {"bundle": some, "declaration": declaration("chat", fixed_spend="0.001000")}, {"results": {"by_scope": {"chat": {"spend": "0.003000"}, "other": {"spend": "0.000000"}}}})
+    # Claimed 100, countersigned 200: owed 370 units, $0.0074. Charged $0.0034 and $0.0020 more is due, so $0.0054 is paid.
+    more = bundle(request("r1", GOOD, got=[(540, 1), (580, 199)]), amount_charged="0.003400")
+    add("R-11.1", "An additional charge still due is part of settled spend", "cuw", {"bundle": more, "declaration": declaration(spend_basis="settled")},
+        {"results": {"aggregate": {"spend": "0.005400"}}})
+    tasks = bundle(request("r1", GOOD), request("r2", GOOD), request("r3", [], got=[]))
+    add("R-12.2", "Two good answers are two tasks, and an empty one is none", "cuw",
+        {"bundle": tasks, "declaration": declaration(), "task_results": task_results(r1=True, r2=True, r3=True)},
+        {"results": {"aggregate": {"per_compliant_task": {"attempted": 3, "compliant": 2}}}})
+
+    def layer(lost: str, base: str) -> dict[str, Any]:
+        part = {"lost": lost, "base": base, "unit": "accelerator-hours", "provenance": "measured"}
+        return dict.fromkeys(("unallocated", "idle", "configuration", "placement"), part)
+    add("R-13.1", "Nothing lost", "loss", layer("0", "100"), {"combined": {"rate": "0.000000"}})
+    add("R-13.1", "Everything lost", "loss", layer("100", "100"), {"combined": {"rate": "1.000000"}})
+    add("R-13.1", "More lost than there was is refused", "loss", layer("101", "100"), refuse(""))
+    add("R-13.1", "A share of nothing is refused", "loss", layer("0", "0"), refuse(""))
+    add("R-15.3", "A yield over no time is refused", "capacity_yield", {"served_tokens": 1, "seconds": 0, "units": 1, "accelerators_per_unit": 1}, refuse("positive duration"))
+    add("R-15.3", "One second on one unit", "capacity_yield", {"served_tokens": 1, "seconds": 1, "units": 1, "accelerators_per_unit": 1}, {"per_unit_hour": "3600.000000"})
+    add("R-16.1", "No load tested: refused", "goodput", {"loads": [], "seconds": 60}, refuse("at least one"))
+    add("R-16.1", "No load meets the goal: goodput is zero", "goodput", {"loads": [{"requests": 10, "compliant_requests": 1, "served_tokens": 5}], "seconds": 1},
+        {"goodput_requests_per_s": "0.000000", "served_tokens_per_s": "0.000000"})
+
+    def px(inputs: list[dict[str, Any]]) -> dict[str, Any]:
+        return {"inputs": inputs, "register": ["CERT-0001"]}
+    add("R-17.2", "Ten inputs, three Sellers, three Buyers: enough", "index", px(trades("settled", 10, 20, sellers=3)), {"withheld": False})
+    half = [{**x, "served_tokens": 200 if x["buyer_group"] == "b0" else 100} for x in trades("settled", 12, 20)]
+    add("R-17.2", "One Buyer at exactly half the volume: withheld", "index", px(half), {"withheld": True})
+    add("R-17.3", "A tokenizer factor of zero is refused", "index", px([{**x, "tokenizer_factor": "0.000000"} for x in half]), refuse("positive tokenizer factor"))
+    add("R-17.11", "A discount beside a refund", "input_price",
+        {"label_price": "20.000000", "charged": "0.004000", "refund": "0.001000", "additional_charge": "0.000000", "net_charge": "0.006000"}, "10.000000")
+    add("R-17.11", "A discount beside a charge still due", "input_price",
+        {"label_price": "20.000000", "charged": "0.003000", "refund": "0.000000", "additional_charge": "0.001000", "net_charge": "0.008000"}, "10.000000")
+    rec = request("r1", GOOD)[0]
+    issued = rec["issued_at"]
+    add("R-20.3", "Issued as the key became valid", "verify_signature", {"document": rec, "key_list": key_list(seller_a={"not_before": issued}), "role": "seller"}, "ok")
+    add("R-20.3", "Issued as the key expired: void", "verify_signature", {"document": rec, "key_list": key_list(seller_a={"not_after": issued}), "role": "seller"}, refuse("validity"))
+    add("R-20.3", "Issued as the revocation was published: void", "verify_signature",
+        {"document": rec, "key_list": key_list(seller_a={"revoked_at": issued, "invalid_from": issued}), "role": "seller"}, refuse("revoked"))
+    add("R-20.3", "A loss noticed at once", "check_key_list", key_list(seller_a={"revoked_at": DAY0, "invalid_from": DAY0}), "ok")
+    add("R-20.2", "366 days", "check_key_list", key_list(seller_a={"not_after": "2028-01-02T00:00:00.000000000Z"}), "ok")
+    add("R-20.2", "A nanosecond more", "check_key_list", key_list(seller_a={"not_after": "2028-01-02T00:00:00.000000001Z"}), refuse("366 days"))
+    add("R-20.2", "Valid for no time", "check_key_list", key_list(seller_a={"not_after": "2027-01-01T00:00:00.000000000Z"}), refuse("no time"))
+    add("R-20.4", "Reported the moment it was found", "incident", incident(issued_at=DAY0), "ok")
+    e = {"kind": "emergency", "version": "1.0.1", "changelog": "Close a replay.", "proposed": "2027-02-01", "adopted": "2027-02-01", "effective": "2027-02-01",
+         "expires": "2027-05-02", "narrows_buyer_right": False, "votes_for": 6, "seats": 9, "reasons": "A captured request could be replayed."}
+    add("R-22.4", "In effect the same day, on exactly two-thirds", "change", e, "ok")
+    add("R-22.4", "In effect before it was adopted", "change", {**e, "effective": "2027-01-31"}, refuse("72 hours"))
+
+
 TITLES = {1: "scope", 2: "served-token", 3: "service-classes", 4: "reasoning", 5: "input", 6: "deployments-grades", 7: "tokenizer", 8: "records",
           9: "settlement", 10: "probes", 11: "cost-of-useful-work", 12: "comparison", 13: "loss", 14: "provenance", 15: "rating", 16: "goodput",
           17: "index", 18: "certification", 19: "privacy", 20: "security", 21: "energy", 22: "versioning"}
@@ -1384,7 +1511,7 @@ def example() -> None:
 
 
 def main() -> None:
-    for build in (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s20, s21, s22):
+    for build in (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s20, s21, s22, edges):
         build()
     for old in (ROOT / "vectors").glob("*.json"):
         old.unlink()

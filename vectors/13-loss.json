@@ -87,6 +87,160 @@
    }
   },
   {
+   "id": "V-13.1-c",
+   "title": "Nothing lost",
+   "rules": [
+    "R-13.1"
+   ],
+   "op": "loss",
+   "input": {
+    "unallocated": {
+     "lost": "0",
+     "base": "100",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    },
+    "idle": {
+     "lost": "0",
+     "base": "100",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    },
+    "configuration": {
+     "lost": "0",
+     "base": "100",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    },
+    "placement": {
+     "lost": "0",
+     "base": "100",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    }
+   },
+   "expect": {
+    "combined": {
+     "rate": "0.000000"
+    }
+   }
+  },
+  {
+   "id": "V-13.1-d",
+   "title": "Everything lost",
+   "rules": [
+    "R-13.1"
+   ],
+   "op": "loss",
+   "input": {
+    "unallocated": {
+     "lost": "100",
+     "base": "100",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    },
+    "idle": {
+     "lost": "100",
+     "base": "100",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    },
+    "configuration": {
+     "lost": "100",
+     "base": "100",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    },
+    "placement": {
+     "lost": "100",
+     "base": "100",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    }
+   },
+   "expect": {
+    "combined": {
+     "rate": "1.000000"
+    }
+   }
+  },
+  {
+   "id": "V-13.1-e",
+   "title": "More lost than there was is refused",
+   "rules": [
+    "R-13.1"
+   ],
+   "op": "loss",
+   "input": {
+    "unallocated": {
+     "lost": "101",
+     "base": "100",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    },
+    "idle": {
+     "lost": "101",
+     "base": "100",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    },
+    "configuration": {
+     "lost": "101",
+     "base": "100",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    },
+    "placement": {
+     "lost": "101",
+     "base": "100",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": ""
+   }
+  },
+  {
+   "id": "V-13.1-f",
+   "title": "A share of nothing is refused",
+   "rules": [
+    "R-13.1"
+   ],
+   "op": "loss",
+   "input": {
+    "unallocated": {
+     "lost": "0",
+     "base": "0",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    },
+    "idle": {
+     "lost": "0",
+     "base": "0",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    },
+    "configuration": {
+     "lost": "0",
+     "base": "0",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    },
+    "placement": {
+     "lost": "0",
+     "base": "0",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": ""
+   }
+  },
+  {
    "id": "V-13.2-a",
    "title": "The combined rate is a product rule, not a sum",
    "rules": [

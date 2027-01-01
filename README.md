@@ -76,7 +76,7 @@ svt vectors            # every conformance vector
 pip install ".[dev]" && pytest
 ```
 
-Each numbered rule names the Article it implements and has at least one vector ([TRACEABILITY](docs/TRACEABILITY.md)). Expected results are worked out by hand in [`scripts/build_vectors.py`](scripts/build_vectors.py), with the arithmetic beside them. If your implementation reads the text and gets a different answer, the text is at fault: please [report it](#comment).
+Each numbered rule names the Article it implements and has at least one vector ([TRACEABILITY](docs/TRACEABILITY.md)). `python scripts/mutate.py` changes the reference code one operator or number at a time and lists every change that no vector notices. Expected results are worked out by hand in [`scripts/build_vectors.py`](scripts/build_vectors.py), with the arithmetic beside them. If your implementation reads the text and gets a different answer, the text is at fault: please [report it](#comment).
 
 ## Comment
 

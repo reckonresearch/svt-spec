@@ -5,6 +5,7 @@ because the Constitution defines the unit token by token; clarity is preferred t
 """
 from __future__ import annotations
 
+import calendar
 import datetime as dt
 from dataclasses import dataclass
 from fractions import Fraction
@@ -39,17 +40,14 @@ def deployment_id(deployment: dict[str, str]) -> str:
     return "dep:" + digest(deployment)
 
 
-def _add_months(day: dt.date, months: int) -> dt.date:
-    y, m = divmod(day.year * 12 + day.month - 1 + months, 12)
-    last = (dt.date(y + (m == 11), (m + 1) % 12 + 1, 1) - dt.timedelta(days=1)).day
-    return dt.date(y, m + 1, min(day.day, last))
-
-
 def floor_current(published: str, on: str, existing_contract: bool = False) -> bool:
     """A floor version serves new qualifications and labels for 12 months, and a contract that names it until it ends."""
     first = dt.date.fromisoformat(published)
     day = dt.date.fromisoformat(on)
-    return first <= day and (existing_contract or day <= _add_months(first, P["floor_renewal_months"]))
+    month = first.month - 1 + P["floor_renewal_months"]
+    year, month = first.year + month // 12, month % 12 + 1
+    last = dt.date(year, month, min(first.day, calendar.monthrange(year, month)[1]))
+    return first <= day and (existing_contract or day <= last)
 
 
 def class_ceilings(service_class: str) -> dict[str, int]:

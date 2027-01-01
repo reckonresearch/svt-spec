@@ -1134,6 +1134,41 @@
    }
   },
   {
+   "id": "V-15.3-b",
+   "title": "A yield over no time is refused",
+   "rules": [
+    "R-15.3"
+   ],
+   "op": "capacity_yield",
+   "input": {
+    "served_tokens": 1,
+    "seconds": 0,
+    "units": 1,
+    "accelerators_per_unit": 1
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "positive duration"
+   }
+  },
+  {
+   "id": "V-15.3-c",
+   "title": "One second on one unit",
+   "rules": [
+    "R-15.3"
+   ],
+   "op": "capacity_yield",
+   "input": {
+    "served_tokens": 1,
+    "seconds": 1,
+    "units": 1,
+    "accelerators_per_unit": 1
+   },
+   "expect": {
+    "per_unit_hour": "3600.000000"
+   }
+  },
+  {
    "id": "V-15.4-a",
    "title": "A administrator's statement that leaves out R-15.4 is refused",
    "rules": [
