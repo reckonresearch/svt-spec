@@ -1062,7 +1062,7 @@
  },
  {
   "id": "R-10.1",
-  "text": "Probes MUST make up at least 1% of a Deployment's requests in a window. A window with fewer MUST NOT have the verdict `pass`. The Meter MUST watch the rate and send more probes when it falls. A window MUST end at the first of three moments, and the result MUST say which in `closed_by`: the last registered item (R-10.2) is finished (`complete`), which is when its last token arrives or, without one, when the time of R-9.18 after sending has passed; 31 days have passed (`time`); the Deployment ends, by a Material Change announced before it took effect or by the end of its last registry entry in the result's Grade and floor version (`deployment_ended`). A window whose items are all scored is `complete`. Items not sent by then are not scored. R-9.19 says when a wrong reason stops the settlement.",
+  "text": "Probes MUST make up at least 1% of a Deployment's requests in a window. A window with fewer MUST NOT have the verdict `pass`. The Meter MUST watch the rate and send more probes when it falls. A window MUST end at the first of three moments, and the result MUST say which in `closed_by`: the last registered item (R-10.2) is finished (`complete`), which is when its last token arrives or, without one, when the time of R-9.18 after sending has passed; 31 days have passed (`time`); the Deployment ends, by a Material Change announced before it took effect or when a registry entry in the result's Grade and floor version ends and no other such entry of the Deployment covers that moment (`deployment_ended`). A window whose items are all scored is `complete`. Items not sent by then are not scored. R-9.19 says when a wrong reason stops the settlement.",
   "articles": [
    "IV.1",
    "X.1"
@@ -1235,7 +1235,7 @@
  },
  {
   "id": "R-10.15",
-  "text": "The Meter MUST publish the classifier of R-10.4 and the data it was trained on, and MUST test the same training procedure on the same items asked in the open wording of Section 6.2. There it must be right on at least 95% of at least 2,000 samples, half of them probes, or the set does not support the verdict `pass`.",
+  "text": "The Meter MUST publish the classifier of R-10.4 and the data it was trained on, and MUST test the same training procedure on the same items asked in the open wording of Section 6.2. There it must be right on at least 95% of at least 2,000 samples, half of them probes, or the set does not support the verdict `pass` and its windows are not sound (Section 9).",
   "articles": [
    "IV.1",
    "V.6"
@@ -1356,7 +1356,7 @@
  },
  {
   "id": "R-12.1",
-  "text": "Two figures MUST NOT be compared unless they follow one version of this Specification and share workload, offered load, Service Class, limits, Grade, floor version, spend basis and currency, and either both or neither rest on probes. The comparison is made, and MUST be stated, at the highest Assurance Level that both support. They MAY be compared per Served Token alone only when model, version, precision and tokenizer are also equal. Any other comparison MUST use the price per Compliant Task, and is refused when either side lacks one.",
+  "text": "Two figures MUST NOT be compared unless both follow the version of this Specification that the comparer implements, and they share workload, offered load, Service Class, limits, Grade, floor version, spend basis and currency, and either both or neither rest on probes. The comparison is made, and MUST be stated, at the highest Assurance Level that both support. They MAY be compared per Served Token alone only when model, version, precision and tokenizer are also equal. Any other comparison MUST use the price per Compliant Task, and is refused when either side lacks one.",
   "articles": [
    "II.9",
    "II.10",

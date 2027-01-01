@@ -1591,6 +1591,22 @@ def round14() -> None:
     add("R-9.18", "Settled the moment the period closed", "reconcile", bundle((rec, receipt), settled_at=close, issued_at=close, probes=[probe(issued_at=DAY1)]), {"counts": {"governing": 100}})
 
 
+def round15() -> None:
+    """Readings on which the clean-room implementation and this one differed."""
+    rec, _ = request("r1", GOOD)
+    slow = {"timing_bias_ns": 1000 * MS, "window": {"start": DAY0, "end": DAY1}}
+    add("R-10.15", "A set whose classifier fails the control is not sound, and its bias is not applied", "reconcile",
+        bundle((rec, None), probes=[probe(blind_control={"correct": 0, "samples": 1}, **slow)]), {"counts": {"governing": 100}, "codes": ["ASSURANCE_NOT_SUPPORTED", "NO_PROBE_EVIDENCE"]})
+    add("R-10.15", "With a good control it is", "reconcile", bundle((rec, None), probes=[probe(**slow)]), {"counts": {"meter": 0}})
+    trio = [request(f"r{h:02d}", GOOD, base=f"2027-01-12T{h:02d}:00:00.000000000Z") for h in (8, 11, 14)]
+    split = [registry(qualified_until="2027-01-12T10:00:00.000000000Z"), registry(qualified_from="2027-01-12T13:00:00.000000000Z")]
+    add("R-10.1", "A gap between two entries ends the Deployment: a passing window stops there", "reconcile", bundle(*trio, registry=split),
+        {"counts": {"governing": 200}, "assurance_supported": ["A0"]})
+    add("R-10.1", "An entry that ended before the window opened does not shorten it", "reconcile",
+        bundle(*trio, registry=[registry(qualified_until=DAY0), registry(qualified_from="2027-01-12T00:00:00.000000001Z")]),
+        {"counts": {"governing": 300}, "assurance_supported": ["A0", "A1"]})
+
+
 def strict() -> None:
     """Changes to the reference code that no vector noticed, found by scripts/mutate.py."""
     # RFC 8785, Section 3.2.2.3: the forms ECMAScript prints at each change of notation.
@@ -1893,7 +1909,7 @@ def example() -> None:
 
 
 def main() -> None:
-    for build in (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s20, s21, s22, edges, round9, round10, round12, round13, round14, strict):
+    for build in (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s20, s21, s22, edges, round9, round10, round12, round13, round14, round15, strict):
         build()
     for old in (ROOT / "vectors").glob("*.json"):
         old.unlink()
