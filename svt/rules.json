@@ -3,10 +3,7 @@
   "id": "R-1.1",
   "text": "A party that claims conformance MUST publish a conformance statement for its role that lists every `declared` rule for that role, states that it meets each one, and gives evidence for each.",
   "articles": [
-   "III.3",
-   "III.4",
-   "III.5",
-   "IV.1",
+   "I.3",
    "X.2"
   ],
   "roles": [
@@ -172,6 +169,21 @@
   "check": "computed"
  },
  {
+  "id": "R-2.8",
+  "text": "An output token MUST be counted as one token, in the model's own tokenizer, that contributes bytes to what the Buyer receives. End-of-sequence and other control tokens that contribute none MUST NOT be counted. The Seller MUST state the number of output tokens in each arrival it sends, and the Buyer's client counts by adding those numbers.",
+  "articles": [
+   "II.1",
+   "IV.1",
+   "VII.2"
+  ],
+  "roles": [
+   "seller",
+   "buyer",
+   "meter"
+  ],
+  "check": "declared"
+ },
+ {
   "id": "R-3.1",
   "text": "A price label MUST declare one Service Class and every limit of that class, each no looser than the class ceiling. The interactive limit MUST grow with input length, so `ttft_per_input_token_ns` is at least 1.",
   "articles": [
@@ -331,7 +343,7 @@
  },
  {
   "id": "R-4.5",
-  "text": "On audit, the Meter MUST choose 32 leaves at random, or all if there are fewer, and check each against the signed root and count. It reports each audited request under `reasoning_audits` in its probe result. If any opening fails, the request's Reasoning Tokens MUST NOT be billed, and the Meter reports `REASONING_AUDIT_FAILED`.",
+  "text": "On audit, the Meter MUST choose 32 leaves at random, or all if there are fewer, and check each against the signed root and count, and that each fingerprint equals a row of the named model's embedding table, bit for bit. It reports each audited request under `reasoning_audits` in its probe result. If any opening fails, the request's Reasoning Tokens MUST NOT be billed, and the Meter reports `REASONING_AUDIT_FAILED`.",
   "articles": [
    "II.3"
   ],
@@ -393,7 +405,7 @@
  },
  {
   "id": "R-5.4",
-  "text": "The charge for a request's input and Reasoning Tokens MUST be scaled by the request's served share: Served Tokens divided by output tokens claimed, and never above 1. A request with no Served Token carries no charge.",
+  "text": "The charge for a request's input and Reasoning Tokens MUST be scaled by the request's served share: Served Tokens divided by output tokens produced, and never above 1. The tokens *produced* are the tokens claimed, unless probes show that the Seller logs too few. A request with no Served Token carries no charge.",
   "articles": [
    "III.1"
   ],
@@ -405,7 +417,7 @@
  },
  {
   "id": "R-5.5",
-  "text": "When a probe shows what a request's cached input was, the Meter MUST use the probe's figure, and report `CACHE_MISREPORTED` if the record differs. Of two findings on one request, the larger holds. For other requests whose countersignature expects more cached input than the record states, the Meter MUST credit the Buyer's figure (`CACHE_CORRECTED`) up to the limit below, and report the rest as `CACHE_DISPUTED`, which changes no charge. Cached input never exceeds the request's input.",
+  "text": "When a probe finding names a request of this contract, the Meter MUST use its cached input, and report `CACHE_MISREPORTED` if the record differs. Of two findings on one request, the larger holds. For other requests whose countersignature expects more cached input than the record states, the Meter MUST credit the Buyer's figure (`CACHE_CORRECTED`) up to the limit below, and report the rest as `CACHE_DISPUTED`, which changes no charge. Cached input never exceeds the request's input.",
   "articles": [
    "II.4",
    "VII.2",
@@ -418,9 +430,10 @@
  },
  {
   "id": "R-5.6",
-  "text": "The Seller MUST publish the tokenizer, or a free way to count with it, and MUST refuse a request whose signed input length differs from its own count. A record that differs from the signed request in request ID, contract, Deployment, Service Class or input length MUST NOT be used in settlement.",
+  "text": "The Seller MUST publish the tokenizer, or a free way to count with it, and MUST refuse a request whose signed input length differs from its own count, or whose signature is too old or too new on arrival (R-8.5). A record that differs from the signed request in request ID, contract, Deployment, Service Class or input length MUST NOT be used in settlement.",
   "articles": [
-   "IV.1",
+   "III.4",
+   "V.5",
    "VII.3"
   ],
   "roles": [
@@ -456,7 +469,7 @@
  },
  {
   "id": "R-6.3",
-  "text": "The Seller MUST treat as a Material Change any change to the six fields, the weights, cache precision, a draft model, the chat template, the output parser, sampling defaults or the context limit. Any other change MUST also be so treated unless a Meter's test, before and after, shows that no suite score moved by 1% or more and neither 99th percentile latency by 5% or more, relative and in either direction.",
+  "text": "The Seller MUST treat as a Material Change any change to the six fields, the weights, cache precision, a draft model, the chat template, the output parser, sampling defaults or the context limit. Any other change MUST also be so treated unless a Meter's test, before and after, on at least 1,000 items per suite, shows that no suite score moved by 1% or more and neither 99th percentile latency by 5% or more, relative and in either direction.",
   "articles": [
    "I.1",
    "IV.1"
@@ -518,7 +531,7 @@
  },
  {
   "id": "R-6.8",
-  "text": "A floor version MUST NOT be used for a new qualification more than 12 months after it was published.",
+  "text": "A floor version MUST NOT be used for a new qualification, or named on a new price label, more than 12 months after it was published.",
   "articles": [
    "VI.2"
   ],
@@ -554,7 +567,7 @@
  },
  {
   "id": "R-6.11",
-  "text": "A `fail` verdict MUST suspend the Seller from that Grade, for every Deployment it offers in it, from the end of the failed window. The suspension ends for a Deployment when it requalifies under a new registry entry that starts after the window. Every suspension MUST be published in the registry with its dates and reason. Tokens served while suspended fail D1.",
+  "text": "A `fail` verdict MUST suspend the Seller from that Grade, for every Deployment it offers in it, from the end of the failed window. The suspension ends for a Deployment when it requalifies under a new registry entry whose `qualified_from` is later than the window's `end`. Every suspension MUST be published in the registry with its dates and reason. A published suspension on any of the Seller's entries in a Grade MUST cover all its Deployments in that Grade, from `from` until `to`, except under an entry that starts later than `from`. Tokens served while suspended fail D1.",
   "articles": [
    "VII.6"
   ],
@@ -692,7 +705,7 @@
  },
  {
   "id": "R-8.8",
-  "text": "The price MUST be stated per million Served Tokens in one named currency, with the reservation fee stated apart from it.",
+  "text": "The price MUST be stated per million Served Tokens in one named currency, with the reservation fee stated apart from it, for a stated period and a stated capacity.",
   "articles": [
    "III.4",
    "III.10",
@@ -742,7 +755,7 @@
  },
  {
   "id": "R-8.12",
-  "text": "A request ID MUST be unique within a contract. Exact copies of a document count once. Two different documents of one kind, contract and period with one request ID MUST both be treated as void.",
+  "text": "A request ID MUST be unique within a contract. Exact copies of a document count once. Two different documents of one kind and contract with one request ID MUST both be treated as void, even when they fall in different periods.",
   "articles": [
    "IV.1",
    "V.5"
@@ -778,7 +791,7 @@
  },
  {
   "id": "R-9.1",
-  "text": "The Meter MUST exclude a Seller record that fails its schema, its signature or R-3.8; names another class or Deployment; differs from the signed request (R-5.6); arrived too far from the time the request was signed (R-8.5); reports more cached input than input; has times that run backwards, a delivery before the arrival included; shares its request ID with a different record (R-8.12); or lacks a request signed by the Buyer. Nothing is owed on an excluded record, and any charge on it is refunded in full.",
+  "text": "The Meter MUST exclude a Seller record that fails its schema, its signature or R-3.8; names another class or Deployment; differs from the signed request (R-5.6); arrived too far from the time the request was signed (R-8.5); reports more cached input than input; claims fewer output tokens than it logged as delivered; has times that run backwards, a delivery before the arrival included; shares its request ID with a different record (R-8.12); or lacks a request signed by the Buyer. Nothing is owed on an excluded record, and any charge on it is refunded in full.",
   "articles": [
    "III.1",
    "III.7",
@@ -860,7 +873,7 @@
  },
  {
   "id": "R-9.8",
-  "text": "The gross charge of a request is what its record claims: `(tokens claimed + input equivalents as recorded) × price + Reasoning Tokens × their price`, or zero when no output is claimed. The charge owed is `(Served Tokens + served share × input equivalents) × price + served share × Reasoning Tokens × their price`, with cached input as corrected by R-5.5. The refund MUST be the sum, over requests, of gross less owed, wherever that is positive. Undercharges are totaled apart and MUST NOT reduce a refund.",
+  "text": "The gross charge of a request is what its record claims: `(tokens claimed + input equivalents as recorded) × price + Reasoning Tokens × their price`, or zero when no output is claimed. The charge owed is `(Served Tokens + served share × input equivalents) × price + served share × Reasoning Tokens × their price`, with cached input as corrected by R-5.5. The refund MUST be the sum, over requests, of gross less owed, wherever that is positive, plus the amount charged less the total of the gross charges, and never below zero. The amount charged is stated in the settlement terms. When it is null, the Seller charged what its records claim. Undercharges are totaled apart and MUST NOT reduce a refund.",
   "articles": [
    "III.1",
    "III.7",
@@ -992,7 +1005,7 @@
  },
  {
   "id": "R-10.3",
-  "text": "A probe MUST carry no mark, and its items MUST be sealed: new or reworded items, never the text of a published one. Items are calibrated so that the reference run scores the same on them as on the public suite. Length and arrival pattern MUST be drawn to match live traffic, using only the counts and times in token records. Retired items MUST be published with their answers by the next renewal of the floor.",
+  "text": "A probe MUST carry no mark and run under a contract that does not reveal the Meter, and its items MUST be sealed: new or reworded items, never the text of a published one. Items are calibrated so that the reference run scores the same on them as on the public suite. Length and arrival pattern MUST be drawn to match live traffic, using only the counts and times in token records. Retired items MUST be published with their answers by the next renewal of the floor.",
   "articles": [
    "III.6",
    "IV.1",
@@ -1041,7 +1054,7 @@
  },
  {
   "id": "R-10.7",
-  "text": "With fewer than 1,000 distinct scored items on any suite, the verdict MUST be `insufficient`. An item asked twice counts once. An insufficient verdict fails no token and supports no claim above A0.",
+  "text": "With fewer than 1,000 distinct scored items on any suite, the verdict MUST be `insufficient`. An item asked twice counts once, by its first answer. An insufficient verdict fails no token and supports no claim above A0.",
   "articles": [
    "X.1"
   ],
@@ -1357,7 +1370,7 @@
  },
  {
   "id": "R-14.2",
-  "text": "A derived figure MUST carry the weakest label among its inputs. The order, strongest first, is the order of the table. Terms of a contract, such as its price, are what the parties agreed and not measurements, so they carry no label and weaken none.",
+  "text": "A derived figure MUST carry the weakest label among its inputs. The order, strongest first, is the order of the table. A cost rests on a price, which is read from a contract, so no cost is stronger than `configured`.",
   "articles": [
    "II.12"
   ],
@@ -1472,7 +1485,7 @@
  },
  {
   "id": "R-17.2",
-  "text": "A print MUST be withheld when its inputs fall below the minimum: 10 inputs, 3 Sellers, 3 Buyers, and neither a Seller nor a Buyer above 50% of volume.",
+  "text": "A print MUST be withheld when its inputs fall below the minimum: 10 inputs, 3 Sellers, 3 Buyers, no Seller above 50% of volume, and no Buyer above 50% of the volume that has a Buyer.",
   "articles": [
    "IX.3"
   ],
@@ -1560,6 +1573,19 @@
    "administrator"
   ],
   "check": "computed"
+ },
+ {
+  "id": "R-17.10",
+  "text": "A contract that references an Index MUST name its fallback, and its label carries the name in `fallback_index`.",
+  "articles": [
+   "XVII.3"
+  ],
+  "roles": [
+   "seller",
+   "buyer",
+   "venue"
+  ],
+  "check": "declared"
  },
  {
   "id": "R-18.1",
@@ -1748,7 +1774,7 @@
  },
  {
   "id": "R-20.3",
-  "text": "Every key MUST be on the published key list with its owner, role and validity. A revocation MUST state when control of the key was lost (`invalid_from`), and every document issued at or after that moment MUST be rejected.",
+  "text": "Every key MUST be on the published key list with its owner, role and validity. A revocation MUST state when it was published (`revoked_at`) and when control of the key was lost (`invalid_from`). Every document issued at or after `revoked_at` MUST be rejected. Documents issued at or after `invalid_from` MUST be rejected too once a decision under Article VII, Section 5 proves that moment (`proof`).",
   "articles": [
    "XI.1"
   ],
@@ -1802,10 +1828,12 @@
  },
  {
   "id": "R-22.1",
-  "text": "A change MUST carry a version number, a changelog entry, 60 days of public comment before adoption, and an effective date at least 30 days after adoption.",
+  "text": "A change MUST carry a version number, a changelog entry, 60 days of public comment before adoption, adoption under Article XV, Sections 3 and 5, and an effective date at least 30 days after adoption.",
   "articles": [
    "XV.2",
-   "XV.4"
+   "XV.3",
+   "XV.4",
+   "XV.5"
   ],
   "roles": [
    "administrator"
@@ -1837,7 +1865,7 @@
  },
  {
   "id": "R-22.4",
-  "text": "An emergency patch MUST be adopted by two-thirds of the Steering Group with its reasons published, take effect within 72 hours of adoption, expire within 90 days unless ratified, and narrow no right in Article III.",
+  "text": "An emergency patch MUST be adopted by two-thirds of the Steering Group with its reasons published, take effect within 72 hours of adoption, expire within 90 days of taking effect unless ratified, and narrow no right in Article III.",
   "articles": [
    "XIV.1",
    "XIV.2"

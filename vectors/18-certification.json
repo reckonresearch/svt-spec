@@ -31,11 +31,11 @@
       "A1"
      ],
      "inputs": {
-      "terms": "aacad23e54c94ddc224c0bd2c8c4820fb03a6e5cc9a84e0fc02d0c26283b7459",
+      "terms": "49ecb8163cd67064a2ec017eb2ab9cc04d2933b6ed6319931b80186ff7b385e5",
       "seller_log": "7de2caed55b8950b31bd6bbe65a04372cd2785169b93076101b901fe12d67075",
       "buyer_log": "b17bd146299da8c1f8831797d4d6b5dd20f30717cc6003c954469423831e45e1",
       "probe_log": "acf361ab74ff5684203bf2677634247619185fe9176ca6c31e3a53752d4eba86",
-      "key_list": "edc5d95561eda4b6c6a382338f57a10215cd744432c023a5dc751a110c018878"
+      "key_list": "63edad19880ffd7140a7220b758ba5ec11627f235c31e50b42a28fa4ca645200"
      },
      "counts": {
       "seller": 100,
@@ -63,6 +63,7 @@
       "UNDELIVERED": 0
      },
      "currency": "USD",
+     "charged": "0.005400",
      "gross_charge": "0.005400",
      "net_charge": "0.005400",
      "refund": "0.000000",
@@ -84,7 +85,7 @@
      "signature": {
       "alg": "Ed25519",
       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-      "value": "LsodE3v2lSAYn9OC8r6_QH39sN1-A0k2TMDBU0IBO4re4nG0f7Hn5RJuyvuKWHFqvilqlhVk7akzTtT2zKe2CQ"
+      "value": "j48GD4NEw4KgJEFORI9Jnzv7Wenflr6dC_JL4UHw_mlD56fgwUBfnfsTI05-wSb6EzjcyfyDvnbrJA92ZwnMCg"
      }
     },
     "key_list": {
@@ -100,7 +101,8 @@
        "not_before": "2027-01-01T00:00:00.000000000Z",
        "not_after": "2028-01-01T00:00:00.000000000Z",
        "revoked_at": null,
-       "invalid_from": null
+       "invalid_from": null,
+       "proof": null
       },
       {
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
@@ -110,7 +112,8 @@
        "not_before": "2027-01-01T00:00:00.000000000Z",
        "not_after": "2028-01-01T00:00:00.000000000Z",
        "revoked_at": null,
-       "invalid_from": null
+       "invalid_from": null,
+       "proof": null
       },
       {
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
@@ -120,7 +123,8 @@
        "not_before": "2027-01-01T00:00:00.000000000Z",
        "not_after": "2028-01-01T00:00:00.000000000Z",
        "revoked_at": null,
-       "invalid_from": null
+       "invalid_from": null,
+       "proof": null
       }
      ]
     },
@@ -185,6 +189,7 @@
       "currency": "USD",
       "price_per_msvt": "20.000000",
       "reservation_fee": "0.000000",
+      "reservation": null,
       "open_weights": true,
       "weights_sha256": "abababababababababababababababababababababababababababababababab",
       "reasoning_price_per_million": "10.000000",
@@ -211,7 +216,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
+       "value": "5qvZ1w1wqomR4arCecGkRqBiY9rFdeUhh5pGPxPTse4LSEa7km2MyG6-GwqyFM5bxm2cVEXnjXSpY2dWm6I7AA"
       }
      },
      "registry": [
@@ -233,6 +238,7 @@
       }
      ],
      "charges_prepaid": true,
+     "amount_charged": null,
      "bond_balance": "10000.000000",
      "prior_periods": [],
      "material_changes": []
@@ -471,7 +477,8 @@
        "not_before": "2027-01-01T00:00:00.000000000Z",
        "not_after": "2028-01-01T00:00:00.000000000Z",
        "revoked_at": null,
-       "invalid_from": null
+       "invalid_from": null,
+       "proof": null
       },
       {
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
@@ -481,7 +488,8 @@
        "not_before": "2027-01-01T00:00:00.000000000Z",
        "not_after": "2028-01-01T00:00:00.000000000Z",
        "revoked_at": null,
-       "invalid_from": null
+       "invalid_from": null,
+       "proof": null
       },
       {
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
@@ -491,7 +499,8 @@
        "not_before": "2027-01-01T00:00:00.000000000Z",
        "not_after": "2028-01-01T00:00:00.000000000Z",
        "revoked_at": null,
-       "invalid_from": null
+       "invalid_from": null,
+       "proof": null
       }
      ]
     }
@@ -522,11 +531,11 @@
     },
     "currency": "USD",
     "inputs": {
-     "terms": "aacad23e54c94ddc224c0bd2c8c4820fb03a6e5cc9a84e0fc02d0c26283b7459",
+     "terms": "49ecb8163cd67064a2ec017eb2ab9cc04d2933b6ed6319931b80186ff7b385e5",
      "seller_log": "e218fdb45fa2882dab0e405057531fa9e8de58b267f1d8ae4bd1552ba4d86399",
      "buyer_log": "9ecb532b3fa8ec4faf0666da831c79543fd9dd9486a7da0db9dea5ce11b923d9",
      "probe_log": "acf361ab74ff5684203bf2677634247619185fe9176ca6c31e3a53752d4eba86",
-     "key_list": "edc5d95561eda4b6c6a382338f57a10215cd744432c023a5dc751a110c018878"
+     "key_list": "63edad19880ffd7140a7220b758ba5ec11627f235c31e50b42a28fa4ca645200"
     },
     "counts": {
      "seller": 100,
@@ -549,6 +558,7 @@
      "REASONING_BILLED_AS_SERVED": 0,
      "UNDELIVERED": 0
     },
+    "charged": "0.006400",
     "gross_charge": "0.006400",
     "net_charge": "0.005400",
     "refund": "0.001000",
@@ -576,7 +586,7 @@
      }
     ],
     "findings": [],
-    "report_digest": "1947ccf9e35152c4a9993352ac9bde086b9d22188dc416d8bc6718923287f5d2"
+    "report_digest": "80d5b71269b49c371371f16e89f5b26a829f5f99947a87afdc582261c4974e45"
    }
   },
   {
@@ -630,6 +640,7 @@
       "currency": "USD",
       "price_per_msvt": "20.000000",
       "reservation_fee": "0.000000",
+      "reservation": null,
       "open_weights": true,
       "weights_sha256": "abababababababababababababababababababababababababababababababab",
       "reasoning_price_per_million": "10.000000",
@@ -656,7 +667,7 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-       "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
+       "value": "5qvZ1w1wqomR4arCecGkRqBiY9rFdeUhh5pGPxPTse4LSEa7km2MyG6-GwqyFM5bxm2cVEXnjXSpY2dWm6I7AA"
       }
      },
      "registry": [
@@ -678,6 +689,7 @@
       }
      ],
      "charges_prepaid": true,
+     "amount_charged": null,
      "bond_balance": "10000.000000",
      "prior_periods": [],
      "material_changes": []
@@ -916,7 +928,8 @@
        "not_before": "2027-01-01T00:00:00.000000000Z",
        "not_after": "2028-01-01T00:00:00.000000000Z",
        "revoked_at": null,
-       "invalid_from": null
+       "invalid_from": null,
+       "proof": null
       },
       {
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
@@ -926,7 +939,8 @@
        "not_before": "2027-01-01T00:00:00.000000000Z",
        "not_after": "2028-01-01T00:00:00.000000000Z",
        "revoked_at": null,
-       "invalid_from": null
+       "invalid_from": null,
+       "proof": null
       },
       {
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
@@ -936,13 +950,14 @@
        "not_before": "2027-01-01T00:00:00.000000000Z",
        "not_after": "2028-01-01T00:00:00.000000000Z",
        "revoked_at": null,
-       "invalid_from": null
+       "invalid_from": null,
+       "proof": null
       }
      ]
     }
    },
    "expect": {
-    "report_digest": "1947ccf9e35152c4a9993352ac9bde086b9d22188dc416d8bc6718923287f5d2"
+    "report_digest": "80d5b71269b49c371371f16e89f5b26a829f5f99947a87afdc582261c4974e45"
    }
   },
   {
@@ -1201,6 +1216,11 @@
       "evidence": "https://example.org/evidence/R-1.6"
      },
      {
+      "id": "R-2.8",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-2.8"
+     },
+     {
       "id": "R-4.6",
       "met": true,
       "evidence": "https://example.org/evidence/R-4.6"
@@ -1447,6 +1467,11 @@
       "id": "R-1.6",
       "met": true,
       "evidence": "https://example.org/evidence/R-1.6"
+     },
+     {
+      "id": "R-2.8",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-2.8"
      },
      {
       "id": "R-4.6",

@@ -100,7 +100,7 @@ def test_false_cache_claims_win_at_most_twice_what_probes_caught():
         recorded = rng.randrange(0, 1001)
         claims = [rng.randrange(0, 1001) for _ in range(8)]
         pairs = [bv.request("p", bv.GOOD, cached=recorded), *(bv.request(f"r{i}", bv.GOOD, expected=c) for i, c in enumerate(claims))]
-        r = reconcile(**bv.bundle(*pairs, probes=[bv.probe(cache_findings=[{"request_id": "p", "cached_input_tokens": 1000}])]))
+        r = reconcile(**bv.bundle(*pairs, probes=[bv.probe(cache_findings=[bv.finding("p", 1000, recorded)])]))
         bound = min(Fraction(1), 2 * Fraction(1000 - recorded, 1000)) * sum(claims)
         # Each token moved to cached input saves (0.17 - 0.017) x $20 per million.
         won = sum(Fraction("0.005400") - Fraction(x["net_charge"]) for x in r["requests"] if x["request_id"] != "p")
@@ -185,9 +185,9 @@ def test_every_reasoning_leaf_opens_and_only_in_its_place():
     for n in range(1, 18):
         fps = [bytes([i]) * 32 for i in range(n)]
         leaves = [reasoning.leaf(i, b"s" * 16, f) for i, f in enumerate(fps)]
-        root = reasoning.commit(leaves)
+        root, table = reasoning.commit(leaves), frozenset(fps)
         for i in range(n):
             path = reasoning.prove(leaves, i)
-            assert reasoning.verify(root, n, i, b"s" * 16, fps[i], path)
-            assert not reasoning.verify(root, n + 1, i, b"s" * 16, fps[i], path)
-            assert n == 1 or not reasoning.verify(root, n, (i + 1) % n, b"s" * 16, fps[i], path)
+            assert reasoning.verify(root, n, i, b"s" * 16, fps[i], path, table)
+            assert not reasoning.verify(root, n + 1, i, b"s" * 16, fps[i], path, table)
+            assert n == 1 or not reasoning.verify(root, n, (i + 1) % n, b"s" * 16, fps[i], path, table)

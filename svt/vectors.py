@@ -35,9 +35,10 @@ def _reasoning(x: dict[str, Any]) -> Any:
     i = x["open"]
     salt, fingerprint = (bytes.fromhex(x["tokens"][i][k]) for k in ("salt", "fingerprint"))
     path = reasoning.prove(leaves, i)
+    table = frozenset(bytes.fromhex(r) for r in x["embedding_rows"])
     return {"root": root, "path": path,
-            "opens": reasoning.verify(root, len(leaves), i, salt, fingerprint, path),
-            "opens_with_wrong_count": reasoning.verify(root, len(leaves) + 1, i, salt, fingerprint, path)}
+            "opens": reasoning.verify(root, len(leaves), i, salt, fingerprint, path, table),
+            "opens_with_wrong_count": reasoning.verify(root, len(leaves) + 1, i, salt, fingerprint, path, table)}
 
 
 def _reconcile(x: dict[str, Any]) -> Any:

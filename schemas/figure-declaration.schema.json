@@ -75,7 +75,7 @@
         "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/provenance"
       },
       "minItems": 1,
-      "description": "One label for each kind of evidence behind the figure. Contract terms need none."
+      "description": "One label for each kind of evidence behind the figure. The price, read from a contract, adds `configured` by itself."
     },
     "signature": {
       "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/signature"

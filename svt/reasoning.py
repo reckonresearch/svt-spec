@@ -46,8 +46,9 @@ def prove(leaves: list[bytes], index: int) -> list[str | None]:
 
 
 def verify(root: str, count: int, index: int, salt: bytes, fingerprint: bytes,
-           path: list[str | None]) -> bool:
-    if not 0 <= index < count:
+           path: list[str | None], table: frozenset[bytes]) -> bool:
+    """`table` holds every row of the named model's embedding table. Any other value is not a token."""
+    if not 0 <= index < count or fingerprint not in table:
         return False
     node, pos, width = leaf(index, salt, fingerprint), index, count
     for sib in path:

@@ -21,6 +21,7 @@
     "currency",
     "price_per_msvt",
     "reservation_fee",
+    "reservation",
     "open_weights",
     "weights_sha256",
     "reasoning_price_per_million",
@@ -78,7 +79,38 @@
       "description": "Per million Served Tokens."
     },
     "reservation_fee": {
-      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money"
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money",
+      "description": "For each period of `reservation`. Zero when capacity is not reserved."
+    },
+    "reservation": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "period",
+            "capacity"
+          ],
+          "properties": {
+            "period": {
+              "enum": [
+                "hour",
+                "day",
+                "month",
+                "year"
+              ]
+            },
+            "capacity": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "What the reservation fee covers. Null when there is no fee."
     },
     "open_weights": {
       "type": "boolean"

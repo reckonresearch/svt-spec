@@ -252,6 +252,16 @@
    "tier": 3
   },
   {
+   "id": "upload_allowance_per_input_token_ns",
+   "value": 10000,
+   "unit": "ns per input token (0.01 ms)",
+   "article": "VII.3",
+   "parameter": "Extra time allowed between signing a request and its arrival, per declared input token",
+   "rationale": "A request arrives when its last byte does. At about 4 bytes a token, 0.01 ms a token suits an uplink of 3.2 Mbit/s, so a long prompt on an ordinary connection is not refused. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
    "id": "bias_floor_ns",
    "value": 1000000,
    "unit": "ns (1 ms)",
@@ -266,7 +276,7 @@
    "value": 2,
    "unit": "times the rate the probes showed",
    "article": "VII.2",
-   "parameter": "Largest shortfall the Meter credits to Buyers' receipts (R-9.6) or expected cache (R-5.5), as a multiple of the probes' own rate",
+   "parameter": "Largest correction the Meter credits to Buyers' receipts (R-9.6), expected cache (R-5.5) or tokens beyond the Seller's log (R-5.4), as a multiple of the probes' own rate",
    "rationale": "Loss varies from Buyer to Buyer, so the probes' rate alone would be too tight. Twice that rate bounds what a false receipt can win. My pick.",
    "source": "my pick",
    "tier": 3
@@ -342,7 +352,7 @@
    "unit": "ppm of a Served Token",
    "article": "II.4; VI.3",
    "parameter": "Input and Cached Input weights by context band: C1 up to 200,000 input tokens, 0.17 and 0.017; C2 above, 0.34 and 0.034",
-   "rationale": "0.17 is the median of three sellers' published input-to-output price ratios: 0.125 (Google, Gemini 2.5 Pro), 0.167 (OpenAI, GPT-5.5) and 0.20 (Anthropic). Cached input at one tenth of input is the usual list discount. The break at 200,000 tokens and the doubling above it follow Google's published list. Touchmark's 0.20 and 0.02 is a precedent, not the basis. List prices carry margin as well as cost, so a measured prefill study should replace this.",
+   "rationale": "0.17 is the median of three sellers' published input-to-output price ratios: 0.125 (Google, Gemini 2.5 Pro), 0.167 (OpenAI, GPT-5.5) and 0.20 (Anthropic). Cached input at one tenth of input is the usual list discount. The break at 200,000 tokens and the doubled input price above it follow Google's published list. Google raises its output price there too, by about half. A Served Token has one price at every length, so long input is set against that one price and the weight doubles. My pick. Touchmark's 0.20 and 0.02 is a precedent, not the basis. List prices carry margin as well as cost, so a measured prefill study should replace this.",
    "source": "Google, OpenAI and Anthropic published API price lists, read December 31, 2026",
    "tier": 1
   },
@@ -451,7 +461,7 @@
    "unit": "distinct items per suite per window",
    "article": "X.1",
    "parameter": "Smallest sample on which a floor verdict may be given",
-   "rationale": "At 1,000 distinct items a shortfall of 3.5 to 4.7 points is found with 80% power, depending on the threshold. Smaller shortfalls need more items. The public suites are smaller than this, so the sealed pool must extend them. My pick.",
+   "rationale": "At 1,000 distinct items a shortfall of 3.5 to 4.7 points is found with 80% power, depending on the threshold. Smaller shortfalls need more items. Some public suites are smaller than this, so the sealed pool must extend them. My pick.",
    "source": "my pick; exact binomial power",
    "tier": 3
   },
@@ -471,7 +481,7 @@
    "unit": "leaves per audited request, or all if fewer",
    "article": "II.3",
    "parameter": "Reasoning Token commitment: leaves opened at random on audit",
-   "rationale": "If 10% of the leaves are false, 32 openings find one with 96.6% probability. My pick.",
+   "rationale": "If 10% of the leaves hold something other than a row of the embedding table, 32 openings find one with 96.6% probability. It does not find leaves that hold real rows the model never generated. My pick.",
    "source": "my pick; exact binomial",
    "tier": 3
   },

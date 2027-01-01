@@ -18,6 +18,7 @@
     "price_label",
     "registry",
     "charges_prepaid",
+    "amount_charged",
     "bond_balance",
     "prior_periods",
     "material_changes"
@@ -126,6 +127,17 @@
     },
     "charges_prepaid": {
       "type": "boolean"
+    },
+    "amount_charged": {
+      "anyOf": [
+        {
+          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "What the Seller charged for the period, reservation fee apart. Null when it charged exactly what its records claim."
     },
     "bond_balance": {
       "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money"

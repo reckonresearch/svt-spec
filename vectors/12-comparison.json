@@ -1335,6 +1335,7 @@
        "currency": "USD",
        "price_per_msvt": "20.000000",
        "reservation_fee": "0.000000",
+       "reservation": null,
        "open_weights": true,
        "weights_sha256": "abababababababababababababababababababababababababababababababab",
        "reasoning_price_per_million": "10.000000",
@@ -1361,7 +1362,7 @@
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-        "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
+        "value": "5qvZ1w1wqomR4arCecGkRqBiY9rFdeUhh5pGPxPTse4LSEa7km2MyG6-GwqyFM5bxm2cVEXnjXSpY2dWm6I7AA"
        }
       },
       "registry": [
@@ -1383,6 +1384,7 @@
        }
       ],
       "charges_prepaid": true,
+      "amount_charged": null,
       "bond_balance": "10000.000000",
       "prior_periods": [],
       "material_changes": []
@@ -1721,7 +1723,8 @@
         "not_before": "2027-01-01T00:00:00.000000000Z",
         "not_after": "2028-01-01T00:00:00.000000000Z",
         "revoked_at": null,
-        "invalid_from": null
+        "invalid_from": null,
+        "proof": null
        },
        {
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
@@ -1731,7 +1734,8 @@
         "not_before": "2027-01-01T00:00:00.000000000Z",
         "not_after": "2028-01-01T00:00:00.000000000Z",
         "revoked_at": null,
-        "invalid_from": null
+        "invalid_from": null,
+        "proof": null
        },
        {
         "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
@@ -1741,7 +1745,8 @@
         "not_before": "2027-01-01T00:00:00.000000000Z",
         "not_after": "2028-01-01T00:00:00.000000000Z",
         "revoked_at": null,
-        "invalid_from": null
+        "invalid_from": null,
+        "proof": null
        }
       ]
      }

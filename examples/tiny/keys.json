@@ -11,7 +11,8 @@
       "not_before": "2027-01-01T00:00:00.000000000Z",
       "not_after": "2028-01-01T00:00:00.000000000Z",
       "revoked_at": null,
-      "invalid_from": null
+      "invalid_from": null,
+      "proof": null
     },
     {
       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
@@ -21,7 +22,8 @@
       "not_before": "2027-01-01T00:00:00.000000000Z",
       "not_after": "2028-01-01T00:00:00.000000000Z",
       "revoked_at": null,
-      "invalid_from": null
+      "invalid_from": null,
+      "proof": null
     },
     {
       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
@@ -31,7 +33,8 @@
       "not_before": "2027-01-01T00:00:00.000000000Z",
       "not_after": "2028-01-01T00:00:00.000000000Z",
       "revoked_at": null,
-      "invalid_from": null
+      "invalid_from": null,
+      "proof": null
     }
   ]
 }

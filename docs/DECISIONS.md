@@ -109,3 +109,21 @@ The Constitution sets when the duty to disclose begins. It does not forbid discl
 ## D22. Small shortfalls are credited first
 
 **Convention.** Receipts can ask for more than the limit allows. Sharing the limit in proportion would pay part of every false claim. Taking the largest first would reward the boldest. Loss in a network is usually spread thin, so the smallest go first.
+
+## D23. A key's owner is bound until it publishes the loss
+
+**Convention.** A thief can date a document back, so the true cut-off is when control was lost. Only the owner knows that, and the owner gains by naming an early date: a Buyer could void its bill. v1.0 voids documents from the published revocation at once, and from the stated loss only when a dispute panel finds it proved.
+
+| Option | Who can cheat |
+| --- | --- |
+| Void from the owner's stated date | Any owner, against its own debts |
+| Void from publication only | A thief, with documents dated back |
+| Publication at once, the earlier date once proved (chosen) | A thief, until the panel decides |
+
+## D24. Tokens left out of the log
+
+**Convention.** A Seller that leaves late tokens out of its log looks faster than it is. The Buyer's receipt shows the gap, and a Buyer could invent one. So the gap is always reported, and it changes the input charge only as far as probes show that the Seller logs too few. Section 11 uses the governing count, so on a request with the finding `TOKENS_NOT_LOGGED` its compliance rate may be too high.
+
+## D25. The first transit bound includes upload time
+
+**Convention.** A long prompt takes time to send. Without the 0.01 ms per token, a Seller would have to refuse honest requests from slow connections.

@@ -25,6 +25,7 @@
     "governing_record",
     "reconstruction_cost_borne_by",
     "outcomes",
+    "charged",
     "gross_charge",
     "net_charge",
     "refund",
@@ -221,6 +222,9 @@
         }
       }
     },
+    "charged": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money"
+    },
     "gross_charge": {
       "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money"
     },
@@ -311,6 +315,7 @@
               "CONFLICTING_BUYER_RECORDS",
               "CONFLICTING_SELLER_RECORDS",
               "COUNTERSIGNATURE_INVALID",
+              "MATERIAL_CHANGE_LATE",
               "NO_PROBE_EVIDENCE",
               "ONE_SIDED_DIFFERENCES",
               "REASONING_AUDIT_FAILED",
@@ -318,7 +323,8 @@
               "RECORD_DIGEST_MISMATCH",
               "REQUEST_NOT_AUTHORIZED",
               "SELLER_RECORD_INVALID",
-              "SELLER_RECORD_MISSING"
+              "SELLER_RECORD_MISSING",
+              "TOKENS_NOT_LOGGED"
             ]
           }
         }

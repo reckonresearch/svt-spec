@@ -34,7 +34,8 @@
           "not_before",
           "not_after",
           "revoked_at",
-          "invalid_from"
+          "invalid_from",
+          "proof"
         ],
         "properties": {
           "key_id": {
@@ -81,7 +82,19 @@
                 "type": "null"
               }
             ],
-            "description": "Documents issued at or after this moment are void. It may precede revoked_at."
+            "description": "When control of the key was lost, as its owner states. It may precede revoked_at."
+          },
+          "proof": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The decision under Article VII, Section 5 that proves invalid_from. Null until there is one."
           }
         }
       }

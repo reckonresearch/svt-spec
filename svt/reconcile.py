@@ -38,6 +38,7 @@ class Request:
     bias: int = 0
     probed: bool = False
     loss_rate: Fraction = Fraction(0)
+    produced: Fraction = Fraction(0)  # output tokens the input is spread over (R-5.4)
     receipt_holds: bool = False  # the reconstruction follows the Buyer's receipt (R-9.6)
     reasoning_ok: bool = True
     tag: str | None = None
@@ -86,15 +87,15 @@ def bond_required(trailing_90_day_billings: str) -> str:
 
 
 def charge(rec: dict[str, Any], served: int | None, label: dict[str, Any], cached: int | None = None,
-           reasoning_ok: bool = True) -> Fraction:
+           reasoning_ok: bool = True, produced: Fraction | None = None) -> Fraction:
     """Charge for one request. With served=None, the gross charge its record claims (R-9.8)."""
     claimed = rec["output_tokens"]
     count = claimed if served is None else served
     if count == 0:
         return Fraction(0)  # nothing was delivered, so nothing that accompanies it is billed
-    share = Fraction(1) if served is None or claimed == 0 else min(Fraction(1), Fraction(count, claimed))
-    units = count + share * input_equivalents_ppm(
-        rec["input_tokens"], rec["cached_input_tokens"] if cached is None else cached) * MILLION
+    share = Fraction(1) if served is None or claimed == 0 else min(Fraction(1), count / (produced or Fraction(claimed)))
+    known = min(rec["cached_input_tokens"], rec["input_tokens"]) if cached is None else cached
+    units = count + share * input_equivalents_ppm(rec["input_tokens"], known) * MILLION
     total = units * Fraction(label["price_per_msvt"]) * MILLION
     if reasoning_ok and rec["reasoning"] is not None and label["reasoning_price_per_million"] is not None:
         total += share * rec["reasoning"]["count"] * Fraction(label["reasoning_price_per_million"]) * MILLION
@@ -116,6 +117,8 @@ def check_record(rec: dict[str, Any], terms: dict[str, Any], keys: dict[str, Any
             raise SvtError(f"record {name} is {rec[name]}, the contract says {label[name]}")
     if rec["cached_input_tokens"] > rec["input_tokens"]:
         raise SvtError("record reports more cached input than input")
+    if rec["output_tokens"] < sum(d["tokens"] for d in rec["deliveries"]):
+        raise SvtError("record claims fewer tokens than it logged as delivered")
     _check_clock(rec)
     times = [parse(rec["received_at"])] + [parse(d["at"]) for d in rec["deliveries"]]
     if times != sorted(times):
@@ -128,7 +131,8 @@ def check_record(rec: dict[str, Any], terms: dict[str, Any], keys: dict[str, Any
             raise SvtError(f"record {name} differs from the Buyer's signed request")
     _check_clock(auth)
     slack = P["transit_allowance_ns"] + auth["clock"]["uncertainty_ns"] + rec["clock"]["uncertainty_ns"]
-    if abs(times[0] - parse(auth["issued_at"])) > slack:
+    upload = P["upload_allowance_per_input_token_ns"] * rec["input_tokens"]
+    if not -slack <= times[0] - parse(auth["issued_at"]) <= slack + upload:
         raise SvtError("arrival time is too far from the time the Buyer signed the request")
 
 
@@ -187,7 +191,7 @@ def _excluded(rid: str, docs: list[dict[str, Any]], terms: dict[str, Any]) -> Re
     claimed, gross = 0, Fraction(0)
     for doc in docs:
         counts = [doc.get(k) for k in ("output_tokens", "input_tokens", "cached_input_tokens")]
-        readable = all(type(c) is int and c >= 0 for c in counts) and counts[2] <= counts[1] and _readable_reasoning(doc)
+        readable = all(type(c) is int and c >= 0 for c in counts) and _readable_reasoning(doc)
         if readable:  # else it states no claim
             gross += charge(doc, None, terms["price_label"])
             claimed += doc["output_tokens"]
@@ -204,21 +208,25 @@ def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[
             continue
         same_floor = pr["grade"] == label["grade"] and pr["floor_version"] == label["floor_version"]
         logged, got = pr["delivery"]["tokens_logged"], pr["delivery"]["tokens_received"]
-        lost = got < logged and not within_tolerance(logged, got)
+        apart = not within_tolerance(logged, got)
         out.append({"start": parse(pr["window"]["start"]), "end": parse(pr["window"]["end"]), "doc": pr,
                     "own": pr["deployment_id"] == label["deployment_id"],
                     "verdict": verdict(pr) if same_floor else "insufficient",
-                    "loss": Fraction(logged - got, logged) if lost else Fraction(0)})
+                    "loss": Fraction(logged - got, logged) if apart and got < logged else Fraction(0),
+                    "unlogged": (Fraction(got - logged, logged) if logged else Fraction(1)) if apart and got > logged else Fraction(0)})
     return out
 
 
 def _is_qualified(terms: dict[str, Any], windows: list[dict[str, Any]], changes: list[int], at: int) -> bool:
     """R-2.2. A registry entry ends at a later failed window of the Seller's Grade, or at a Material Change."""
     label = terms["price_label"]
+    bans = [s for e in terms["registry"] if e["grade"] == label["grade"] for s in e["suspensions"]]
     for entry in terms["registry"]:
         if entry["deployment_id"] != label["deployment_id"] or not qualified(entry, label, at):
             continue
         began = parse(entry["qualified_from"])
+        if any(began <= parse(s["from"]) <= at and (s["to"] is None or at < parse(s["to"])) for s in bans):
+            continue
         if (not any(w["verdict"] == "fail" and began <= w["end"] <= at for w in windows)
                 and not any(began < t <= at for t in changes)):
             return True
@@ -233,17 +241,20 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
     label = terms["price_label"]
     verify(label, keys, role="seller", owner=terms["seller_id"])
     check_label(label)
-    changes = []
+    changes, late = [], False
     for notice in terms["material_changes"]:
         verify(notice, keys, role="seller", owner=terms["seller_id"])
         if notice["from_deployment_id"] == label["deployment_id"]:
             changes.append(parse(notice["effective_at"]))
+            late = late or parse(notice["issued_at"]) >= changes[-1]
     windows = _windows(terms, probe_log, keys)
     own = [w for w in windows if w["own"]]
     start, end = parse(terms["period"]["start"]), parse(terms["period"]["end"])
     sent = sum(w["doc"]["probes_sent"] for w in own)
     seen = sum(w["doc"]["requests_observed"] for w in own)
     out = Settlement([], [], set(), Fraction(sent, seen) if seen else Fraction(0), [])
+    if late:
+        out.find("MATERIAL_CHANGE_LATE", "", "a Material Change was announced after it took effect")
 
     def ours(log: list[dict[str, Any]]) -> list[dict[str, Any]]:
         return [d for d in _distinct(log) if d.get("contract_id") == terms["contract_id"] and isinstance(d.get("request_id"), str)]
@@ -252,14 +263,13 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
         t = _time(doc, name)
         return t is None or start <= t < end
 
-    # Documents of another contract or period leave first, so they cannot conflict with these.
-    here = ours(seller_log)
-    recorded = {d["request_id"] for d in here}
-    records = _by_request([d for d in here if inside(d, "received_at")])
+    # A request ID is unique within a contract, so documents conflict across periods too.
+    recorded = _by_request(ours(seller_log))
+    records = {rid: part for rid, docs in recorded.items() if (part := [d for d in docs if inside(d, "received_at")])}
     receipts: dict[str, dict[str, Any]] = {}
-    signed = [d for d in ours(buyer_log) if d["request_id"] in records
-              or (d["request_id"] not in recorded and inside(d, "issued_at"))]
-    for rid, docs in sorted(_by_request(signed).items()):
+    for rid, docs in sorted(_by_request(ours(buyer_log)).items()):
+        if rid not in records and (rid in recorded or not any(inside(d, "issued_at") for d in docs)):
+            continue
         if len(docs) > 1:
             out.find("CONFLICTING_BUYER_RECORDS", rid, "different documents carry this request ID")
             continue
@@ -269,11 +279,12 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
         except (SvtError, SignatureError) as exc:
             out.find("COUNTERSIGNATURE_INVALID", rid, str(exc))
 
-    audits = {a["request_id"]: False for w in own for a in w["doc"]["reasoning_audits"] if not a["passed"]}
+    audits = {a["request_id"] for w in own for a in w["doc"]["reasoning_audits"]
+              if not a["passed"] and a["contract_id"] == terms["contract_id"]}
     for rid in sorted(records):
         docs, receipt = records[rid], receipts.get(rid)
         code = note = ""
-        if len(docs) > 1:
+        if len(recorded[rid]) > 1:
             code, note = "CONFLICTING_SELLER_RECORDS", "different documents carry this request ID"
         else:
             try:
@@ -292,14 +303,21 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
             out.find("RECORD_DIGEST_MISMATCH", rid, "the Buyer countersigned a different Seller record")
         near = [w for w in own if w["start"] <= at < w["end"]]
         bias = max((w["doc"]["timing_bias_ns"] for w in near), default=0)
+        got = expand(receipt["receipts"]) if receipt else []
+        claimed = rec["output_tokens"]
+        unlogged = max((w["unlogged"] for w in near), default=Fraction(0))
+        most = claimed * (1 + P["loss_credit_factor"] * unlogged)
+        if len(got) > claimed:
+            out.find("TOKENS_NOT_LOGGED", rid, f"the Buyer countersigned {len(got)} tokens, the record claims {claimed}")
         if rid in audits:
             out.find("REASONING_AUDIT_FAILED", rid, "an opened leaf did not match the signed commitment")
         out.requests.append(Request(
             rid, rec["output_tokens"], charge(rec, None, label), at, rec, receipt,
             Context(label, _is_qualified(terms, windows, changes, at), not any(w["verdict"] == "fail" for w in near)),
-            expand(rec["deliveries"]), expand(receipt["receipts"]) if receipt else [], rec["cached_input_tokens"],
+            expand(rec["deliveries"]), got, rec["cached_input_tokens"],
             P["transit_allowance_ns"] + rec["clock"]["uncertainty_ns"] + (receipt["clock"]["uncertainty_ns"] if receipt else 0),
             bias if bias > P["bias_floor_ns"] else 0, bool(near), max((w["loss"] for w in near), default=Fraction(0)),
+            produced=max(Fraction(claimed), min(Fraction(len(got)), most)),
             reasoning_ok=rid not in audits, tag=rec["authorization"]["tag"]))
     for rid in sorted(set(receipts) - set(records)):
         out.find("SELLER_RECORD_MISSING", rid, "the Buyer countersigned a request the Seller did not record")
@@ -308,7 +326,7 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
     out.requests.sort(key=lambda r: r.request_id)
 
     usable = [r for r in out.requests if r.record is not None]
-    _settle_cache(out, usable, own)
+    _settle_cache(out, usable, own, terms["contract_id"])
     _weigh_receipts(usable)
     for r in out.requests:
         for side in SIDES:
@@ -354,18 +372,21 @@ def _weigh_receipts(usable: list[Request]) -> None:
         r.receipt_holds = r.receipt_holds or r.request_id in taken
 
 
-def _settle_cache(out: Settlement, usable: list[Request], own: list[dict[str, Any]]) -> None:
+def _settle_cache(out: Settlement, usable: list[Request], own: list[dict[str, Any]], contract: str) -> None:
     """Correct cached input where probes prove that records understate it (R-5.5)."""
-    truth: dict[str, int] = {}
+    # A probe may run under any contract on this Deployment, so findings are named by contract and request.
+    found: dict[tuple[str, str], tuple[int, int]] = {}
     for w in own:
-        for c in w["doc"]["cache_findings"]:  # two findings on one request: the larger holds
-            truth[c["request_id"]] = max(truth.get(c["request_id"], 0), c["cached_input_tokens"])
-    understated = known = 0
+        for c in w["doc"]["cache_findings"]:  # two findings on one request: the larger figure holds
+            at = (c["contract_id"], c["request_id"])
+            found[at] = max(found.get(at, (0, 0)), (c["cached_input_tokens"], c["recorded_cached_input_tokens"]))
+    known = sum(fact for fact, _ in found.values())
+    understated = sum(max(0, fact - recorded) for fact, recorded in found.values())
+    truth = {rid: fact for (c, rid), (fact, _) in found.items() if c == contract}
     for r in usable:
         if r.request_id not in truth:
             continue
         fact = min(truth[r.request_id], r.record["input_tokens"])
-        known, understated = known + fact, understated + max(0, fact - r.cached)
         if fact != r.cached:
             out.find("CACHE_MISREPORTED", r.request_id, f"record says {r.cached}, a probe shows {fact}")
             r.cached = fact
@@ -422,7 +443,7 @@ def governing_side(s: Settlement) -> tuple[str, dict[str, int]]:
 
 
 def owed(r: Request, served: int, label: dict[str, Any]) -> Fraction:
-    return Fraction(0) if r.record is None else charge(r.record, served, label, r.cached, r.reasoning_ok)
+    return Fraction(0) if r.record is None else charge(r.record, served, label, r.cached, r.reasoning_ok, r.produced)
 
 
 def reconcile(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: list[dict[str, Any]],
@@ -451,6 +472,9 @@ def reconcile(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log
         refund, extra_due = refund + max(Fraction(0), r.gross - n), extra_due + max(Fraction(0), n - r.gross)
         rows.append({"request_id": r.request_id, "claimed": r.claimed, **{w: r.outcomes[w].count(SERVED) for w in SIDES},
                      "governing": served, "net_charge": fmt(n)})
+    # What was charged may differ from what the records claim. The difference is settled too.
+    charged = gross if terms["amount_charged"] is None else Fraction(terms["amount_charged"])
+    refund = max(Fraction(0), refund + charged - gross)
     prepaid, bond = terms["charges_prepaid"], Fraction(terms["bond_balance"])
     draw = min(refund, bond) if prepaid else Fraction(0)
     signed = [r for r in s.requests if r.receipt is not None]
@@ -470,7 +494,7 @@ def reconcile(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log
         "counts": {**counts, "governing": counts[basis]}, "countersigned": countersigned,
         "within_tolerance": basis == "seller", "tolerance_ppm": P["acceptance_tolerance_ppm"], "governing_record": basis,
         "reconstruction_cost_borne_by": bearer, "outcomes": {k: reasons[k] for k in OUTCOMES}, "currency": label["currency"],
-        "gross_charge": fmt(gross), "net_charge": fmt(net), "refund": fmt(refund),
+        "charged": fmt(charged), "gross_charge": fmt(gross), "net_charge": fmt(net), "refund": fmt(refund),
         "additional_charge": fmt(extra_due), "refund_from_bond": fmt(draw),
         "refund_unfunded": fmt(refund - draw if prepaid else Fraction(0)),
         "requests": rows, "findings": sorted(s.findings, key=lambda f: (f["request_id"], f["code"])),

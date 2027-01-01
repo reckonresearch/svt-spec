@@ -41,6 +41,7 @@
     "currency": "USD",
     "price_per_msvt": "20.000000",
     "reservation_fee": "0.000000",
+    "reservation": null,
     "open_weights": true,
     "weights_sha256": "abababababababababababababababababababababababababababababababab",
     "reasoning_price_per_million": "10.000000",
@@ -67,7 +68,7 @@
     "signature": {
       "alg": "Ed25519",
       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-      "value": "1EMTNdQmuHb5dMgZko2eQGcd2edOSe1-wYoNf0zU8IAI69Q9QRMXlg9kBmjSmbJEohD2fcljX7E_bsnM7lo7Cw"
+      "value": "5qvZ1w1wqomR4arCecGkRqBiY9rFdeUhh5pGPxPTse4LSEa7km2MyG6-GwqyFM5bxm2cVEXnjXSpY2dWm6I7AA"
     }
   },
   "registry": [
@@ -89,6 +90,7 @@
     }
   ],
   "charges_prepaid": true,
+  "amount_charged": null,
   "bond_balance": "10000.000000",
   "prior_periods": [],
   "material_changes": []

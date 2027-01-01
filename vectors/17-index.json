@@ -573,6 +573,373 @@
    }
   },
   {
+   "id": "V-17.1-c",
+   "title": "Quotes have no Buyer: alone they make no print",
+   "rules": [
+    "R-17.1"
+   ],
+   "op": "index",
+   "input": {
+    "inputs": [
+     {
+      "tier": "quote",
+      "seller_group": "s0",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "90.000000",
+      "meter_certificate": null,
+      "evidence_digest": "61310a9fa212b45ffe27db9fa1895c9253b05a612cfa3e938320a1c09f9fc289"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s1",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "91.000000",
+      "meter_certificate": null,
+      "evidence_digest": "d213c5383d59bc060266adae2f78f8a54a4c50583c442beb888893df13746e9f"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s2",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "92.000000",
+      "meter_certificate": null,
+      "evidence_digest": "b65d255067d5baf627dd2220b3791ef0ccd61391a24dd9d35a7fa9e7d2ea1224"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s3",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "93.000000",
+      "meter_certificate": null,
+      "evidence_digest": "8b79beee5efdb0a6fcf1a26891c55c9e832d993beafd94c9a5a9d970bc8cf80d"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s0",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "94.000000",
+      "meter_certificate": null,
+      "evidence_digest": "36431ce4ea1698d7fb5fb27bc0d3ae178adc33001dad77f7b56e8ed3abd04d2b"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s1",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "95.000000",
+      "meter_certificate": null,
+      "evidence_digest": "e4e87816725307ae4dc79c835e5056d4ee76ec47ff5293a2b97696b14e7a55a1"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s2",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "96.000000",
+      "meter_certificate": null,
+      "evidence_digest": "b2429475009480b9e6cadf161329a0eaecc3a50b86bea82dd4897d81b422815d"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s3",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "97.000000",
+      "meter_certificate": null,
+      "evidence_digest": "ca05ad96d9652575d2b638e6a5c5ea4069551a318b20a8031b61993cea36424a"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s0",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "98.000000",
+      "meter_certificate": null,
+      "evidence_digest": "f6254dd107c04429f15e98b89425845c87c7453c120feafc7f2bb077ee450672"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s1",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "99.000000",
+      "meter_certificate": null,
+      "evidence_digest": "2bb38cef3db99f0a7fed1fb0b0dbfe25c9f0e01a300d539e106f761263eb5775"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s2",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "100.000000",
+      "meter_certificate": null,
+      "evidence_digest": "f1bcf625b565f7645996dbcdb660e52298cfa96231e63c9ab50505a59e15d56f"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s3",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "101.000000",
+      "meter_certificate": null,
+      "evidence_digest": "9a8f284e4ec8426462898b663e41c9b49b95c5961fcdaa82ded8bc1736f04a33"
+     }
+    ],
+    "register": [
+     "CERT-0001"
+    ]
+   },
+   "expect": {
+    "withheld": true
+   }
+  },
+  {
+   "id": "V-17.1-d",
+   "title": "They fill out the count of inputs beside real trades",
+   "rules": [
+    "R-17.1"
+   ],
+   "op": "index",
+   "input": {
+    "inputs": [
+     {
+      "tier": "settled",
+      "seller_group": "s0",
+      "buyer_group": "b0",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "20.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "2554fa50c486178a023cae535a25caafb256765cfc426e0e528125f1d1dd9385"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s1",
+      "buyer_group": "b1",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "21.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "b3d89656b77628e357fbd5b36447e09506b7a8b1b079b03fecda87c46185d797"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s2",
+      "buyer_group": "b2",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "22.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "a5be9993cdee4df49bd9c422ef72c30a1ceedaa622c8afcdfd909eb255a26d85"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s3",
+      "buyer_group": "b0",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "23.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "565c1c5745eee12a0676af5a23b27e51985d0967e0c1a078c82288c781591016"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s0",
+      "buyer_group": "b1",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "24.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "9c03536ec1fb1fc00044ea7e98df0de47c01fecd1e8bb393a15ee06eca145c41"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s1",
+      "buyer_group": "b2",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "25.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "5fe0b9bb6b6d8124a8335be43ffea421e6255f58482785e81c254eda5591f846"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s0",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "90.000000",
+      "meter_certificate": null,
+      "evidence_digest": "61310a9fa212b45ffe27db9fa1895c9253b05a612cfa3e938320a1c09f9fc289"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s1",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "91.000000",
+      "meter_certificate": null,
+      "evidence_digest": "d213c5383d59bc060266adae2f78f8a54a4c50583c442beb888893df13746e9f"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s2",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "92.000000",
+      "meter_certificate": null,
+      "evidence_digest": "b65d255067d5baf627dd2220b3791ef0ccd61391a24dd9d35a7fa9e7d2ea1224"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s3",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "93.000000",
+      "meter_certificate": null,
+      "evidence_digest": "8b79beee5efdb0a6fcf1a26891c55c9e832d993beafd94c9a5a9d970bc8cf80d"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s0",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "94.000000",
+      "meter_certificate": null,
+      "evidence_digest": "36431ce4ea1698d7fb5fb27bc0d3ae178adc33001dad77f7b56e8ed3abd04d2b"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s1",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "95.000000",
+      "meter_certificate": null,
+      "evidence_digest": "e4e87816725307ae4dc79c835e5056d4ee76ec47ff5293a2b97696b14e7a55a1"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s2",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "96.000000",
+      "meter_certificate": null,
+      "evidence_digest": "b2429475009480b9e6cadf161329a0eaecc3a50b86bea82dd4897d81b422815d"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s3",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "97.000000",
+      "meter_certificate": null,
+      "evidence_digest": "ca05ad96d9652575d2b638e6a5c5ea4069551a318b20a8031b61993cea36424a"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s0",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "98.000000",
+      "meter_certificate": null,
+      "evidence_digest": "f6254dd107c04429f15e98b89425845c87c7453c120feafc7f2bb077ee450672"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s1",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "99.000000",
+      "meter_certificate": null,
+      "evidence_digest": "2bb38cef3db99f0a7fed1fb0b0dbfe25c9f0e01a300d539e106f761263eb5775"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s2",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "100.000000",
+      "meter_certificate": null,
+      "evidence_digest": "f1bcf625b565f7645996dbcdb660e52298cfa96231e63c9ab50505a59e15d56f"
+     },
+     {
+      "tier": "quote",
+      "seller_group": "s3",
+      "buyer_group": null,
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "101.000000",
+      "meter_certificate": null,
+      "evidence_digest": "9a8f284e4ec8426462898b663e41c9b49b95c5961fcdaa82ded8bc1736f04a33"
+     }
+    ],
+    "register": [
+     "CERT-0001"
+    ]
+   },
+   "expect": {
+    "withheld": false,
+    "inputs_used": 18
+   }
+  },
+  {
    "id": "V-17.2-a",
    "title": "Nine inputs: withheld",
    "rules": [
@@ -2768,6 +3135,122 @@
    "expect": {
     "withheld": true,
     "inputs_used": 0
+   }
+  },
+  {
+   "id": "V-17.10-a",
+   "title": "A seller's statement that leaves out R-17.10 is refused",
+   "rules": [
+    "R-17.10"
+   ],
+   "op": "conform",
+   "input": {
+    "type": "svt.conformance-statement",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "party_id": "seller-example",
+    "role": "seller",
+    "rules": [
+     {
+      "id": "R-1.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.4"
+     },
+     {
+      "id": "R-1.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.6"
+     },
+     {
+      "id": "R-2.8",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-2.8"
+     },
+     {
+      "id": "R-3.7",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-3.7"
+     },
+     {
+      "id": "R-4.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-4.4"
+     },
+     {
+      "id": "R-6.10",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.10"
+     },
+     {
+      "id": "R-8.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.6"
+     },
+     {
+      "id": "R-8.13",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.13"
+     },
+     {
+      "id": "R-8.14",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.14"
+     },
+     {
+      "id": "R-9.11",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.11"
+     },
+     {
+      "id": "R-9.13",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.13"
+     },
+     {
+      "id": "R-9.16",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.16"
+     },
+     {
+      "id": "R-10.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.5"
+     },
+     {
+      "id": "R-10.14",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.14"
+     },
+     {
+      "id": "R-11.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-11.4"
+     },
+     {
+      "id": "R-19.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.4"
+     },
+     {
+      "id": "R-20.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-20.1"
+     }
+    ],
+    "vectors": {
+     "suite_digest": "29a6a5e3c39862766d200557894f42fe0afed05234816b0ca9cbb59bbc1d6023",
+     "passed": 1,
+     "failed": 0
+    },
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "R-17.10"
    }
   }
  ]

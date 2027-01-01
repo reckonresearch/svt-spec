@@ -68,9 +68,10 @@ def verify(doc: dict[str, Any], key_list: dict[str, Any], role: str | None = Non
     issued = parse(doc["issued_at"])
     if not parse(entry["not_before"]) <= issued < parse(entry["not_after"]):
         raise SignatureError("document was issued outside the key's validity period")
-    # A revoked key voids everything from `invalid_from`, which may precede the revocation:
-    # a thief can backdate, so the cut-off is when control was lost, not when it was noticed.
-    if entry["invalid_from"] is not None and issued >= parse(entry["invalid_from"]):
+    # The owner of a key states when control was lost. Its word alone cannot undo what the key
+    # signed before the revocation was public, or a party could void its own debts.
+    since = entry["invalid_from"] if entry["proof"] is not None else entry["revoked_at"]
+    if since is not None and issued >= parse(since):
         raise SignatureError("key was revoked as of this document's issue time")
     try:
         Ed25519PublicKey.from_public_bytes(raw).verify(unb64(sig["value"]), _payload(doc))

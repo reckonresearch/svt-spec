@@ -30,10 +30,11 @@ def sufficient(inputs: list[dict[str, Any]]) -> bool:
         volume[x["seller_group"]] += x["volume"]
     bought: dict[str, Fraction] = defaultdict(Fraction)
     for x in inputs:
-        bought[x["buyer_group"]] += x["volume"]
+        if x["buyer_group"] is not None:  # a firm quote has no Buyer yet
+            bought[x["buyer_group"]] += x["volume"]
     total = sum(volume.values())
     return (len(inputs) >= m["transactions"] and len(volume) >= m["sellers"]
-            and len(bought) >= m["buyers"] and total > 0 and max(bought.values()) * PPM <= m["largest_buyer_ppm"] * total
+            and len(bought) >= m["buyers"] and total > 0 and max(bought.values()) * PPM <= m["largest_buyer_ppm"] * sum(bought.values())
             and max(volume.values()) * PPM <= m["largest_seller_ppm"] * total)
 
 

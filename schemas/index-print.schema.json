@@ -140,8 +140,16 @@
             "minLength": 1
           },
           "buyer_group": {
-            "type": "string",
-            "minLength": 1
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null for a firm quote, and only then."
           },
           "served_tokens": {
             "type": "integer",
