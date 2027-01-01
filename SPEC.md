@@ -191,7 +191,7 @@ Why: Article III, Section 1 bars billing for tokens that did not reach the Buyer
 
 *When the Seller logs too few.* A Seller could leave late tokens out of its log, so that the rest look like the whole answer. When the Buyer countersigned more tokens than the record claims, the Meter reports `TOKENS_NOT_LOGGED`. The *unlogged rate* of a request is the largest, among the Deployment's sound probe windows (Section 9) that hold its arrival, of (tokens received - tokens logged) / tokens logged, or 1 if none was logged and some were received. It is zero where the difference is within the acceptance tolerance. The tokens produced are then the tokens the Buyer countersigned, up to the claim times (1 + twice the unlogged rate), and never below the claim.
 
-**R-5.5** When a probe finding names a request of this contract, the Meter MUST use its cached input, and report `CACHE_MISREPORTED` if the record differs. Of two findings on one request, the larger holds. For other requests whose countersignature expects more cached input than the record states, the Meter MUST credit the Buyer's figure (`CACHE_CORRECTED`) up to the limit below, and report the rest as `CACHE_DISPUTED`, which changes no charge. Cached input never exceeds the request's input. `[II.4; VII.2; VII.5 · meter · computed]`
+**R-5.5** When a probe finding names a request of this contract, the Meter MUST use its cached input, and report `CACHE_MISREPORTED` if the record differs. Of two findings on one request, the larger holds. For other requests whose countersignature expects more cached input than the record states, the Meter MUST credit the Buyer's figure (`CACHE_CORRECTED`) up to the limit below, and report the rest as `CACHE_DISPUTED`, which changes no charge. Every such figure is first cut to the request's input if it is above it. `[II.4; VII.2; VII.5 · meter · computed]`
 
 *The limit.* A probe may run under any contract on the Deployment, so a finding names its contract and request, the true cached input, and what the Seller's record stated. Take every finding in the Deployment's probe results, whatever its contract, and where two name one request keep the one with the larger true figure, then the larger stated one. The *understated share* is the sum of what records left out, divided by the sum of the true figures. A record that overstates leaves out zero. The limit is that share times two, and never above 1, times the cached input the Buyer expected on all the disputed requests. Each dispute asks for the expected figure less the recorded one. The Meter takes disputes smallest first, ties by `request_id`, and credits each while the running sum stays at or below the limit. It stops at the first that would pass it.
 
@@ -279,7 +279,7 @@ The divisor of a band is 4 bytes times the median length of the band's languages
 
 ### 8.1 Form and signature
 
-**R-8.1** When a document is hashed or signed, it MUST be in the canonical form of RFC 8785 (JCS). Integers above 2^53 - 1 and all money amounts MUST be strings. A number with no fractional part is an integer however it is written: `10`, `10.0` and `1e1` are one value. `[V.5 · seller, buyer, meter, administrator · computed]`
+**R-8.1** When a document is hashed or signed, it MUST be in the canonical form of RFC 8785 (JCS). Integers above 2^53 - 1 and all money amounts MUST be strings. A number with no fractional part is an integer however it is written: `10`, `10.0` and `1e1` are one value. That holds up to 2^53 - 1. A larger number written with a point or an exponent is a binary64 number and is printed as RFC 8785 says, and one written without either has no canonical form. Neither has a value with arrays and objects more than 64 levels deep, the outermost included. `[V.5 · seller, buyer, meter, administrator · computed]`
 
 **R-8.2** A signature MUST be Ed25519 over the canonical bytes of the document without its `signature` member. It names its key as `ed25519:` followed by the SHA-256 of the raw public key. Signature values and public keys are unpadded base64url (RFC 4648, Section 5) with unused bits zero. Any other spelling is invalid. `[IV.1; XI.1 · seller, buyer, meter, administrator · computed]`
 
@@ -345,7 +345,7 @@ The inputs are the settlement terms, the key list, the Seller's log, the Buyer's
 
 **R-9.1** The Meter MUST exclude a Seller record that fails its schema, its signature or R-3.8; names another class or Deployment; differs from the signed request (R-5.6); arrived too far from the time the request was signed (R-8.5); reports more cached input than input; claims fewer output tokens than it logged as delivered; has times that run backwards, a delivery before the arrival included; shares its request ID with a different record (R-8.12); or lacks a request signed by the Buyer. Nothing is owed on an excluded record, and any charge on it is refunded in full. `[III.1; III.7; VII.2 · meter · computed]`
 
-*What belongs to the settlement.* A line that is not a JSON object, or has no canonical form, is dropped before anything else. Lines of another contract leave next. Conflicts are then judged over everything in the two logs, and last the period decides what is reported. Periods are `[start, end)`.
+*What belongs to the settlement.* A line of the Seller's or the Buyer's log that is not a JSON object, or has no canonical form, is dropped before anything else. Such a line in the probe log stops the settlement. Lines of another contract leave next. Conflicts are then judged over everything in the two logs, and last the period decides what is reported. Periods are `[start, end)`.
 
 - A line that is not of this contract, or whose `request_id` is not a string, is left out.
 - A record belongs to the period that holds its `received_at`. One with no readable `received_at` stays in.
@@ -502,7 +502,7 @@ The *attempted* work is every output token position tested in Section 2, or ever
 
 **R-11.1** *S* MUST include every failed and every retried request, every fee that is not tied to one request, the label's reservation fee among them, and every request whose record was excluded (R-9.1). Work that failed MUST NOT enter *W*. `[II.8 · seller, buyer, meter · computed]`
 
-*S* has a declared basis. `billed` counts the gross charge of every request. If the terms state an amount charged, its difference from the total of those is added as spend not tied to a request. `settled` counts the charge owed (R-9.8). A figure is refused when the label has a reservation fee and the declared fixed spend is zero. An excluded record adds its gross charge to `billed` and nothing to `settled`, and its tokens count as attempted in both.
+*S* has a declared basis. `billed` counts the gross charge of every request. If the terms state an amount charged above the total of those, the excess is added as spend not tied to a request. If it is below, every gross charge is scaled by the amount charged over that total. `settled` counts the charge owed (R-9.8). A figure is refused when the label has a reservation fee and the declared fixed spend is zero. An excluded record adds its gross charge to `billed` and nothing to `settled`, and its tokens count as attempted in both.
 
 **R-11.2** When *W* is zero, *C* MUST be reported as undefined, and never as zero or as a large number. `[II.8 · meter · computed]`
 
@@ -678,7 +678,7 @@ Tokens of probes are taken out of a transaction's volume first, because a Meter 
 
 The Meter that signs a report answers for every probe result it used. It leaves out a result from a Meter that is not on the register.
 
-**R-18.2** A Meter MUST expose the reference harness interface: a command that takes a bundle and prints the report as canonical JSON. A `.jsonl` file holds one document per line, and only a line feed ends a line. Apart from `meter`, `issued_at` and `signature`, its bytes MUST equal the reference implementation's. Appendix C defines every member. `[V.5; X.2 · meter · computed]`
+**R-18.2** A Meter MUST expose the reference harness interface: a command that takes a bundle and prints the report as canonical JSON. Files are UTF-8 without a byte order mark. A `.jsonl` file holds one document per line, and only a line feed ends a line. Apart from `meter`, `issued_at` and `signature`, its bytes MUST equal the reference implementation's. Appendix C defines every member. `[V.5; X.2 · meter · computed]`
 
 ```
 <meter> reconcile BUNDLE --json     BUNDLE holds terms.json, keys.json,
@@ -937,14 +937,14 @@ This appendix is part of R-1.2 and R-18.2.
 
 Members are those of the `reconciliation-report` schema.
 
-- **`inputs`.** `terms` and `key_list` are the SHA-256 of each document's canonical form. Each log's digest is taken so that line order cannot matter: hash every document's canonical form, sort the lowercase hex digests, and hash the canonical JSON array of them. A repeated line appears twice. Lines that were left out of the settlement are in the digest too, except those that were dropped for having no canonical form.
+- **`inputs`.** `terms` and `key_list` are the SHA-256 of each document's canonical form. Each log's digest is taken so that line order cannot matter: hash every document's canonical form, sort the lowercase hex digests, and hash the canonical JSON array of them. A repeated line appears twice. Lines that were left out of the settlement are in the digest too, except those that were dropped as no document.
 - **`requests`.** One row per request in the report, excluded ones included, sorted by `request_id` in code point order. An excluded row has `claimed` as its records claimed, summed over conflicting records, and zero elsewhere. A record claims nothing, in tokens or gross charge, unless `output_tokens`, `input_tokens` and `cached_input_tokens` are non-negative integers, `output_tokens` is at most 1,000,000, and `reasoning` is null or holds such a `count`. Cached input above the input is priced as equal to it. Only the records of this period are summed. A request countersigned and not recorded has a row with `claimed` zero.
 - **`counts`, `outcomes`.** Sums over those rows. `outcomes` follows the governing count. Tokens of an excluded record, as claimed, and tokens countersigned on an unrecorded request, have the outcome `RECORD_EXCLUDED`. The Meter's count is always computed, also when it does not govern.
 - **`findings`.** Objects of `request_id` and `code`, sorted by both. A finding on the whole period has an empty `request_id` and appears once.
 - **`assurance_supported`.** Every level supported, sorted. `A0` is always present. It uses the Deployment's probe results for the label's Grade and floor version whose window holds at least one usable request. Levels above A0 need such a window for every usable request.
 - **Probe results.** One for another Seller is ignored. One for another Deployment of this Seller serves R-6.11 only. Each is signed by the Meter it names, which need not be the Meter of the settlement.
 - **`issued_at`.** The `settled_at` of the terms.
-- **Arrival of an excluded request.** The earliest readable `received_at` among its records, or the first receipt time of an unrecorded request. Only R-11.8 uses it.
+- **Arrival of an excluded request.** The earliest readable `received_at` among its records of this period, or the first receipt time of an unrecorded request. Only R-11.8 uses it.
 - **Cost of useful work.** It uses the governing count's outcomes and delivery times. The curve re-tests those same times against scaled limits. `share_tested` is zero when no probe result counts. When a record claims no output, its served share is 1.
 - **`charged`.** The amount charged, or the gross charge when the terms state none.
 - **Output.** Each command prints one line of canonical JSON and one newline.
@@ -973,7 +973,7 @@ Members are those of the `reconciliation-report` schema.
 Countersignatures are judged first and on their own, so a conflict or fault in them is reported whatever became of the record. An excluded record raises one code: a conflict first, then `SELLER_RECORD_INVALID`, then `REQUEST_NOT_AUTHORIZED`. A document left out of the settlement raises none. These stop the settlement, because no result would mean anything:
 
 - a price label, key list, probe result or terms document that fails its schema or signature, or a label that R-3.1 or R-5.3 refuses, names another Seller, names an unknown floor version or was issued more than 12 months after that version was published
-- a key list with a key listed twice, valid for no time or for more than 366 days, or revoked with only one of its two dates
+- a key list with a key listed twice, valid for no time or for more than 366 days, revoked with only one of its two dates or with `invalid_from` after `revoked_at`, or given a `proof` and no `invalid_from`
 - a probe result in which a part exceeds its whole, or whose window is empty
 - terms whose period is empty, or a registry entry whose identifier is not the hash of its six fields
 - a Material Change notice that fails its schema or signature, or names another Seller. One whose `to_deployment_id` is wrong still ends the entry

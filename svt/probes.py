@@ -42,6 +42,7 @@ def check_result(r: dict[str, Any]) -> None:
     """Refuse a probe result whose numbers cannot all be true."""
     b, s = r["blind_test"], r["scores"].values()
     if (b["correct"] > b["samples"] or any(max(x["passed"], x["reference_passed"]) > x["tested"] for x in s)
+            or (r["integrity"] or {}).get("failures", 0) > (r["integrity"] or {}).get("samples", 0)
             or r["probes_sent"] > r["requests_observed"] or parse(r["window"]["start"]) >= parse(r["window"]["end"])):
         raise SvtError("probe result is impossible: a part exceeds its whole, or the window is empty")
 

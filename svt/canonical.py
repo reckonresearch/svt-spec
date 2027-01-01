@@ -12,6 +12,7 @@ from typing import Any
 
 from .errors import CanonicalError
 
+MAX_DEPTH = 64  # arrays and objects inside one another, the outermost included
 MAX_SAFE_INTEGER = 2**53 - 1  # I-JSON (RFC 7493): larger integers do not survive IEEE 754
 
 
@@ -56,7 +57,7 @@ def _number(x: float | int) -> str:
     return sign + body
 
 
-def _encode(v: Any) -> str:
+def _encode(v: Any, depth: int = 0) -> str:
     if v is None:
         return "null"
     if v is True:
@@ -67,13 +68,15 @@ def _encode(v: Any) -> str:
         return _string(v)
     if isinstance(v, (int, float)):
         return _number(v)
+    if depth == MAX_DEPTH:
+        raise CanonicalError(f"nested more than {MAX_DEPTH} levels deep")
     if isinstance(v, (list, tuple)):
-        return "[" + ",".join(_encode(x) for x in v) + "]"
+        return "[" + ",".join(_encode(x, depth + 1) for x in v) + "]"
     if isinstance(v, dict):
         if not all(isinstance(k, str) for k in v):
             raise CanonicalError("object keys must be strings")
         keys = sorted(v, key=lambda k: k.encode("utf-16-be", "surrogatepass"))
-        return "{" + ",".join(_string(k) + ":" + _encode(v[k]) for k in keys) + "}"
+        return "{" + ",".join(_string(k) + ":" + _encode(v[k], depth + 1) for k in keys) + "}"
     raise CanonicalError(f"{type(v).__name__} has no JSON form")
 
 
@@ -107,8 +110,9 @@ def _float(text: str) -> float | int:
 
 
 def loads(text: str | bytes) -> Any:
-    """Parse JSON, rejecting duplicate keys and non-finite numbers."""
+    """Parse JSON in UTF-8, rejecting duplicate keys, non-finite numbers and a byte order mark."""
     try:
+        text = text.decode("utf-8") if isinstance(text, bytes) else text
         return json.loads(text, object_pairs_hook=_no_duplicates, parse_constant=_reject_constant, parse_float=_float)
     except CanonicalError:
         raise

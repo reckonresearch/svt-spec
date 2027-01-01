@@ -74,11 +74,12 @@ def _outcomes(row: Row, scale: Fraction) -> list[str]:
     return classify(r.received_at, r.record["input_tokens"], row.times, len(row.outcomes), reasoning, r.ctx, scale)
 
 
-def _result(rows: list[Row], fixed: Fraction, basis: str, label: dict[str, Any], with_tasks: bool) -> dict[str, Any]:
+def _result(rows: list[Row], fixed: Fraction, basis: str, label: dict[str, Any], with_tasks: bool,
+            discount: Fraction) -> dict[str, Any]:
     def spend(part: list[Row], outs: list[list[str]]) -> Fraction:
         """Spend tied to requests. On the settled basis it follows what was served."""
         if basis == "billed":
-            return sum((x.req.gross for x in part), Fraction(0))
+            return discount * sum((x.req.gross for x in part), Fraction(0))
         return sum((owed(x.req, o.count(SERVED), label) for x, o in zip(part, outs, strict=True)), Fraction(0))
 
     def block(unit: str, factor: int, attempt: Callable[[Row], int], work: Callable[[Row, list[str]], int]) -> dict[str, Any]:
@@ -171,8 +172,12 @@ def figure(declaration: dict[str, Any], terms: dict[str, Any], seller_log: list[
     fixed, basis = Fraction(declaration["fixed_spend"]), declaration["spend_basis"]
     if Fraction(label["reservation_fee"]) and not fixed:
         raise SvtError("the label has a reservation fee, and the declaration leaves it out of the spend")
-    if basis == "billed" and terms["amount_charged"] is not None:  # billed beyond, or below, what the records claim
-        fixed += Fraction(terms["amount_charged"]) - sum((r.gross for r in s.requests), Fraction(0))
+    discount = Fraction(1)
+    if basis == "billed" and terms["amount_charged"] is not None:
+        charged, gross = Fraction(terms["amount_charged"]), sum((r.gross for r in s.requests), Fraction(0))
+        if charged < gross:
+            discount = charged / gross  # every request shares the discount in proportion
+        fixed += max(Fraction(0), charged - gross)
     groups: dict[str, list[Row]] = defaultdict(list)
     for x in rows:
         groups[x.req.tag if x.req.tag in declaration["groups"] else OTHER].append(x)
@@ -192,8 +197,8 @@ def figure(declaration: dict[str, Any], terms: dict[str, Any], seller_log: list[
         "objective": {"service_class": label["service_class"], "limits": label["limits"]},
         "quality_floor": {"grade": label["grade"], "floor_version": label["floor_version"], "share_tested": fmt(s.share_tested)},
         "window": terms["period"], "spend_basis": basis, "currency": label["currency"],
-        "results": {"aggregate": _result(rows, fixed, basis, label, tasks is not None),
-                    "by_scope": {name: _result(part, fixed * Fraction(weigh[name], total), basis, label, tasks is not None)
+        "results": {"aggregate": _result(rows, fixed, basis, label, tasks is not None, discount),
+                    "by_scope": {name: _result(part, fixed * Fraction(weigh[name], total), basis, label, tasks is not None, discount)
                                  for name, part in sorted(groups.items())}},
         "provenance": weakest([*declaration["input_provenance"], "configured"]),
     }

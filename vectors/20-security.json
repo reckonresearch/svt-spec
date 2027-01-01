@@ -284,6 +284,110 @@
   },
   {
    "id": "V-20.3-b",
+   "title": "A loss dated after its own publication is refused",
+   "rules": [
+    "R-20.3"
+   ],
+   "op": "check_key_list",
+   "input": {
+    "type": "svt.key-list",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-12T00:00:00.000000000Z",
+    "keys": [
+     {
+      "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+      "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+      "owner": "seller-a",
+      "role": "seller",
+      "not_before": "2027-01-01T00:00:00.000000000Z",
+      "not_after": "2028-01-01T00:00:00.000000000Z",
+      "revoked_at": "2027-01-12T00:00:00.000000000Z",
+      "invalid_from": "2027-01-13T00:00:00.000000000Z",
+      "proof": null
+     },
+     {
+      "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+      "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+      "owner": "buyer-b",
+      "role": "buyer",
+      "not_before": "2027-01-01T00:00:00.000000000Z",
+      "not_after": "2028-01-01T00:00:00.000000000Z",
+      "revoked_at": null,
+      "invalid_from": null,
+      "proof": null
+     },
+     {
+      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+      "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+      "owner": "meter-m",
+      "role": "meter",
+      "not_before": "2027-01-01T00:00:00.000000000Z",
+      "not_after": "2028-01-01T00:00:00.000000000Z",
+      "revoked_at": null,
+      "invalid_from": null,
+      "proof": null
+     }
+    ]
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "may not follow"
+   }
+  },
+  {
+   "id": "V-20.3-c",
+   "title": "A proof of no stated moment is refused",
+   "rules": [
+    "R-20.3"
+   ],
+   "op": "check_key_list",
+   "input": {
+    "type": "svt.key-list",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-12T00:00:00.000000000Z",
+    "keys": [
+     {
+      "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+      "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+      "owner": "seller-a",
+      "role": "seller",
+      "not_before": "2027-01-01T00:00:00.000000000Z",
+      "not_after": "2028-01-01T00:00:00.000000000Z",
+      "revoked_at": null,
+      "invalid_from": null,
+      "proof": "https://example.org/panel/1"
+     },
+     {
+      "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+      "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+      "owner": "buyer-b",
+      "role": "buyer",
+      "not_before": "2027-01-01T00:00:00.000000000Z",
+      "not_after": "2028-01-01T00:00:00.000000000Z",
+      "revoked_at": null,
+      "invalid_from": null,
+      "proof": null
+     },
+     {
+      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+      "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+      "owner": "meter-m",
+      "role": "meter",
+      "not_before": "2027-01-01T00:00:00.000000000Z",
+      "not_after": "2028-01-01T00:00:00.000000000Z",
+      "revoked_at": null,
+      "invalid_from": null,
+      "proof": null
+     }
+    ]
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "proof"
+   }
+  },
+  {
+   "id": "V-20.3-d",
    "title": "A document issued after the proven loss is void, even if issued before the loss was noticed",
    "rules": [
     "R-20.3"
@@ -394,7 +498,7 @@
    }
   },
   {
-   "id": "V-20.3-c",
+   "id": "V-20.3-e",
    "title": "Without proof it stands",
    "rules": [
     "R-20.3"
@@ -502,7 +606,7 @@
    "expect": "ok"
   },
   {
-   "id": "V-20.3-d",
+   "id": "V-20.3-f",
    "title": "A document issued before the loss stands",
    "rules": [
     "R-20.3"
@@ -610,7 +714,7 @@
    "expect": "ok"
   },
   {
-   "id": "V-20.3-e",
+   "id": "V-20.3-g",
    "title": "A Buyer cannot void its bill by dating back the loss of its own key",
    "rules": [
     "R-20.3"
@@ -909,7 +1013,7 @@
    }
   },
   {
-   "id": "V-20.3-f",
+   "id": "V-20.3-h",
    "title": "A document issued after the revocation is void, proof or not",
    "rules": [
     "R-20.3"
@@ -1020,7 +1124,7 @@
    }
   },
   {
-   "id": "V-20.3-g",
+   "id": "V-20.3-i",
    "title": "A key that is not on the list is void",
    "rules": [
     "R-20.3"
@@ -1131,7 +1235,7 @@
    }
   },
   {
-   "id": "V-20.3-h",
+   "id": "V-20.3-j",
    "title": "A revocation that does not say when control was lost is refused",
    "rules": [
     "R-20.3"

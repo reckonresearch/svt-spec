@@ -473,6 +473,9 @@ def s8() -> None:
         {"canonical": '{"1":4,"\u20ac":3,"\U0001f600":2,"\ufb33":1}'})
     add("R-8.1", "An integer above 2^53 - 1 is refused", "canonicalize", {"json": '{"n":9007199254740992}'}, refuse("exceeds 2^53 - 1"))
     add("R-8.1", "10, 10.0 and 1e1 are one integer", "canonicalize", {"json": '{"a":10,"b":10.0,"c":1e1}'}, {"canonical": '{"a":10,"b":10,"c":10}'})
+    for levels in (64, 65):
+        add("R-8.1", f"{levels} levels of nesting", "canonicalize", {"json": "[" * levels + "]" * levels},
+            {"canonical": "[" * levels + "]" * levels} if levels == 64 else refuse("64 levels"))
     rec, cs = request("r1", GOOD)
     add("R-8.2", "A good signature verifies", "verify_signature", {"document": rec, "key_list": key_list(), "role": "seller"}, "ok")
     add("R-8.2", "Changing one count breaks it", "verify_signature",
@@ -560,6 +563,13 @@ def s9() -> None:
     add("R-9.1", "Lines that are no documents are dropped and do not stop the settlement", "reconcile",
         {**(b := bundle((rec, cs))), "seller_log": ["not a document", rec, {**rec, "output_tokens": 2**53}], "buyer_log": [[1], cs]},
         {"counts": {"governing": 100}, "codes": [], "inputs": {"seller_log": digest([digest(rec)]), "buyer_log": digest([digest(cs)])}}, "R-8.1")
+    deep: Any = 1
+    for _ in range(600):
+        deep = {"x": deep}
+    add("R-9.1", "A line nested too deep is dropped, as is one that holds only a number", "reconcile", {**b, "buyer_log": [cs, deep, 5]},
+        {"counts": {"governing": 100}, "inputs": {"buyer_log": digest([digest(cs)])}}, "R-8.1")
+    add("R-9.1", "A line of the probe log that is no document stops the settlement", "reconcile",
+        {**b, "probe_log": [probe(), {**probe(), "timing_bias_ns": 2**53}]}, refuse("probe log"))
     add("R-9.1", "A countersignature with an unknown type is invalid, not fatal", "reconcile", {**b, "buyer_log": [{**cs, "type": []}]},
         {"counts": {"governing": 100, "buyer": 0}, "codes": ["COUNTERSIGNATURE_INVALID"]})
     add("R-9.1", "One with no readable time and no record stays in, and is invalid", "reconcile",
@@ -742,6 +752,8 @@ def s10() -> None:
         bundle(request("r1", GOOD), probes=[probe(), probe(grade="G3")]), {"counts": {"governing": 100}, "assurance_supported": ["A0", "A1"]}, "R-10.12")
     add("R-10.6", "A result in which a part exceeds its whole stops the settlement", "reconcile",
         bundle(request("r1", GOOD), probes=[probe((1001, 500, 900))]), refuse("impossible"))
+    add("R-10.12", "More failures than samples is impossible", "reconcile",
+        bundle(request("r1", GOOD), probes=[probe(integrity={**vc, "failures": 301})]), refuse("impossible"))
     add("R-10.13", "Verified integrity cannot rest on A1", "assurance", claim("A1", [probe()], True), {"allowed": False})
     add("R-10.13", "It can rest on A2", "assurance", claim("A2", [probe(integrity=vc)], True), {"allowed": True})
 
@@ -873,6 +885,10 @@ def s11() -> None:
     old = probe(probes_sent=5000, requests_observed=10000, window={"start": "2027-01-01T00:00:00.000000000Z", "end": DAY0})
     add("R-11.9", "Probes of another period do not count toward the share tested", "cuw",
         {"bundle": {**four, "probe_log": [probe(), old]}, "declaration": declaration()}, {"quality_floor": {"share_tested": "0.015000"}})
+    # Gross: 10 + 170 = 180 and 10 + 17,000 = 17,010 units, $0.343800. Charged $0.017190, one twentieth, so each request bears a twentieth.
+    cheap = bundle(request("r1", [(500, 10)], tag="a"), request("r2", [(500, 10)], tokens_in=100_000), amount_charged="0.017190")
+    add("R-11.1", "An invoice below the records scales every request alike", "cuw", {"bundle": cheap, "declaration": declaration("a")},
+        {"results": {"aggregate": {"spend": "0.017190"}, "by_scope": {"a": {"spend": "0.000180"}, "other": {"spend": "0.017010"}}}})
     short = copy.deepcopy(f)
     short["results"]["aggregate"]["per_served_token"]["curve"].pop()
     add("R-11.9", "A curve of four objectives is refused", "validate", short, refuse("curve"), "R-11.6")
@@ -1135,6 +1151,9 @@ def s20() -> None:
     twice = key_list()
     twice["keys"].append(twice["keys"][0])
     add("R-20.3", "A key listed twice is refused", "check_key_list", twice, refuse("listed twice"))
+    add("R-20.3", "A loss dated after its own publication is refused", "check_key_list",
+        key_list(seller_a={"revoked_at": DAY0, "invalid_from": DAY1}), refuse("may not follow"))
+    add("R-20.3", "A proof of no stated moment is refused", "check_key_list", key_list(seller_a={"proof": "https://example.org/panel/1"}), refuse("proof"))
     gone = {"revoked_at": "2027-01-12T09:00:00.000000000Z", "invalid_from": "2027-01-12T05:00:00.000000000Z"}
     rec = request("r1", GOOD)[0]
     # Issued 06:01, after control was lost at 05:00 and before the theft was noticed at 09:00.

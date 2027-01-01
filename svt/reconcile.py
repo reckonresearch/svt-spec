@@ -223,6 +223,8 @@ def _excluded(rid: str, docs: list[dict[str, Any]], terms: dict[str, Any]) -> Re
 def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[str, Any]) -> list[dict[str, Any]]:
     """Probe results on this Seller, with their verdicts. `own` marks those on this Deployment."""
     label, out = terms["price_label"], []
+    if len(_digests(probe_log)) != len(probe_log):
+        raise SvtError("a line of the probe log is not a document")
     for pr in _distinct(probe_log):
         validate(pr)
         verify(pr, keys, role="meter", owner=pr["meter"]["operator_id"])

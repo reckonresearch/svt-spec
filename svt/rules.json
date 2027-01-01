@@ -418,7 +418,7 @@
  },
  {
   "id": "R-5.5",
-  "text": "When a probe finding names a request of this contract, the Meter MUST use its cached input, and report `CACHE_MISREPORTED` if the record differs. Of two findings on one request, the larger holds. For other requests whose countersignature expects more cached input than the record states, the Meter MUST credit the Buyer's figure (`CACHE_CORRECTED`) up to the limit below, and report the rest as `CACHE_DISPUTED`, which changes no charge. Cached input never exceeds the request's input.",
+  "text": "When a probe finding names a request of this contract, the Meter MUST use its cached input, and report `CACHE_MISREPORTED` if the record differs. Of two findings on one request, the larger holds. For other requests whose countersignature expects more cached input than the record states, the Meter MUST credit the Buyer's figure (`CACHE_CORRECTED`) up to the limit below, and report the rest as `CACHE_DISPUTED`, which changes no charge. Every such figure is first cut to the request's input if it is above it.",
   "articles": [
    "II.4",
    "VII.2",
@@ -615,7 +615,7 @@
  },
  {
   "id": "R-8.1",
-  "text": "When a document is hashed or signed, it MUST be in the canonical form of RFC 8785 (JCS). Integers above 2^53 - 1 and all money amounts MUST be strings. A number with no fractional part is an integer however it is written: `10`, `10.0` and `1e1` are one value.",
+  "text": "When a document is hashed or signed, it MUST be in the canonical form of RFC 8785 (JCS). Integers above 2^53 - 1 and all money amounts MUST be strings. A number with no fractional part is an integer however it is written: `10`, `10.0` and `1e1` are one value. That holds up to 2^53 - 1. A larger number written with a point or an exponent is a binary64 number and is printed as RFC 8785 says, and one written without either has no canonical form. Neither has a value with arrays and objects more than 64 levels deep, the outermost included.",
   "articles": [
    "V.5"
   ],
@@ -1602,7 +1602,7 @@
  },
  {
   "id": "R-18.2",
-  "text": "A Meter MUST expose the reference harness interface: a command that takes a bundle and prints the report as canonical JSON. A `.jsonl` file holds one document per line, and only a line feed ends a line. Apart from `meter`, `issued_at` and `signature`, its bytes MUST equal the reference implementation's. Appendix C defines every member.",
+  "text": "A Meter MUST expose the reference harness interface: a command that takes a bundle and prints the report as canonical JSON. Files are UTF-8 without a byte order mark. A `.jsonl` file holds one document per line, and only a line feed ends a line. Apart from `meter`, `issued_at` and `signature`, its bytes MUST equal the reference implementation's. Appendix C defines every member.",
   "articles": [
    "V.5",
    "X.2"
