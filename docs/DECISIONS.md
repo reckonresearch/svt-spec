@@ -167,3 +167,23 @@ The G2 value rests on an inferred anchor (Table A.2). The first reference runs s
 | A faulty document stops the settlement | The party that wrote it, to avoid a refund |
 | It is ignored in silence | A Meter, to hide a failed probe |
 | It is ignored and reported, with its log's digest in the report (chosen) | A Meter still, but in the open |
+
+## D33. What came from The Missing Meter and The Mismatch Tax
+
+[The Missing Meter](https://themissingmeter.org/downloads/The_Missing_Meter.pdf), Appendix A, is the first draft of this unit. Its rules reached this Specification through Article II of the Constitution. [The Mismatch Tax](https://www.sidney.fyi/papers/the-mismatch-tax.pdf) did the same for the accounting of loss.
+
+| The Missing Meter, Appendix A | Here |
+| --- | --- |
+| *C* = *S* / *W*, with failed and retried requests in *S* (A.3) | Kept: R-11.1, R-11.2 |
+| Different models compare by task, never by token (A.3) | Kept: Section 12 |
+| Six conditions of a figure, declared before measurement (A.4, A.5) | Kept: R-11.3, R-11.4, R-11.9 |
+| Halves that differ by more than 10% mark a transient (A.4) | Kept: R-11.8 |
+| Five provenance labels, and the weakest is inherited (A.6) | Kept: Section 14 |
+| Wilson interval, curve over the limits, margin to each limit (A.7) | Kept: R-11.5 to R-11.7 |
+| Limits are percentiles over a window (A.2) | **Changed.** Each token is tested on its own (R-3.3), because Article II, Section 2 defines a Served Token one at a time. Percentiles remain in the margins |
+| The party names its own limits and quality floor (A.2) | **Changed.** Classes have ceilings, and Grades fix the floor |
+| Spend is reported on a reserved-share and a token-share basis (A.10) | **Not carried over.** R-11.1 counts what one contract was charged. How an operator divides the cost of its own shared hardware is left open |
+| Window length is stated as a multiple of the 99th-percentile latency (A.4) | **Not carried over.** A figure states its window and its margins, and no ratio is required |
+| Joules per compliant token (A.10) | Deferred to v1.1, as the Constitution sets |
+
+The two rows marked not carried over are candidates for v1.1. Comment on them is welcome.

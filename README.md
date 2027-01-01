@@ -116,6 +116,12 @@ Scott, S. (2027). *The Served Token (SVT) Specification* (Version 1.0.0). Reckon
 
 See [CITATION.cff](CITATION.cff).
 
+## Related work
+
+- [The Compute Constitution](https://github.com/reckonresearch/compute-constitution), which governs this Specification.
+- [The Missing Meter](https://themissingmeter.org) ([PDF](https://themissingmeter.org/downloads/The_Missing_Meter.pdf)), whose Appendix A is the first draft of the unit. [DECISIONS](docs/DECISIONS.md), D33, lists what was kept, changed and left out.
+- [The Mismatch Tax](https://www.sidney.fyi/papers/the-mismatch-tax.pdf), the source of the four layers of loss in Section 13.
+
 ## License
 
 Text, figures and vectors: CC BY 4.0. Code and schemas: Apache-2.0. Details in [LICENSE](LICENSE). Any party may adopt the Specification without signing, paying or asking (Constitution, Article XII, Section 1).

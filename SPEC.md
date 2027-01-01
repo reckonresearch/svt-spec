@@ -746,6 +746,8 @@ The task panel for a Grade in v1.0 is its three suites. One item is one task, an
 | Configuration | Output forgone against the best configuration | Output of the same silicon at its best measured configuration |
 | Placement | Output per dollar forgone against a better-suited class of silicon | Output per dollar of the best-suited class of silicon |
 
+The test between the last two layers comes from The Mismatch Tax: loss that could be recovered on the same class of silicon is configuration. Loss that needs another class is placement. That paper reports no measured rate for placement, so `unknown` is the expected entry until someone measures one.
+
 **R-13.1** A statement of loss MUST give all four layers, each as a rate over its own denominator with its own provenance label. A layer that was not measured is stated as unknown. `[II.11 · seller, buyer, meter, venue, administrator · computed]`
 
 **R-13.2** The layers MUST NOT be added. A single rate MAY be given only when all four are known, only beside them, and only as `1 - (1 - r1)(1 - r2)(1 - r3)(1 - r4)` with the rule stated. `[II.11 · seller, buyer, meter, venue, administrator · computed]`
@@ -1127,6 +1129,8 @@ Tier 1 is primary material from the party that sets the rule or makes the claim.
 | --- | --- | --- |
 | 1 | [The Compute Constitution v0.1](https://github.com/reckonresearch/compute-constitution/blob/main/CONSTITUTION.md) | Every rule; Table A.1 |
 | 3 | [Goodput Is Not a Unit of Account v1.0](https://github.com/reckonresearch/compute-constitution/blob/main/papers/goodput-is-not-a-unit-of-account.md) | Probe rate, error rate, open problems, studies |
+| 3 | [The Missing Meter, Appendix A](https://themissingmeter.org/downloads/The_Missing_Meter.pdf) ([site](https://themissingmeter.org)) | First draft of the unit; basis of Article II, Sections 8 to 10 and 12, and so of Sections 11, 12 and 14 here |
+| 3 | [The Mismatch Tax v1.2](https://www.sidney.fyi/papers/the-mismatch-tax.pdf) | Basis of Article II, Section 11, and so of the layers in Section 13 |
 | 1 | RFC 2119, RFC 8174, RFC 3339, RFC 8785, RFC 8032 | Key words, timestamps, canonical JSON, Ed25519 |
 | 1 | [MLCommons inference rules](https://github.com/mlcommons/inference_policies/blob/master/inference_rules.adoc), commit d3eba2f | Latency limits, 99% accuracy gate, panel models, GPQA Diamond in a serving benchmark |
 | 1 | [MLCommons, LLM benchmarks in Inference v5.0](https://mlcommons.org/?p=2670) | 9,400-token mean input of Llama 3.1 405B |

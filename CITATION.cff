@@ -15,3 +15,15 @@ repository-code: "https://github.com/reckonresearch/svt-spec"
 url: "https://github.com/reckonresearch/svt-spec"
 keywords: [AI compute, served token, unit of account, inference, metering, settlement, standards, goodput]
 abstract: "The technical specification of the Served Token under The Compute Constitution: one output token delivered to the buyer, from a qualified deployment, within the limits of its service class. It fixes record formats, latency measurement, grades, input weights, a reference tokenizer, reconciliation, refunds, probes, assurance levels, the cost of useful work and index inputs, with JSON Schemas, a reference implementation and conformance vectors."
+references:
+  - type: article
+    title: "The Missing Meter: What Every Infrastructure Buildout Leaves Behind, and the Unit AI Still Lacks"
+    authors: [{family-names: Scott, given-names: Sidney}]
+    year: 2026
+    url: "https://themissingmeter.org/downloads/The_Missing_Meter.pdf"
+  - type: article
+    title: "The Mismatch Tax"
+    version: "1.2"
+    authors: [{family-names: Scott, given-names: Sidney}]
+    year: 2026
+    url: "https://www.sidney.fyi/papers/the-mismatch-tax.pdf"
