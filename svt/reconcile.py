@@ -10,7 +10,7 @@ from typing import Any
 from . import SPEC_VERSION
 from .canonical import digest
 from .errors import SignatureError, SvtError
-from .notices import check_key_list
+from .notices import check_key_list, read_key
 from .numbers import fmt
 from .params import PPM, P
 from .probes import check_result, sound, supported_levels, verdict
@@ -68,6 +68,7 @@ class Settlement:
     levels: set[str]
     share_tested: Fraction
     notes: list[str]
+    key_list: dict[str, Any] = field(default_factory=dict)
 
     def find(self, code: str, request_id: str = "", note: str = "") -> None:
         self.findings.append({"request_id": request_id, "code": code})
@@ -179,25 +180,40 @@ def check_record(rec: dict[str, Any], terms: dict[str, Any], keys: dict[str, Any
         raise SvtError("arrival time is too far from the time the Buyer signed the request")
 
 
-def usable_keys(keys: dict[str, Any], terms: dict[str, Any]) -> tuple[dict[str, Any], int]:
-    """The key list without its faulty entries, and how many those are. One party's bad key must not stop another's refund."""
+def usable_keys(keys: dict[str, Any], terms: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any], int]:
+    """R-9.19: the key list as a settlement reads it, the list its digest is taken over, and how many entries had a fault.
+
+    One party's bad entry must not stop another's refund, or void what its own key signed.
+    """
     if not isinstance(keys, dict) or not isinstance(keys.get("keys"), list):
         raise SvtError("there is no key list")
     validate({**keys, "keys": []}, "svt.key-list")
-    if keys["spec_version"] != terms["price_label"]["spec_version"]:
-        raise SvtError("svt.key-list follows another version of the Specification than the contract")
     if parse(keys["issued_at"]) > parse(terms["settled_at"]):
         raise SvtError("the key list is from after the settlement")
-    good, bad = [], 0
-    for k in {digest(x): x for x in keys["keys"]}.values():
+    kept: list[Any] = []
+    used: dict[str, tuple[Any, dict[str, Any]]] = {}
+    bad = 0
+    for k in keys["keys"]:
         try:
-            validate({**keys, "keys": [k]}, "svt.key-list")
-            check_key_list({"keys": [k]})
-            good.append(k)
+            digest(k)
         except SvtError:
             bad += 1
-    names = Counter(k["key_id"] for k in good)
-    return {**keys, "keys": [k for k in good if names[k["key_id"]] == 1]}, bad + sum(n for n in names.values() if n > 1)
+            continue
+        kept.append(k)
+        if isinstance(k, dict) and k.get("key_id") in used:  # the first usable entry for a key holds
+            bad += k != used[k["key_id"]][0]
+            continue
+        try:
+            validate({**keys, "keys": [k]}, "svt.key-list")
+            used[k["key_id"]] = (k, read_key(k))
+        except SvtError:
+            bad += 1
+            continue
+        try:
+            check_key_list({"keys": [k]})
+        except SvtError:
+            bad += 1
+    return {**keys, "keys": [read for _, read in used.values()]}, {**keys, "keys": kept}, bad
 
 
 def closes_at(terms: dict[str, Any]) -> int:
@@ -290,6 +306,13 @@ def _notices(terms: dict[str, Any], notice_log: list[dict[str, Any]], keys: dict
     return good, bad
 
 
+def _in_force(entry: dict[str, Any], at: int, notices: list[dict[str, Any]]) -> bool:
+    """R-6.4: an entry runs from `qualified_from` to `qualified_until`, or to a Material Change of its Deployment if that is sooner."""
+    began = parse(entry["qualified_from"])
+    ends = [t for n in notices if n["from_deployment_id"] == entry["deployment_id"] and (t := parse(n["effective_at"])) > began]
+    return began <= at < min([parse(entry["qualified_until"]), *ends])
+
+
 def _deployment_ends(terms: dict[str, Any], notices: list[dict[str, Any]], grade: str, floor: str) -> set[int]:
     """When the label's Deployment ended in this Grade and floor version.
 
@@ -319,7 +342,7 @@ def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[
         """What the registry said as the window opened. None when it said nothing."""
         at = parse(pr["window"]["start"])
         said = [e["open_weights"] for e in terms["registry"] if e["deployment_id"] == pr["deployment_id"]
-                and parse(e["qualified_from"]) <= at < parse(e["qualified_until"])]
+                and _in_force(e, at, notices)]
         return any(said) if said else None
 
     for pr in _distinct(probe_log):
@@ -392,7 +415,7 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
     label = terms["price_label"]
     if label["spec_version"] != SPEC_VERSION:
         raise SvtError(f"the contract follows version {label['spec_version']}, and this implementation settles {SPEC_VERSION}")
-    keys, bad_keys = usable_keys(keys, terms)
+    keys, listed, bad_keys = usable_keys(keys, terms)
     verify(label, keys, role="seller", owner=terms["seller_id"])
     check_label(label)
     if parse(terms["period"]["start"]) >= parse(terms["period"]["end"]):
@@ -408,7 +431,7 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
     if any(e["seller_id"] != terms["seller_id"] for e in terms["registry"]):
         raise SvtError("the terms hold a registry entry of another Seller")
     if any(s["to"] is not None and parse(s["to"]) <= parse(s["from"]) for e in terms["registry"] for s in e["suspensions"]):
-        raise SvtError("a suspension ends before it begins")
+        raise SvtError("a suspension ends no later than it begins")
     longest = P["registry_entry_days"] * 86400 * NS
     if any(not 0 < parse(e["qualified_until"]) - parse(e["qualified_from"]) <= longest for e in terms["registry"]):
         raise SvtError(f"a registry entry lasts for no time, or for longer than {P['registry_entry_days']} days")
@@ -427,11 +450,12 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
     sent = sum(d["probes_sent"] for d in now)
     seen = sum(d["requests_observed"] for d in now)
     out = Settlement([], [], set(), Fraction(sent, seen) if seen else Fraction(0), [])
+    out.key_list = listed
     if any((d["delivery"]["tokens_received"] - d["delivery"]["tokens_recounted"]) * PPM
            > P["recount_tolerance_ppm"] * d["delivery"]["tokens_recounted"] for d in now):
         out.find("TOKEN_COUNT_INFLATED", "", "the Seller states more tokens than its published tokenizer gives for the same text")
     if bad_keys:
-        out.find("KEY_UNUSABLE", "", "the key list holds an entry that cannot be used, and was ignored")
+        out.find("KEY_UNUSABLE", "", "the key list holds an entry with a fault, which was used in part or not at all")
     if faulty:
         out.find("MATERIAL_CHANGE_UNUSABLE", "", "the notice log holds a document that cannot be read or was not signed by this Seller")
     if unusable:
@@ -444,8 +468,12 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
     def named(doc: dict[str, Any]) -> bool:
         return isinstance(doc.get("request_id"), str) and bool(doc["request_id"])
 
-    if any(d.get("contract_id") == terms["contract_id"] and not named(d) for d in _distinct(seller_log)):
-        out.find("LINE_WITHOUT_REQUEST_ID", "", "a line of the Seller's log names this contract and no request")
+    def arrived(doc: dict[str, Any]) -> int | None:
+        at = _time(doc, "received_at")
+        return at if at is not None else _time(doc, "issued_at")  # each record belongs to one period, and only one
+
+    if any(d.get("contract_id") == terms["contract_id"] and (not named(d) or arrived(d) is None) for d in _distinct(seller_log)):
+        out.find("LINE_UNPLACED", "", "a line of the Seller's log names this contract, and no request or no time")
     if any(w["verdict"] == "insufficient" and w["doc"]["closed_by"] != "complete" and w["start"] < end and start < w["end"] for w in own):
         out.find("PROBE_WINDOW_UNFINISHED", "", "a probe window ended before its registered items were scored")
 
@@ -458,7 +486,8 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
 
     # A request ID is unique within a contract, so documents conflict across periods too.
     recorded = _by_request(ours(seller_log))
-    records = {rid: part for rid, docs in recorded.items() if (part := [d for d in docs if inside(d, "received_at")])}
+    records = {rid: part for rid, docs in recorded.items()
+               if (part := [d for d in docs if (at := arrived(d)) is not None and start <= at < end])}
     receipts: dict[str, dict[str, Any]] = {}
     for rid, docs in sorted(_by_request(ours(buyer_log)).items()):
         if rid not in records and (rid in recorded or not any(inside(d, "issued_at") for d in docs)):
@@ -709,7 +738,7 @@ def reconcile(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log
         "meter": terms["meter"], "service_class": label["service_class"], "grade": label["grade"],
         "assurance_claimed": label["assurance_level"], "assurance_supported": sorted(s.levels),
         "inputs": {"terms": digest(terms), "seller_log": log_digest(seller_log), "buyer_log": log_digest(buyer_log),
-                   "probe_log": log_digest(probe_log), "notice_log": log_digest(notice_log), "key_list": digest(keys)},
+                   "probe_log": log_digest(probe_log), "notice_log": log_digest(notice_log), "key_list": digest(s.key_list)},
         "counts": {**counts, "governing": counts[basis]}, "countersigned": countersigned,
         "within_tolerance": basis == "seller", "tolerance_ppm": P["acceptance_tolerance_ppm"], "governing_record": basis,
         "reconstruction_cost_borne_by": bearer, "outcomes": {k: reasons[k] for k in OUTCOMES}, "currency": label["currency"],

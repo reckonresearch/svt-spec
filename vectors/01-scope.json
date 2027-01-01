@@ -82,6 +82,11 @@
       "evidence": "https://example.org/evidence/R-9.16"
      },
      {
+      "id": "R-9.18",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.18"
+     },
+     {
       "id": "R-10.5",
       "met": true,
       "evidence": "https://example.org/evidence/R-10.5"
@@ -153,6 +158,11 @@
       "id": "R-2.8",
       "met": true,
       "evidence": "https://example.org/evidence/R-2.8"
+     },
+     {
+      "id": "R-9.18",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.18"
      },
      {
       "id": "R-11.4",
@@ -246,6 +256,11 @@
       "id": "R-9.17",
       "met": true,
       "evidence": "https://example.org/evidence/R-9.17"
+     },
+     {
+      "id": "R-9.18",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.18"
      },
      {
       "id": "R-10.1",
@@ -439,6 +454,11 @@
       "evidence": "https://example.org/evidence/R-20.5"
      },
      {
+      "id": "R-20.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-20.6"
+     },
+     {
       "id": "R-22.5",
       "met": true,
       "evidence": "https://example.org/evidence/R-22.5"
@@ -525,6 +545,11 @@
       "id": "R-9.17",
       "met": true,
       "evidence": "https://example.org/evidence/R-9.17"
+     },
+     {
+      "id": "R-9.18",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.18"
      },
      {
       "id": "R-10.1",
@@ -691,6 +716,11 @@
       "id": "R-9.17",
       "met": true,
       "evidence": "https://example.org/evidence/R-9.17"
+     },
+     {
+      "id": "R-9.18",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.18"
      },
      {
       "id": "R-10.1",
@@ -985,6 +1015,11 @@
       "evidence": "https://example.org/evidence/R-9.16"
      },
      {
+      "id": "R-9.18",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.18"
+     },
+     {
       "id": "R-10.5",
       "met": true,
       "evidence": "https://example.org/evidence/R-10.5"
@@ -1094,6 +1129,11 @@
       "id": "R-9.17",
       "met": true,
       "evidence": "https://example.org/evidence/R-9.17"
+     },
+     {
+      "id": "R-9.18",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.18"
      },
      {
       "id": "R-10.1",
@@ -1270,6 +1310,11 @@
       "id": "R-9.16",
       "met": true,
       "evidence": "https://example.org/evidence/R-9.16"
+     },
+     {
+      "id": "R-9.18",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.18"
      },
      {
       "id": "R-10.5",

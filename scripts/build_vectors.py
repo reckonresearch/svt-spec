@@ -1468,7 +1468,7 @@ def round12() -> None:
         b = bundle((late, receipt))
         b[log].append(junk)
         add("R-9.1", f"An empty request ID in the {log.split('_')[0]}'s log cannot stop a refund", "reconcile", b,
-            {"refund": "0.005400", "codes": ["LINE_WITHOUT_REQUEST_ID"] if log == "seller_log" else [], "requests": [{"request_id": "r1"}]}, "R-9.14")
+            {"refund": "0.005400", "codes": ["LINE_UNPLACED"] if log == "seller_log" else [], "requests": [{"request_id": "r1"}]}, "R-9.14")
     rec, receipt = request("r1", GOOD)
     names = ("mmlu_pro", "gpqa_diamond", "ifeval")
 
@@ -1493,9 +1493,6 @@ def round12() -> None:
     b = bundle((rec, receipt))
     b["terms"]["spec_version"] = "1.7.0"
     add("R-9.19", "Terms of another version than the label", "reconcile", b, refuse("another version"))
-    b = bundle((rec, receipt))
-    b["keys"]["spec_version"] = "1.7.0"
-    add("R-9.19", "A key list of another version than the label", "reconcile", b, refuse("another version"))
     add("R-9.17", "A failed result of another version is left out", "reconcile", bundle((rec, receipt), probes=[probe(), probe((597, 500, 900), spec_version="1.7.0")]),
         {"counts": {"governing": 100}, "assurance_supported": ["A0", "A1"]})
     long = registry(qualified_until="2028-01-06T00:00:00.000000001Z")
@@ -1682,24 +1679,70 @@ def round17() -> None:
     owed = {"counts": {"governing": 100}, "codes": ["KEY_UNUSABLE"]}
     keys = key_list()
     extra = key_entry("stranger", "seller")
-    for title, bad in (("revoked with one date", {**extra, "revoked_at": DAY0}), ("valid for two years", {**extra, "not_after": "2029-01-01T00:00:00.000000000Z"}),
-                       ("with a proof and no date", {**extra, "proof": "https://example.org/p"}), ("of an unknown role", {**extra, "role": "king"}), ("that is an empty object", {})):
+    for title, bad in (("valid for two years", {**extra, "not_after": "2029-01-01T00:00:00.000000000Z"}), ("of an unknown role", {**extra, "role": "king"}),
+                       ("with the ID of another key", {**extra, "key_id": "0" * 16}), ("that is an empty object", {}), ("that is a number", 7), ("that has no canonical form", {**extra, "x": 2**53})):
         add("R-9.19", f"A stranger's key {title} stops nothing", "reconcile", {**bundle((rec, receipt)), "keys": {**keys, "keys": [*keys["keys"], bad]}}, owed, "R-20.2")
     add("R-9.19", "The same key listed twice alike counts once", "reconcile", {**bundle((rec, receipt)), "keys": {**keys, "keys": [*keys["keys"], keys["keys"][1]]}}, {"counts": {"governing": 100}, "codes": []})
-    add("R-9.19", "A Buyer's key with two stories signs nothing", "reconcile", {**bundle((rec, receipt)), "keys": {**keys, "keys": [*keys["keys"], {**keys["keys"][1], "owner": "x"}]}},
-        {"counts": {"governing": 0}, "codes": ["KEY_UNUSABLE", "COUNTERSIGNATURE_INVALID", "REQUEST_NOT_AUTHORIZED"]})
+    seller, buyer, *rest = keys["keys"]
+    after = jan(14)
+    stands = {"counts": {"governing": 100}, "refund": "0.000000", "codes": ["KEY_UNUSABLE"]}
+    for title, mine in (("revoked after the traffic with one date", [{**buyer, "revoked_at": after}]), ("with a loss dated after its publication", [{**buyer, "revoked_at": after, "invalid_from": jan(15)}]),
+                        ("with a proof and no revocation", [{**buyer, "proof": "https://example.org/p"}]), ("with a loss and no revocation", [{**buyer, "invalid_from": jan(1)}]),
+                        ("stretched to two years", [{**buyer, "not_after": "2029-01-01T00:00:00.000000000Z"}]),
+                        ("listed again with an earlier end", [buyer, {**buyer, "not_after": jan(10)}]), ("listed again for two years", [buyer, {**buyer, "not_after": "2029-01-01T00:00:00.000000000Z"}])):
+        add("R-9.19", f"A Buyer cannot void its bill by its own key entry {title}", "reconcile", {**bundle((rec, receipt)), "keys": {**keys, "keys": [seller, *mine, *rest]}}, stands, "R-20.3")
+    add("R-9.19", "A revocation with one date still voids what came after it", "reconcile", {**bundle((rec, receipt)), "keys": {**keys, "keys": [seller, {**buyer, "revoked_at": DAY0}, *rest]}},
+        {"counts": {"governing": 0}}, "R-20.3")
+    b = bundle((rec, receipt))
+    b["keys"]["spec_version"] = "1.0.1"
+    add("R-9.19", "A key list of a later version serves an older contract", "reconcile", b, {"counts": {"governing": 100}, "codes": []}, "R-22.3")
     b = bundle((rec, receipt))
     b["keys"]["issued_at"] = "2027-01-15T00:00:00.000000001Z"
     add("R-9.19", "A key list from after the settlement", "reconcile", b, refuse("after the settlement"), "R-9.17")
     add("R-9.19", "A registry entry of another Seller", "reconcile", bundle((rec, receipt), registry=[registry(), registry(seller_id="seller-z")]), refuse("another Seller"), "R-2.2")
     odd = {"from": jan(8), "to": jan(8), "reason": "bond"}
-    add("R-9.19", "A suspension that ends as it begins", "reconcile", bundle((rec, receipt), registry=[registry(suspensions=[odd])]), refuse("before it begins"))
+    add("R-9.19", "A suspension that ends as it begins", "reconcile", bundle((rec, receipt), registry=[registry(suspensions=[odd])]), refuse("no later than it begins"))
     # 20,000 tokens at 200 ms take 4,000 s. Settled after one hour the record is not there yet, and a second settlement has it.
     lim = {"ttft_base_ns": 1000 * MS, "ttft_per_input_token_ns": 100_000, "tpot_ns": 200 * MS}
     stream = request("r1", [(500, 1), *((500 + 200_000 * i, 1000) for i in range(20))], base="2027-01-12T23:59:50.000000000Z", claimed=20_001)
     again = "2027-01-13T03:00:00.000000000Z"
     add("R-9.18", "A stream that outlasts the hour is made good when the period is settled again", "reconcile",
         bundle(stream, lab=label(limits=lim), settled_at=again, issued_at=again, probes=[probe(issued_at=DAY1)]), {"counts": {"seller": 20_001, "governing": 20_001}})
+
+
+def round18() -> None:
+    """Gaps that the eleventh grader found."""
+    jan = "2027-01-{:02d}T00:00:00.000000000Z".format
+    rec, receipt = request("r1", GOOD)
+    lost = resign(rec, received_at="garbage")
+    add("R-9.18", "A record with no readable arrival belongs to the day it was signed", "reconcile", bundle((lost, None)), {"refund": "0.005400", "codes": ["SELLER_RECORD_INVALID"]}, "R-9.1")
+    close = "2027-01-15T00:00:00.000000000Z"
+    add("R-9.18", "and is not refunded again the next day", "reconcile", bundle((lost, None), period={"start": DAY1, "end": jan(14)}, settled_at=close, issued_at=close),
+        {"charged": "0.000000", "refund": "0.000000", "codes": []}, "R-9.1")
+    nowhere = {**lost, "issued_at": "garbage"}
+    add("R-9.18", "A record with no readable time at all is left out and reported", "reconcile", bundle((nowhere, None)), {"refund": "0.000000", "codes": ["LINE_UNPLACED"]}, "R-9.1")
+    add("R-9.18", "What the invoice charged for it comes back", "reconcile", bundle((nowhere, None), amount_charged="0.005400"), {"refund": "0.005400", "codes": ["LINE_UNPLACED"]}, "R-9.8")
+    # Open until January 10, closed after. A reference score given for closed weights is not used.
+    shut = label(open_weights=False)
+    weak = {k: {"tested": 1000, "passed": n, "reference_passed": r} for k, n, r in (("mmlu_pro", 700, 800), ("gpqa_diamond", 500, 500), ("ifeval", 900, 900))}
+    notice = change_notice(issued_at=jan(9), effective_at=jan(10))
+    for title, first, notices in (("its own end", registry(qualified_until=jan(10)), []), ("a Material Change", registry(), [notice])):
+        add("R-10.6", f"An open entry ended by {title} says nothing about a later window", "reconcile",
+            bundle((rec, receipt), lab=shut, registry=[first, registry(open_weights=False, qualified_from=jan(10))], probes=[probe(scores=weak)], material_changes=notices), {"counts": {"governing": 100}}, "R-6.4")
+    add("R-6.4", "A notice issued exactly at the settlement is used", "reconcile", bundle((rec, receipt), material_changes=[change_notice(issued_at=SETTLED, effective_at=T)]),
+        {"counts": {"governing": 0}})
+    month = {"start": "2026-12-12T00:00:00.000000000Z", "end": DAY0}
+    cut = {"scores": {s: {"tested": 1099, "passed": 1000, "reference_passed": 1000} for s in ("mmlu_pro", "gpqa_diamond", "ifeval")}, "items_registered": 1100, "probes_sent": 3300,
+           "closed_by": "time", "window": month}
+    add("R-10.1", "An unfinished window that only touches the period is not reported", "reconcile", bundle((rec, receipt), probes=[probe(), probe(**cut)]), {"counts": {"governing": 100}, "codes": []})
+    add("R-9.19", "A registry entry of no length", "reconcile", bundle((rec, receipt), registry=[registry(), registry(qualified_until="2027-01-05T00:00:00.000000000Z", qualified_from="2027-01-05T00:00:00.000000000Z")]), refuse("no time"))
+    add("R-9.2", "A record that claims nothing, where the Buyer signs for five tokens", "reconcile",
+        bundle(request("r1", [], claimed=0, got=[(540, 5)])), {"counts": {"seller": 0, "buyer": 5, "governing": 5}, "net_charge": "0.003500", "refund": "0.000000", "codes": ["TOKENS_NOT_LOGGED"]}, "R-9.3")
+    for title, n, codes in (("Exactly 1,000,000 tokens in a countersignature are accepted", 10**6, ["TOKENS_NOT_LOGGED"]), ("One more is refused", 10**6 + 1, ["COUNTERSIGNATURE_INVALID"])):
+        add("R-9.1", title, "reconcile", bundle(request("r1", GOOD, got=[(540, n)])), {"codes": codes})
+    short = request("r1", [(500, 1), (540, 1999)], got=[(540, 1), (580, 1998)])
+    for title, past, codes in (("Ten periods that each differ by exactly 1 token are one-sided", [1] * 9, ["ONE_SIDED_DIFFERENCES"]), ("One of the ten without a difference", [1] * 8 + [0], [])):
+        add("R-9.12", title, "reconcile", bundle(short, prior_periods=[{"difference": d, "seller_count": 10**6} for d in past], probes=[probe(delivery=loss(1))]), {"codes": codes})
 
 
 def strict() -> None:
@@ -2008,7 +2051,7 @@ def example() -> None:
 
 
 def main() -> None:
-    for build in (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s20, s21, s22, edges, round9, round10, round12, round13, round14, round15, round16, round17, strict):
+    for build in (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s20, s21, s22, edges, round9, round10, round12, round13, round14, round15, round16, round17, round18, strict):
         build()
     for old in (ROOT / "vectors").glob("*.json"):
         old.unlink()

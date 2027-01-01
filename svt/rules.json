@@ -568,7 +568,7 @@
  },
  {
   "id": "R-6.11",
-  "text": "A `fail` verdict MUST suspend the Seller from that Grade, for every Deployment it offers in it, from the end of the failed window. The suspension ends for a Deployment when it requalifies under a new registry entry whose `qualified_from` is later than the window's `end`. Every suspension MUST be published in the registry with its dates and reason. A published suspension on any of the Seller's entries in a Grade MUST cover all its Deployments in that Grade, from `from` until `to`. A suspension for a failed audit does not reach an entry that starts later than `from`. One for gaming (R-10.9) or an unrestored bond (R-9.11) MUST run to its end whatever entries exist, and one for gaming lasts exactly 12 months from `from`, whatever `to` says. For the other two reasons, a `to` of null means that the suspension still runs. Tokens served while suspended fail D1.",
+  "text": "A `fail` verdict MUST suspend the Seller from that Grade, for every Deployment it offers in it, from the end of the failed window. The suspension ends for a Deployment when it requalifies under a new registry entry whose `qualified_from` is later than the window's `end`. Every suspension MUST be published in the registry with its dates and reason. A published suspension on any of the Seller's entries in a Grade MUST cover all its Deployments in that Grade, from `from` until `to`. A suspension for a failed audit does not reach an entry that starts later than `from`. One for gaming (R-10.9) or an unrestored bond (R-9.11) MUST run to its end whatever entries exist, and one for gaming lasts exactly 12 months from `from`, whatever `to` says: to the same date and time of day, or to the last day of the month where that date does not exist. `from` is when the finding became final. For the other two reasons, a `to` of null means that the suspension still runs. Tokens served while suspended fail D1.",
   "articles": [
    "VII.6"
   ],
@@ -592,10 +592,11 @@
  },
  {
   "id": "R-6.13",
-  "text": "Before a qualification the Meter MUST publish the number of items on each suite and the SHA-256 of their list, drawn with a cryptographically secure random generator, in equal numbers per `category` on MMLU-Pro, give or take one. The list is a JSON array of item identifiers in canonical form. A suite with fewer than 1,000 public items MUST be asked in full first, and sealed items fill the rest. It MUST publish the result of every attempt, and MUST NOT stop one early.",
+  "text": "Before a qualification the Meter MUST publish the number of items on each suite and the SHA-256 of their list, drawn with a cryptographically secure random generator, in equal numbers per `category` on MMLU-Pro, give or take one. The list is a JSON array of item identifiers in canonical form. A suite with fewer than 1,000 public items MUST be asked in full first, and sealed items fill the rest. It MUST publish the result of every attempt, and MUST NOT stop one early. After a failed window the run MUST start after that window ended. The `qualified_from` of an entry MUST NOT be earlier than the publication of the result behind it.",
   "articles": [
    "V.6",
-   "VI.1"
+   "VI.1",
+   "VII.6"
   ],
   "roles": [
    "meter"
@@ -1033,7 +1034,7 @@
  },
  {
   "id": "R-9.18",
-  "text": "A period MUST NOT be settled before it closes: its end, plus the label's completion window or, for the interactive class, 1 hour, plus the transit allowance. Terms with an earlier `settled_at` are refused. The Seller's log and the Buyer's log MUST each hold every document of the contract since it began. An invoice covers the requests that arrived in its period, whenever they finished.",
+  "text": "A period MUST NOT be settled before it closes: its end, plus the label's completion window or, for the interactive class, 1 hour, plus the transit allowance. Terms with an earlier `settled_at` are refused. The Seller's log and the Buyer's log MUST each hold every document of the contract since it began. An invoice covers the requests that arrived in its period, whenever they finished. A period MUST be settled, and its refund paid, within 45 days of its end.",
   "articles": [
    "III.1",
    "III.7",
@@ -1045,7 +1046,7 @@
    "buyer",
    "meter"
   ],
-  "check": "computed"
+  "check": "computed and declared"
  },
  {
   "id": "R-9.19",
@@ -1123,7 +1124,7 @@
  },
  {
   "id": "R-10.6",
-  "text": "The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference score on the same items. The reference score MUST be the mean number of items passed over exactly four reference runs, rounded down. Closed weights have none, and the threshold alone applies. Which weights are closed is for the registry to say, by the entries of the Deployment in force when the window opened: open if any of them says so. A reference score given for closed weights is not used. Where no entry was in force, a score is used if given and not missed if absent. The bound is the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128. Otherwise the verdict is `pass`, if R-10.1, R-10.4 and R-10.7 allow it. A low probe rate, a failed R-10.4 or probes that moved no token do not stand in the way of a `fail`: a Seller that does badly on probes it could recognize has still done badly. Too few scored items do (R-10.7). Scores under another Grade or floor version give no verdict for the contract.",
+  "text": "The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference score on the same items. The reference score MUST be the mean number of items passed over exactly four reference runs, rounded down. Closed weights have none, and the threshold alone applies. Which weights are closed is for the registry to say, by the entries of the Deployment in force when the window opened (an entry a Material Change has ended is not, R-6.4): open if any of them says so. A reference score given for closed weights is not used. Where no entry was in force, a score is used if given and not missed if absent. The bound is the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128. Otherwise the verdict is `pass`, if R-10.1, R-10.4 and R-10.7 allow it. A low probe rate, a failed R-10.4 or probes that moved no token do not stand in the way of a `fail`: a Seller that does badly on probes it could recognize has still done badly. Too few scored items do (R-10.7). Scores under another Grade or floor version give no verdict for the contract.",
   "articles": [
    "III.3",
    "X.1"
@@ -1926,6 +1927,18 @@
   ],
   "roles": [
    "meter",
+   "administrator"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-20.6",
+  "text": "The charter body, or its interim steward, MUST publish the key list. It MUST refuse an entry that R-9.19 would not use in full, and one whose owner has not shown that it holds the key. An entry once published MUST stay on the list after it expires, and MUST NOT change except to add a revocation, or a `proof` and the moment it proves. `revoked_at` MUST NOT be earlier than its publication.",
+  "articles": [
+   "VII.5",
+   "XI.1"
+  ],
+  "roles": [
    "administrator"
   ],
   "check": "declared"

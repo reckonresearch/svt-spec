@@ -302,7 +302,7 @@ The public suites have fewer than 1,000 items each in some cases, so the sealed 
 
 **R-6.10** A Seller MUST give 90 days' notice before it withdraws a model or Grade a Buyer uses, with a migration path at an equal or lower effective price per Served Token. `[III.9 · seller · declared]`
 
-**R-6.11** A `fail` verdict MUST suspend the Seller from that Grade, for every Deployment it offers in it, from the end of the failed window. The suspension ends for a Deployment when it requalifies under a new registry entry whose `qualified_from` is later than the window's `end`. Every suspension MUST be published in the registry with its dates and reason. A published suspension on any of the Seller's entries in a Grade MUST cover all its Deployments in that Grade, from `from` until `to`. A suspension for a failed audit does not reach an entry that starts later than `from`. One for gaming (R-10.9) or an unrestored bond (R-9.11) MUST run to its end whatever entries exist, and one for gaming lasts exactly 12 months from `from`, whatever `to` says. For the other two reasons, a `to` of null means that the suspension still runs. Tokens served while suspended fail D1. `[VII.6 · meter · computed]`
+**R-6.11** A `fail` verdict MUST suspend the Seller from that Grade, for every Deployment it offers in it, from the end of the failed window. The suspension ends for a Deployment when it requalifies under a new registry entry whose `qualified_from` is later than the window's `end`. Every suspension MUST be published in the registry with its dates and reason. A published suspension on any of the Seller's entries in a Grade MUST cover all its Deployments in that Grade, from `from` until `to`. A suspension for a failed audit does not reach an entry that starts later than `from`. One for gaming (R-10.9) or an unrestored bond (R-9.11) MUST run to its end whatever entries exist, and one for gaming lasts exactly 12 months from `from`, whatever `to` says: to the same date and time of day, or to the last day of the month where that date does not exist. `from` is when the finding became final. For the other two reasons, a `to` of null means that the suspension still runs. Tokens served while suspended fail D1. `[VII.6 · meter · computed]`
 
 Article VII, Section 6 suspends "a Seller", and not one Deployment. Tokens inside the failed window fail D2 only for the Deployment that was tested.
 
@@ -310,7 +310,7 @@ Article VII, Section 6 suspends "a Seller", and not one Deployment. Tokens insid
 
 Qualification is open, so its wording can be public, and it must be, so that two Meters agree. A probe is hidden, and one fixed sentence in every probe would mark it. So its wording is sealed first and published afterwards. Anyone can then score the answers again and get the same numbers. Until the items retire, which can take up to 12 months, only a dispute opens the file. The same holds for the sealed items that fill up a qualification.
 
-**R-6.13** Before a qualification the Meter MUST publish the number of items on each suite and the SHA-256 of their list, drawn with a cryptographically secure random generator, in equal numbers per `category` on MMLU-Pro, give or take one. The list is a JSON array of item identifiers in canonical form. A suite with fewer than 1,000 public items MUST be asked in full first, and sealed items fill the rest. It MUST publish the result of every attempt, and MUST NOT stop one early. `[V.6; VI.1 · meter · declared]`
+**R-6.13** Before a qualification the Meter MUST publish the number of items on each suite and the SHA-256 of their list, drawn with a cryptographically secure random generator, in equal numbers per `category` on MMLU-Pro, give or take one. The list is a JSON array of item identifiers in canonical form. A suite with fewer than 1,000 public items MUST be asked in full first, and sealed items fill the rest. It MUST publish the result of every attempt, and MUST NOT stop one early. After a failed window the run MUST start after that window ended. The `qualified_from` of an entry MUST NOT be earlier than the publication of the result behind it. `[V.6; VI.1; VII.6 · meter · declared]`
 
 Without this, a Deployment one point short of a threshold could try until chance let it in: about one try in four succeeds.
 
@@ -435,9 +435,9 @@ The inputs are the settlement terms, the key list, the Seller's log, the Buyer's
 
 *What belongs to the settlement.* A line of the Seller's or the Buyer's log that is not a JSON object, repeats a key (R-1.3), or has no canonical form, is dropped before anything else. So is such a line in the other two logs. Lines of another contract leave next. Conflicts are then judged over everything in the two logs, and last the period decides what is reported. Periods are `[start, end)`.
 
-- A line of the Seller's log that names this contract and no request is reported once as `LINE_WITHOUT_REQUEST_ID`. It claims nothing. If the Seller invoiced for it, the terms state the amount charged (R-9.8), and the money comes back that way.
+- A line of the Seller's log that names this contract, and no request or no time by which to place it, is reported once as `LINE_UNPLACED`. It claims nothing. If the Seller invoiced for it, the terms state the amount charged (R-9.8), and the money comes back that way.
 - A line that is not of this contract, or whose `request_id` is not a string or is empty, is left out.
-- A record belongs to the period that holds its `received_at`. One with no readable `received_at` stays in.
+- A record belongs to the period that holds its `received_at`. One with no readable `received_at` belongs to the period that holds its `issued_at`. One with neither is left out and reported as `LINE_UNPLACED`.
 - A countersignature goes with the record of the same request ID. With no such record among this contract's lines in the Seller's log, it belongs to the period that holds its `issued_at`, and to this one if that cannot be read. Conflicting ones belong here if any of them does.
 
 Exact copies then count once, in every log. An invalid countersignature is treated as absent, and so are two that conflict. A request is *usable* when its record is not excluded.
@@ -532,28 +532,41 @@ Why: a Seller that always overcounts by 0.09% stays inside the tolerance and sti
 - *The probe log* holds every published result, from every Meter on the register and from no other, on any Deployment the Seller offers in the label's Grade, whose window ends at or after the earliest `qualified_from` in the terms.
 - *The terms* hold every registry entry of the Seller in that Grade, for every Deployment, with its suspensions.
 - *The notice log* holds every Material Change notice for the label's Deployment.
-- *Cut-off.* Every log holds the documents issued no later than `settled_at`, and the key list is the last one published by then. So two Meters that settle as of one moment use the same inputs.
+- *Cut-off.* Every log holds the documents issued no later than `settled_at`, and the key list is the last one published by then. A document that is dated earlier and reaches the log later is used when the period is settled again. A registry entry counts as it was published at `settled_at`. So two Meters that settle as of one moment and hold the same documents print the same report. The digests in their reports show whether they did.
 - *Versions.* A Meter publishes a result in the version of this Specification of every contract it bears on. A line whose `type` is `svt.probe-result` and whose `spec_version` is three whole numbers joined by points, without needless leading zeros, other than the label's, is left out and not checked further.
 - *Faults.* Any other line that is not a usable probe result (R-9.19) is ignored and reported. The Meter that made it may publish a correct one beside it. A usable result stands, even if its Meter regrets it: otherwise a `fail` could be taken back. If a panel finds it wrong (Article VII, Section 5), the award is paid outside the report.
 
 A failed window counts whenever it fell (R-6.11). Cache findings, reasoning audits and recounts count only from results whose window overlaps the period. A result published later does not by itself reopen a settled period, and is ground for a dispute if it contradicts one.
 
-**R-9.18** A period MUST NOT be settled before it closes: its end, plus the label's completion window or, for the interactive class, 1 hour, plus the transit allowance. Terms with an earlier `settled_at` are refused. The Seller's log and the Buyer's log MUST each hold every document of the contract since it began. An invoice covers the requests that arrived in its period, whenever they finished. `[III.1; III.7; VII.2; VII.4 · seller, buyer, meter · computed]`
+**R-9.18** A period MUST NOT be settled before it closes: its end, plus the label's completion window or, for the interactive class, 1 hour, plus the transit allowance. Terms with an earlier `settled_at` are refused. The Seller's log and the Buyer's log MUST each hold every document of the contract since it began. An invoice covers the requests that arrived in its period, whenever they finished. A period MUST be settled, and its refund paid, within 45 days of its end. `[III.1; III.7; VII.2; VII.4 · seller, buyer, meter · computed and declared]`
 
 With probes the wait can be longer: a probe window may run up to 31 days past the period, and R-9.17 waits for its result, and up to 7 days more. A Buyer that prepaid can see its refund a month late.
 
-A batch request that arrives in the last hour of a day may be answered on the next. Settled too early, its period shows nothing, and the next one refunds its charge because the request is not its own. When a record of a closed period reaches the log after all, the period is settled again with a later `settled_at`, on everything issued by then, and the later report replaces the earlier one. A stream that outlasts the hour is made good this way. Older documents are needed because a request ID may not return in a later period (R-8.12). A Meter can keep an index of them in place of the lines, as long as the report is the same.
+A batch request that arrives in the last hour of a day may be answered on the next. Settled too early, its period shows nothing, and the next one refunds its charge because the request is not its own. When a record of a closed period reaches the log after all, the period is settled again with a later `settled_at`, on everything issued by then, and the later report replaces the earlier one. Any document that arrives late can call for this: a record, a countersignature, a notice or a probe result. A stream that outlasts the hour is made good this way.
+
+The later report states whole amounts and not differences. What was already refunded or collected for the period counts toward them, and `bond_balance` is the balance before the period was first settled. Older documents are needed because a request ID may not return in a later period (R-8.12). A Meter can keep an index of them in place of the lines, as long as the report is the same.
 
 Disputes follow Article VII, Section 5.
 
 **R-9.19** A settlement MUST be refused, because no result would mean anything, when the terms, the price label in them or the key list hold any of the following. Nothing else MAY stop one: no line of a party's log, no probe result and no Material Change notice. `[III.7; V.5; VII.2 · meter · computed]`
 
-- *Any of them:* it is a document of another type, or fails its schema, or fails its signature if it is signed
+- *Any of them:* it is a document of another type, or fails its schema, or fails its signature if it is signed. The entries of the key list are left out of this test
 - *Price label:* R-3.1 or R-5.3 refuses it; its `deployment_id` is not the hash of its six fields; it follows a version of this Specification that the Meter does not implement; it names another Seller or an unknown floor version; its UTC issue date is before that floor version was published or more than 12 months after
-- *Terms:* they follow another version than the label; the period is empty, began before the label was issued (R-8.7) or was settled before it closed (R-9.18); a registry entry has an identifier that is not the hash of its six fields, or lasts for no time or more than 366 days, or names another Seller; a suspension ends before it begins
-- *Key list:* it follows another version than the label, or was issued after `settled_at`
+- *Terms:* they follow another version than the label; the period is empty, began before the label was issued (R-8.7) or was settled before it closed (R-9.18); a registry entry has an identifier that is not the hash of its six fields, or lasts for no time or more than 366 days, or names another Seller; a suspension ends no later than it begins
+- *Key list:* it was issued after `settled_at`. It may follow any 1.x version
 
-An entry of the key list is *usable* unless one of these holds: it does not fit the schema; it is valid for no time or for more than 366 days; it has only one of its two revocation dates, an `invalid_from` after its `revoked_at`, or a `proof` without an `invalid_from`; R-8.2 refuses its public key; another entry with the same `key_id` says something else. What an unusable key signed counts as unsigned.
+The schema test of the key list leaves out its entries, which are read one by one. A fault in an entry must neither stop a refund nor void what its key signed, because a key's owner could then erase its own debts:
+
+| Entry of the key list | What a settlement does |
+| --- | --- |
+| Has no canonical form | Drops it. The list's digest is taken without it |
+| Does not fit the schema, is valid for no time, has a `key_id` that is not the hash of its key, or has a key that R-8.2 refuses | Ignores it |
+| Has the `key_id` of an earlier usable entry and differs from it | Ignores it. The first usable entry holds |
+| Is valid for more than 366 days | Uses it for the first 366 |
+| Has a `revoked_at` without an `invalid_from`, or an `invalid_from` after it | Uses `revoked_at` alone |
+| Has an `invalid_from` or a `proof` without a `revoked_at` | Uses it as not revoked |
+
+Each is reported as `KEY_UNUSABLE`.
 
 A probe result is *usable* unless one of these holds: it fails its schema or its signature; a part exceeds its whole; more items were scored than registered (R-10.2) or than probes sent; some suites have a reference score and others none; its window is empty or longer than 31 days; `closed_by` does not fit the items scored or the 31 days (R-10.1); it was issued before its window ended or after `settled_at`; it has no reference score, and a registry entry of its Deployment that was in force when the window opened says that the weights are open.
 
@@ -562,9 +575,9 @@ A probe result is *usable* unless one of these holds: it fails its schema or its
 | Input | Faulty | Left out |
 | --- | --- | --- |
 | Terms, key list, label | The settlement stops | |
-| An entry of the key list | Ignored, reported as `KEY_UNUSABLE` | |
+| An entry of the key list | Used in part or not at all, reported as `KEY_UNUSABLE` | |
 | Probe result | Ignored, reported as `PROBE_RESULT_UNUSABLE` | No JSON object. In another version: reported as `PROBE_RESULT_LEFT_OUT` |
-| Seller's record | Excluded, its charge refunded (R-9.1) | No JSON object, or of another contract. Without a request ID: reported as `LINE_WITHOUT_REQUEST_ID` |
+| Seller's record | Excluded, its charge refunded (R-9.1) | No JSON object, or of another contract. Without a request ID or a time: reported as `LINE_UNPLACED` |
 | Countersignature | Treated as absent, reported | No JSON object, of another contract, or without a request ID |
 | Material Change notice | Ignored, reported as `MATERIAL_CHANGE_UNUSABLE` (R-6.4) | No JSON object |
 | Declaration, task results | There is no figure (R-11.3). The settlement is not touched | |
@@ -619,7 +632,7 @@ The comparison traffic is public or given with consent. The Meter does not read 
 
 ### 10.2 The floor verdict
 
-**R-10.6** The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference score on the same items. The reference score MUST be the mean number of items passed over exactly four reference runs, rounded down. Closed weights have none, and the threshold alone applies. Which weights are closed is for the registry to say, by the entries of the Deployment in force when the window opened: open if any of them says so. A reference score given for closed weights is not used. Where no entry was in force, a score is used if given and not missed if absent. The bound is the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128. Otherwise the verdict is `pass`, if R-10.1, R-10.4 and R-10.7 allow it. A low probe rate, a failed R-10.4 or probes that moved no token do not stand in the way of a `fail`: a Seller that does badly on probes it could recognize has still done badly. Too few scored items do (R-10.7). Scores under another Grade or floor version give no verdict for the contract. `[III.3; X.1 · meter · computed]`
+**R-10.6** The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference score on the same items. The reference score MUST be the mean number of items passed over exactly four reference runs, rounded down. Closed weights have none, and the threshold alone applies. Which weights are closed is for the registry to say, by the entries of the Deployment in force when the window opened (an entry a Material Change has ended is not, R-6.4): open if any of them says so. A reference score given for closed weights is not used. Where no entry was in force, a score is used if given and not missed if absent. The bound is the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128. Otherwise the verdict is `pass`, if R-10.1, R-10.4 and R-10.7 allow it. A low probe rate, a failed R-10.4 or probes that moved no token do not stand in the way of a `fail`: a Seller that does badly on probes it could recognize has still done badly. Too few scored items do (R-10.7). Scores under another Grade or floor version give no verdict for the contract. `[III.3; X.1 · meter · computed]`
 
 The three suites together flag a Deployment that sits exactly on its floor about 5% of the time. That holds only when the number of items is fixed first. A Meter that looked every 100 items, up to 5,000, and stopped at the first failure would fail about 22% of them (`scripts/stopping.py`). So a window that stops short of its registered items has no verdict. The 5% is for one window. Over 30 daily windows such a Deployment is flagged at least once about 79% of the time, and one flag suspends it, because Article VII, Section 6 suspends a Seller that fails one audit. A Seller needs headroom above its Grade. A suspension covers the whole Grade, so the risk also grows with the number of Deployments: ten on their floors give a 40% chance in each round of windows.
 
@@ -936,6 +949,10 @@ The interface test is exact because it is arithmetic. The live test has a tolera
 
 **R-20.5** A Meter Operator and the Administrator MUST run a coordinated disclosure program with safe harbor for research in good faith. `[XI.3 · meter, administrator · declared]`
 
+**R-20.6** The charter body, or its interim steward, MUST publish the key list. It MUST refuse an entry that R-9.19 would not use in full, and one whose owner has not shown that it holds the key. An entry once published MUST stay on the list after it expires, and MUST NOT change except to add a revocation, or a `proof` and the moment it proves. `revoked_at` MUST NOT be earlier than its publication. `[VII.5; XI.1 · administrator · declared]`
+
+Without this, a Buyer could erase a bill by having its own entry shortened or withdrawn after the traffic. Settlement reads one list and cannot see what an earlier one said. Anyone can, by comparing two lists.
+
 ---
 
 ## 21. Energy disclosure
@@ -1082,6 +1099,7 @@ Used exactly as the Schedule of Parameters fixes them. This Specification cannot
 | V.6; X.1 | Most items a Meter may register for a window | 10,000 items per suite per window | A Meter that registers more items than it will ever send never gives a verdict. Ten times the minimum leaves room for a finer test. My pick. | my pick | 3 |
 | V.6; X.1 | Longest probe window | 31 days | A window stays open until its registered items are scored, so a slow one must end somewhere. A month also fits the usual billing period. My pick. | my pick | 3 |
 | V.6; VII.2 | Time a Meter has to publish a probe result after its window ends | 7 days | A result that never comes would hold up every refund of a Seller. A week is enough to score the last answers. My pick. | my pick | 3 |
+| III.7; VII.4 | Latest settlement of a period, and payment of its refund, after the period ends | 45 days | A probe window can run 31 days past the period, and its result can take 7 more. A week is left to settle and pay. My pick. | my pick | 3 |
 | X.1 | Quantile for the floor verdict: one-sided, 5% across three suites | 2.128045234184984 standard normal quantile | 5% is the largest share of unchanged days the pilot allows to be flagged. Divided by three suites, each gets 1.67%. The chance is for one window. Over 30 daily windows a Deployment exactly on its floor is flagged at least once about 79% of the time. | Goodput Is Not a Unit of Account, pre-registered studies | 3 |
 | II.3 | Reasoning Token commitment: leaves opened at random on audit | 32 leaves per audited request, or all if fewer | If 10% of the leaves hold something other than a row of the embedding table, 32 openings find one with 96.6% probability. It does not find leaves that hold real rows the model never generated. My pick. | my pick; exact binomial | 3 |
 | IV.1 | Indistinguishability test: sample size | 2,000 samples, half of them probes | A classifier guessing at chance then has a 95% upper bound of 52.2%, clear of the 55% limit. My pick. | my pick | 3 |
@@ -1187,11 +1205,11 @@ Members are those of the `reconciliation-report` schema.
 | `REASONING_AUDIT_FAILED` | A probe result lists a failed audit for a usable request, whether or not its record holds a commitment (R-4.5) |
 | `CACHE_MISREPORTED`, `CACHE_CORRECTED`, `CACHE_DISPUTED` | R-5.5 |
 | `ASSURANCE_NOT_SUPPORTED` | There is a usable request, and the label claims a level its probes do not support (R-10.12) |
-| `KEY_UNUSABLE` | The key list holds an entry that R-9.19 does not use. On the whole period |
+| `KEY_UNUSABLE` | The key list holds an entry that R-9.19 uses only in part or not at all. On the whole period |
 | `PROBE_RESULT_UNUSABLE` | The probe log holds a line that is neither usable nor left out (R-9.19). On the whole period |
 | `MATERIAL_CHANGE_UNUSABLE` | The notice log holds a document that R-6.4 does not use. On the whole period |
 | `PROBE_RESULT_LEFT_OUT` | A probe result follows another version than the label (R-9.17). On the whole period |
-| `LINE_WITHOUT_REQUEST_ID` | A line of the Seller's log names this contract and no request (Section 9). On the whole period |
+| `LINE_UNPLACED` | A line of the Seller's log names this contract, and no request or no time (Section 9). On the whole period |
 | `PROBE_WINDOW_UNFINISHED` | A window of the label's Deployment overlaps the period, has no verdict, and ended for another reason than `complete` (R-10.1). On the whole period |
 | `ONE_SIDED_DIFFERENCES` | R-9.12 |
 

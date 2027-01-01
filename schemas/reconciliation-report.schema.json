@@ -322,7 +322,7 @@
               "MATERIAL_CHANGE_LATE",
               "NO_PROBE_EVIDENCE",
               "ONE_SIDED_DIFFERENCES",
-              "LINE_WITHOUT_REQUEST_ID",
+              "LINE_UNPLACED",
               "PROBE_WINDOW_UNFINISHED",
               "MATERIAL_CHANGE_UNUSABLE",
               "PROBE_RESULT_LEFT_OUT",

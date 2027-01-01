@@ -187,3 +187,15 @@ The G2 value rests on an inferred anchor (Table A.2). The first reference runs s
 | Joules per compliant token (A.10) | Deferred to v1.1, as the Constitution sets |
 
 The two rows marked not carried over are candidates for v1.1. Comment on them is welcome.
+
+## D34. A fault in a key entry does not void what the key signed
+
+**Convention.** An earlier draft left out every faulty entry and treated what its key had signed as unsigned. A Buyer could then void a bill by spoiling its own entry after the traffic, which D23 set out to prevent.
+
+| Option | Who can cheat |
+| --- | --- |
+| A faulty entry stops the settlement | Anyone with one bad entry, against every refund |
+| A faulty entry voids what its key signed | The owner, against its own debts |
+| Use what can be read, and ignore the rest (chosen) | An owner whose publisher lets it withdraw an entry whole |
+
+R-20.6 closes the last row: the publisher may not withdraw or shorten an entry. A settlement cannot check that, because it reads one list. Two published lists show it.

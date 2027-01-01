@@ -586,6 +586,16 @@
    "tier": 3
   },
   {
+   "id": "settle_days",
+   "value": 45,
+   "unit": "days",
+   "article": "III.7; VII.4",
+   "parameter": "Latest settlement of a period, and payment of its refund, after the period ends",
+   "rationale": "A probe window can run 31 days past the period, and its result can take 7 more. A week is left to settle and pay. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
    "id": "probe_z",
    "value": "2.128045234184984",
    "unit": "standard normal quantile",

@@ -9,8 +9,8 @@ from .curve import is_ordinary
 from .errors import SvtError
 from .params import PPM, SUITES, P
 from .served import DEPLOYMENT_FIELDS, deployment_id
-from .sign import unb64
-from .timeutil import NS, parse
+from .sign import key_id, unb64
+from .timeutil import NS, parse, render
 
 DAY = 86400 * NS
 
@@ -52,6 +52,8 @@ def check_key_list(keys: dict[str, Any]) -> None:
     for k in keys["keys"]:
         if not 0 < parse(k["not_after"]) - parse(k["not_before"]) <= P["key_lifetime_days"] * DAY:
             raise SvtError(f"key {k['key_id']} is valid for no time, or for longer than {P['key_lifetime_days']} days")
+        if key_id(unb64(k["public_key"])) != k["key_id"]:
+            raise SvtError(f"key {k['key_id']}: the ID is not the hash of the public key")
         if not is_ordinary(unb64(k["public_key"])):
             raise SvtError(f"key {k['key_id']} is not an ordinary Ed25519 key: its point is not of prime order")
         if (k["revoked_at"] is None) != (k["invalid_from"] is None):
@@ -60,6 +62,21 @@ def check_key_list(keys: dict[str, Any]) -> None:
             raise SvtError(f"key {k['key_id']}: a proof needs the moment it proves")
         if k["revoked_at"] is not None and parse(k["invalid_from"]) > parse(k["revoked_at"]):
             raise SvtError(f"key {k['key_id']}: invalid_from may not follow revoked_at")
+
+
+def read_key(k: dict[str, Any]) -> dict[str, Any]:
+    """R-9.19: what a settlement takes from one entry, or SvtError if it can use nothing of it.
+
+    A fault in an entry must not void what its key signed, or an owner could void its own debts by it.
+    """
+    start, until = parse(k["not_before"]), parse(k["not_after"])
+    longest = start + P["key_lifetime_days"] * DAY
+    good = {**k, "not_after": k["not_after"] if until <= longest else render(longest)}
+    if k["revoked_at"] is None or k["invalid_from"] is None or parse(k["invalid_from"]) > parse(k["revoked_at"]):
+        good = {**good, "invalid_from": None, "proof": None}  # the published moment alone decides
+    plain = {**good, "revoked_at": None, "invalid_from": None, "proof": None}
+    check_key_list({"keys": [plain]})
+    return good
 
 
 def check_change(change: dict[str, Any]) -> None:

@@ -147,7 +147,7 @@ def figure(declaration: dict[str, Any], terms: dict[str, Any], seller_log: list[
     """Compute a complete cost-of-useful-work figure from the logs and a declaration made beforehand."""
     validate(declaration, "svt.figure-declaration")
     validate(terms, "svt.settlement-terms")
-    usable, _ = usable_keys(keys, terms)
+    usable, _, _ = usable_keys(keys, terms)
     if task_results is not None:
         validate(task_results, "svt.task-results")
     parties = {(terms["seller_id"], "seller"), (terms["buyer_id"], "buyer"), (terms["meter"]["operator_id"], "meter")}

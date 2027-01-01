@@ -2349,6 +2349,11 @@
       "evidence": "https://example.org/evidence/R-20.5"
      },
      {
+      "id": "R-20.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-20.6"
+     },
+     {
       "id": "R-22.5",
       "met": true,
       "evidence": "https://example.org/evidence/R-22.5"
