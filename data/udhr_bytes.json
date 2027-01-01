@@ -1,0 +1,51 @@
+{
+  "source": "npm udhr 6.0.0, Universal Declaration of Human Rights",
+  "measure": "UTF-8 bytes of NFC text, whitespace collapsed",
+  "bytes": {
+    "english": {
+      "eng": 10649
+    },
+    "latin": {
+      "fra": 12459,
+      "deu_1996": 12073,
+      "spa": 12094,
+      "por_PT": 11763,
+      "ita": 12015,
+      "nld": 12772,
+      "pol": 11757,
+      "vie": 14962,
+      "ind": 12504,
+      "tur": 11100,
+      "swh": 10014
+    },
+    "cyrillic-greek": {
+      "rus": 21569,
+      "ukr": 19533,
+      "bul": 20712,
+      "ell_monotonic": 22643
+    },
+    "arabic-hebrew": {
+      "arb": 13665,
+      "heb": 13043,
+      "pes_1": 16269
+    },
+    "chinese": {
+      "cmn_hans": 8150,
+      "cmn_hant": 8091
+    },
+    "japanese-korean": {
+      "jpn": 12215,
+      "kor": 11404
+    },
+    "indic-sea": {
+      "hin": 28342,
+      "ben": 26189,
+      "tam": 36579,
+      "tel": 30295,
+      "mar": 30841,
+      "tha": 27070,
+      "mya": 42882,
+      "khm": 30840
+    }
+  }
+}

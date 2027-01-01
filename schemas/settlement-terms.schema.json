@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/reckonresearch/svt-spec/schemas/settlement-terms.schema.json",
+  "title": "Settlement terms",
+  "description": "The public and contractual facts a reconciliation needs beside the logs.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "spec_version",
+    "issued_at",
+    "contract_id",
+    "seller_id",
+    "buyer_id",
+    "period",
+    "settled_at",
+    "meter",
+    "price_label",
+    "registry",
+    "charges_prepaid",
+    "bond_balance_usd",
+    "prior_differences"
+  ],
+  "properties": {
+    "type": {
+      "const": "svt.settlement-terms"
+    },
+    "spec_version": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/spec_version"
+    },
+    "issued_at": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "contract_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seller_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "buyer_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "period": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/window"
+    },
+    "settled_at": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "meter": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/meter"
+    },
+    "price_label": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/price-label.schema.json"
+    },
+    "registry": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "deployment_id",
+          "deployment",
+          "grade",
+          "floor_version",
+          "qualified_from",
+          "qualified_until",
+          "suspensions"
+        ],
+        "properties": {
+          "deployment_id": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/deployment_id"
+          },
+          "deployment": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/deployment"
+          },
+          "grade": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/grade"
+          },
+          "floor_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "qualified_from": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+          },
+          "qualified_until": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+          },
+          "suspensions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "from",
+                "to",
+                "reason"
+              ],
+              "properties": {
+                "from": {
+                  "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+                },
+                "to": {
+                  "anyOf": [
+                    {
+                      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "charges_prepaid": {
+      "type": "boolean"
+    },
+    "bond_balance_usd": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd"
+    },
+    "prior_differences": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "description": "Seller count minus Buyer count in earlier periods, oldest first."
+    }
+  }
+}

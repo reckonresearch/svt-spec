@@ -1,0 +1,297 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/reckonresearch/svt-spec/schemas/reconciliation-report.schema.json",
+  "title": "Reconciliation report",
+  "description": "The Meter's settlement of one contract over one period. `signature` is absent from a working copy and required in settlement.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "spec_version",
+    "issued_at",
+    "contract_id",
+    "period",
+    "meter",
+    "service_class",
+    "grade",
+    "assurance_level",
+    "inputs",
+    "counts",
+    "within_tolerance",
+    "tolerance_ppm",
+    "governing_record",
+    "reconstruction_cost_borne_by",
+    "outcomes",
+    "gross_charge_usd",
+    "net_charge_usd",
+    "refund_usd",
+    "additional_charge_usd",
+    "refund_from_bond_usd",
+    "refund_unfunded_usd",
+    "requests",
+    "findings"
+  ],
+  "properties": {
+    "type": {
+      "const": "svt.reconciliation-report"
+    },
+    "spec_version": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/spec_version"
+    },
+    "issued_at": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "contract_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "period": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/window"
+    },
+    "meter": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/meter"
+    },
+    "service_class": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/service_class"
+    },
+    "grade": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/grade"
+    },
+    "assurance_level": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/assurance_level"
+    },
+    "inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "terms",
+        "seller_log",
+        "buyer_log",
+        "probe_log",
+        "key_list"
+      ],
+      "properties": {
+        "terms": {
+          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/sha256"
+        },
+        "seller_log": {
+          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/sha256"
+        },
+        "buyer_log": {
+          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/sha256"
+        },
+        "probe_log": {
+          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/sha256"
+        },
+        "key_list": {
+          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/sha256"
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seller",
+        "buyer",
+        "meter",
+        "governing"
+      ],
+      "properties": {
+        "seller": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "buyer": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "meter": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "governing": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "within_tolerance": {
+      "type": "boolean"
+    },
+    "tolerance_ppm": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "governing_record": {
+      "enum": [
+        "seller",
+        "meter"
+      ]
+    },
+    "reconstruction_cost_borne_by": {
+      "enum": [
+        "none",
+        "seller",
+        "buyer",
+        "split"
+      ]
+    },
+    "outcomes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "SERVED",
+        "UNQUALIFIED_DEPLOYMENT",
+        "BELOW_GRADE_FLOOR",
+        "LATE_FIRST_TOKEN",
+        "SLOW_TOKEN",
+        "OUTSIDE_COMPLETION_WINDOW",
+        "REASONING_BILLED_AS_SERVED",
+        "UNDELIVERED"
+      ],
+      "properties": {
+        "SERVED": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "UNQUALIFIED_DEPLOYMENT": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "BELOW_GRADE_FLOOR": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "LATE_FIRST_TOKEN": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "SLOW_TOKEN": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "OUTSIDE_COMPLETION_WINDOW": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "REASONING_BILLED_AS_SERVED": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "UNDELIVERED": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "gross_charge_usd": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd"
+    },
+    "net_charge_usd": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd"
+    },
+    "refund_usd": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd"
+    },
+    "additional_charge_usd": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd"
+    },
+    "refund_from_bond_usd": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd"
+    },
+    "refund_unfunded_usd": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd"
+    },
+    "requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "request_id",
+          "claimed",
+          "seller",
+          "buyer",
+          "meter",
+          "governing",
+          "net_usd"
+        ],
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claimed": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "seller": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "buyer": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "meter": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "governing": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "net_usd": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd"
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "request_id",
+          "code",
+          "detail"
+        ],
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "detail": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "signature": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/signature"
+    }
+  }
+}

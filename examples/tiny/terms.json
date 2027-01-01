@@ -1,0 +1,91 @@
+{
+  "type": "svt.settlement-terms",
+  "spec_version": "1.0.0",
+  "issued_at": "2027-01-14T00:00:00.000000000Z",
+  "contract_id": "contract-1",
+  "seller_id": "seller-a",
+  "buyer_id": "buyer-b",
+  "period": {
+    "start": "2027-01-12T00:00:00.000000000Z",
+    "end": "2027-01-13T00:00:00.000000000Z"
+  },
+  "settled_at": "2027-01-14T00:00:00.000000000Z",
+  "meter": {
+    "operator_id": "meter-m",
+    "certificate": "REFERENCE-UNCERTIFIED"
+  },
+  "price_label": {
+    "type": "svt.price-label",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-05T00:00:00.000000000Z",
+    "offer_id": "offer-1",
+    "seller_id": "seller-a",
+    "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+    "deployment": {
+      "model": "example-70b",
+      "version": "2026-11",
+      "precision": "fp8",
+      "tokenizer": "example-tok-1",
+      "serving_system": "example-serve 1.4",
+      "silicon_class": "accelerator-class-x"
+    },
+    "service_class": "interactive",
+    "limits": {
+      "ttft_base_ns": 1000000000,
+      "ttft_per_input_token_ns": 100000,
+      "tpot_ns": 50000000
+    },
+    "grade": "G2",
+    "floor_version": "2027.1",
+    "assurance_level": "A1",
+    "price_usd_per_msvt": "20.000000",
+    "reservation_fee_usd": "0.000000",
+    "reasoning_price_usd_per_million": "10.000000",
+    "input_weights": [
+      {
+        "band": "C1",
+        "max_input_tokens": 200000,
+        "input_ppm": 170000,
+        "cached_ppm": 17000
+      },
+      {
+        "band": "C2",
+        "max_input_tokens": null,
+        "input_ppm": 340000,
+        "cached_ppm": 34000
+      }
+    ],
+    "cache_policy": {
+      "minimum_prefix_tokens": 1024,
+      "lifetime_s": 300
+    },
+    "fallback_index": null,
+    "plain_language": "You pay $20 for each million tokens that arrive on time and at grade G2. Late or low-quality tokens are free.",
+    "signature": {
+      "alg": "Ed25519",
+      "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+      "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+    }
+  },
+  "registry": [
+    {
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "deployment": {
+        "model": "example-70b",
+        "version": "2026-11",
+        "precision": "fp8",
+        "tokenizer": "example-tok-1",
+        "serving_system": "example-serve 1.4",
+        "silicon_class": "accelerator-class-x"
+      },
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "qualified_from": "2027-01-05T00:00:00.000000000Z",
+      "qualified_until": "2028-01-05T00:00:00.000000000Z",
+      "suspensions": []
+    }
+  ],
+  "charges_prepaid": true,
+  "bond_balance_usd": "10000.000000",
+  "prior_differences": []
+}

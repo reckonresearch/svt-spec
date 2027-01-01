@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/reckonresearch/svt-spec/schemas/reference-rating.schema.json",
+  "title": "Reference Rating",
+  "description": "Served Token throughput of rented capacity on the public panel, reported in full (Article II, Section 5).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "spec_version",
+    "issued_at",
+    "seller_id",
+    "listing",
+    "unit",
+    "silicon_class",
+    "panel_year",
+    "service_class",
+    "limits",
+    "meter",
+    "scores",
+    "signature"
+  ],
+  "properties": {
+    "type": {
+      "const": "svt.reference-rating"
+    },
+    "spec_version": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/spec_version"
+    },
+    "issued_at": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "seller_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "listing": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1,
+      "description": "What the listing rents by the hour: a device, a slice or a system."
+    },
+    "silicon_class": {
+      "type": "string",
+      "minLength": 1
+    },
+    "panel_year": {
+      "type": "integer",
+      "minimum": 2027,
+      "maximum": 2100
+    },
+    "service_class": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/service_class"
+    },
+    "limits": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/limits"
+    },
+    "meter": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/meter"
+    },
+    "scores": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "model",
+          "shape",
+          "grade",
+          "precision",
+          "serving_system",
+          "served_tokens_per_unit_hour",
+          "provenance"
+        ],
+        "properties": {
+          "model": {
+            "type": "string",
+            "minLength": 1
+          },
+          "shape": {
+            "enum": [
+              "prefill-heavy",
+              "decode-heavy"
+            ]
+          },
+          "grade": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/grade"
+          },
+          "precision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "serving_system": {
+            "type": "string",
+            "minLength": 1
+          },
+          "served_tokens_per_unit_hour": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
+          },
+          "provenance": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/provenance"
+          }
+        }
+      },
+      "minItems": 8
+    },
+    "signature": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/signature"
+    }
+  }
+}

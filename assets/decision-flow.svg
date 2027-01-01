@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 612" width="1200" height="612" role="img" aria-label="Decision flow. Each output token is tested in order: qualified deployment, grade floor, time limit, delivery. The first failed test is its outcome. A token that passes all four is served." font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>Decision flow. Each output token is tested in order: qualified deployment, grade floor, time limit, delivery. The first failed test is its outcome. A token that passes all four is served.</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9da7b1"/></marker></defs>
+<rect x="0" y="0" width="1200" height="612" rx="18" fill="#0d1117"/>
+<text x="40" y="54" font-size="28" fill="#e6edf3" font-weight="700" text-anchor="start">Four tests, in order. The first failure is the reason.</text>
+<text x="40" y="84" font-size="18" fill="#9da7b1" font-weight="400" text-anchor="start">Applied to every output token of every request. A token that fails is not billed and its charge is refunded.</text>
+<rect x="40" y="120" width="560" height="76" rx="12" fill="#161b22" stroke="#30363d"/>
+<circle cx="80" cy="158" r="21" fill="#257de0"/>
+<text x="80" y="164" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">D1</text>
+<text x="118" y="153" font-size="19" fill="#e6edf3" font-weight="600" text-anchor="start">Was the deployment qualified?</text>
+<text x="118" y="177" font-size="15" fill="#9da7b1" font-weight="400" text-anchor="start">In the registry, for this grade, not suspended</text>
+<path d="M600 158L716 158" stroke="#9da7b1" stroke-width="1.5" marker-end="url(#a)" fill="none"/>
+<text x="658" y="148" font-size="15" fill="#9da7b1" font-weight="600" text-anchor="middle">no</text>
+<rect x="722" y="120" width="438" height="76" rx="12" fill="#161b22" stroke="#f85149"/>
+<text x="742" y="164" font-size="15" fill="#e6edf3" font-weight="600" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">UNQUALIFIED_DEPLOYMENT</text>
+<path d="M80 196L80 217" stroke="#9da7b1" stroke-width="1.5" marker-end="url(#a)" fill="none"/>
+<text x="96" y="212" font-size="15" fill="#9da7b1" font-weight="600" text-anchor="start">yes</text>
+<rect x="40" y="220" width="560" height="76" rx="12" fill="#161b22" stroke="#30363d"/>
+<circle cx="80" cy="258" r="21" fill="#257de0"/>
+<text x="80" y="264" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">D2</text>
+<text x="118" y="253" font-size="19" fill="#e6edf3" font-weight="600" text-anchor="start">Was it above its grade's floor?</text>
+<text x="118" y="277" font-size="15" fill="#9da7b1" font-weight="400" text-anchor="start">No failed probe window covers the request</text>
+<path d="M600 258L716 258" stroke="#9da7b1" stroke-width="1.5" marker-end="url(#a)" fill="none"/>
+<text x="658" y="248" font-size="15" fill="#9da7b1" font-weight="600" text-anchor="middle">no</text>
+<rect x="722" y="220" width="438" height="76" rx="12" fill="#161b22" stroke="#f85149"/>
+<text x="742" y="264" font-size="15" fill="#e6edf3" font-weight="600" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">BELOW_GRADE_FLOOR</text>
+<path d="M80 296L80 317" stroke="#9da7b1" stroke-width="1.5" marker-end="url(#a)" fill="none"/>
+<text x="96" y="312" font-size="15" fill="#9da7b1" font-weight="600" text-anchor="start">yes</text>
+<rect x="40" y="320" width="560" height="76" rx="12" fill="#161b22" stroke="#30363d"/>
+<circle cx="80" cy="358" r="21" fill="#257de0"/>
+<text x="80" y="364" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">D3</text>
+<text x="118" y="353" font-size="19" fill="#e6edf3" font-weight="600" text-anchor="start">Did the token meet its time limit?</text>
+<text x="118" y="377" font-size="15" fill="#9da7b1" font-weight="400" text-anchor="start">First token, each later token, or completion window</text>
+<path d="M600 358L716 358" stroke="#9da7b1" stroke-width="1.5" marker-end="url(#a)" fill="none"/>
+<text x="658" y="348" font-size="15" fill="#9da7b1" font-weight="600" text-anchor="middle">no</text>
+<rect x="722" y="320" width="438" height="76" rx="12" fill="#161b22" stroke="#f85149"/>
+<text x="742" y="352" font-size="15" fill="#e6edf3" font-weight="600" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">LATE_FIRST_TOKEN · SLOW_TOKEN</text>
+<text x="742" y="377" font-size="15" fill="#e6edf3" font-weight="600" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">OUTSIDE_COMPLETION_WINDOW</text>
+<path d="M80 396L80 417" stroke="#9da7b1" stroke-width="1.5" marker-end="url(#a)" fill="none"/>
+<text x="96" y="412" font-size="15" fill="#9da7b1" font-weight="600" text-anchor="start">yes</text>
+<rect x="40" y="420" width="560" height="76" rx="12" fill="#161b22" stroke="#30363d"/>
+<circle cx="80" cy="458" r="21" fill="#257de0"/>
+<text x="80" y="464" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">D4</text>
+<text x="118" y="453" font-size="19" fill="#e6edf3" font-weight="600" text-anchor="start">Was it delivered to the buyer?</text>
+<text x="118" y="477" font-size="15" fill="#9da7b1" font-weight="400" text-anchor="start">A delivery time exists in the evidence</text>
+<path d="M600 458L716 458" stroke="#9da7b1" stroke-width="1.5" marker-end="url(#a)" fill="none"/>
+<text x="658" y="448" font-size="15" fill="#9da7b1" font-weight="600" text-anchor="middle">no</text>
+<rect x="722" y="420" width="438" height="76" rx="12" fill="#161b22" stroke="#f85149"/>
+<text x="742" y="452" font-size="15" fill="#e6edf3" font-weight="600" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">REASONING_BILLED_AS_SERVED</text>
+<text x="742" y="477" font-size="15" fill="#e6edf3" font-weight="600" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">UNDELIVERED</text>
+<path d="M80 496L80 517" stroke="#9da7b1" stroke-width="1.5" marker-end="url(#a)" fill="none"/>
+<text x="96" y="512" font-size="15" fill="#9da7b1" font-weight="600" text-anchor="start">yes</text>
+<rect x="40" y="520" width="560" height="64" rx="12" fill="#161b22" stroke="#3fb950"/>
+<text x="64" y="559" font-size="20" fill="#3fb950" font-weight="700" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">SERVED</text>
+<text x="170" y="559" font-size="18" fill="#e6edf3" font-weight="400" text-anchor="start">billed, and eligible for the Index</text>
+</svg>

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/reckonresearch/svt-spec/schemas/key-list.schema.json",
+  "title": "Published key list",
+  "description": "Every signing key, its owner and its status (Article XI, Section 1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "spec_version",
+    "issued_at",
+    "keys"
+  ],
+  "properties": {
+    "type": {
+      "const": "svt.key-list"
+    },
+    "spec_version": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/spec_version"
+    },
+    "issued_at": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "keys": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key_id",
+          "public_key",
+          "owner",
+          "role",
+          "not_before",
+          "not_after",
+          "revoked_at",
+          "invalid_from"
+        ],
+        "properties": {
+          "key_id": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/key_id"
+          },
+          "public_key": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{43}$"
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "enum": [
+              "seller",
+              "buyer",
+              "meter",
+              "administrator"
+            ]
+          },
+          "not_before": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+          },
+          "not_after": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+          },
+          "revoked_at": {
+            "anyOf": [
+              {
+                "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "invalid_from": {
+            "anyOf": [
+              {
+                "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Documents issued at or after this moment are void. It may precede revoked_at."
+          }
+        }
+      }
+    }
+  }
+}

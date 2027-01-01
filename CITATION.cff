@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you cite this specification, please cite it as below."
+title: "The Served Token (SVT) Specification"
+version: "1.0.0"
+date-released: 2027-01-05
+authors:
+  - family-names: Scott
+    given-names: Sidney
+    affiliation: Reckon Research
+    email: sidney@reckonresearch.com
+license:
+  - CC-BY-4.0
+  - Apache-2.0
+repository-code: "https://github.com/reckonresearch/svt-spec"
+url: "https://github.com/reckonresearch/svt-spec"
+keywords: [AI compute, served token, unit of account, inference, metering, settlement, standards, goodput]
+abstract: "The technical specification of the Served Token under The Compute Constitution: one output token delivered to the buyer, from a qualified deployment, within the limits of its service class. It fixes record formats, latency measurement, grades, input weights, a reference tokenizer, reconciliation, refunds, probes, assurance levels, the cost of useful work and index inputs, with JSON Schemas, a reference implementation and conformance vectors."

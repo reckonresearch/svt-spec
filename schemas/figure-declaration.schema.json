@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/reckonresearch/svt-spec/schemas/figure-declaration.schema.json",
+  "title": "Declaration made before a cost-of-useful-work measurement",
+  "description": "Scope, workload and spend basis, fixed before the window opens.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "spec_version",
+    "issued_at",
+    "declared_at",
+    "scope",
+    "workload",
+    "offered_load",
+    "spend_basis",
+    "fixed_spend_usd",
+    "share_tested_ppm",
+    "task_results",
+    "input_provenance"
+  ],
+  "properties": {
+    "type": {
+      "const": "svt.figure-declaration"
+    },
+    "spec_version": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/spec_version"
+    },
+    "issued_at": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "declared_at": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "groups"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "groups": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "workload": {
+      "type": "string",
+      "minLength": 1
+    },
+    "offered_load": {
+      "type": "string",
+      "minLength": 1
+    },
+    "spend_basis": {
+      "enum": [
+        "settled",
+        "billed"
+      ],
+      "description": "`settled` counts what the Buyer pays after refunds; `billed` counts what was charged for every request."
+    },
+    "fixed_spend_usd": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd",
+      "description": "Reservation fees and other spend not tied to one request."
+    },
+    "share_tested_ppm": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000
+    },
+    "task_results": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": {
+            "type": "boolean"
+          }
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Whether each request's output was acceptable. Null when the figure is stated in Served Tokens only."
+    },
+    "input_provenance": {
+      "type": "array",
+      "items": {
+        "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/provenance"
+      },
+      "minItems": 1
+    }
+  }
+}

@@ -1,0 +1,10 @@
+This repository holds text and code under two licenses.
+
+Text, figures, schemas' descriptions and test vectors (SPEC.md, README.md, docs/, assets/, vectors/, examples/):
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Code (svt/, scripts/, tests/, schemas/):
+Apache License, Version 2.0. Full text in LICENSE-CODE.
+
+Copyright (c) 2027 Sidney Scott, Reckon Research.

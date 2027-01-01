@@ -1,0 +1,1114 @@
+{
+ "section": 10,
+ "spec_version": "1.0.0",
+ "vectors": [
+  {
+   "id": "V-10.1-a",
+   "title": "1 probe in 100 meets the rate",
+   "rules": [
+    "R-10.1"
+   ],
+   "op": "probe_rate",
+   "input": {
+    "probes": 10,
+    "requests": 1000
+   },
+   "expect": true
+  },
+  {
+   "id": "V-10.1-b",
+   "title": "9 in 1,000 does not",
+   "rules": [
+    "R-10.1"
+   ],
+   "op": "probe_rate",
+   "input": {
+    "probes": 9,
+    "requests": 1000
+   },
+   "expect": false
+  },
+  {
+   "id": "V-10.2-a",
+   "title": "A meter's statement that leaves out R-10.2 is refused",
+   "rules": [
+    "R-10.2"
+   ],
+   "op": "conform",
+   "input": {
+    "type": "svt.conformance-statement",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "party_id": "meter-example",
+    "role": "meter",
+    "rules": [
+     {
+      "id": "R-1.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.4"
+     },
+     {
+      "id": "R-1.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.5"
+     },
+     {
+      "id": "R-1.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.6"
+     },
+     {
+      "id": "R-4.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-4.6"
+     },
+     {
+      "id": "R-8.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.6"
+     },
+     {
+      "id": "R-10.3",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.3"
+     },
+     {
+      "id": "R-10.10",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.10"
+     },
+     {
+      "id": "R-18.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-18.6"
+     },
+     {
+      "id": "R-18.8",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-18.8"
+     },
+     {
+      "id": "R-19.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.1"
+     },
+     {
+      "id": "R-19.2",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.2"
+     },
+     {
+      "id": "R-19.3",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.3"
+     },
+     {
+      "id": "R-19.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.4"
+     },
+     {
+      "id": "R-19.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.5"
+     },
+     {
+      "id": "R-20.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-20.1"
+     },
+     {
+      "id": "R-20.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-20.5"
+     }
+    ],
+    "vectors": {
+     "suite_digest": "29a6a5e3c39862766d200557894f42fe0afed05234816b0ca9cbb59bbc1d6023",
+     "passed": 1,
+     "failed": 0
+    },
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "R-10.2"
+   }
+  },
+  {
+   "id": "V-10.3-a",
+   "title": "A meter's statement that leaves out R-10.3 is refused",
+   "rules": [
+    "R-10.3"
+   ],
+   "op": "conform",
+   "input": {
+    "type": "svt.conformance-statement",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "party_id": "meter-example",
+    "role": "meter",
+    "rules": [
+     {
+      "id": "R-1.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.4"
+     },
+     {
+      "id": "R-1.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.5"
+     },
+     {
+      "id": "R-1.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.6"
+     },
+     {
+      "id": "R-4.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-4.6"
+     },
+     {
+      "id": "R-8.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.6"
+     },
+     {
+      "id": "R-10.2",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.2"
+     },
+     {
+      "id": "R-10.10",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.10"
+     },
+     {
+      "id": "R-18.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-18.6"
+     },
+     {
+      "id": "R-18.8",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-18.8"
+     },
+     {
+      "id": "R-19.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.1"
+     },
+     {
+      "id": "R-19.2",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.2"
+     },
+     {
+      "id": "R-19.3",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.3"
+     },
+     {
+      "id": "R-19.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.4"
+     },
+     {
+      "id": "R-19.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.5"
+     },
+     {
+      "id": "R-20.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-20.1"
+     },
+     {
+      "id": "R-20.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-20.5"
+     }
+    ],
+    "vectors": {
+     "suite_digest": "29a6a5e3c39862766d200557894f42fe0afed05234816b0ca9cbb59bbc1d6023",
+     "passed": 1,
+     "failed": 0
+    },
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "R-10.3"
+   }
+  },
+  {
+   "id": "V-10.4-a",
+   "title": "A classifier near chance: the probe set may be used",
+   "rules": [
+    "R-10.4"
+   ],
+   "op": "blind_test",
+   "input": {
+    "correct": 1030,
+    "samples": 2000
+   },
+   "expect": {
+    "accuracy": "0.515000",
+    "upper_95": "0.536853",
+    "indistinguishable": true
+   }
+  },
+  {
+   "id": "V-10.4-b",
+   "title": "A classifier that does better: it may not",
+   "rules": [
+    "R-10.4"
+   ],
+   "op": "blind_test",
+   "input": {
+    "correct": 1070,
+    "samples": 2000
+   },
+   "expect": {
+    "upper_95": "0.556771",
+    "indistinguishable": false
+   }
+  },
+  {
+   "id": "V-10.4-c",
+   "title": "Too few samples are refused",
+   "rules": [
+    "R-10.4"
+   ],
+   "op": "blind_test",
+   "input": {
+    "correct": 500,
+    "samples": 1999
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "needs 2000 samples"
+   }
+  },
+  {
+   "id": "V-10.5-a",
+   "title": "A seller's statement that leaves out R-10.5 is refused",
+   "rules": [
+    "R-10.5"
+   ],
+   "op": "conform",
+   "input": {
+    "type": "svt.conformance-statement",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "party_id": "seller-example",
+    "role": "seller",
+    "rules": [
+     {
+      "id": "R-1.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.4"
+     },
+     {
+      "id": "R-1.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.6"
+     },
+     {
+      "id": "R-3.7",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-3.7"
+     },
+     {
+      "id": "R-4.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-4.4"
+     },
+     {
+      "id": "R-6.10",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.10"
+     },
+     {
+      "id": "R-8.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.6"
+     },
+     {
+      "id": "R-8.13",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.13"
+     },
+     {
+      "id": "R-8.14",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.14"
+     },
+     {
+      "id": "R-9.11",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.11"
+     },
+     {
+      "id": "R-9.13",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.13"
+     },
+     {
+      "id": "R-9.16",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.16"
+     },
+     {
+      "id": "R-10.14",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.14"
+     },
+     {
+      "id": "R-19.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.4"
+     },
+     {
+      "id": "R-20.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-20.1"
+     }
+    ],
+    "vectors": {
+     "suite_digest": "29a6a5e3c39862766d200557894f42fe0afed05234816b0ca9cbb59bbc1d6023",
+     "passed": 1,
+     "failed": 0
+    },
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "R-10.5"
+   }
+  },
+  {
+   "id": "V-10.6-a",
+   "title": "617 of 1,000 has an upper bound of 0.649116, below 65%",
+   "rules": [
+    "R-10.6"
+   ],
+   "op": "floor_verdict",
+   "input": {
+    "grade": "G2",
+    "scores": {
+     "mmlu_pro": {
+      "tested": 1000,
+      "passed": 617
+     },
+     "gpqa_diamond": {
+      "tested": 1000,
+      "passed": 500
+     },
+     "ifeval": {
+      "tested": 1000,
+      "passed": 900
+     }
+    }
+   },
+   "expect": "fail"
+  },
+  {
+   "id": "V-10.6-b",
+   "title": "618 of 1,000 has an upper bound of 0.650096: not proven below",
+   "rules": [
+    "R-10.6"
+   ],
+   "op": "floor_verdict",
+   "input": {
+    "grade": "G2",
+    "scores": {
+     "mmlu_pro": {
+      "tested": 1000,
+      "passed": 618
+     },
+     "gpqa_diamond": {
+      "tested": 1000,
+      "passed": 500
+     },
+     "ifeval": {
+      "tested": 1000,
+      "passed": 900
+     }
+    }
+   },
+   "expect": "pass"
+  },
+  {
+   "id": "V-10.7-a",
+   "title": "999 items give no verdict, however bad",
+   "rules": [
+    "R-10.7"
+   ],
+   "op": "floor_verdict",
+   "input": {
+    "grade": "G2",
+    "scores": {
+     "mmlu_pro": {
+      "tested": 999,
+      "passed": 0
+     },
+     "gpqa_diamond": {
+      "tested": 999,
+      "passed": 0
+     },
+     "ifeval": {
+      "tested": 999,
+      "passed": 0
+     }
+    }
+   },
+   "expect": "insufficient"
+  },
+  {
+   "id": "V-10.8-a",
+   "title": "A gap of 5 points at the minimum sample is flagged",
+   "rules": [
+    "R-10.8"
+   ],
+   "op": "gaming",
+   "input": {
+    "runs": [
+     {
+      "probe": [
+       684,
+       721
+      ],
+      "control": [
+       648,
+       721
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "runs": [
+     {
+      "z": "3.571385",
+      "flagged": true
+     }
+    ],
+    "finding": false
+   }
+  },
+  {
+   "id": "V-10.8-b",
+   "title": "No gap gives z = 0",
+   "rules": [
+    "R-10.8"
+   ],
+   "op": "gaming",
+   "input": {
+    "runs": [
+     {
+      "probe": [
+       684,
+       721
+      ],
+      "control": [
+       684,
+       721
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "runs": [
+     {
+      "z": "0.000000",
+      "flagged": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "V-10.8-c",
+   "title": "An arm below 721 items is refused",
+   "rules": [
+    "R-10.8"
+   ],
+   "op": "gaming",
+   "input": {
+    "runs": [
+     {
+      "probe": [
+       684,
+       720
+      ],
+      "control": [
+       648,
+       721
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "721 items"
+   }
+  },
+  {
+   "id": "V-10.9-a",
+   "title": "Two flagged runs in a row are a finding",
+   "rules": [
+    "R-10.9"
+   ],
+   "op": "gaming",
+   "input": {
+    "runs": [
+     {
+      "probe": [
+       684,
+       721
+      ],
+      "control": [
+       648,
+       721
+      ]
+     },
+     {
+      "probe": [
+       684,
+       721
+      ],
+      "control": [
+       648,
+       721
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "finding": true
+   }
+  },
+  {
+   "id": "V-10.9-b",
+   "title": "A clean run between them resets the count",
+   "rules": [
+    "R-10.9"
+   ],
+   "op": "gaming",
+   "input": {
+    "runs": [
+     {
+      "probe": [
+       684,
+       721
+      ],
+      "control": [
+       648,
+       721
+      ]
+     },
+     {
+      "probe": [
+       684,
+       721
+      ],
+      "control": [
+       684,
+       721
+      ]
+     },
+     {
+      "probe": [
+       684,
+       721
+      ],
+      "control": [
+       648,
+       721
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "finding": false
+   }
+  },
+  {
+   "id": "V-10.10-a",
+   "title": "A meter's statement that leaves out R-10.10 is refused",
+   "rules": [
+    "R-10.10"
+   ],
+   "op": "conform",
+   "input": {
+    "type": "svt.conformance-statement",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "party_id": "meter-example",
+    "role": "meter",
+    "rules": [
+     {
+      "id": "R-1.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.4"
+     },
+     {
+      "id": "R-1.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.5"
+     },
+     {
+      "id": "R-1.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.6"
+     },
+     {
+      "id": "R-4.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-4.6"
+     },
+     {
+      "id": "R-8.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.6"
+     },
+     {
+      "id": "R-10.2",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.2"
+     },
+     {
+      "id": "R-10.3",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.3"
+     },
+     {
+      "id": "R-18.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-18.6"
+     },
+     {
+      "id": "R-18.8",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-18.8"
+     },
+     {
+      "id": "R-19.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.1"
+     },
+     {
+      "id": "R-19.2",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.2"
+     },
+     {
+      "id": "R-19.3",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.3"
+     },
+     {
+      "id": "R-19.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.4"
+     },
+     {
+      "id": "R-19.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.5"
+     },
+     {
+      "id": "R-20.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-20.1"
+     },
+     {
+      "id": "R-20.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-20.5"
+     }
+    ],
+    "vectors": {
+     "suite_digest": "29a6a5e3c39862766d200557894f42fe0afed05234816b0ca9cbb59bbc1d6023",
+     "passed": 1,
+     "failed": 0
+    },
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "R-10.10"
+   }
+  },
+  {
+   "id": "V-10.11-a",
+   "title": "A label with an unknown level is refused",
+   "rules": [
+    "R-10.11"
+   ],
+   "op": "validate",
+   "input": {
+    "type": "svt.price-label",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-05T00:00:00.000000000Z",
+    "offer_id": "offer-1",
+    "seller_id": "seller-a",
+    "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+    "deployment": {
+     "model": "example-70b",
+     "version": "2026-11",
+     "precision": "fp8",
+     "tokenizer": "example-tok-1",
+     "serving_system": "example-serve 1.4",
+     "silicon_class": "accelerator-class-x"
+    },
+    "service_class": "interactive",
+    "limits": {
+     "ttft_base_ns": 1000000000,
+     "ttft_per_input_token_ns": 100000,
+     "tpot_ns": 50000000
+    },
+    "grade": "G2",
+    "floor_version": "2027.1",
+    "assurance_level": "A4",
+    "price_usd_per_msvt": "20.000000",
+    "reservation_fee_usd": "0.000000",
+    "reasoning_price_usd_per_million": "10.000000",
+    "input_weights": [
+     {
+      "band": "C1",
+      "max_input_tokens": 200000,
+      "input_ppm": 170000,
+      "cached_ppm": 17000
+     },
+     {
+      "band": "C2",
+      "max_input_tokens": null,
+      "input_ppm": 340000,
+      "cached_ppm": 34000
+     }
+    ],
+    "cache_policy": {
+     "minimum_prefix_tokens": 1024,
+     "lifetime_s": 300
+    },
+    "fallback_index": null,
+    "plain_language": "You pay $20 for each million tokens that arrive on time and at grade G2. Late or low-quality tokens are free.",
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+     "value": "LfDabi6EnbO_MSJkexhBYqzaS1qvBIYY0vN2gDOaxUYN9HtN5qSL2LApoQgTa3MnytDtSIrItyDlpF0i1M7LDA"
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "assurance_level"
+   }
+  },
+  {
+   "id": "V-10.12-a",
+   "title": "Good probes support A1",
+   "rules": [
+    "R-10.12"
+   ],
+   "op": "assurance",
+   "input": {
+    "claim": "A1",
+    "verified_integrity": false,
+    "evidence": {
+     "records_reconciled": true,
+     "meter_certified": true,
+     "floor_verdict": "pass",
+     "probe_rate_met": true,
+     "indistinguishable": true,
+     "open_weights": true,
+     "verifiable_computation_passed": false,
+     "attestation_valid": false,
+     "weights_hash_published": false
+    }
+   },
+   "expect": {
+    "supported": "A1",
+    "allowed": true
+   }
+  },
+  {
+   "id": "V-10.12-b",
+   "title": "They do not support A2",
+   "rules": [
+    "R-10.12"
+   ],
+   "op": "assurance",
+   "input": {
+    "claim": "A2",
+    "verified_integrity": false,
+    "evidence": {
+     "records_reconciled": true,
+     "meter_certified": true,
+     "floor_verdict": "pass",
+     "probe_rate_met": true,
+     "indistinguishable": true,
+     "open_weights": true,
+     "verifiable_computation_passed": false,
+     "attestation_valid": false,
+     "weights_hash_published": false
+    }
+   },
+   "expect": {
+    "supported": "A1",
+    "allowed": false
+   }
+  },
+  {
+   "id": "V-10.12-c",
+   "title": "Too few probes support only A0",
+   "rules": [
+    "R-10.12",
+    "R-10.7"
+   ],
+   "op": "assurance",
+   "input": {
+    "claim": "A1",
+    "verified_integrity": false,
+    "evidence": {
+     "records_reconciled": true,
+     "meter_certified": true,
+     "floor_verdict": "insufficient",
+     "probe_rate_met": true,
+     "indistinguishable": true,
+     "open_weights": true,
+     "verifiable_computation_passed": false,
+     "attestation_valid": false,
+     "weights_hash_published": false
+    }
+   },
+   "expect": {
+    "supported": "A0",
+    "allowed": false
+   }
+  },
+  {
+   "id": "V-10.12-d",
+   "title": "Closed weights reach A3 by attestation",
+   "rules": [
+    "R-10.12"
+   ],
+   "op": "assurance",
+   "input": {
+    "claim": "A3",
+    "verified_integrity": false,
+    "evidence": {
+     "records_reconciled": true,
+     "meter_certified": true,
+     "floor_verdict": "pass",
+     "probe_rate_met": true,
+     "indistinguishable": true,
+     "open_weights": false,
+     "verifiable_computation_passed": false,
+     "attestation_valid": true,
+     "weights_hash_published": true
+    }
+   },
+   "expect": {
+    "supported": "A3",
+    "allowed": true
+   }
+  },
+  {
+   "id": "V-10.12-e",
+   "title": "Attestation does not support a claim of A2",
+   "rules": [
+    "R-10.12"
+   ],
+   "op": "assurance",
+   "input": {
+    "claim": "A2",
+    "verified_integrity": false,
+    "evidence": {
+     "records_reconciled": true,
+     "meter_certified": true,
+     "floor_verdict": "pass",
+     "probe_rate_met": true,
+     "indistinguishable": true,
+     "open_weights": false,
+     "verifiable_computation_passed": false,
+     "attestation_valid": true,
+     "weights_hash_published": true
+    }
+   },
+   "expect": {
+    "supported": "A3",
+    "allowed": false
+   }
+  },
+  {
+   "id": "V-10.13-a",
+   "title": "Verified integrity cannot rest on A1",
+   "rules": [
+    "R-10.13"
+   ],
+   "op": "assurance",
+   "input": {
+    "claim": "A1",
+    "verified_integrity": true,
+    "evidence": {
+     "records_reconciled": true,
+     "meter_certified": true,
+     "floor_verdict": "pass",
+     "probe_rate_met": true,
+     "indistinguishable": true,
+     "open_weights": true,
+     "verifiable_computation_passed": false,
+     "attestation_valid": false,
+     "weights_hash_published": false
+    }
+   },
+   "expect": {
+    "allowed": false
+   }
+  },
+  {
+   "id": "V-10.13-b",
+   "title": "It can rest on A2",
+   "rules": [
+    "R-10.13"
+   ],
+   "op": "assurance",
+   "input": {
+    "claim": "A2",
+    "verified_integrity": true,
+    "evidence": {
+     "records_reconciled": true,
+     "meter_certified": true,
+     "floor_verdict": "pass",
+     "probe_rate_met": true,
+     "indistinguishable": true,
+     "open_weights": true,
+     "verifiable_computation_passed": true,
+     "attestation_valid": false,
+     "weights_hash_published": false
+    }
+   },
+   "expect": {
+    "allowed": true
+   }
+  },
+  {
+   "id": "V-10.14-a",
+   "title": "A seller's statement that leaves out R-10.14 is refused",
+   "rules": [
+    "R-10.14"
+   ],
+   "op": "conform",
+   "input": {
+    "type": "svt.conformance-statement",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "party_id": "seller-example",
+    "role": "seller",
+    "rules": [
+     {
+      "id": "R-1.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.4"
+     },
+     {
+      "id": "R-1.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.6"
+     },
+     {
+      "id": "R-3.7",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-3.7"
+     },
+     {
+      "id": "R-4.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-4.4"
+     },
+     {
+      "id": "R-6.10",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.10"
+     },
+     {
+      "id": "R-8.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.6"
+     },
+     {
+      "id": "R-8.13",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.13"
+     },
+     {
+      "id": "R-8.14",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.14"
+     },
+     {
+      "id": "R-9.11",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.11"
+     },
+     {
+      "id": "R-9.13",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.13"
+     },
+     {
+      "id": "R-9.16",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.16"
+     },
+     {
+      "id": "R-10.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.5"
+     },
+     {
+      "id": "R-19.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.4"
+     },
+     {
+      "id": "R-20.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-20.1"
+     }
+    ],
+    "vectors": {
+     "suite_digest": "29a6a5e3c39862766d200557894f42fe0afed05234816b0ca9cbb59bbc1d6023",
+     "passed": 1,
+     "failed": 0
+    },
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "R-10.14"
+   }
+  }
+ ]
+}

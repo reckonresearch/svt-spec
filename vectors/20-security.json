@@ -1,0 +1,785 @@
+{
+ "section": 20,
+ "spec_version": "1.0.0",
+ "vectors": [
+  {
+   "id": "V-20.1-a",
+   "title": "A seller's statement that leaves out R-20.1 is refused",
+   "rules": [
+    "R-20.1"
+   ],
+   "op": "conform",
+   "input": {
+    "type": "svt.conformance-statement",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "party_id": "seller-example",
+    "role": "seller",
+    "rules": [
+     {
+      "id": "R-1.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.4"
+     },
+     {
+      "id": "R-1.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.6"
+     },
+     {
+      "id": "R-3.7",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-3.7"
+     },
+     {
+      "id": "R-4.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-4.4"
+     },
+     {
+      "id": "R-6.10",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-6.10"
+     },
+     {
+      "id": "R-8.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.6"
+     },
+     {
+      "id": "R-8.13",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.13"
+     },
+     {
+      "id": "R-8.14",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.14"
+     },
+     {
+      "id": "R-9.11",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.11"
+     },
+     {
+      "id": "R-9.13",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.13"
+     },
+     {
+      "id": "R-9.16",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.16"
+     },
+     {
+      "id": "R-10.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.5"
+     },
+     {
+      "id": "R-10.14",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.14"
+     },
+     {
+      "id": "R-19.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.4"
+     }
+    ],
+    "vectors": {
+     "suite_digest": "29a6a5e3c39862766d200557894f42fe0afed05234816b0ca9cbb59bbc1d6023",
+     "passed": 1,
+     "failed": 0
+    },
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "R-20.1"
+   }
+  },
+  {
+   "id": "V-20.2-a",
+   "title": "Keys valid for 365 days",
+   "rules": [
+    "R-20.2"
+   ],
+   "op": "check_key_list",
+   "input": {
+    "type": "svt.key-list",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-12T00:00:00.000000000Z",
+    "keys": [
+     {
+      "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+      "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+      "owner": "seller-a",
+      "role": "seller",
+      "not_before": "2027-01-01T00:00:00.000000000Z",
+      "not_after": "2028-01-01T00:00:00.000000000Z",
+      "revoked_at": null,
+      "invalid_from": null
+     },
+     {
+      "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+      "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+      "owner": "buyer-b",
+      "role": "buyer",
+      "not_before": "2027-01-01T00:00:00.000000000Z",
+      "not_after": "2028-01-01T00:00:00.000000000Z",
+      "revoked_at": null,
+      "invalid_from": null
+     },
+     {
+      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+      "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+      "owner": "meter-m",
+      "role": "meter",
+      "not_before": "2027-01-01T00:00:00.000000000Z",
+      "not_after": "2028-01-01T00:00:00.000000000Z",
+      "revoked_at": null,
+      "invalid_from": null
+     }
+    ]
+   },
+   "expect": "ok"
+  },
+  {
+   "id": "V-20.2-b",
+   "title": "A key valid for two years is refused",
+   "rules": [
+    "R-20.2"
+   ],
+   "op": "check_key_list",
+   "input": {
+    "type": "svt.key-list",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-12T00:00:00.000000000Z",
+    "keys": [
+     {
+      "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+      "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+      "owner": "seller-a",
+      "role": "seller",
+      "not_before": "2027-01-01T00:00:00.000000000Z",
+      "not_after": "2029-01-01T00:00:00.000000000Z",
+      "revoked_at": null,
+      "invalid_from": null
+     },
+     {
+      "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+      "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+      "owner": "buyer-b",
+      "role": "buyer",
+      "not_before": "2027-01-01T00:00:00.000000000Z",
+      "not_after": "2028-01-01T00:00:00.000000000Z",
+      "revoked_at": null,
+      "invalid_from": null
+     },
+     {
+      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+      "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+      "owner": "meter-m",
+      "role": "meter",
+      "not_before": "2027-01-01T00:00:00.000000000Z",
+      "not_after": "2028-01-01T00:00:00.000000000Z",
+      "revoked_at": null,
+      "invalid_from": null
+     }
+    ]
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "366 days"
+   }
+  },
+  {
+   "id": "V-20.3-a",
+   "title": "A document issued after the key was lost is void, even if issued before the loss was noticed",
+   "rules": [
+    "R-20.3"
+   ],
+   "op": "verify_signature",
+   "input": {
+    "document": {
+     "type": "svt.token-record",
+     "issued_at": "2027-01-12T06:01:00.000000000Z",
+     "spec_version": "1.0.0",
+     "request_id": "r1",
+     "contract_id": "contract-1",
+     "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+     "service_class": "interactive",
+     "received_at": "2027-01-12T06:00:00.000000000Z",
+     "clock": {
+      "source": "PTP",
+      "uncertainty_ns": 1000000
+     },
+     "input_tokens": 1000,
+     "cached_input_tokens": 0,
+     "output_tokens": 100,
+     "deliveries": [
+      {
+       "at": "2027-01-12T06:00:00.500000000Z",
+       "tokens": 1
+      },
+      {
+       "at": "2027-01-12T06:00:00.540000000Z",
+       "tokens": 99
+      }
+     ],
+     "finished": "stop",
+     "reasoning": null,
+     "retry_of": null,
+     "authorization": {
+      "type": "svt.request-authorization",
+      "issued_at": "2027-01-12T05:59:59.980000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "service_class": "interactive",
+      "input_tokens": 1000,
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+      }
+     },
+     "signature": {
+      "alg": "Ed25519",
+      "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+      "value": "MRzopuXyQLytz3a0CUfQNT_xUB8_xyZgWsl50z_UDg6dD71vuut-L0lzNgR83bX03_7I_4-h7fq4xtswpLp_Bg"
+     }
+    },
+    "key_list": {
+     "type": "svt.key-list",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-12T00:00:00.000000000Z",
+     "keys": [
+      {
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+       "owner": "seller-a",
+       "role": "seller",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": "2027-01-12T09:00:00.000000000Z",
+       "invalid_from": "2027-01-12T05:00:00.000000000Z"
+      },
+      {
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+       "owner": "buyer-b",
+       "role": "buyer",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      },
+      {
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+       "owner": "meter-m",
+       "role": "meter",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      }
+     ]
+    },
+    "role": "seller"
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "revoked"
+   }
+  },
+  {
+   "id": "V-20.3-b",
+   "title": "A document issued before the loss stands",
+   "rules": [
+    "R-20.3"
+   ],
+   "op": "verify_signature",
+   "input": {
+    "document": {
+     "type": "svt.token-record",
+     "issued_at": "2027-01-12T06:01:00.000000000Z",
+     "spec_version": "1.0.0",
+     "request_id": "r1",
+     "contract_id": "contract-1",
+     "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+     "service_class": "interactive",
+     "received_at": "2027-01-12T06:00:00.000000000Z",
+     "clock": {
+      "source": "PTP",
+      "uncertainty_ns": 1000000
+     },
+     "input_tokens": 1000,
+     "cached_input_tokens": 0,
+     "output_tokens": 100,
+     "deliveries": [
+      {
+       "at": "2027-01-12T06:00:00.500000000Z",
+       "tokens": 1
+      },
+      {
+       "at": "2027-01-12T06:00:00.540000000Z",
+       "tokens": 99
+      }
+     ],
+     "finished": "stop",
+     "reasoning": null,
+     "retry_of": null,
+     "authorization": {
+      "type": "svt.request-authorization",
+      "issued_at": "2027-01-12T05:59:59.980000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "service_class": "interactive",
+      "input_tokens": 1000,
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+      }
+     },
+     "signature": {
+      "alg": "Ed25519",
+      "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+      "value": "MRzopuXyQLytz3a0CUfQNT_xUB8_xyZgWsl50z_UDg6dD71vuut-L0lzNgR83bX03_7I_4-h7fq4xtswpLp_Bg"
+     }
+    },
+    "key_list": {
+     "type": "svt.key-list",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-12T00:00:00.000000000Z",
+     "keys": [
+      {
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+       "owner": "seller-a",
+       "role": "seller",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": "2027-01-12T09:00:00.000000000Z",
+       "invalid_from": "2027-01-12T07:00:00.000000000Z"
+      },
+      {
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+       "owner": "buyer-b",
+       "role": "buyer",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      },
+      {
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+       "owner": "meter-m",
+       "role": "meter",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      }
+     ]
+    },
+    "role": "seller"
+   },
+   "expect": "ok"
+  },
+  {
+   "id": "V-20.3-c",
+   "title": "A key that is not on the list is void",
+   "rules": [
+    "R-20.3"
+   ],
+   "op": "verify_signature",
+   "input": {
+    "document": {
+     "type": "svt.token-record",
+     "issued_at": "2027-01-12T06:01:00.000000000Z",
+     "spec_version": "1.0.0",
+     "request_id": "r1",
+     "contract_id": "contract-1",
+     "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+     "service_class": "interactive",
+     "received_at": "2027-01-12T06:00:00.000000000Z",
+     "clock": {
+      "source": "PTP",
+      "uncertainty_ns": 1000000
+     },
+     "input_tokens": 1000,
+     "cached_input_tokens": 0,
+     "output_tokens": 100,
+     "deliveries": [
+      {
+       "at": "2027-01-12T06:00:00.500000000Z",
+       "tokens": 1
+      },
+      {
+       "at": "2027-01-12T06:00:00.540000000Z",
+       "tokens": 99
+      }
+     ],
+     "finished": "stop",
+     "reasoning": null,
+     "retry_of": null,
+     "authorization": {
+      "type": "svt.request-authorization",
+      "issued_at": "2027-01-12T05:59:59.980000000Z",
+      "spec_version": "1.0.0",
+      "request_id": "r1",
+      "contract_id": "contract-1",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
+      "service_class": "interactive",
+      "input_tokens": 1000,
+      "signature": {
+       "alg": "Ed25519",
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "value": "jmVHnZiEPVxcIHazYoXPLZZUEBYpYK439Gk6VHN38MtoIoklejm-6KGUX8iXM-gmXi71M8O3EiJCcJrlh5iSAQ"
+      }
+     },
+     "signature": {
+      "alg": "Ed25519",
+      "key_id": "ed25519:891eb57e1a0ba93a16e948a5e25f36935fbb9b97afeec15d391f0537d6b27ed2",
+      "value": "tZamOhftVoMbsm8vzGKHgvwPhTuoMEx5vc1wzQB2wIJ9InFTsD-k3iqItDCi2-e2FLQ_uNn3RpikalSk0UbrBw"
+     }
+    },
+    "key_list": {
+     "type": "svt.key-list",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-12T00:00:00.000000000Z",
+     "keys": [
+      {
+       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+       "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+       "owner": "seller-a",
+       "role": "seller",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      },
+      {
+       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+       "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+       "owner": "buyer-b",
+       "role": "buyer",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      },
+      {
+       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+       "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+       "owner": "meter-m",
+       "role": "meter",
+       "not_before": "2027-01-01T00:00:00.000000000Z",
+       "not_after": "2028-01-01T00:00:00.000000000Z",
+       "revoked_at": null,
+       "invalid_from": null
+      }
+     ]
+    },
+    "role": "seller"
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "not on the published key list"
+   }
+  },
+  {
+   "id": "V-20.3-d",
+   "title": "A revocation that does not say when control was lost is refused",
+   "rules": [
+    "R-20.3"
+   ],
+   "op": "check_key_list",
+   "input": {
+    "type": "svt.key-list",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-12T00:00:00.000000000Z",
+    "keys": [
+     {
+      "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+      "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+      "owner": "seller-a",
+      "role": "seller",
+      "not_before": "2027-01-01T00:00:00.000000000Z",
+      "not_after": "2028-01-01T00:00:00.000000000Z",
+      "revoked_at": "2027-01-13T00:00:00.000000000Z",
+      "invalid_from": null
+     },
+     {
+      "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+      "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+      "owner": "buyer-b",
+      "role": "buyer",
+      "not_before": "2027-01-01T00:00:00.000000000Z",
+      "not_after": "2028-01-01T00:00:00.000000000Z",
+      "revoked_at": null,
+      "invalid_from": null
+     },
+     {
+      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+      "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+      "owner": "meter-m",
+      "role": "meter",
+      "not_before": "2027-01-01T00:00:00.000000000Z",
+      "not_after": "2028-01-01T00:00:00.000000000Z",
+      "revoked_at": null,
+      "invalid_from": null
+     }
+    ]
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "states both"
+   }
+  },
+  {
+   "id": "V-20.4-a",
+   "title": "Reported at 24 hours, public at 30 days",
+   "rules": [
+    "R-20.4"
+   ],
+   "op": "incident",
+   "input": {
+    "type": "svt.incident",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-13T00:00:00.000000000Z",
+    "reporter_id": "seller-a",
+    "reporter_role": "seller",
+    "affects": [
+     "record_integrity"
+    ],
+    "discovered_at": "2027-01-12T00:00:00.000000000Z",
+    "public_report_due": "2027-02-11T00:00:00.000000000Z",
+    "deployments": [
+     "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666"
+    ],
+    "keys": [
+     "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7"
+    ],
+    "window": {
+     "start": "2027-01-12T00:00:00.000000000Z",
+     "end": "2027-01-13T00:00:00.000000000Z"
+    },
+    "summary": "A signing host was reachable from outside.",
+    "remedy": "Key revoked and replaced.",
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+     "value": "qAlWd38p1Y5w7QoPQ6apr-JgwNT4dQVJlzJo0jzGJa35SD2TOhC9Pp7oIgDUJTholuNanqHRP4drsUuc2eAbDw"
+    }
+   },
+   "expect": "ok"
+  },
+  {
+   "id": "V-20.4-b",
+   "title": "A nanosecond past 24 hours",
+   "rules": [
+    "R-20.4"
+   ],
+   "op": "incident",
+   "input": {
+    "type": "svt.incident",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-13T00:00:00.000000001Z",
+    "reporter_id": "seller-a",
+    "reporter_role": "seller",
+    "affects": [
+     "record_integrity"
+    ],
+    "discovered_at": "2027-01-12T00:00:00.000000000Z",
+    "public_report_due": "2027-02-11T00:00:00.000000000Z",
+    "deployments": [
+     "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666"
+    ],
+    "keys": [
+     "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7"
+    ],
+    "window": {
+     "start": "2027-01-12T00:00:00.000000000Z",
+     "end": "2027-01-13T00:00:00.000000000Z"
+    },
+    "summary": "A signing host was reachable from outside.",
+    "remedy": "Key revoked and replaced.",
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+     "value": "6-_6mJh1i-Fy3l4yUz6WGEtH6yYGC-s-P3F9P-qFbDkQECQot4_u1wbavecBDyDh0dEGsuv_DUEKIJ1mAedoDw"
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "within 24 hours"
+   }
+  },
+  {
+   "id": "V-20.4-c",
+   "title": "A public report due after 31 days",
+   "rules": [
+    "R-20.4"
+   ],
+   "op": "incident",
+   "input": {
+    "type": "svt.incident",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-13T00:00:00.000000000Z",
+    "reporter_id": "seller-a",
+    "reporter_role": "seller",
+    "affects": [
+     "record_integrity"
+    ],
+    "discovered_at": "2027-01-12T00:00:00.000000000Z",
+    "public_report_due": "2027-02-12T00:00:00.000000000Z",
+    "deployments": [
+     "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666"
+    ],
+    "keys": [
+     "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7"
+    ],
+    "window": {
+     "start": "2027-01-12T00:00:00.000000000Z",
+     "end": "2027-01-13T00:00:00.000000000Z"
+    },
+    "summary": "A signing host was reachable from outside.",
+    "remedy": "Key revoked and replaced.",
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+     "value": "T-T-LtkdLMlaQXnIcSX1qgnN4DdEfeNu60lni3H1iL7hTeompYV2P2xdlTpTusnH4wvvzSA_SN3ymOim-z48Cg"
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "within 30 days"
+   }
+  },
+  {
+   "id": "V-20.5-a",
+   "title": "A meter's statement that leaves out R-20.5 is refused",
+   "rules": [
+    "R-20.5"
+   ],
+   "op": "conform",
+   "input": {
+    "type": "svt.conformance-statement",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "party_id": "meter-example",
+    "role": "meter",
+    "rules": [
+     {
+      "id": "R-1.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.4"
+     },
+     {
+      "id": "R-1.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.5"
+     },
+     {
+      "id": "R-1.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-1.6"
+     },
+     {
+      "id": "R-4.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-4.6"
+     },
+     {
+      "id": "R-8.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-8.6"
+     },
+     {
+      "id": "R-10.2",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.2"
+     },
+     {
+      "id": "R-10.3",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.3"
+     },
+     {
+      "id": "R-10.10",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.10"
+     },
+     {
+      "id": "R-18.6",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-18.6"
+     },
+     {
+      "id": "R-18.8",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-18.8"
+     },
+     {
+      "id": "R-19.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.1"
+     },
+     {
+      "id": "R-19.2",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.2"
+     },
+     {
+      "id": "R-19.3",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.3"
+     },
+     {
+      "id": "R-19.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.4"
+     },
+     {
+      "id": "R-19.5",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-19.5"
+     },
+     {
+      "id": "R-20.1",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-20.1"
+     }
+    ],
+    "vectors": {
+     "suite_digest": "29a6a5e3c39862766d200557894f42fe0afed05234816b0ca9cbb59bbc1d6023",
+     "passed": 1,
+     "failed": 0
+    },
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "R-20.5"
+   }
+  }
+ ]
+}

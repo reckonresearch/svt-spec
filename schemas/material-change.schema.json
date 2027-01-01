@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/reckonresearch/svt-spec/schemas/material-change.schema.json",
+  "title": "Material Change notice",
+  "description": "Announced before the change takes effect (Article IV, Section 1).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "spec_version",
+    "issued_at",
+    "seller_id",
+    "from_deployment_id",
+    "to_deployment",
+    "to_deployment_id",
+    "changed",
+    "effective_at",
+    "description",
+    "requalification",
+    "signature"
+  ],
+  "properties": {
+    "type": {
+      "const": "svt.material-change"
+    },
+    "spec_version": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/spec_version"
+    },
+    "issued_at": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "seller_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "from_deployment_id": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/deployment_id"
+    },
+    "to_deployment": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/deployment"
+    },
+    "to_deployment_id": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/deployment_id"
+    },
+    "changed": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "model",
+          "version",
+          "precision",
+          "tokenizer",
+          "serving_system",
+          "silicon_class",
+          "weights",
+          "kv_cache_precision",
+          "draft_model",
+          "chat_template",
+          "output_parser",
+          "sampling_defaults",
+          "context_limit"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "effective_at": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 10
+    },
+    "requalification": {
+      "enum": [
+        "pending",
+        "passed"
+      ],
+      "description": "The new Deployment sells nothing as Served Tokens until this is `passed`."
+    },
+    "signature": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/signature"
+    }
+  }
+}

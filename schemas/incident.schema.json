@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/reckonresearch/svt-spec/schemas/incident.schema.json",
+  "title": "Incident report",
+  "description": "Within 24 hours of discovery, and in public within 30 days (Article XI, Section 2).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "spec_version",
+    "issued_at",
+    "reporter_id",
+    "reporter_role",
+    "affects",
+    "discovered_at",
+    "public_report_due",
+    "deployments",
+    "keys",
+    "window",
+    "summary",
+    "remedy",
+    "signature"
+  ],
+  "properties": {
+    "type": {
+      "const": "svt.incident"
+    },
+    "spec_version": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/spec_version"
+    },
+    "issued_at": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "reporter_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reporter_role": {
+      "enum": [
+        "seller",
+        "meter",
+        "administrator"
+      ]
+    },
+    "affects": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "record_integrity",
+          "model_integrity",
+          "buyer_data"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "discovered_at": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "public_report_due": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "deployments": {
+      "type": "array",
+      "items": {
+        "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/deployment_id"
+      }
+    },
+    "keys": {
+      "type": "array",
+      "items": {
+        "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/key_id"
+      }
+    },
+    "window": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/window"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 20
+    },
+    "remedy": {
+      "type": "string",
+      "minLength": 1
+    },
+    "signature": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/signature"
+    }
+  }
+}

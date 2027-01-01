@@ -1,0 +1,1766 @@
+[
+ {
+  "id": "R-1.1",
+  "text": "A party that claims conformance MUST publish a conformance statement for its role that lists every `declared` rule for that role, states that it meets each one, and gives evidence for each.",
+  "articles": [
+   "IV.1",
+   "X.2"
+  ],
+  "roles": [
+   "seller",
+   "buyer",
+   "meter",
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-1.2",
+  "text": "An implementation MUST reproduce the expected result of every vector in `vectors/` exactly.",
+  "articles": [
+   "V.5"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-1.3",
+  "text": "An implementation MUST reject a document that fails its JSON Schema, repeats a key within an object, or has an unknown `type`.",
+  "articles": [
+   "V.5"
+  ],
+  "roles": [
+   "seller",
+   "buyer",
+   "meter",
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-1.4",
+  "text": "Where this Specification conflicts with the Constitution, a party MUST apply the Constitution.",
+  "articles": [
+   "I.3"
+  ],
+  "roles": [
+   "seller",
+   "buyer",
+   "meter",
+   "administrator"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-1.5",
+  "text": "A party MUST NOT require a signature, a payment or permission as a condition of using this Specification.",
+  "articles": [
+   "XII.1"
+  ],
+  "roles": [
+   "meter",
+   "administrator"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-1.6",
+  "text": "A party MUST NOT settle training, images, video, embeddings or simulation in Served Tokens. Those workloads await companion units.",
+  "articles": [
+   "II.6"
+  ],
+  "roles": [
+   "seller",
+   "meter"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-2.1",
+  "text": "The Meter MUST test every output token against D1, D2, D3 and D4 in that order, and MUST record the first test it fails as its outcome. A token that passes all four is a Served Token.",
+  "articles": [
+   "II.1"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-2.2",
+  "text": "(D1) A Deployment MUST count as qualified at the moment a request arrived only if the public registry lists its identifier with the label's Grade and floor version, the moment lies in `[qualified_from, qualified_until)`, and no suspension covers it.",
+  "articles": [
+   "II.1",
+   "IV.1",
+   "VII.6"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-2.3",
+  "text": "(D2) Every token of a request that arrived inside a probe window whose floor verdict is `fail` (R-10.6) MUST fail D2.",
+  "articles": [
+   "II.1",
+   "III.1"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-2.4",
+  "text": "(D3) A token MUST meet every limit that Section 3 sets for its Service Class. A token with no delivery time cannot be tested here and passes to D4.",
+  "articles": [
+   "II.1",
+   "II.2"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-2.5",
+  "text": "(D4) A token MUST have a delivery time under the evidence in use. Let *e* be the position of a token past the last delivered one. It fails as `REASONING_BILLED_AS_SERVED` when *e* is at most the request's committed Reasoning Token count, and as `UNDELIVERED` otherwise.",
+  "articles": [
+   "II.1",
+   "II.3"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-2.6",
+  "text": "A token that fails any test MUST NOT be billed and MUST NOT enter the Index.",
+  "articles": [
+   "II.1",
+   "III.1"
+  ],
+  "roles": [
+   "seller",
+   "meter",
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-2.7",
+  "text": "A latency equal to its limit MUST count as within it. Declared clock uncertainty MUST NOT move a limit in either direction.",
+  "articles": [
+   "II.2",
+   "VII.3"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-3.1",
+  "text": "A price label MUST declare one Service Class and every limit of that class, each no looser than the class ceiling.",
+  "articles": [
+   "II.2",
+   "IV.1"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-3.2",
+  "text": "For the interactive class, TTFT is `T(1) - A` and its limit is `ttft_base_ns + ttft_per_input_token_ns × L`. When TTFT exceeds the limit, every token of the request MUST fail as `LATE_FIRST_TOKEN`.",
+  "articles": [
+   "II.2",
+   "VII.3"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-3.3",
+  "text": "For the interactive class, output token *i*, for *i* of 2 or more, MUST satisfy `T(i) - T(1) ≤ (i - 1) × tpot_ns`, and otherwise fails as `SLOW_TOKEN`.",
+  "articles": [
+   "II.2"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-3.4",
+  "text": "The aggregate TPOT of a request is `(T(n) - T(1)) / (n - 1)`. A Meter MUST use it only to report latency margins (R-11.6), and MUST NOT use it in place of R-3.3.",
+  "articles": [
+   "II.2",
+   "II.10"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-3.5",
+  "text": "For the batch and asynchronous classes, output token *i* MUST satisfy `T(i) - A ≤ window_ns`, and otherwise fails as `OUTSIDE_COMPLETION_WINDOW`.",
+  "articles": [
+   "II.2"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-3.6",
+  "text": "Every timestamp MUST be RFC 3339 in UTC with the suffix `Z` and exactly nine fractional digits. Second 60 is not valid.",
+  "articles": [
+   "VII.3"
+  ],
+  "roles": [
+   "seller",
+   "buyer",
+   "meter",
+   "administrator"
+  ],
+  "check": "schema"
+ },
+ {
+  "id": "R-3.7",
+  "text": "The Seller MUST take `received_at` and every delivery time at its network edge: the first point that holds the complete request, and the last point it controls before the token enters the public network.",
+  "articles": [
+   "VII.3"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-3.8",
+  "text": "Every record MUST declare its clock source and uncertainty. A record whose uncertainty exceeds the limit in Table A.2 MUST NOT be used in settlement.",
+  "articles": [
+   "VII.3"
+  ],
+  "roles": [
+   "seller",
+   "buyer",
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-3.9",
+  "text": "Each Index print MUST cover one Service Class.",
+  "articles": [
+   "II.2",
+   "VI.1"
+  ],
+  "roles": [
+   "administrator"
+  ],
+  "check": "schema"
+ },
+ {
+  "id": "R-4.1",
+  "text": "A Reasoning Token MUST NOT be counted or billed as a Served Token.",
+  "articles": [
+   "II.3"
+  ],
+  "roles": [
+   "seller",
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-4.2",
+  "text": "A Reasoning Token MUST NOT be billed unless the price label states a Reasoning Token price and the request's record carries a commitment to the count.",
+  "articles": [
+   "II.3",
+   "III.10"
+  ],
+  "roles": [
+   "seller",
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-4.3",
+  "text": "The commitment MUST use method `svt-coin-1`: a count and the root of a hash tree with one leaf per Reasoning Token, built as follows.",
+  "articles": [
+   "II.3"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-4.4",
+  "text": "The Seller MUST keep the salts and fingerprints until the later of 90 days after the period closes and the end of any dispute over it.",
+  "articles": [
+   "II.3",
+   "VII.5"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-4.5",
+  "text": "On audit, the Meter MUST check each opened leaf against the signed root and count. If any opening fails, the request's Reasoning Tokens MUST NOT be billed.",
+  "articles": [
+   "II.3"
+  ],
+  "roles": [
+   "seller",
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-4.6",
+  "text": "The Meter MUST open commitments only on its own probes, or on live requests with the Buyer's written consent or inside an attested enclave.",
+  "articles": [
+   "III.6"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-5.1",
+  "text": "Every token record MUST state how many of the request's input tokens were served from cache.",
+  "articles": [
+   "II.4",
+   "IV.1"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "schema"
+ },
+ {
+  "id": "R-5.2",
+  "text": "Input MUST convert to Served Token equivalents as `(input - cached) × input weight + cached × cached weight`. The request's total input length, cached tokens included, sets one band for the whole request.",
+  "articles": [
+   "II.4",
+   "VI.3"
+  ],
+  "roles": [
+   "seller",
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-5.3",
+  "text": "A label, Seller or venue MUST NOT use any weight other than the published one.",
+  "articles": [
+   "VI.3"
+  ],
+  "roles": [
+   "seller",
+   "meter",
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-5.4",
+  "text": "The charge for a request's input and Reasoning Tokens MUST be scaled by the request's served share: Served Tokens divided by output tokens claimed, and never above 1. A request with no Served Token carries no charge.",
+  "articles": [
+   "III.1"
+  ],
+  "roles": [
+   "seller",
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-5.5",
+  "text": "When a probe shows that a record misstates cached input, the Meter MUST correct that record and report `CACHE_MISREPORTED`. For every other request in the period whose countersignature expects more cached input than the record states, the Buyer's figure MUST then govern (`CACHE_CORRECTED`). With no such proof, the difference MUST be reported as `CACHE_DISPUTED` and changes no charge.",
+  "articles": [
+   "II.4",
+   "VII.2",
+   "VII.5"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-5.6",
+  "text": "The Seller MUST compare the input length the Buyer signed with its own count before serving, and refuse the request if they differ. A record whose input length differs from the signed request MUST NOT be used in settlement.",
+  "articles": [
+   "VII.3"
+  ],
+  "roles": [
+   "seller",
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-6.1",
+  "text": "A Deployment MUST be identified by `dep:` followed by the SHA-256 of the canonical JSON (R-8.1) of exactly six fields: `model`, `version`, `precision`, `tokenizer`, `serving_system` and `silicon_class`.",
+  "articles": [
+   "I.1",
+   "II.9"
+  ],
+  "roles": [
+   "seller",
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-6.2",
+  "text": "A Deployment whose identifier differs from a qualified one MUST qualify before any of its tokens are sold as Served Tokens.",
+  "articles": [
+   "IV.1"
+  ],
+  "roles": [
+   "seller",
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-6.3",
+  "text": "The Seller MUST treat as a Material Change any change to one of the six fields, and any other change that moves a suite score by 1% or more, or the 99th percentile of TTFT or TPOT by 5% or more, relative to the last qualification and in either direction.",
+  "articles": [
+   "I.1",
+   "IV.1"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-6.4",
+  "text": "A Material Change notice MUST be issued before the change takes effect, and the changed Deployment MUST requalify.",
+  "articles": [
+   "IV.1"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-6.5",
+  "text": "Every label MUST state the model, its version, precision, tokenizer, serving system and class of silicon.",
+  "articles": [
+   "III.2",
+   "IV.1"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "schema"
+ },
+ {
+  "id": "R-6.6",
+  "text": "A Deployment qualifies for a Grade only if, on every suite, its score meets the Grade's threshold and is at least 99% of the reference run's score. A Meter MUST NOT register a Deployment that fails either test.",
+  "articles": [
+   "IV.1",
+   "VI.1"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-6.7",
+  "text": "Served Tokens MUST NOT be netted, averaged or ranked across Grades.",
+  "articles": [
+   "VI.1"
+  ],
+  "roles": [
+   "meter",
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-6.8",
+  "text": "A floor version MUST NOT be used for a new qualification more than 12 months after it was published.",
+  "articles": [
+   "VI.2"
+  ],
+  "roles": [
+   "meter",
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-6.9",
+  "text": "A contract MUST keep the floor version its label names until the contract expires. A registry entry under another floor version does not qualify the Deployment for that contract.",
+  "articles": [
+   "VI.2",
+   "VII.7"
+  ],
+  "roles": [
+   "seller",
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-6.10",
+  "text": "A Seller MUST give 90 days' notice before it withdraws a model or Grade a Buyer uses, with a migration path at an equal or lower effective price per Served Token.",
+  "articles": [
+   "III.9"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-6.11",
+  "text": "Every suspension from a Grade MUST be published in the registry with its dates and reason. Tokens served during it fail D1.",
+  "articles": [
+   "VII.6"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-7.1",
+  "text": "A figure or Index that spans models MUST count output in SVT-RT1 reference tokens.",
+  "articles": [
+   "VI.4"
+  ],
+  "roles": [
+   "meter",
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-7.2",
+  "text": "The count MUST use the divisor of the text's language band.",
+  "articles": [
+   "VI.4"
+  ],
+  "roles": [
+   "meter",
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-7.3",
+  "text": "A Meter MUST convert live counts with a factor measured for each tokenizer and band on a published corpus: total reference tokens divided by total raw tokens. It MUST NOT read a Buyer's output to do so.",
+  "articles": [
+   "III.6",
+   "VI.4"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-8.1",
+  "text": "Every document MUST be hashed and signed in the canonical form of RFC 8785 (JCS). Integers above 2^53 - 1 and all money amounts MUST be strings.",
+  "articles": [
+   "V.5"
+  ],
+  "roles": [
+   "seller",
+   "buyer",
+   "meter",
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-8.2",
+  "text": "A signature MUST be Ed25519 over the canonical bytes of the document without its `signature` member. It names its key as `ed25519:` followed by the SHA-256 of the raw public key.",
+  "articles": [
+   "IV.1",
+   "XI.1"
+  ],
+  "roles": [
+   "seller",
+   "buyer",
+   "meter",
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-8.3",
+  "text": "The Seller MUST sign one token record for every request it serves. It states the arrival time, the time each token left, cache status and any Reasoning Token commitment. A request the Buyer countersigned and the Seller did not record MUST be reported as `SELLER_RECORD_MISSING` and MUST NOT be billed.",
+  "articles": [
+   "IV.1",
+   "V.4"
+  ],
+  "roles": [
+   "seller",
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-8.4",
+  "text": "A record MUST NOT hold a prompt, an output, or a hash of either.",
+  "articles": [
+   "III.6"
+  ],
+  "roles": [
+   "seller",
+   "buyer",
+   "meter"
+  ],
+  "check": "schema"
+ },
+ {
+  "id": "R-8.5",
+  "text": "The Buyer's client MUST sign each request before sending it, and MUST countersign what it received: the digest of the Seller's record, and the time and number of tokens in each arrival.",
+  "articles": [
+   "III.5",
+   "VII.2"
+  ],
+  "roles": [
+   "buyer"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-8.6",
+  "text": "The Seller and the Meter MUST give the Buyer every countersigned record in this format, at no charge, for use with any other Seller, Meter or venue.",
+  "articles": [
+   "III.5"
+  ],
+  "roles": [
+   "seller",
+   "meter"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-8.7",
+  "text": "A Seller MUST issue a signed price label before any contract is formed, with every field of the `price-label` schema.",
+  "articles": [
+   "III.10",
+   "IV.1"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "schema"
+ },
+ {
+  "id": "R-8.8",
+  "text": "The price MUST be stated in US dollars per million Served Tokens, with the reservation fee stated apart from it.",
+  "articles": [
+   "III.4",
+   "III.10",
+   "VII.1",
+   "XVI.4"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "schema"
+ },
+ {
+  "id": "R-8.9",
+  "text": "A label MUST repeat its terms in plain language, as text that assistive technology can read.",
+  "articles": [
+   "III.10"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "schema"
+ },
+ {
+  "id": "R-8.10",
+  "text": "A Material Change notice MUST name the old and new Deployment, what changed, and when it takes effect.",
+  "articles": [
+   "IV.1"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "schema"
+ },
+ {
+  "id": "R-8.11",
+  "text": "An incident report MUST name what it affects, when it was discovered, the Deployments, keys and window involved, and the remedy.",
+  "articles": [
+   "IV.1",
+   "XI.2"
+  ],
+  "roles": [
+   "seller",
+   "meter",
+   "administrator"
+  ],
+  "check": "schema"
+ },
+ {
+  "id": "R-8.12",
+  "text": "A request ID MUST be unique within a contract. Exact copies of a document count once. Two different documents with one request ID MUST both be treated as void.",
+  "articles": [
+   "IV.1",
+   "V.5"
+  ],
+  "roles": [
+   "seller",
+   "buyer",
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-8.13",
+  "text": "A Seller MUST NOT bind a Buyer to more than two months' notice or charge for exporting records or data. It MUST support the Buyer's transition for 30 days and then hold its data for retrieval for 30 days.",
+  "articles": [
+   "III.8"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-8.14",
+  "text": "A Seller MUST NOT degrade a Buyer's Grade, routing or service because the Buyer used a right under the Constitution.",
+  "articles": [
+   "III.12"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-9.1",
+  "text": "The Meter MUST exclude a Seller record that fails its schema or signature, belongs to another contract, class or Deployment, reports more cached input than input, or has times that run backwards. It MUST refund in full any charge that rests on an excluded record. Records whose request arrived outside the period belong to another period.",
+  "articles": [
+   "V.4",
+   "VII.2"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-9.2",
+  "text": "The **Seller's count** MUST use the Seller's delivery times, up to the number of tokens the Seller claims.",
+  "articles": [
+   "VII.2"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-9.3",
+  "text": "The **Buyer's count** MUST cover only tokens the Buyer countersigned. Token *i*'s delivery time is the later of the Seller's time for it and the Buyer's arrival time less an allowance. The allowance is the transit allowance (1 s) plus both clocks' declared uncertainties. A token the Seller did not log takes the Buyer's arrival time.",
+  "articles": [
+   "VII.2"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-9.4",
+  "text": "The two counts agree when their difference is at most 0.1% of the larger. The test MUST be the same for excess and for deficiency. When they agree, the Seller's count MUST govern.",
+  "articles": [
+   "VII.2",
+   "X.3"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-9.5",
+  "text": "When they do not agree, the Meter's reconstruction MUST govern.",
+  "articles": [
+   "VII.2"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-9.6",
+  "text": "The reconstruction MUST set each token's delivery time from the evidence in this order:",
+  "articles": [
+   "VII.2"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-9.7",
+  "text": "The party whose count lies further from the reconstruction MUST bear its cost. If both lie equally far, they share it equally.",
+  "articles": [
+   "VII.2"
+  ],
+  "roles": [
+   "seller",
+   "buyer",
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-9.8",
+  "text": "For each request, the charge owed is `(Served Tokens + served share × input equivalents) × price + served share × Reasoning Tokens × their price`. The refund MUST be the sum, over requests, of what was charged less what is owed, wherever that is positive. Undercharges are totaled apart and MUST NOT reduce a refund.",
+  "articles": [
+   "III.1",
+   "III.7",
+   "VII.4"
+  ],
+  "roles": [
+   "seller",
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-9.9",
+  "text": "A refund on charges already paid MUST be drawn from the Seller's bond without a claim by the Buyer. The Seller owes whatever the bond does not cover. Where the Buyer has not yet paid, the Seller invoices only what is owed.",
+  "articles": [
+   "III.7",
+   "VII.4"
+  ],
+  "roles": [
+   "seller",
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-9.10",
+  "text": "The bond MUST be at least the greater of the published floor and 10% of the trailing 90 days' billings, held by an independent custodian in a bankruptcy-remote account.",
+  "articles": [
+   "IV.1"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-9.11",
+  "text": "A Seller MUST restore a drawn bond within 30 days and is suspended from its Grades if it does not.",
+  "articles": [
+   "IV.1",
+   "VII.4"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-9.12",
+  "text": "When the Seller's count less the Buyer's has the same sign for ten consecutive periods, the Meter MUST report `ONE_SIDED_DIFFERENCES` to both parties. The finding changes no charge.",
+  "articles": [
+   "VII.2",
+   "X.3"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-9.13",
+  "text": "A guarantee of availability MUST be a term of the reservation fee and MUST NOT be converted to Served Tokens.",
+  "articles": [
+   "VII.1"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-9.14",
+  "text": "A reconciliation report MUST carry the Meter's certificate number and signature before it is used in settlement.",
+  "articles": [
+   "V.4",
+   "X.2"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-9.15",
+  "text": "Every quantity MUST be computed as an exact rational number and rounded once, at the end, to six decimal places, half to even. Square roots and the values derived from them use 50 significant decimal digits before that rounding.",
+  "articles": [
+   "V.5"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-9.16",
+  "text": "A Seller MUST admit an audit by any certified Meter a Buyer chooses, and MUST bear its cost when it finds a breach beyond tolerance.",
+  "articles": [
+   "III.13"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-10.1",
+  "text": "Probes MUST make up at least 1% of a Deployment's requests in each window for which a verdict is given.",
+  "articles": [
+   "IV.1",
+   "X.1"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-10.2",
+  "text": "The Meter MUST set probe times and items with a cryptographically secure random generator and keep the schedule secret until the window closes.",
+  "articles": [
+   "IV.1",
+   "V.6"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-10.3",
+  "text": "A probe MUST carry no mark. Its length, parameters and arrival pattern MUST be drawn to match live traffic, using only the counts and times in token records.",
+  "articles": [
+   "III.6",
+   "IV.1"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-10.4",
+  "text": "Before a probe set is used, a classifier trained to tell its probes from other traffic MUST be tested on at least 2,000 samples it has not seen, half of them probes. The set MUST NOT be used if the upper end of the 95% Wilson interval on the classifier's accuracy exceeds 55%.",
+  "articles": [
+   "IV.1",
+   "V.6"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-10.5",
+  "text": "A Seller MUST NOT try to detect probes or treat them differently.",
+  "articles": [
+   "IV.1"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-10.6",
+  "text": "The verdict MUST be `fail` when, on any suite, the one-sided upper confidence bound on the probe score lies below the Grade's threshold. The bound is the upper Wilson bound with z = 2.128, which gives a false-positive rate of at most about 5% across the three suites. Otherwise it is `pass`.",
+  "articles": [
+   "III.3",
+   "X.1"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-10.7",
+  "text": "With fewer than 1,000 scored items on any suite, the verdict MUST be `insufficient`. It fails no token and supports no claim above A0.",
+  "articles": [
+   "X.1"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-10.8",
+  "text": "A test for gaming MUST be registered before it runs, and MUST use this protocol.",
+  "articles": [
+   "IV.2",
+   "V.6"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-10.9",
+  "text": "A finding of gaming MUST rest on two consecutive independent runs, both flagged. A Seller so found loses its Grade for 12 months.",
+  "articles": [
+   "IV.2"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-10.10",
+  "text": "The Meter MUST publish the protocol, the data and the final finding, after any appeal. It MUST also publish every failure of its own accuracy claims.",
+  "articles": [
+   "IV.2",
+   "V.6",
+   "VIII.6"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-10.11",
+  "text": "Every claim of quality, label and print MUST state its Assurance Level.",
+  "articles": [
+   "III.3",
+   "X.1"
+  ],
+  "roles": [
+   "seller",
+   "meter",
+   "administrator"
+  ],
+  "check": "schema"
+ },
+ {
+  "id": "R-10.12",
+  "text": "A claim MUST NOT state a level above the one its evidence supports.",
+  "articles": [
+   "X.1"
+  ],
+  "roles": [
+   "seller",
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-10.13",
+  "text": "A claim of verified integrity MUST rest on A2 or A3.",
+  "articles": [
+   "III.3"
+  ],
+  "roles": [
+   "seller",
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-10.14",
+  "text": "A Seller that claims A3 MUST publish the weight hash and attestation report, and renew both after every Material Change.",
+  "articles": [
+   "IV.1"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-11.1",
+  "text": "*S* MUST include every failed and every retried request, and every fee that is not tied to one request. Work that failed MUST NOT enter *W*.",
+  "articles": [
+   "II.8"
+  ],
+  "roles": [
+   "seller",
+   "buyer",
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-11.2",
+  "text": "When *W* is zero, *C* MUST be reported as undefined, and never as zero or as a large number.",
+  "articles": [
+   "II.8"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-11.3",
+  "text": "The scope MUST be declared before the window opens and MUST cover every request in it. Results MUST be reported for each declared group and in aggregate. Shared spend is divided among groups in proportion to attempted tokens, so that the parts add up to what was paid.",
+  "articles": [
+   "II.10"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-11.4",
+  "text": "Every figure MUST carry a 95% interval by the Wilson score method on the compliance rate *p* = *W* / *attempted*, with the number of requests as the number of trials. If the interval on *p* is [*l*, *u*], the interval on *C* is [*S* / (*attempted* × *u*), *S* / (*attempted* × *l*)].",
+  "articles": [
+   "II.10"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-11.5",
+  "text": "Every figure MUST carry a curve of compliance rate and cost with every limit multiplied by 0.5, 0.75, 1, 1.5 and 2.",
+  "articles": [
+   "II.10"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-11.6",
+  "text": "Every figure MUST carry the latency margin at the 50th and 99th percentiles of requests, by nearest rank: `1 - measured / limit` for TTFT and aggregate TPOT, or for completion time.",
+  "articles": [
+   "II.10"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-11.7",
+  "text": "The window MUST be split at its midpoint by request arrival time. It MUST be marked transient when the costs of its halves differ by more than 10% of the cost of the whole, or when either half has no cost.",
+  "articles": [
+   "II.10"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-11.8",
+  "text": "A figure MUST state the workload; the model with its version, precision and tokenizer; the placement and offered load; the service-level objective; the quality floor and the share of output tested; the window; and everything this section requires. A figure that lacks any of these is not valid.",
+  "articles": [
+   "II.10"
+  ],
+  "roles": [
+   "seller",
+   "buyer",
+   "meter",
+   "administrator"
+  ],
+  "check": "schema"
+ },
+ {
+  "id": "R-12.1",
+  "text": "Two figures MAY be compared per Served Token only when model, version, precision and tokenizer are all equal. Any other comparison MUST use the price per Compliant Task, and is refused when either side lacks one.",
+  "articles": [
+   "II.9"
+  ],
+  "roles": [
+   "meter",
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-12.2",
+  "text": "A request MUST count as a Compliant Task only when its output was acceptable under the task panel and every one of its output tokens was a Served Token.",
+  "articles": [
+   "I.1",
+   "II.9"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-12.3",
+  "text": "Where the two prices rank Deployments differently, the ranking by price per Compliant Task MUST govern.",
+  "articles": [
+   "II.9"
+  ],
+  "roles": [
+   "meter",
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-12.4",
+  "text": "An Index print MUST show the price per Compliant Task on the Grade's task panel beside the price per Served Token.",
+  "articles": [
+   "II.9"
+  ],
+  "roles": [
+   "administrator"
+  ],
+  "check": "schema"
+ },
+ {
+  "id": "R-13.1",
+  "text": "A statement of loss MUST give all four layers, each as a rate over its own denominator with its own provenance label. A layer that was not measured is stated as unknown.",
+  "articles": [
+   "II.11"
+  ],
+  "roles": [
+   "seller",
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-13.2",
+  "text": "The layers MUST NOT be added. A single rate MAY be given only when all four are known, only beside them, and only as `1 - (1 - r1)(1 - r2)(1 - r3)(1 - r4)` with the rule stated.",
+  "articles": [
+   "II.11"
+  ],
+  "roles": [
+   "seller",
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-14.1",
+  "text": "Every published figure MUST carry exactly one label.",
+  "articles": [
+   "II.12"
+  ],
+  "roles": [
+   "seller",
+   "meter",
+   "administrator"
+  ],
+  "check": "schema"
+ },
+ {
+  "id": "R-14.2",
+  "text": "A derived figure MUST carry the weakest label among its inputs. The order, strongest first, is the order of the table.",
+  "articles": [
+   "II.12"
+  ],
+  "roles": [
+   "seller",
+   "meter",
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-14.3",
+  "text": "A comparison MAY be labeled measured only when every side was measured. Otherwise it MUST carry the weakest label among them.",
+  "articles": [
+   "II.12"
+  ],
+  "roles": [
+   "seller",
+   "meter",
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-15.1",
+  "text": "Every offer of rented capacity MUST carry a Reference Rating: Served Tokens per unit-hour for every model on the panel at both shapes. A rating with a missing cell MUST NOT be published.",
+  "articles": [
+   "II.5"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-15.2",
+  "text": "A rating MUST name the unit it rates, which is whatever the listing rents by the hour: a device, a slice or a system. It MUST name the Meter that measured it.",
+  "articles": [
+   "II.5",
+   "VI.5"
+  ],
+  "roles": [
+   "seller",
+   "meter"
+  ],
+  "check": "schema"
+ },
+ {
+  "id": "R-15.3",
+  "text": "The Administrator MUST publish the yield of Served Tokens per unit-hour by Grade and class of silicon: Served Tokens × 3,600 / (seconds × units).",
+  "articles": [
+   "II.5"
+  ],
+  "roles": [
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-15.4",
+  "text": "The panel MUST be reviewed and rotated every year under Section 22.",
+  "articles": [
+   "II.5",
+   "VI.6"
+  ],
+  "roles": [
+   "administrator"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-16.1",
+  "text": "Given runs at several offered loads, with the same limits and the same floor, goodput *G* MUST be taken as the highest request rate whose share of fully compliant requests is at least the attainment goal. The goal is 90% where the other party states none. At that load:",
+  "articles": [
+   "II.7"
+  ],
+  "roles": [
+   "meter",
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-16.2",
+  "text": "No conversion exists from uptime, replica availability or runtime goodput, because none of them measures output. A party MUST NOT publish one. It MAY publish an output rate measured under the same limits instead.",
+  "articles": [
+   "II.7",
+   "III.4"
+  ],
+  "roles": [
+   "seller",
+   "meter",
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-17.1",
+  "text": "A print MUST draw first on settled transactions. It adds executed contracts only if those fall short of the minimum, and firm quotes only if the two together still do.",
+  "articles": [
+   "IX.3"
+  ],
+  "roles": [
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-17.2",
+  "text": "A print MUST be withheld when its inputs fall below the minimum: 10 inputs, 3 Sellers, 3 Buyers, and no Seller above 50% of volume.",
+  "articles": [
+   "IX.3"
+  ],
+  "roles": [
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-17.3",
+  "text": "Each print MUST state its mix of inputs by volume.",
+  "articles": [
+   "IX.3"
+  ],
+  "roles": [
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-17.4",
+  "text": "The price MUST be the volume-weighted median: the lowest price at which the inputs at or below it hold at least half the volume.",
+  "articles": [
+   "IX.4"
+  ],
+  "roles": [
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-17.5",
+  "text": "Affiliates MUST count as one Seller or one Buyer.",
+  "articles": [
+   "I.1",
+   "IX.3"
+  ],
+  "roles": [
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-17.6",
+  "text": "Until an Administrator is appointed, every print MUST carry the notice in the `index-print` schema: it is a reference print, it is not the Index, and nothing settles on it.",
+  "articles": [
+   "IX.7"
+  ],
+  "roles": [
+   "administrator"
+  ],
+  "check": "schema"
+ },
+ {
+  "id": "R-17.7",
+  "text": "Each print MUST link to the raw samples behind it.",
+  "articles": [
+   "V.5",
+   "IX.4"
+  ],
+  "roles": [
+   "administrator"
+  ],
+  "check": "schema"
+ },
+ {
+  "id": "R-18.1",
+  "text": "A Meter MUST NOT be used in settlement before it holds a certificate number on the public register.",
+  "articles": [
+   "V.4",
+   "X.2"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-18.2",
+  "text": "A Meter MUST expose the reference harness interface: a command that takes a bundle and prints the report as canonical JSON. Apart from `meter`, `issued_at` and `signature`, its bytes MUST equal the reference implementation's.",
+  "articles": [
+   "V.5",
+   "X.2"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-18.3",
+  "text": "On the certifier's live reference traffic, a new Meter's count MUST agree with the reference count within the acceptance tolerance (0.1%), and a Meter in service within the maintenance tolerance (0.2%). The maintenance tolerance MUST NOT exceed twice the acceptance tolerance. Both apply equally to excess and deficiency.",
+  "articles": [
+   "X.3"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-18.4",
+  "text": "Every change to a Meter's measurement parameters MUST be an entry in a hash-chained log. Each entry holds the SHA-256 of the one before it, and the Meter publishes the latest hash.",
+  "articles": [
+   "X.4",
+   "XI.4"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-18.5",
+  "text": "Every entry MUST name at least two approvers. A change made by an automated agent needs them too.",
+  "articles": [
+   "XI.4"
+  ],
+  "roles": [
+   "meter",
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-18.6",
+  "text": "A Meter MUST be re-verified every 12 months by an audit chosen at random, and whenever the Oversight Committee selects it.",
+  "articles": [
+   "X.5"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-18.7",
+  "text": "Every probe result MUST name the version of its probe set and where its protocol was registered. Timing references and the reference tokenizer are versioned with this Specification.",
+  "articles": [
+   "V.6",
+   "X.6"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "schema"
+ },
+ {
+  "id": "R-18.8",
+  "text": "A Meter Operator MUST meet Article V, Sections 1 to 3: it does not sell, buy or broker the capacity it measures, takes no Seller's payment for measurement, ranking or placement, draws less than 10% of its annual net revenue from any one Seller, and keeps its graders apart from fees.",
+  "articles": [
+   "III.15",
+   "V.1",
+   "V.2",
+   "V.3"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-19.1",
+  "text": "A Meter MUST NOT read, receive or store a Buyer's prompts or outputs. It sees counts, times and its own probes.",
+  "articles": [
+   "III.6"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-19.2",
+  "text": "A Meter MUST audit live content only with the Buyer's written consent, or inside a hardware-attested enclave whose code is published.",
+  "articles": [
+   "III.6"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-19.3",
+  "text": "Audit material that holds a Buyer's content MUST be deleted within 30 days, and the deletion attested to the Buyer in writing.",
+  "articles": [
+   "III.11"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-19.4",
+  "text": "Signed and countersigned records, Index inputs and audit trails MUST be kept for 5 years, then deleted, with the deletion attested for any record tied to a Buyer.",
+  "articles": [
+   "III.11",
+   "XII.6"
+  ],
+  "roles": [
+   "seller",
+   "meter",
+   "administrator"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-19.5",
+  "text": "Data a Meter Operator sells MUST be aggregated so that no Buyer or Seller can be identified, and each sale disclosed with the class of purchaser named.",
+  "articles": [
+   "V.1"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-20.1",
+  "text": "Every signing key MUST be generated and held in a hardware security module. A cloud key service backed by one qualifies.",
+  "articles": [
+   "XI.1"
+  ],
+  "roles": [
+   "seller",
+   "buyer",
+   "meter",
+   "administrator"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-20.2",
+  "text": "A key MUST be replaced at least every 366 days.",
+  "articles": [
+   "XI.1"
+  ],
+  "roles": [
+   "seller",
+   "buyer",
+   "meter",
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-20.3",
+  "text": "Every key MUST be on the published key list with its owner, role and validity. A revocation MUST state when control of the key was lost (`invalid_from`), and every document issued at or after that moment MUST be rejected.",
+  "articles": [
+   "XI.1"
+  ],
+  "roles": [
+   "seller",
+   "buyer",
+   "meter",
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-20.4",
+  "text": "An incident that affects record integrity, model integrity or Buyer data MUST be reported within 24 hours of discovery, and in public within 30 days.",
+  "articles": [
+   "IV.1",
+   "XI.2"
+  ],
+  "roles": [
+   "seller",
+   "meter",
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-20.5",
+  "text": "A Meter Operator and the Administrator MUST run a coordinated disclosure program with safe harbor for research in good faith.",
+  "articles": [
+   "XI.3"
+  ],
+  "roles": [
+   "meter",
+   "administrator"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-21.1",
+  "text": "In version 1.0 both fields MUST be absent or null.",
+  "articles": [
+   "IV.1"
+  ],
+  "roles": [
+   "seller"
+  ],
+  "check": "schema"
+ },
+ {
+  "id": "R-22.1",
+  "text": "A change MUST carry a version number, a changelog entry, 60 days of public comment before adoption, and an effective date at least 30 days after adoption.",
+  "articles": [
+   "XV.2",
+   "XV.4"
+  ],
+  "roles": [
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-22.2",
+  "text": "A change that the Administrator estimates would move any Grade's Index level by more than 1% MUST also have a public consultation.",
+  "articles": [
+   "VI.6"
+  ],
+  "roles": [
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-22.3",
+  "text": "A contract MUST keep the version it references until it expires or both parties agree to move. Every document states its version.",
+  "articles": [
+   "VII.7"
+  ],
+  "roles": [
+   "seller",
+   "meter"
+  ],
+  "check": "schema"
+ },
+ {
+  "id": "R-22.4",
+  "text": "An emergency patch MUST take effect within 72 hours of adoption, expire within 90 days unless ratified, and narrow no right in Article III.",
+  "articles": [
+   "XIV.1",
+   "XIV.2"
+  ],
+  "roles": [
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-22.5",
+  "text": "Every public comment MUST receive a published answer.",
+  "articles": [
+   "III.14",
+   "XV.2"
+  ],
+  "roles": [
+   "administrator"
+  ],
+  "check": "declared"
+ }
+]

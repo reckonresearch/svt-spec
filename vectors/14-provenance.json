@@ -1,0 +1,1008 @@
+{
+ "section": 14,
+ "spec_version": "1.0.0",
+ "vectors": [
+  {
+   "id": "V-14.1-a",
+   "title": "A figure without a label is refused",
+   "rules": [
+    "R-14.1"
+   ],
+   "op": "validate",
+   "input": {
+    "type": "svt.cost-of-useful-work-figure",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "declared_at": "2027-01-11T00:00:00.000000000Z",
+    "scope": "all traffic",
+    "workload": "synthetic chat",
+    "model": {
+     "model": "example-70b",
+     "version": "2026-11",
+     "precision": "fp8",
+     "tokenizer": "example-tok-1"
+    },
+    "placement": {
+     "serving_system": "example-serve 1.4",
+     "silicon_class": "accelerator-class-x",
+     "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666"
+    },
+    "offered_load": "4 requests in 24 hours",
+    "objective": {
+     "service_class": "interactive",
+     "limits": {
+      "ttft_base_ns": 1000000000,
+      "ttft_per_input_token_ns": 100000,
+      "tpot_ns": 50000000
+     }
+    },
+    "quality_floor": {
+     "grade": "G2",
+     "floor_version": "2027.1",
+     "share_tested_ppm": 10000
+    },
+    "window": {
+     "start": "2027-01-12T00:00:00.000000000Z",
+     "end": "2027-01-13T00:00:00.000000000Z"
+    },
+    "spend_basis": "billed",
+    "results": {
+     "aggregate": {
+      "unit": "USD per million Served Tokens",
+      "spend_usd": "0.009000",
+      "requests": 4,
+      "attempted_tokens": 400,
+      "compliant_tokens": 300,
+      "compliance_rate": "0.750000",
+      "cost": "30.000000",
+      "interval": {
+       "confidence": "95%",
+       "method": "wilson",
+       "trials": 4,
+       "lower": "23.574706",
+       "upper": "74.839882"
+      },
+      "curve": [
+       {
+        "multiplier": "0.500000",
+        "compliance_rate": "0.750000",
+        "cost": "30.000000"
+       },
+       {
+        "multiplier": "0.750000",
+        "compliance_rate": "0.750000",
+        "cost": "30.000000"
+       },
+       {
+        "multiplier": "1.000000",
+        "compliance_rate": "0.750000",
+        "cost": "30.000000"
+       },
+       {
+        "multiplier": "1.500000",
+        "compliance_rate": "0.750000",
+        "cost": "30.000000"
+       },
+       {
+        "multiplier": "2.000000",
+        "compliance_rate": "0.750000",
+        "cost": "30.000000"
+       }
+      ],
+      "latency_margin": {
+       "ttft_p50": "0.600000"
+      },
+      "halves": [
+       "30.000000",
+       "30.000000"
+      ],
+      "transient": false,
+      "compliant_tasks": null,
+      "cost_per_compliant_task_usd": null
+     },
+     "by_scope": {
+      "all": {
+       "unit": "USD per million Served Tokens",
+       "spend_usd": "0.009000",
+       "requests": 4,
+       "attempted_tokens": 400,
+       "compliant_tokens": 300,
+       "compliance_rate": "0.750000",
+       "cost": "30.000000",
+       "interval": {
+        "confidence": "95%",
+        "method": "wilson",
+        "trials": 4,
+        "lower": "23.574706",
+        "upper": "74.839882"
+       },
+       "curve": [
+        {
+         "multiplier": "0.500000",
+         "compliance_rate": "0.750000",
+         "cost": "30.000000"
+        },
+        {
+         "multiplier": "0.750000",
+         "compliance_rate": "0.750000",
+         "cost": "30.000000"
+        },
+        {
+         "multiplier": "1.000000",
+         "compliance_rate": "0.750000",
+         "cost": "30.000000"
+        },
+        {
+         "multiplier": "1.500000",
+         "compliance_rate": "0.750000",
+         "cost": "30.000000"
+        },
+        {
+         "multiplier": "2.000000",
+         "compliance_rate": "0.750000",
+         "cost": "30.000000"
+        }
+       ],
+       "latency_margin": {
+        "ttft_p50": "0.600000"
+       },
+       "halves": [
+        "30.000000",
+        "30.000000"
+       ],
+       "transient": false,
+       "compliant_tasks": null,
+       "cost_per_compliant_task_usd": null
+      }
+     }
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "provenance"
+   }
+  },
+  {
+   "id": "V-14.1-b",
+   "title": "Two labels are refused",
+   "rules": [
+    "R-14.1"
+   ],
+   "op": "validate",
+   "input": {
+    "type": "svt.cost-of-useful-work-figure",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "declared_at": "2027-01-11T00:00:00.000000000Z",
+    "scope": "all traffic",
+    "workload": "synthetic chat",
+    "model": {
+     "model": "example-70b",
+     "version": "2026-11",
+     "precision": "fp8",
+     "tokenizer": "example-tok-1"
+    },
+    "placement": {
+     "serving_system": "example-serve 1.4",
+     "silicon_class": "accelerator-class-x",
+     "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666"
+    },
+    "offered_load": "4 requests in 24 hours",
+    "objective": {
+     "service_class": "interactive",
+     "limits": {
+      "ttft_base_ns": 1000000000,
+      "ttft_per_input_token_ns": 100000,
+      "tpot_ns": 50000000
+     }
+    },
+    "quality_floor": {
+     "grade": "G2",
+     "floor_version": "2027.1",
+     "share_tested_ppm": 10000
+    },
+    "window": {
+     "start": "2027-01-12T00:00:00.000000000Z",
+     "end": "2027-01-13T00:00:00.000000000Z"
+    },
+    "spend_basis": "billed",
+    "results": {
+     "aggregate": {
+      "unit": "USD per million Served Tokens",
+      "spend_usd": "0.009000",
+      "requests": 4,
+      "attempted_tokens": 400,
+      "compliant_tokens": 300,
+      "compliance_rate": "0.750000",
+      "cost": "30.000000",
+      "interval": {
+       "confidence": "95%",
+       "method": "wilson",
+       "trials": 4,
+       "lower": "23.574706",
+       "upper": "74.839882"
+      },
+      "curve": [
+       {
+        "multiplier": "0.500000",
+        "compliance_rate": "0.750000",
+        "cost": "30.000000"
+       },
+       {
+        "multiplier": "0.750000",
+        "compliance_rate": "0.750000",
+        "cost": "30.000000"
+       },
+       {
+        "multiplier": "1.000000",
+        "compliance_rate": "0.750000",
+        "cost": "30.000000"
+       },
+       {
+        "multiplier": "1.500000",
+        "compliance_rate": "0.750000",
+        "cost": "30.000000"
+       },
+       {
+        "multiplier": "2.000000",
+        "compliance_rate": "0.750000",
+        "cost": "30.000000"
+       }
+      ],
+      "latency_margin": {
+       "ttft_p50": "0.600000"
+      },
+      "halves": [
+       "30.000000",
+       "30.000000"
+      ],
+      "transient": false,
+      "compliant_tasks": null,
+      "cost_per_compliant_task_usd": null
+     },
+     "by_scope": {
+      "all": {
+       "unit": "USD per million Served Tokens",
+       "spend_usd": "0.009000",
+       "requests": 4,
+       "attempted_tokens": 400,
+       "compliant_tokens": 300,
+       "compliance_rate": "0.750000",
+       "cost": "30.000000",
+       "interval": {
+        "confidence": "95%",
+        "method": "wilson",
+        "trials": 4,
+        "lower": "23.574706",
+        "upper": "74.839882"
+       },
+       "curve": [
+        {
+         "multiplier": "0.500000",
+         "compliance_rate": "0.750000",
+         "cost": "30.000000"
+        },
+        {
+         "multiplier": "0.750000",
+         "compliance_rate": "0.750000",
+         "cost": "30.000000"
+        },
+        {
+         "multiplier": "1.000000",
+         "compliance_rate": "0.750000",
+         "cost": "30.000000"
+        },
+        {
+         "multiplier": "1.500000",
+         "compliance_rate": "0.750000",
+         "cost": "30.000000"
+        },
+        {
+         "multiplier": "2.000000",
+         "compliance_rate": "0.750000",
+         "cost": "30.000000"
+        }
+       ],
+       "latency_margin": {
+        "ttft_p50": "0.600000"
+       },
+       "halves": [
+        "30.000000",
+        "30.000000"
+       ],
+       "transient": false,
+       "compliant_tasks": null,
+       "cost_per_compliant_task_usd": null
+      }
+     }
+    },
+    "provenance": [
+     "measured",
+     "estimated"
+    ]
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "provenance"
+   }
+  },
+  {
+   "id": "V-14.2-a",
+   "title": "measured with configured gives configured",
+   "rules": [
+    "R-14.2"
+   ],
+   "op": "weakest",
+   "input": [
+    "measured",
+    "configured",
+    "measured"
+   ],
+   "expect": "configured"
+  },
+  {
+   "id": "V-14.2-b",
+   "title": "configured with specified gives specified",
+   "rules": [
+    "R-14.2"
+   ],
+   "op": "weakest",
+   "input": [
+    "configured",
+    "specified",
+    "configured"
+   ],
+   "expect": "specified"
+  },
+  {
+   "id": "V-14.2-c",
+   "title": "specified with simulated gives simulated",
+   "rules": [
+    "R-14.2"
+   ],
+   "op": "weakest",
+   "input": [
+    "specified",
+    "simulated",
+    "specified"
+   ],
+   "expect": "simulated"
+  },
+  {
+   "id": "V-14.2-d",
+   "title": "simulated with estimated gives estimated",
+   "rules": [
+    "R-14.2"
+   ],
+   "op": "weakest",
+   "input": [
+    "simulated",
+    "estimated",
+    "simulated"
+   ],
+   "expect": "estimated"
+  },
+  {
+   "id": "V-14.3-a",
+   "title": "Measured against simulated is a simulated comparison",
+   "rules": [
+    "R-14.3"
+   ],
+   "op": "compare",
+   "input": {
+    "a": {
+     "type": "svt.cost-of-useful-work-figure",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "declared_at": "2027-01-11T00:00:00.000000000Z",
+     "scope": "all traffic",
+     "workload": "synthetic chat",
+     "model": {
+      "model": "example-70b",
+      "version": "2026-11",
+      "precision": "fp8",
+      "tokenizer": "example-tok-1"
+     },
+     "placement": {
+      "serving_system": "example-serve 1.4",
+      "silicon_class": "accelerator-class-x",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666"
+     },
+     "offered_load": "4 requests in 24 hours",
+     "objective": {
+      "service_class": "interactive",
+      "limits": {
+       "ttft_base_ns": 1000000000,
+       "ttft_per_input_token_ns": 100000,
+       "tpot_ns": 50000000
+      }
+     },
+     "quality_floor": {
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "share_tested_ppm": 10000
+     },
+     "window": {
+      "start": "2027-01-12T00:00:00.000000000Z",
+      "end": "2027-01-13T00:00:00.000000000Z"
+     },
+     "spend_basis": "billed",
+     "results": {
+      "aggregate": {
+       "unit": "USD per million Served Tokens",
+       "spend_usd": "0.009000",
+       "requests": 4,
+       "attempted_tokens": 400,
+       "compliant_tokens": 300,
+       "compliance_rate": "0.750000",
+       "cost": "30.000000",
+       "interval": {
+        "confidence": "95%",
+        "method": "wilson",
+        "trials": 4,
+        "lower": "23.574706",
+        "upper": "74.839882"
+       },
+       "curve": [
+        {
+         "multiplier": "0.500000",
+         "compliance_rate": "0.750000",
+         "cost": "30.000000"
+        },
+        {
+         "multiplier": "0.750000",
+         "compliance_rate": "0.750000",
+         "cost": "30.000000"
+        },
+        {
+         "multiplier": "1.000000",
+         "compliance_rate": "0.750000",
+         "cost": "30.000000"
+        },
+        {
+         "multiplier": "1.500000",
+         "compliance_rate": "0.750000",
+         "cost": "30.000000"
+        },
+        {
+         "multiplier": "2.000000",
+         "compliance_rate": "0.750000",
+         "cost": "30.000000"
+        }
+       ],
+       "latency_margin": {
+        "ttft_p50": "0.600000"
+       },
+       "halves": [
+        "30.000000",
+        "30.000000"
+       ],
+       "transient": false,
+       "compliant_tasks": null,
+       "cost_per_compliant_task_usd": null
+      },
+      "by_scope": {
+       "all": {
+        "unit": "USD per million Served Tokens",
+        "spend_usd": "0.009000",
+        "requests": 4,
+        "attempted_tokens": 400,
+        "compliant_tokens": 300,
+        "compliance_rate": "0.750000",
+        "cost": "30.000000",
+        "interval": {
+         "confidence": "95%",
+         "method": "wilson",
+         "trials": 4,
+         "lower": "23.574706",
+         "upper": "74.839882"
+        },
+        "curve": [
+         {
+          "multiplier": "0.500000",
+          "compliance_rate": "0.750000",
+          "cost": "30.000000"
+         },
+         {
+          "multiplier": "0.750000",
+          "compliance_rate": "0.750000",
+          "cost": "30.000000"
+         },
+         {
+          "multiplier": "1.000000",
+          "compliance_rate": "0.750000",
+          "cost": "30.000000"
+         },
+         {
+          "multiplier": "1.500000",
+          "compliance_rate": "0.750000",
+          "cost": "30.000000"
+         },
+         {
+          "multiplier": "2.000000",
+          "compliance_rate": "0.750000",
+          "cost": "30.000000"
+         }
+        ],
+        "latency_margin": {
+         "ttft_p50": "0.600000"
+        },
+        "halves": [
+         "30.000000",
+         "30.000000"
+        ],
+        "transient": false,
+        "compliant_tasks": null,
+        "cost_per_compliant_task_usd": null
+       }
+      }
+     },
+     "provenance": "measured"
+    },
+    "b": {
+     "type": "svt.cost-of-useful-work-figure",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "declared_at": "2027-01-11T00:00:00.000000000Z",
+     "scope": "all traffic",
+     "workload": "synthetic chat",
+     "model": {
+      "model": "example-70b",
+      "version": "2026-11",
+      "precision": "fp8",
+      "tokenizer": "example-tok-1"
+     },
+     "placement": {
+      "serving_system": "example-serve 1.4",
+      "silicon_class": "accelerator-class-x",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666"
+     },
+     "offered_load": "4 requests in 24 hours",
+     "objective": {
+      "service_class": "interactive",
+      "limits": {
+       "ttft_base_ns": 1000000000,
+       "ttft_per_input_token_ns": 100000,
+       "tpot_ns": 50000000
+      }
+     },
+     "quality_floor": {
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "share_tested_ppm": 10000
+     },
+     "window": {
+      "start": "2027-01-12T00:00:00.000000000Z",
+      "end": "2027-01-13T00:00:00.000000000Z"
+     },
+     "spend_basis": "billed",
+     "results": {
+      "aggregate": {
+       "unit": "USD per million Served Tokens",
+       "spend_usd": "0.009000",
+       "requests": 4,
+       "attempted_tokens": 400,
+       "compliant_tokens": 300,
+       "compliance_rate": "0.750000",
+       "cost": "25.000000",
+       "interval": {
+        "confidence": "95%",
+        "method": "wilson",
+        "trials": 4,
+        "lower": "23.574706",
+        "upper": "74.839882"
+       },
+       "curve": [
+        {
+         "multiplier": "0.500000",
+         "compliance_rate": "0.750000",
+         "cost": "25.000000"
+        },
+        {
+         "multiplier": "0.750000",
+         "compliance_rate": "0.750000",
+         "cost": "25.000000"
+        },
+        {
+         "multiplier": "1.000000",
+         "compliance_rate": "0.750000",
+         "cost": "25.000000"
+        },
+        {
+         "multiplier": "1.500000",
+         "compliance_rate": "0.750000",
+         "cost": "25.000000"
+        },
+        {
+         "multiplier": "2.000000",
+         "compliance_rate": "0.750000",
+         "cost": "25.000000"
+        }
+       ],
+       "latency_margin": {
+        "ttft_p50": "0.600000"
+       },
+       "halves": [
+        "25.000000",
+        "25.000000"
+       ],
+       "transient": false,
+       "compliant_tasks": null,
+       "cost_per_compliant_task_usd": null
+      },
+      "by_scope": {
+       "all": {
+        "unit": "USD per million Served Tokens",
+        "spend_usd": "0.009000",
+        "requests": 4,
+        "attempted_tokens": 400,
+        "compliant_tokens": 300,
+        "compliance_rate": "0.750000",
+        "cost": "25.000000",
+        "interval": {
+         "confidence": "95%",
+         "method": "wilson",
+         "trials": 4,
+         "lower": "23.574706",
+         "upper": "74.839882"
+        },
+        "curve": [
+         {
+          "multiplier": "0.500000",
+          "compliance_rate": "0.750000",
+          "cost": "25.000000"
+         },
+         {
+          "multiplier": "0.750000",
+          "compliance_rate": "0.750000",
+          "cost": "25.000000"
+         },
+         {
+          "multiplier": "1.000000",
+          "compliance_rate": "0.750000",
+          "cost": "25.000000"
+         },
+         {
+          "multiplier": "1.500000",
+          "compliance_rate": "0.750000",
+          "cost": "25.000000"
+         },
+         {
+          "multiplier": "2.000000",
+          "compliance_rate": "0.750000",
+          "cost": "25.000000"
+         }
+        ],
+        "latency_margin": {
+         "ttft_p50": "0.600000"
+        },
+        "halves": [
+         "25.000000",
+         "25.000000"
+        ],
+        "transient": false,
+        "compliant_tasks": null,
+        "cost_per_compliant_task_usd": null
+       }
+      }
+     },
+     "provenance": "simulated"
+    }
+   },
+   "expect": {
+    "provenance": "simulated"
+   }
+  },
+  {
+   "id": "V-14.3-b",
+   "title": "Measured against measured is measured",
+   "rules": [
+    "R-14.3"
+   ],
+   "op": "compare",
+   "input": {
+    "a": {
+     "type": "svt.cost-of-useful-work-figure",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "declared_at": "2027-01-11T00:00:00.000000000Z",
+     "scope": "all traffic",
+     "workload": "synthetic chat",
+     "model": {
+      "model": "example-70b",
+      "version": "2026-11",
+      "precision": "fp8",
+      "tokenizer": "example-tok-1"
+     },
+     "placement": {
+      "serving_system": "example-serve 1.4",
+      "silicon_class": "accelerator-class-x",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666"
+     },
+     "offered_load": "4 requests in 24 hours",
+     "objective": {
+      "service_class": "interactive",
+      "limits": {
+       "ttft_base_ns": 1000000000,
+       "ttft_per_input_token_ns": 100000,
+       "tpot_ns": 50000000
+      }
+     },
+     "quality_floor": {
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "share_tested_ppm": 10000
+     },
+     "window": {
+      "start": "2027-01-12T00:00:00.000000000Z",
+      "end": "2027-01-13T00:00:00.000000000Z"
+     },
+     "spend_basis": "billed",
+     "results": {
+      "aggregate": {
+       "unit": "USD per million Served Tokens",
+       "spend_usd": "0.009000",
+       "requests": 4,
+       "attempted_tokens": 400,
+       "compliant_tokens": 300,
+       "compliance_rate": "0.750000",
+       "cost": "30.000000",
+       "interval": {
+        "confidence": "95%",
+        "method": "wilson",
+        "trials": 4,
+        "lower": "23.574706",
+        "upper": "74.839882"
+       },
+       "curve": [
+        {
+         "multiplier": "0.500000",
+         "compliance_rate": "0.750000",
+         "cost": "30.000000"
+        },
+        {
+         "multiplier": "0.750000",
+         "compliance_rate": "0.750000",
+         "cost": "30.000000"
+        },
+        {
+         "multiplier": "1.000000",
+         "compliance_rate": "0.750000",
+         "cost": "30.000000"
+        },
+        {
+         "multiplier": "1.500000",
+         "compliance_rate": "0.750000",
+         "cost": "30.000000"
+        },
+        {
+         "multiplier": "2.000000",
+         "compliance_rate": "0.750000",
+         "cost": "30.000000"
+        }
+       ],
+       "latency_margin": {
+        "ttft_p50": "0.600000"
+       },
+       "halves": [
+        "30.000000",
+        "30.000000"
+       ],
+       "transient": false,
+       "compliant_tasks": null,
+       "cost_per_compliant_task_usd": null
+      },
+      "by_scope": {
+       "all": {
+        "unit": "USD per million Served Tokens",
+        "spend_usd": "0.009000",
+        "requests": 4,
+        "attempted_tokens": 400,
+        "compliant_tokens": 300,
+        "compliance_rate": "0.750000",
+        "cost": "30.000000",
+        "interval": {
+         "confidence": "95%",
+         "method": "wilson",
+         "trials": 4,
+         "lower": "23.574706",
+         "upper": "74.839882"
+        },
+        "curve": [
+         {
+          "multiplier": "0.500000",
+          "compliance_rate": "0.750000",
+          "cost": "30.000000"
+         },
+         {
+          "multiplier": "0.750000",
+          "compliance_rate": "0.750000",
+          "cost": "30.000000"
+         },
+         {
+          "multiplier": "1.000000",
+          "compliance_rate": "0.750000",
+          "cost": "30.000000"
+         },
+         {
+          "multiplier": "1.500000",
+          "compliance_rate": "0.750000",
+          "cost": "30.000000"
+         },
+         {
+          "multiplier": "2.000000",
+          "compliance_rate": "0.750000",
+          "cost": "30.000000"
+         }
+        ],
+        "latency_margin": {
+         "ttft_p50": "0.600000"
+        },
+        "halves": [
+         "30.000000",
+         "30.000000"
+        ],
+        "transient": false,
+        "compliant_tasks": null,
+        "cost_per_compliant_task_usd": null
+       }
+      }
+     },
+     "provenance": "measured"
+    },
+    "b": {
+     "type": "svt.cost-of-useful-work-figure",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "declared_at": "2027-01-11T00:00:00.000000000Z",
+     "scope": "all traffic",
+     "workload": "synthetic chat",
+     "model": {
+      "model": "example-70b",
+      "version": "2026-11",
+      "precision": "fp8",
+      "tokenizer": "example-tok-1"
+     },
+     "placement": {
+      "serving_system": "example-serve 1.4",
+      "silicon_class": "accelerator-class-x",
+      "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666"
+     },
+     "offered_load": "4 requests in 24 hours",
+     "objective": {
+      "service_class": "interactive",
+      "limits": {
+       "ttft_base_ns": 1000000000,
+       "ttft_per_input_token_ns": 100000,
+       "tpot_ns": 50000000
+      }
+     },
+     "quality_floor": {
+      "grade": "G2",
+      "floor_version": "2027.1",
+      "share_tested_ppm": 10000
+     },
+     "window": {
+      "start": "2027-01-12T00:00:00.000000000Z",
+      "end": "2027-01-13T00:00:00.000000000Z"
+     },
+     "spend_basis": "billed",
+     "results": {
+      "aggregate": {
+       "unit": "USD per million Served Tokens",
+       "spend_usd": "0.009000",
+       "requests": 4,
+       "attempted_tokens": 400,
+       "compliant_tokens": 300,
+       "compliance_rate": "0.750000",
+       "cost": "25.000000",
+       "interval": {
+        "confidence": "95%",
+        "method": "wilson",
+        "trials": 4,
+        "lower": "23.574706",
+        "upper": "74.839882"
+       },
+       "curve": [
+        {
+         "multiplier": "0.500000",
+         "compliance_rate": "0.750000",
+         "cost": "25.000000"
+        },
+        {
+         "multiplier": "0.750000",
+         "compliance_rate": "0.750000",
+         "cost": "25.000000"
+        },
+        {
+         "multiplier": "1.000000",
+         "compliance_rate": "0.750000",
+         "cost": "25.000000"
+        },
+        {
+         "multiplier": "1.500000",
+         "compliance_rate": "0.750000",
+         "cost": "25.000000"
+        },
+        {
+         "multiplier": "2.000000",
+         "compliance_rate": "0.750000",
+         "cost": "25.000000"
+        }
+       ],
+       "latency_margin": {
+        "ttft_p50": "0.600000"
+       },
+       "halves": [
+        "25.000000",
+        "25.000000"
+       ],
+       "transient": false,
+       "compliant_tasks": null,
+       "cost_per_compliant_task_usd": null
+      },
+      "by_scope": {
+       "all": {
+        "unit": "USD per million Served Tokens",
+        "spend_usd": "0.009000",
+        "requests": 4,
+        "attempted_tokens": 400,
+        "compliant_tokens": 300,
+        "compliance_rate": "0.750000",
+        "cost": "25.000000",
+        "interval": {
+         "confidence": "95%",
+         "method": "wilson",
+         "trials": 4,
+         "lower": "23.574706",
+         "upper": "74.839882"
+        },
+        "curve": [
+         {
+          "multiplier": "0.500000",
+          "compliance_rate": "0.750000",
+          "cost": "25.000000"
+         },
+         {
+          "multiplier": "0.750000",
+          "compliance_rate": "0.750000",
+          "cost": "25.000000"
+         },
+         {
+          "multiplier": "1.000000",
+          "compliance_rate": "0.750000",
+          "cost": "25.000000"
+         },
+         {
+          "multiplier": "1.500000",
+          "compliance_rate": "0.750000",
+          "cost": "25.000000"
+         },
+         {
+          "multiplier": "2.000000",
+          "compliance_rate": "0.750000",
+          "cost": "25.000000"
+         }
+        ],
+        "latency_margin": {
+         "ttft_p50": "0.600000"
+        },
+        "halves": [
+         "25.000000",
+         "25.000000"
+        ],
+        "transient": false,
+        "compliant_tasks": null,
+        "cost_per_compliant_task_usd": null
+       }
+      }
+     },
+     "provenance": "measured"
+    }
+   },
+   "expect": {
+    "provenance": "measured"
+   }
+  }
+ ]
+}

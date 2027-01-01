@@ -1,0 +1,83 @@
+{
+ "section": 7,
+ "spec_version": "1.0.0",
+ "vectors": [
+  {
+   "id": "V-7.1-a",
+   "title": "Twelve English letters are three reference tokens",
+   "rules": [
+    "R-7.1"
+   ],
+   "op": "reference_tokens",
+   "input": {
+    "text": "abcdefghijkl",
+    "band": "english"
+   },
+   "expect": "3.000000"
+  },
+  {
+   "id": "V-7.1-b",
+   "title": "An unknown band is refused",
+   "rules": [
+    "R-7.1"
+   ],
+   "op": "reference_tokens",
+   "input": {
+    "text": "abc",
+    "band": "klingon"
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "unknown language band"
+   }
+  },
+  {
+   "id": "V-7.2-a",
+   "title": "Chinese text uses the Chinese divisor",
+   "rules": [
+    "R-7.2"
+   ],
+   "op": "reference_tokens",
+   "input": {
+    "text": "人人生而",
+    "band": "chinese"
+   },
+   "expect": "3.934426"
+  },
+  {
+   "id": "V-7.2-b",
+   "title": "Text is normalized first: e plus a combining accent counts as one letter",
+   "rules": [
+    "R-7.2"
+   ],
+   "op": "reference_tokens",
+   "input": {
+    "text": "éé",
+    "band": "english"
+   },
+   "expect": "1.000000"
+  },
+  {
+   "id": "V-7.3-a",
+   "title": "A factor from a published corpus converts live counts",
+   "rules": [
+    "R-7.3"
+   ],
+   "op": "tokenizer_factor",
+   "input": {
+    "band": "english",
+    "corpus": [
+     {
+      "text": "abcdefghijkl",
+      "raw_tokens": 4
+     },
+     {
+      "text": "abcdefgh",
+      "raw_tokens": 4
+     }
+    ]
+   },
+   "expect": "0.625000"
+  }
+ ]
+}

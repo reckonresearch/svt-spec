@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/reckonresearch/svt-spec/schemas/countersignature.schema.json",
+  "title": "Buyer's countersignature",
+  "description": "What the Buyer's client received and when.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "spec_version",
+    "issued_at",
+    "request_id",
+    "contract_id",
+    "record_digest",
+    "receipts",
+    "clock",
+    "expected_cached_input_tokens",
+    "signature"
+  ],
+  "properties": {
+    "type": {
+      "const": "svt.countersignature"
+    },
+    "spec_version": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/spec_version"
+    },
+    "issued_at": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "contract_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "record_digest": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/sha256",
+      "description": "SHA-256 of the canonical Seller record, signature included."
+    },
+    "receipts": {
+      "type": "array",
+      "items": {
+        "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/chunk"
+      }
+    },
+    "clock": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/clock"
+    },
+    "expected_cached_input_tokens": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Cached input the client expects from its own request history and the label's cache policy. Null when it makes no claim."
+    },
+    "signature": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/signature"
+    }
+  }
+}

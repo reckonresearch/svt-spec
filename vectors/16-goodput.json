@@ -1,0 +1,102 @@
+{
+ "section": 16,
+ "spec_version": "1.0.0",
+ "vectors": [
+  {
+   "id": "V-16.1-a",
+   "title": "The highest load that still meets 90%",
+   "rules": [
+    "R-16.1"
+   ],
+   "op": "goodput",
+   "input": {
+    "loads": [
+     {
+      "requests": 600,
+      "compliant_requests": 600,
+      "served_tokens": 60000
+     },
+     {
+      "requests": 1200,
+      "compliant_requests": 1080,
+      "served_tokens": 114000
+     },
+     {
+      "requests": 1800,
+      "compliant_requests": 1500,
+      "served_tokens": 165000
+     }
+    ],
+    "seconds": 60
+   },
+   "expect": {
+    "goodput_requests_per_s": "20.000000",
+    "served_tokens_per_request": "95.000000",
+    "served_tokens_per_s": "1900.000000",
+    "attainment_goal": "0.900000"
+   }
+  },
+  {
+   "id": "V-16.1-b",
+   "title": "A stated goal of 99% gives a lower goodput",
+   "rules": [
+    "R-16.1"
+   ],
+   "op": "goodput",
+   "input": {
+    "loads": [
+     {
+      "requests": 600,
+      "compliant_requests": 600,
+      "served_tokens": 60000
+     },
+     {
+      "requests": 1200,
+      "compliant_requests": 1080,
+      "served_tokens": 114000
+     },
+     {
+      "requests": 1800,
+      "compliant_requests": 1500,
+      "served_tokens": 165000
+     }
+    ],
+    "seconds": 60,
+    "attainment_ppm": 990000
+   },
+   "expect": {
+    "goodput_requests_per_s": "10.000000"
+   }
+  },
+  {
+   "id": "V-16.2-a",
+   "title": "replica availability has no conversion",
+   "rules": [
+    "R-16.2"
+   ],
+   "op": "goodput",
+   "input": {
+    "measure": "replica availability"
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "has no conversion"
+   }
+  },
+  {
+   "id": "V-16.2-b",
+   "title": "runtime goodput has no conversion",
+   "rules": [
+    "R-16.2"
+   ],
+   "op": "goodput",
+   "input": {
+    "measure": "runtime goodput"
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "has no conversion"
+   }
+  }
+ ]
+}

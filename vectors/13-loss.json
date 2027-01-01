@@ -1,0 +1,166 @@
+{
+ "section": 13,
+ "spec_version": "1.0.0",
+ "vectors": [
+  {
+   "id": "V-13.1-a",
+   "title": "Each layer keeps its own denominator",
+   "rules": [
+    "R-13.1"
+   ],
+   "op": "loss",
+   "input": {
+    "unallocated": {
+     "lost": "30",
+     "base": "100",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    },
+    "idle": {
+     "lost": "35",
+     "base": "70",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    },
+    "configuration": {
+     "lost": "1",
+     "base": "4",
+     "unit": "accelerator-hours",
+     "provenance": "simulated"
+    },
+    "placement": {
+     "lost": "1",
+     "base": "5",
+     "unit": "accelerator-hours",
+     "provenance": "estimated"
+    }
+   },
+   "expect": {
+    "layers": {
+     "unallocated": {
+      "rate": "0.300000",
+      "denominator": "capacity leased"
+     },
+     "idle": {
+      "rate": "0.500000",
+      "denominator": "capacity allocated"
+     },
+     "configuration": {
+      "rate": "0.250000"
+     },
+     "placement": {
+      "rate": "0.200000"
+     }
+    }
+   }
+  },
+  {
+   "id": "V-13.1-b",
+   "title": "A missing layer is refused",
+   "rules": [
+    "R-13.1"
+   ],
+   "op": "loss",
+   "input": {
+    "unallocated": {
+     "lost": "30",
+     "base": "100",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    },
+    "idle": {
+     "lost": "35",
+     "base": "70",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    },
+    "configuration": {
+     "lost": "1",
+     "base": "4",
+     "unit": "accelerator-hours",
+     "provenance": "simulated"
+    }
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "state every layer"
+   }
+  },
+  {
+   "id": "V-13.2-a",
+   "title": "The combined rate is a product rule, not a sum",
+   "rules": [
+    "R-13.2",
+    "R-14.2"
+   ],
+   "op": "loss",
+   "input": {
+    "unallocated": {
+     "lost": "30",
+     "base": "100",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    },
+    "idle": {
+     "lost": "35",
+     "base": "70",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    },
+    "configuration": {
+     "lost": "1",
+     "base": "4",
+     "unit": "accelerator-hours",
+     "provenance": "simulated"
+    },
+    "placement": {
+     "lost": "1",
+     "base": "5",
+     "unit": "accelerator-hours",
+     "provenance": "estimated"
+    }
+   },
+   "expect": {
+    "combined": {
+     "rate": "0.790000",
+     "provenance": "estimated"
+    }
+   }
+  },
+  {
+   "id": "V-13.2-b",
+   "title": "No single rate while a layer is unknown",
+   "rules": [
+    "R-13.2"
+   ],
+   "op": "loss",
+   "input": {
+    "unallocated": {
+     "lost": "30",
+     "base": "100",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    },
+    "idle": {
+     "lost": "35",
+     "base": "70",
+     "unit": "accelerator-hours",
+     "provenance": "measured"
+    },
+    "configuration": {
+     "lost": "1",
+     "base": "4",
+     "unit": "accelerator-hours",
+     "provenance": "simulated"
+    },
+    "placement": null
+   },
+   "expect": {
+    "layers": {
+     "placement": null
+    },
+    "combined": null
+   }
+  }
+ ]
+}

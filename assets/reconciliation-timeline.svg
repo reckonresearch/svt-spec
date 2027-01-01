@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" role="img" aria-label="Reconciliation timeline. The buyer signs the request; the seller stamps arrival and each token; the seller signs its record; the buyer countersigns it; the meter reconciles both logs and its probes. Within 0.1 percent the seller's count governs, beyond it the meter's reconstruction. Unserved tokens are refunded from the bond." font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>Reconciliation timeline. The buyer signs the request; the seller stamps arrival and each token; the seller signs its record; the buyer countersigns it; the meter reconciles both logs and its probes. Within 0.1 percent the seller's count governs, beyond it the meter's reconstruction. Unserved tokens are refunded from the bond.</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9da7b1"/></marker></defs>
+<rect x="0" y="0" width="1200" height="590" rx="18" fill="#0d1117"/>
+<text x="40" y="54" font-size="28" fill="#e6edf3" font-weight="700" text-anchor="start">From one request to a settled count</text>
+<text x="40" y="84" font-size="18" fill="#9da7b1" font-weight="400" text-anchor="start">No prompt and no output reaches the meter. It sees counts, times and its own probes.</text>
+<text x="40" y="156" font-size="18" fill="#e6edf3" font-weight="600" text-anchor="start">Buyer client</text>
+<path d="M190 150L1160 150" stroke="#30363d" stroke-width="2" fill="none"/>
+<text x="40" y="276" font-size="18" fill="#e6edf3" font-weight="600" text-anchor="start">Seller's edge</text>
+<path d="M190 270L1160 270" stroke="#30363d" stroke-width="2" fill="none"/>
+<text x="40" y="396" font-size="18" fill="#e6edf3" font-weight="600" text-anchor="start">Meter</text>
+<path d="M190 390L1160 390" stroke="#30363d" stroke-width="2" fill="none"/>
+<circle cx="300" cy="150" r="8" fill="#257de0"/>
+<text x="300" y="130" font-size="15" fill="#e6edf3" font-weight="400" text-anchor="middle">signs the request</text>
+<circle cx="380" cy="270" r="8" fill="#257de0"/>
+<text x="380" y="300" font-size="15" fill="#e6edf3" font-weight="400" text-anchor="middle">starts the clock</text>
+<circle cx="520" cy="270" r="8" fill="#257de0"/>
+<text x="520" y="300" font-size="15" fill="#e6edf3" font-weight="400" text-anchor="middle">first token leaves</text>
+<circle cx="660" cy="270" r="8" fill="#257de0"/>
+<text x="660" y="300" font-size="15" fill="#e6edf3" font-weight="400" text-anchor="middle">last token leaves</text>
+<circle cx="800" cy="270" r="8" fill="#257de0"/>
+<text x="800" y="300" font-size="15" fill="#e6edf3" font-weight="400" text-anchor="middle">signs the record</text>
+<circle cx="890" cy="150" r="8" fill="#257de0"/>
+<text x="890" y="130" font-size="15" fill="#e6edf3" font-weight="400" text-anchor="middle">countersigns the record</text>
+<path d="M306 158L373 260" stroke="#9da7b1" stroke-width="1.5" marker-end="url(#a)" fill="none"/>
+<path d="M526 262L592 160" stroke="#9da7b1" stroke-width="1.5" marker-end="url(#a)" fill="none"/>
+<path d="M666 262L732 160" stroke="#9da7b1" stroke-width="1.5" marker-end="url(#a)" fill="none"/>
+<path d="M806 262L882 161" stroke="#9da7b1" stroke-width="1.5" marker-end="url(#a)" fill="none"/>
+<path d="M384 236L516 236" stroke="#f0883e" stroke-width="3" fill="none"/>
+<text x="450" y="224" font-size="15" fill="#f0883e" font-weight="700" text-anchor="middle">TTFT</text>
+<path d="M524 236L656 236" stroke="#3fb950" stroke-width="3" fill="none"/>
+<text x="612" y="224" font-size="15" fill="#3fb950" font-weight="700" text-anchor="middle">TPOT</text>
+<path d="M896 158L1000 376" stroke="#9da7b1" stroke-width="1.5" marker-end="url(#a)" fill="none"/>
+<path d="M880 306L984 384" stroke="#9da7b1" stroke-width="1.5" marker-end="url(#a)" fill="none"/>
+<circle cx="230" cy="390" r="7" fill="#f0883e"/>
+<path d="M230 382L230 282" stroke="#f0883e" stroke-width="1.5" marker-end="url(#a)" stroke-dasharray="5 5" fill="none"/>
+<text x="246" y="378" font-size="15" fill="#e6edf3" font-weight="400" text-anchor="start">unmarked probes, all period long</text>
+<circle cx="1000" cy="390" r="10" fill="#257de0"/>
+<text x="980" y="418" font-size="16" fill="#e6edf3" font-weight="600" text-anchor="end">reconciles both logs</text>
+<path d="M1000 402L1000 452" stroke="#9da7b1" stroke-width="1.5" marker-end="url(#a)" fill="none"/>
+<rect x="40" y="458" width="360" height="106" rx="12" fill="#161b22" stroke="#3fb950"/>
+<text x="60" y="490" font-size="19" fill="#e6edf3" font-weight="700" text-anchor="start">Within 0.1%</text>
+<text x="60" y="518" font-size="16" fill="#9da7b1" font-weight="400" text-anchor="start">The seller's count governs.</text>
+<text x="60" y="542" font-size="16" fill="#9da7b1" font-weight="400" text-anchor="start">Excess and deficiency alike.</text>
+<rect x="420" y="458" width="360" height="106" rx="12" fill="#161b22" stroke="#f0883e"/>
+<text x="440" y="490" font-size="19" fill="#e6edf3" font-weight="700" text-anchor="start">Beyond 0.1%</text>
+<text x="440" y="518" font-size="16" fill="#9da7b1" font-weight="400" text-anchor="start">The meter reconstructs, and that count</text>
+<text x="440" y="542" font-size="16" fill="#9da7b1" font-weight="400" text-anchor="start">governs. The party further off pays.</text>
+<rect x="800" y="458" width="360" height="106" rx="12" fill="#161b22" stroke="#257de0"/>
+<text x="820" y="490" font-size="19" fill="#e6edf3" font-weight="700" text-anchor="start">Then, per request</text>
+<text x="820" y="518" font-size="16" fill="#9da7b1" font-weight="400" text-anchor="start">Unserved tokens are refunded from the</text>
+<text x="820" y="542" font-size="16" fill="#9da7b1" font-weight="400" text-anchor="start">bond, at the contract price, unasked.</text>
+</svg>

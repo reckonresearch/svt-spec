@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/reckonresearch/svt-spec/schemas/index-print.schema.json",
+  "title": "Index print",
+  "description": "One print for one Grade, Service Class and Assurance Level.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "spec_version",
+    "issued_at",
+    "status",
+    "notice",
+    "publisher",
+    "methodology_version",
+    "window",
+    "grade",
+    "service_class",
+    "assurance_level",
+    "currency",
+    "withheld",
+    "price_usd_per_msvt",
+    "price_usd_per_compliant_task",
+    "task_panel",
+    "inputs_used",
+    "mix_by_volume",
+    "samples_uri",
+    "provenance",
+    "signature"
+  ],
+  "properties": {
+    "type": {
+      "const": "svt.index-print"
+    },
+    "spec_version": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/spec_version"
+    },
+    "issued_at": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "status": {
+      "const": "reference-print"
+    },
+    "notice": {
+      "const": "This is a reference print published by Reckon Research under Article IX, Section 7 of The Compute Constitution. It is not the Index. No contract or instrument shall settle on it."
+    },
+    "publisher": {
+      "const": "Reckon Research"
+    },
+    "methodology_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "window": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/window"
+    },
+    "grade": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/grade"
+    },
+    "service_class": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/service_class"
+    },
+    "assurance_level": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/assurance_level"
+    },
+    "currency": {
+      "const": "USD"
+    },
+    "withheld": {
+      "type": "boolean"
+    },
+    "price_usd_per_msvt": {
+      "anyOf": [
+        {
+          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "price_usd_per_compliant_task": {
+      "anyOf": [
+        {
+          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "task_panel": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "inputs_used": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "mix_by_volume": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "settled",
+        "executed",
+        "quote"
+      ],
+      "properties": {
+        "settled": {
+          "anyOf": [
+            {
+              "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "executed": {
+          "anyOf": [
+            {
+              "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "samples_uri": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/provenance"
+    },
+    "signature": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/signature"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "withheld": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "price_usd_per_msvt": {
+            "type": "null"
+          },
+          "price_usd_per_compliant_task": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "price_usd_per_msvt": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd"
+          },
+          "price_usd_per_compliant_task": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/usd"
+          },
+          "task_panel": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

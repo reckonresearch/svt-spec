@@ -1,0 +1,145 @@
+"""Properties that hold for every input, checked on many. Seeds are fixed so a failure repeats."""
+import copy
+import pathlib
+import random
+import sys
+from decimal import Decimal, localcontext
+from fractions import Fraction
+
+import pytest
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent.parent / "scripts"))
+import build_vectors as bv
+
+from svt import canonical, reasoning
+from svt.errors import SvtError
+from svt.numbers import Z95, fmt, wilson
+from svt.reconcile import reconcile, within_tolerance
+from svt.served import OUTCOMES, Context, classify, deployment_id
+
+
+def random_times(rng, n):
+    t, out = rng.randrange(0, 1500) * bv.MS, []
+    for _ in range(n):
+        out.append(t)
+        t += rng.choice([0, 0, 20, 45, 55, 120]) * bv.MS
+    return out
+
+
+CTX = Context({"service_class": "interactive", "limits": bv.LIMITS}, True, True)
+
+
+def test_each_token_gets_exactly_one_outcome():
+    rng = random.Random(1)  # noqa: S311
+    for _ in range(300):
+        n = rng.randrange(0, 40)
+        total = n + rng.randrange(0, 5)
+        out = classify(0, rng.randrange(0, 3000), random_times(rng, n), total, rng.randrange(0, 4), CTX)
+        assert len(out) == total and set(out) <= set(OUTCOMES)
+
+
+def test_looser_limits_never_serve_fewer_tokens():
+    rng = random.Random(2)  # noqa: S311
+    for _ in range(300):
+        times = random_times(rng, 30)
+        served = [classify(0, 500, times, 30, 0, CTX, Fraction(k, 4)).count("SERVED") for k in (2, 3, 4, 6, 8)]
+        assert served == sorted(served)
+
+
+def test_sending_a_token_sooner_never_hurts_once_the_first_is_out():
+    """Grouping tokens earlier, as speculative decoding does, cannot lower the count."""
+    rng = random.Random(3)  # noqa: S311
+    for _ in range(300):
+        times = random_times(rng, 30)
+        early = [times[0], *(max(times[0], t - rng.randrange(0, 200) * bv.MS) for t in times[1:])]
+        early = [max(early[: i + 1]) for i in range(len(early))]
+        early = [min(a, b) for a, b in zip(early, times, strict=True)]
+        count = lambda ts: classify(0, 500, ts, 30, 0, CTX).count("SERVED")  # noqa: E731
+        assert count(early) >= count(times)
+
+
+@pytest.mark.parametrize("silicon", ["gpu", "tpu-slice", "wafer-scale", "cpu", "fpga", "deterministic-asic", "gpu-other-vendor"])
+def test_silicon_neutrality(silicon):
+    """Article VI, Section 5: change only the class of silicon, and every number stays the same."""
+    def settle(name):
+        dep = {**bv.DEP, "silicon_class": name}
+        did = deployment_id(dep)
+        label = bv.label(deployment=dep, deployment_id=did)
+        pairs = (bv.request("r1", bv.GOOD, dep=did), bv.request("r2", [(1101, 50)], dep=did),
+                 bv.request("r3", [(500, 4), (650, 4), (1300, 2)], dep=did, got=[(540, 4), (690, 4)]))
+        r = reconcile(**bv.bundle(*pairs, lab=label, registry=[bv.registry(deployment=dep, deployment_id=did)]))
+        return {k: v for k, v in r.items() if k != "inputs"}
+    assert settle(silicon) == settle("accelerator-class-x")
+
+
+def test_line_order_does_not_matter():
+    pairs = [bv.request(f"r{i}", bv.GOOD, base=bv.at(bv.T, i * 1000)) for i in range(6)]
+    b = bv.bundle(*pairs)
+    want = reconcile(**b)
+    rng = random.Random(4)  # noqa: S311
+    for _ in range(5):
+        rng.shuffle(b["seller_log"])
+        rng.shuffle(b["buyer_log"])
+        assert reconcile(**b) == want
+
+
+def test_tolerance_is_symmetric():
+    rng = random.Random(5)  # noqa: S311
+    for _ in range(2000):
+        a, b = rng.randrange(1, 10**6), rng.randrange(1, 10**6)
+        assert within_tolerance(a, b) == within_tolerance(b, a)
+    assert within_tolerance(0, 0) and not within_tolerance(0, 1)
+
+
+def test_any_changed_field_voids_a_signed_record():
+    b = bv.bundle(bv.request("r1", bv.GOOD))
+    for field, value in (("output_tokens", 99), ("cached_input_tokens", 1), ("finished", "length"), ("retry_of", "r0")):
+        x = copy.deepcopy(b)
+        x["seller_log"][0][field] = value
+        r = reconcile(**x)
+        assert r["counts"]["governing"] == 0 and r["findings"][0]["code"] == "SELLER_RECORD_INVALID"
+
+
+def test_wilson_bounds_solve_the_score_equation():
+    """Second method: each bound p satisfies (share - p)^2 = z^2 p (1 - p) / n."""
+    with localcontext() as c:
+        c.prec = 60
+        for k, n in ((1, 3), (3, 4), (50, 100), (999, 1000), (1, 100000)):
+            for p in wilson(Fraction(k, n), n):
+                share = Decimal(k) / Decimal(n)
+                assert abs((share - p) ** 2 - Z95**2 * p * (1 - p) / n) < Decimal("1e-40")
+    assert wilson(Fraction(0), 10)[0] == 0 and wilson(Fraction(1), 10)[1] == 1
+
+
+def test_fmt_rounds_half_to_even_and_has_no_negative_zero():
+    assert fmt(Fraction(-1, 10**7)) == "0.000000" == fmt(Decimal("-0.0000001"))
+    assert fmt(Fraction(-3, 2 * 10**6)) == "-0.000002" and fmt(None) is None
+
+
+@pytest.mark.parametrize(("bits", "text"), [  # RFC 8785, Appendix B
+    ("0000000000000000", "0"), ("8000000000000000", "0"), ("0000000000000001", "5e-324"), ("7fefffffffffffff", "1.7976931348623157e+308"),
+    ("4340000000000000", "9007199254740992"), ("4430000000000000", "295147905179352830000"), ("44b52d02c7e14af5", "9.999999999999997e+22"),
+    ("44b52d02c7e14af6", "1e+23"), ("444b1ae4d6e2ef4e", "999999999999999700000"), ("444b1ae4d6e2ef50", "1e+21"),
+    ("3eb0c6f7a0b5ed8c", "9.999999999999997e-7"), ("3eb0c6f7a0b5ed8d", "0.000001"), ("41b3de4355555553", "333333333.3333332"),
+    ("becbf647612f3696", "-0.0000033333333333333333"), ("43143ff3c1cb0959", "1424953923781206.2")])
+def test_rfc8785_numbers(bits, text):
+    import struct
+    assert canonical.canonicalize(struct.unpack(">d", bytes.fromhex(bits))[0]).decode() == text
+
+
+def test_bad_json_is_refused():
+    for text in ('{"a":NaN}', '{"a":1,"a":1}', "{", '"\\ud800"'):
+        with pytest.raises(SvtError):
+            canonical.canonicalize(canonical.loads(text))
+
+
+def test_every_reasoning_leaf_opens_and_only_in_its_place():
+    for n in range(1, 18):
+        fps = [bytes([i]) * 32 for i in range(n)]
+        leaves = [reasoning.leaf(i, b"s" * 16, f) for i, f in enumerate(fps)]
+        root = reasoning.commit(leaves)
+        for i in range(n):
+            path = reasoning.prove(leaves, i)
+            assert reasoning.verify(root, n, i, b"s" * 16, fps[i], path)
+            assert not reasoning.verify(root, n + 1, i, b"s" * 16, fps[i], path)
+            assert n == 1 or not reasoning.verify(root, n, (i + 1) % n, b"s" * 16, fps[i], path)

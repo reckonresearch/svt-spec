@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-label="Assurance ladder. A0 declared: counts and latency verified. A1 probed: unmarked probes pass the grade floor. A2 verified: verifiable computation, open weights only. A3 attested: hardware enclave with a published weight hash." font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>Assurance ladder. A0 declared: counts and latency verified. A1 probed: unmarked probes pass the grade floor. A2 verified: verifiable computation, open weights only. A3 attested: hardware enclave with a published weight hash.</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9da7b1"/></marker></defs>
+<rect x="0" y="0" width="1200" height="500" rx="18" fill="#0d1117"/>
+<text x="40" y="54" font-size="28" fill="#e6edf3" font-weight="700" text-anchor="start">Each level names the evidence it takes</text>
+<text x="40" y="84" font-size="18" fill="#9da7b1" font-weight="400" text-anchor="start">A claim of verified integrity needs A2 or A3. A3 does not require A2. The Index prices each level apart.</text>
+<rect x="178" y="116" width="982" height="76" rx="12" fill="#161b22" stroke="#257de0"/>
+<text x="202" y="164" font-size="28" fill="#257de0" font-weight="700" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">A3</text>
+<text x="262" y="149" font-size="19" fill="#e6edf3" font-weight="700" text-anchor="start">Attested</text>
+<text x="262" y="174" font-size="15.5" fill="#9da7b1" font-weight="400" text-anchor="start">A1, and an enclave report that matches the published weight hash</text>
+<text x="1140" y="149" font-size="15" fill="#9da7b1" font-weight="600" text-anchor="end">Open and closed weights</text>
+<rect x="132" y="208" width="1028" height="76" rx="12" fill="#161b22" stroke="#257de0"/>
+<text x="156" y="256" font-size="28" fill="#257de0" font-weight="700" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">A2</text>
+<text x="216" y="241" font-size="19" fill="#e6edf3" font-weight="700" text-anchor="start">Verified</text>
+<text x="216" y="266" font-size="15.5" fill="#9da7b1" font-weight="400" text-anchor="start">A1, and verifiable computation against the reference weights</text>
+<text x="1140" y="241" font-size="15" fill="#9da7b1" font-weight="600" text-anchor="end">Open weights only</text>
+<rect x="86" y="300" width="1074" height="76" rx="12" fill="#161b22" stroke="#30363d"/>
+<text x="110" y="348" font-size="28" fill="#e6edf3" font-weight="700" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">A1</text>
+<text x="170" y="333" font-size="19" fill="#e6edf3" font-weight="700" text-anchor="start">Probed</text>
+<text x="170" y="358" font-size="15.5" fill="#9da7b1" font-weight="400" text-anchor="start">A pass on 1,000 or more items per suite, at a 1% probe rate, from a blind-tested set</text>
+<text x="1140" y="333" font-size="15" fill="#9da7b1" font-weight="600" text-anchor="end">Any deployment</text>
+<rect x="40" y="392" width="1120" height="76" rx="12" fill="#161b22" stroke="#30363d"/>
+<text x="64" y="440" font-size="28" fill="#e6edf3" font-weight="700" text-anchor="start" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace">A0</text>
+<text x="124" y="425" font-size="19" fill="#e6edf3" font-weight="700" text-anchor="start">Declared</text>
+<text x="124" y="450" font-size="15.5" fill="#9da7b1" font-weight="400" text-anchor="start">Certified meter reconciled the records: counts and latency hold. Quality is the seller's word</text>
+<text x="1140" y="425" font-size="15" fill="#9da7b1" font-weight="600" text-anchor="end">Any deployment</text>
+</svg>

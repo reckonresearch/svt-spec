@@ -1,0 +1,157 @@
+{
+ "source": "reckonresearch/compute-constitution CONSTITUTION.md v0.1",
+ "commit": "8dbab870ffe3c699ec075433227198bd22bc8907",
+ "articles": {
+  "I": {
+   "1": "Definitions",
+   "2": "Scope",
+   "3": "Supremacy",
+   "4": "Parameters"
+  },
+  "II": {
+   "1": "The Served Token",
+   "2": "Service Classes",
+   "3": "Reasoning Tokens",
+   "4": "Cached Input",
+   "5": "Capacity",
+   "6": "Other Workloads",
+   "7": "Relation to Other Measures",
+   "8": "Cost of Useful Work",
+   "9": "Comparison Across Models",
+   "10": "Conditions of a Valid Figure",
+   "11": "Accounting of Loss",
+   "12": "Provenance"
+  },
+  "III": {
+   "1": "Payment for Output",
+   "2": "Knowledge of Service",
+   "3": "Independent Verification",
+   "4": "Comparison",
+   "5": "Records",
+   "6": "Privacy",
+   "7": "Restitution",
+   "8": "Exit",
+   "9": "Notice of Withdrawal",
+   "10": "Disclosure Before Contract",
+   "11": "Deletion",
+   "12": "Non-Retaliation",
+   "13": "Audit",
+   "14": "Voice",
+   "15": "Neutrality"
+  },
+  "IV": {
+   "1": "Duties",
+   "2": "Gaming of Probes"
+  },
+  "V": {
+   "1": "Independence",
+   "2": "Concentration",
+   "3": "Firewall",
+   "4": "Certification",
+   "5": "Reproducibility",
+   "6": "Pre-registration",
+   "7": "Market Monitor",
+   "8": "Plurality",
+   "9": "Disclosure of Interest"
+  },
+  "VI": {
+   "1": "Grades",
+   "2": "Renewal of Floors",
+   "3": "Input Weights",
+   "4": "Tokenizer Neutrality",
+   "5": "Silicon Neutrality",
+   "6": "Change in Public"
+  },
+  "VII": {
+   "1": "Two-Part Contracts",
+   "2": "Settlement",
+   "3": "Measurement of Time",
+   "4": "Refunds",
+   "5": "Disputes",
+   "6": "Suspension",
+   "7": "Continuity of Contracts"
+  },
+  "VIII": {
+   "1": "Membership",
+   "2": "The Steering Group",
+   "3": "The Balance Rule",
+   "4": "Due Process",
+   "5": "Conflicts",
+   "6": "Appeals",
+   "7": "Against Capture",
+   "8": "Terms",
+   "9": "Petition",
+   "10": "Interim Stewardship"
+  },
+  "IX": {
+   "1": "The Administrator",
+   "2": "Oversight",
+   "3": "Inputs",
+   "4": "Methodology",
+   "5": "Controls",
+   "6": "Standing as a Benchmark",
+   "7": "Reference Prints"
+  },
+  "X": {
+   "1": "Assurance Levels",
+   "2": "Type Approval",
+   "3": "Tolerances",
+   "4": "Sealing",
+   "5": "Re-verification",
+   "6": "Traceability",
+   "7": "Status"
+  },
+  "XI": {
+   "1": "Keys",
+   "2": "Incidents",
+   "3": "Vulnerabilities",
+   "4": "Change Control"
+  },
+  "XII": {
+   "1": "Open Use",
+   "2": "Royalty-Free Patents",
+   "3": "Disclosure of Patents",
+   "4": "Competition",
+   "5": "Authority to Speak",
+   "6": "Records",
+   "7": "Notice to Regulators"
+  },
+  "XIII": {
+   "1": "Dues",
+   "2": "Concentration",
+   "3": "Independence of Revenue",
+   "4": "Accounts"
+  },
+  "XIV": {
+   "1": "Emergency Patches",
+   "2": "Limits"
+  },
+  "XV": {
+   "1": "Proposal",
+   "2": "Comment",
+   "3": "Adoption",
+   "4": "Versioning",
+   "5": "Protection of Rights",
+   "6": "Review"
+  },
+  "XVI": {
+   "1": "Governing Law",
+   "2": "Arbitration",
+   "3": "Local Law",
+   "4": "Currency",
+   "5": "Voluntary Standard"
+  },
+  "XVII": {
+   "1": "Escrow",
+   "2": "Cessation of an Index",
+   "3": "Fallback in Contracts",
+   "4": "Assets"
+  },
+  "XVIII": {
+   "1": "Endorsement and Signature",
+   "2": "Conditions",
+   "3": "Comment",
+   "4": "Effect"
+  }
+ }
+}

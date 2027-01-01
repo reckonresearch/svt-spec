@@ -1,0 +1,24 @@
+name: Comment
+description: Comment on the Served Token Specification during the public comment period.
+title: "[Comment] R-"
+labels: ["comment"]
+body:
+  - type: input
+    id: rule
+    attributes: {label: "Rule or parameter", placeholder: "R-3.2, or: acceptance tolerance"}
+    validations: {required: true}
+  - type: textarea
+    id: issue
+    attributes: {label: "What is wrong or missing"}
+    validations: {required: true}
+  - type: textarea
+    id: wording
+    attributes: {label: "Proposed wording or value, with its source (optional)"}
+  - type: dropdown
+    id: class
+    attributes:
+      label: "Your class"
+      options: [Buyer, Seller, Meter Operator, Independent Researcher, Public-Interest Member, Other]
+  - type: textarea
+    id: interest
+    attributes: {label: "Financial interests that bear on this comment (Constitution, Article VIII, Section 5)", placeholder: "None"}

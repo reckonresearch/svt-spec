@@ -1,0 +1,26 @@
+{
+  "type": "svt.figure-declaration",
+  "spec_version": "1.0.0",
+  "issued_at": "2027-01-11T00:00:00.000000000Z",
+  "declared_at": "2027-01-11T00:00:00.000000000Z",
+  "scope": {
+    "name": "all traffic on contract-1",
+    "groups": {
+      "all": [
+        "chat-1",
+        "chat-2",
+        "chat-3",
+        "chat-4"
+      ]
+    }
+  },
+  "workload": "four synthetic chat requests, five tokens claimed each",
+  "offered_load": "4 requests in 24 hours",
+  "spend_basis": "billed",
+  "fixed_spend_usd": "0.000000",
+  "share_tested_ppm": 10000,
+  "task_results": null,
+  "input_provenance": [
+    "simulated"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "type": "svt.key-list",
+  "spec_version": "1.0.0",
+  "issued_at": "2027-01-12T00:00:00.000000000Z",
+  "keys": [
+    {
+      "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
+      "public_key": "m9_v88AasZu5DIE0Y7LCW_51NiPBxnZ_EmBJTVLR2IU",
+      "owner": "seller-a",
+      "role": "seller",
+      "not_before": "2027-01-01T00:00:00.000000000Z",
+      "not_after": "2028-01-01T00:00:00.000000000Z",
+      "revoked_at": null,
+      "invalid_from": null
+    },
+    {
+      "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+      "public_key": "a52bDFz8lzjkRznII4WWNiRFG8L5JhhzD2DV41bpLu8",
+      "owner": "buyer-b",
+      "role": "buyer",
+      "not_before": "2027-01-01T00:00:00.000000000Z",
+      "not_after": "2028-01-01T00:00:00.000000000Z",
+      "revoked_at": null,
+      "invalid_from": null
+    },
+    {
+      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+      "public_key": "l8Id4PgW69fwsapMoyQuRRwO5LJQKAEqd8nBx_1KmSw",
+      "owner": "meter-m",
+      "role": "meter",
+      "not_before": "2027-01-01T00:00:00.000000000Z",
+      "not_after": "2028-01-01T00:00:00.000000000Z",
+      "revoked_at": null,
+      "invalid_from": null
+    }
+  ]
+}
