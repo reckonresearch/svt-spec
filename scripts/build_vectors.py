@@ -1595,6 +1595,7 @@ def round10() -> None:
 
     def cell(**over: Any) -> dict[str, Any]:
         return {**r, "scores": [{**r["scores"][0], **over}, *r["scores"][1:]]}
+    add("R-8.1", "An amount with a needless leading zero is refused", "validate", cell(served_tokens_per_unit_hour="00.000000"), refuse("served_tokens_per_unit_hour"))
     add("R-15.5", "A rating that claims A1 is refused", "validate", cell(assurance_level="A1"), refuse("assurance_level"))
     add("R-15.5", "A0 with no open test", "validate", cell(quality_evidence=None), "ok")
     add("R-15.2", "A negative yield is refused", "validate", cell(served_tokens_per_unit_hour="-8.000000"), refuse("served_tokens_per_unit_hour"))
@@ -1627,9 +1628,9 @@ def round10() -> None:
     add("R-6.12", "One choice is no question", "suite_prompt", {"suite": "gpqa_diamond", "question": "2 + 2?", "options": ["4", "N/A"]}, refuse("2 to 10"))
     add("R-6.12", "GPQA shows no examples", "suite_prompt", {"suite": "gpqa_diamond", "question": "2 + 2?", "options": ["4", "3"], "examples": [sums]}, refuse("only MMLU-Pro"))
     # SHA-256 begins: 4e07 for "3", 4b22 for "4", ef2d for "5", e7f6 for "6". So the order is 4, 3, 6, 5.
-    more = {"question": " 3 + 3? ", "options": ["6", " 7"], "cot_content": "A: Let's think step by step. Three twice. The answer is (A). "}
+    more = {"question": " 3 + 3? ", "options": ["6", " 7"], "cot_content": "A: Let's think step by step. Three twice. The answer is (A).\u00a0 \n"}
     both = (f"Each question about math {ask}Question:\n1 + 1?\nOptions:\nA. 1\nB. 2\n{cue} One and one make two. The answer is (B).\n\n"
-            f"Question:\n 3 + 3? \nOptions:\nA. 6\nB.  7\n{cue} Three twice. The answer is (A).\n\nQuestion:\n2 + 2? \nOptions:\nA. 3 \nB. 4\n{cue}")
+            f"Question:\n 3 + 3? \nOptions:\nA. 6\nB.  7\n{cue} Three twice. The answer is (A).\u00a0\n\nQuestion:\n2 + 2? \nOptions:\nA. 3 \nB. 4\n{cue}")
     add("R-6.12", "Examples in file order, and white space kept as in the file", "suite_prompt",
         {"suite": "mmlu_pro", "category": "math", "question": "2 + 2? ", "options": ["3 ", "4"], "examples": [sums, more]}, {"prompt": both})
     text = f"The question {ask}Question:\n2 + 2?\nOptions:\nA. 4\nB. 3\nC. 6\nD. 5\n{cue}"

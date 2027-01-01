@@ -653,7 +653,7 @@
  },
  {
   "id": "R-8.1",
-  "text": "When a document is hashed or signed, it MUST be in the canonical form of RFC 8785 (JCS). Integers above 2^53 - 1 and all money amounts MUST be strings. A number with no fractional part is an integer however it is written: `10`, `10.0` and `1e1` are one value. That holds up to 2^53 - 1. A larger number written with a point or an exponent is a binary64 number and is printed as RFC 8785 says, and one written without either has no canonical form. Neither has a value with arrays and objects more than 64 levels deep, the outermost included.",
+  "text": "When a document is hashed or signed, it MUST be in the canonical form of RFC 8785 (JCS). Integers above 2^53 - 1 and all money amounts MUST be strings. An amount has six decimals and no needless leading zero. A number with no fractional part is an integer however it is written: `10`, `10.0` and `1e1` are one value. That holds up to 2^53 - 1. A larger number written with a point or an exponent is a binary64 number and is printed as RFC 8785 says, and one written without either has no canonical form. Neither has a value with arrays and objects more than 64 levels deep, the outermost included.",
   "articles": [
    "V.5"
   ],

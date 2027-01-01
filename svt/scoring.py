@@ -43,7 +43,7 @@ def prompt(suite: str, question: str, options: list[str], category: str | None =
     about = f"Each question about {category} " if suite == "mmlu_pro" else "The question "
     shown = []
     for e in examples or []:
-        worked = e["cot_content"].removeprefix("A: Let's think step by step.").strip()
+        worked = e["cot_content"].removeprefix("A: Let's think step by step.").strip(" \t\n\r")
         shown.append(f"{_item(e['question'], _checked(suite, e['options']))}{CUE} {worked}\n\n")
     return f"{about}{ASK}\n\n{''.join(shown)}{_item(question, _checked(suite, options))}{CUE}"
 

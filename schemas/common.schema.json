@@ -26,7 +26,7 @@
     },
     "money": {
       "type": "string",
-      "pattern": "^[0-9]+\\.[0-9]{6}$",
+      "pattern": "^(0|[1-9][0-9]*)\\.[0-9]{6}$",
       "description": "Six decimal places, as a string so that no binary float touches money. The document names the currency."
     },
     "currency": {
@@ -36,7 +36,7 @@
     },
     "decimal": {
       "type": "string",
-      "pattern": "^-?[0-9]+\\.[0-9]{6}$"
+      "pattern": "^-?(0|[1-9][0-9]*)\\.[0-9]{6}$"
     },
     "signature": {
       "type": "object",

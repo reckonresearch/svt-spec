@@ -189,7 +189,7 @@
           },
           "served_tokens_per_task": {
             "type": "string",
-            "pattern": "^(?!0+\\.0+$)[0-9]+\\.[0-9]{6}$",
+            "pattern": "^(?!0\\.0+$)(0|[1-9][0-9]*)\\.[0-9]{6}$",
             "description": "Above zero."
           },
           "reasoning_tokens_per_task": {

@@ -7806,12 +7806,12 @@
        "6",
        " 7"
       ],
-      "cot_content": "A: Let's think step by step. Three twice. The answer is (A). "
+      "cot_content": "A: Let's think step by step. Three twice. The answer is (A).  \n"
      }
     ]
    },
    "expect": {
-    "prompt": "Each question about math has one right choice. Reason step by step. Then end with: the answer is (X), where X is the letter of your choice.\n\nQuestion:\n1 + 1?\nOptions:\nA. 1\nB. 2\nAnswer: Let's think step by step. One and one make two. The answer is (B).\n\nQuestion:\n 3 + 3? \nOptions:\nA. 6\nB.  7\nAnswer: Let's think step by step. Three twice. The answer is (A).\n\nQuestion:\n2 + 2? \nOptions:\nA. 3 \nB. 4\nAnswer: Let's think step by step."
+    "prompt": "Each question about math has one right choice. Reason step by step. Then end with: the answer is (X), where X is the letter of your choice.\n\nQuestion:\n1 + 1?\nOptions:\nA. 1\nB. 2\nAnswer: Let's think step by step. One and one make two. The answer is (B).\n\nQuestion:\n 3 + 3? \nOptions:\nA. 6\nB.  7\nAnswer: Let's think step by step. Three twice. The answer is (A). \n\nQuestion:\n2 + 2? \nOptions:\nA. 3 \nB. 4\nAnswer: Let's think step by step."
    }
   },
   {
