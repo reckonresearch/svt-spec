@@ -287,3 +287,20 @@ A Seller's fee that passes through the charter body is still a Seller's money pa
 | What work counts | Joules-to-GDP charges the energy of failed and timed-out runs to the work that succeeded | The same: all energy in the numerator, only Served Tokens in the denominator, as for cost (R-11.1) |
 
 The formula would be: joules per thousand Served Tokens = 1,000 × energy of the unit in the window / Served Tokens in the window, by Grade and Service Class, as Article IV, Section 1, item 9 asks.
+
+## D39. The pilot also seeds an 8-bit quantization
+
+**Decided January 1, 2027.** The registered pilot seeds only a 4-bit quantization. That is the easier one to catch. The downgrade a Seller is more likely to make unseen is the smaller one, so the pilot seeds both.
+
+Share of single windows in which at least one suite fails, for a loss of the same size on all three suites, by simulation (`scripts/pilot_power.py`). The first figure has all variance redrawn in each run, the second has half of it fixed by the items.
+
+| Items per suite | Nothing changed | 2.5 points lost | 5 points lost |
+| --- | --- | --- | --- |
+| 1,000 (the minimum) | 1.9% / 0.1% | 55% / 40% | 99.7% / 100% |
+| 2,000 | 1.0% / 0.0% | 81% / 78% | 100% / 100% |
+| 3,000 (the 8-bit arm) | 0.5% / 0.0% | 93% / 95% | 100% / 100% |
+| 5,000 | 0.3% / 0.0% | 99% / 99.8% | 100% / 100% |
+
+The losses of 2.5 and 5 points are what one study measured for one and two steps down from 16 bits, on average ([Intelligence per Watt](https://arxiv.org/abs/2511.07885v7), Appendix E.5). A given model may lose less, or lose it on one suite only, and is then harder to catch. The detection range of 4.1 to 5.4 points in Section 10 is for one suite alone at 80% power, and so reads higher.
+
+The arm is reported at 1,000 and at 3,000 items. Its test was set before its data, and it stands apart from the registered one, so that neither can rescue the other.
