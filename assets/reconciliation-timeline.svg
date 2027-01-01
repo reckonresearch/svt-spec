@@ -31,7 +31,8 @@
 <path d="M524 236L656 236" stroke="#3fb950" stroke-width="3" fill="none"/>
 <text x="612" y="224" font-size="15" fill="#3fb950" font-weight="700" text-anchor="middle">TPOT</text>
 <path d="M896 158L1000 376" stroke="#9da7b1" stroke-width="1.5" marker-end="url(#a)" fill="none"/>
-<path d="M880 306L984 384" stroke="#9da7b1" stroke-width="1.5" marker-end="url(#a)" fill="none"/>
+<circle cx="910" cy="270" r="8" fill="#257de0"/><path d="M914 279L986 382" stroke="#9da7b1" stroke-width="1.5" marker-end="url(#a)" fill="none"/>
+<text x="1010" y="295" font-size="15" fill="#e6edf3" font-weight="400" text-anchor="start">both send their logs</text>
 <circle cx="230" cy="390" r="7" fill="#f0883e"/>
 <path d="M230 382L230 282" stroke="#f0883e" stroke-width="1.5" marker-end="url(#a)" stroke-dasharray="5 5" fill="none"/>
 <text x="246" y="378" font-size="15" fill="#e6edf3" font-weight="400" text-anchor="start">unmarked probes, all period long</text>

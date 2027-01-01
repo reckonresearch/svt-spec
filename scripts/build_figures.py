@@ -100,7 +100,7 @@ def timeline() -> str:
     b += line(806, 262, 882, 161, arrow=True)
     b += line(384, 236, 516, 236, ORANGE, 3) + t(450, 224, "TTFT", 15, ORANGE, 700, "middle")
     b += line(524, 236, 656, 236, GREEN, 3) + t(612, 224, "TPOT", 15, GREEN, 700, "middle")
-    b += line(896, 158, 1000, 376, arrow=True) + line(880, 306, 984, 384, arrow=True)
+    b += line(896, 158, 1000, 376, arrow=True) + f'<circle cx="910" cy="270" r="8" fill="{BLUE}"/>' + line(914, 279, 986, 382, arrow=True) + t(1010, 295, "both send their logs", 15, anchor="start")
     b += f'<circle cx="230" cy="390" r="7" fill="{ORANGE}"/>\n' + line(230, 382, 230, 282, ORANGE, 1.5, True, "5 5")
     b += t(246, 378, "unmarked probes, all period long", 15)
     b += f'<circle cx="1000" cy="390" r="10" fill="{BLUE}"/>\n' + t(980, 418, "reconciles both logs", 16, weight=600, anchor="end")
@@ -118,7 +118,7 @@ def timeline() -> str:
 def ladder() -> str:
     rows = [("A3", "Attested", "A1, and an enclave report that matches the published weight hash", "Open and closed weights", True),
             ("A2", "Verified", f"A1, and {P['a2_min_samples']} outputs checked against the reference weights with no failure", "Open weights only", True),
-            ("A1", "Probed", f"Every window passes: {P['probe_min_items']:,} sealed items per suite, a {P['probe_rate_ppm'] / 10_000:.0f}% probe rate, a blind-tested set", "Any deployment", False),
+            ("A1", "Probed", f"A window passes and none fails: {P['probe_min_items']:,} sealed items per suite, a {P['probe_rate_ppm'] / 10_000:.0f}% probe rate, a blind-tested set", "Any deployment", False),
             ("A0", "Declared", "Certified meter reconciled the records: counts and latency hold. Quality is the seller's word", "Any deployment", False)]
     b = t(40, 54, "Each level names the evidence it takes", 28, weight=700)
     b += t(40, 84, "A claim of verified integrity needs A2 or A3. A3 does not require A2. The Index prices each level apart.", 18, QUIET)
