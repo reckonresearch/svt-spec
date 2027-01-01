@@ -340,7 +340,7 @@ def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[
         if (pr.get("type") == "svt.probe-result" and isinstance(version, str) and version != label["spec_version"]
                 and re.fullmatch(r"(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}", version, re.ASCII)):
             skipped += 1
-            continue  # the Meter publishes each result in the version of every contract it bears on (R-9.20)
+            continue  # the Meter publishes each result in the version of every contract it bears on (R-9.25)
         try:
             validate(pr, "svt.probe-result")
             verify(pr, keys, role="meter", owner=pr["meter"]["operator_id"])
@@ -774,7 +774,7 @@ def settle_again(first: dict[str, Any], again: dict[str, Any]) -> dict[str, Any]
         if not before.keys() <= after.keys():
             raise SvtError("a line of the first settlement is missing from the log")
         fresh = fresh or any(d.get("contract_id") == terms["contract_id"] and _named(d) and d["request_id"] in belongs
-                             for h, d in after.items() if h not in before)
+                             and ((t := _time(d, "issued_at")) is None or t <= now) for h, d in after.items() if h not in before)
     if not fresh:
         raise SvtError("no record or countersignature of this period is new, so the first settlement stands")
 

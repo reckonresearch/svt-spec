@@ -949,7 +949,7 @@
  },
  {
   "id": "R-9.11",
-  "text": "The gross charge of a request is what its record claims: `(tokens claimed + input equivalents as recorded) × price + Reasoning Tokens × their price`, or zero when no output is claimed. The charge owed is `(Served Tokens + served share × input equivalents) × price + served share × Reasoning Tokens × their price`, with cached input as corrected by R-5.5. The refund MUST be the sum, over requests, of gross less owed, wherever that is positive, plus the amount charged less the total of the gross charges, and never below zero. The amount charged is stated in the settlement terms and leaves out the reservation fee. When it is null, the Seller charged what its records claim. Undercharges are totaled apart and MUST NOT reduce a refund.",
+  "text": "The refund MUST be computed by the lines below, and an undercharge on one request MUST NOT reduce it.",
   "articles": [
    "III.1",
    "III.7",
@@ -1202,7 +1202,7 @@
  },
  {
   "id": "R-10.6",
-  "text": "The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference score on the same items. The reference score MUST be the mean number of items passed over exactly four reference runs, rounded down. Closed weights have none, and the threshold alone applies (R-10.7). The bound is the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128. Otherwise the verdict is `pass`, if R-10.1, R-10.4 and R-10.8 allow it. Scores under another Grade or floor version give no verdict for the contract. A low probe rate, a failed R-10.4 or probes that moved no token do not stand in the way of a `fail`: a Seller that does badly on probes it could recognize has still done badly. Too few scored items do (R-10.8).",
+  "text": "The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. Otherwise it is `pass`, if R-10.1, R-10.4 and R-10.8 allow it.",
   "articles": [
    "III.3",
    "X.1"

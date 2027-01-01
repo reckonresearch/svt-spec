@@ -530,7 +530,13 @@ The Seller's count is 300 and the Buyer's 195. They differ by more than 0.1%, so
 
 **Step 5. Settle.**
 
-**R-9.11** The gross charge of a request is what its record claims: `(tokens claimed + input equivalents as recorded) × price + Reasoning Tokens × their price`, or zero when no output is claimed. The charge owed is `(Served Tokens + served share × input equivalents) × price + served share × Reasoning Tokens × their price`, with cached input as corrected by R-5.5. The refund MUST be the sum, over requests, of gross less owed, wherever that is positive, plus the amount charged less the total of the gross charges, and never below zero. The amount charged is stated in the settlement terms and leaves out the reservation fee. When it is null, the Seller charged what its records claim. Undercharges are totaled apart and MUST NOT reduce a refund. `[III.1; III.7; VII.4 · seller, meter · computed]`
+**R-9.11** The refund MUST be computed by the lines below, and an undercharge on one request MUST NOT reduce it. `[III.1; III.7; VII.4 · seller, meter · computed]`
+
+- **Gross**, per request, is what the record claims: `(tokens claimed + input equivalents as recorded) × price + Reasoning Tokens × their price`. It is zero when no output is claimed.
+- **Owed**, per request: `(Served Tokens + served share × input equivalents) × price + served share × Reasoning Tokens × their price`, with cached input as corrected by R-5.5.
+- **Amount charged**, for the period, is stated in the settlement terms and leaves out the reservation fee. When it is null, the Seller charged the total of the gross charges.
+- **Refund**, for the period: `sum of (gross - owed) over the requests where that is positive + amount charged - total of the gross charges`, and never below zero.
+- **Undercharges**, where owed is more than gross, are totaled apart.
 
 The amount charged matters when an invoice and the records differ. A Seller cannot keep a payment by making its own record unreadable, because what no readable record explains is refunded. That needs the invoice: a Buyer whose Seller charged more than its records claim sees to it that the terms state the amount.
 
@@ -587,6 +593,8 @@ What did not change is frozen for a reason. A party could otherwise hold back on
 A stream that outlasts the hour is made good this way. For anything else, and after the 38 days, a party that wants the period changed opens a dispute (Article VII, Section 5).
 
 The later report states whole amounts and not differences. What was already refunded or collected for the period counts toward them.
+
+Late documents may come on different days, so a period can be settled more than twice. Each further settlement is later than the one before and its two logs hold every line that one used. The terms, probe log and notice log stay those of the first.
 
 **R-9.23** A settlement MUST be refused, because no result would mean anything, when the terms, the price label in them or the key list hold any of the following. Nothing else MAY stop one: no line of a party's log, no probe result and no Material Change notice. `[III.7; V.5; VII.2 · meter · computed]`
 
@@ -688,7 +696,13 @@ The comparison traffic is public or given with consent. The Meter does not read 
 
 ### 10.2 The floor verdict
 
-**R-10.6** The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference score on the same items. The reference score MUST be the mean number of items passed over exactly four reference runs, rounded down. Closed weights have none, and the threshold alone applies (R-10.7). The bound is the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128. Otherwise the verdict is `pass`, if R-10.1, R-10.4 and R-10.8 allow it. Scores under another Grade or floor version give no verdict for the contract. A low probe rate, a failed R-10.4 or probes that moved no token do not stand in the way of a `fail`: a Seller that does badly on probes it could recognize has still done badly. Too few scored items do (R-10.8). `[III.3; X.1 · meter · computed]`
+**R-10.6** The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. Otherwise it is `pass`, if R-10.1, R-10.4 and R-10.8 allow it. `[III.3; X.1 · meter · computed]`
+
+- *Floor:* the higher of the Grade's threshold and 99% of the reference score on the same items.
+- *Reference score:* the mean number of items passed over exactly four reference runs, rounded down. Closed weights have none, and the threshold alone applies (R-10.7).
+- *Upper confidence bound:* the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128.
+- *What does not prevent a `fail`:* a low probe rate, a failed R-10.4, or probes that moved no token. A Seller that does badly on probes it could recognize has still done badly.
+- *What does:* too few scored items (R-10.8). Scores under another Grade or floor version give no verdict for the contract.
 
 The three suites together flag a Deployment that sits exactly on its floor about 5% of the time. That holds only when the number of items is fixed first. A Meter that looked every 100 items, up to 5,000, and stopped at the first failure would fail about 22% of them (`scripts/stopping.py`). So a window that stops short of its registered items has no verdict. The 5% is for one window. Over 30 daily windows such a Deployment is flagged at least once about 79% of the time, and one flag suspends it, because Article VII, Section 6 suspends a Seller that fails one audit. A Seller needs headroom above its Grade. A suspension covers the whole Grade, so the risk also grows with the number of Deployments: ten on their floors give a 40% chance in each round of windows.
 
@@ -1269,7 +1283,7 @@ Members are those of the `reconciliation-report` schema.
 | `KEY_UNUSABLE` | The key list holds an entry that R-9.24 uses only in part or not at all. On the whole period |
 | `PROBE_RESULT_UNUSABLE` | The probe log holds a line that is neither usable nor left out (R-9.25). On the whole period |
 | `MATERIAL_CHANGE_UNUSABLE` | The notice log holds a document that R-6.4 does not use. On the whole period |
-| `PROBE_RESULT_LEFT_OUT` | A probe result follows another version than the label (R-9.20). On the whole period |
+| `PROBE_RESULT_LEFT_OUT` | A probe result follows another version than the label (R-9.25). On the whole period |
 | `LINE_UNPLACED` | A line of the Seller's log names this contract, and no request or no time (Section 9). On the whole period |
 | `PROBE_WINDOW_UNFINISHED` | A window of the label's Deployment overlaps the period, has no verdict, and ended for another reason than `complete` (R-10.1). On the whole period |
 | `ONE_SIDED_DIFFERENCES` | R-9.15 |
@@ -1290,7 +1304,7 @@ Each file in `vectors/` holds `section`, `spec_version` and `vectors`. A vector 
 <!-- BEGIN GENERATED: operations (python scripts/build_docs.py) -->
 | `op` | Members of `input` | Result when accepted |
 | --- | --- | --- |
-| `settle_again` | `first`, `again` | The report when a period is settled a second time (R-9.22) |
+| `settle_again` | `first`, `again` | The report when a period is settled again (R-9.22). `first` is the bundle first settled, and for a third settlement it holds the two logs of the second. `again` holds the new `settled_at`, `seller_log`, `buyer_log` and `keys` |
 | `classify` | `received_at`, `input_tokens`, `deliveries`, `claimed`, `reasoning_count`, `service_class`, `limits`, `qualified`, `above_floor` | The outcome of each token, in order (Section 2) |
 | `reconcile` | `terms`, `notice_log`, `seller_log`, `buyer_log`, `probe_log`, `keys` | The report, plus `codes` and `report_digest` |
 | `cuw` | `bundle`, `declaration`, `task_results` | The figure |

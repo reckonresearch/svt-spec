@@ -1493,7 +1493,7 @@ def round12() -> None:
     b = bundle((rec, receipt))
     b["terms"]["spec_version"] = "1.7.0"
     add("R-9.23", "Terms of another version than the label", "reconcile", b, refuse("another version"))
-    add("R-9.20", "A failed result of another version is left out", "reconcile", bundle((rec, receipt), probes=[probe(), probe((597, 500, 900), spec_version="1.7.0")]),
+    add("R-9.25", "A failed result of another version is left out", "reconcile", bundle((rec, receipt), probes=[probe(), probe((597, 500, 900), spec_version="1.7.0")]),
         {"counts": {"governing": 100}, "assurance_supported": ["A0", "A1"]})
     long = registry(qualified_until="2028-01-06T00:00:00.000000001Z")
     add("R-9.23", "A registry entry of 366 days and a nanosecond", "reconcile", bundle((rec, receipt), registry=[long]), refuse("366 days"))
@@ -1832,6 +1832,11 @@ def round20() -> None:
     bad = probe((500, 300, 500), window={"start": day(8), "end": day(9)}, issued_at=day(18))
     add("R-9.22", "A fail that came out in between suspends the Seller where the period is first settled after it", "reconcile", bundle(one, two, probes=[probe(), bad], settled_at=later, issued_at=later), {"counts": {"governing": 0}}, "R-6.11")
     add("R-9.22", "and is not seen where the period is only settled again", "settle_again", {"first": first, "again": {**again(one, two), "probe_log": [probe(), bad], "registry": []}}, {"counts": {"governing": 200}}, "R-9.20")
+    add("R-9.22", "A late record dated after the new settlement is not yet in the log", "settle_again", {"first": first, "again": again(one, (resign(two[0], issued_at=day(25)), None))}, refuse("of this period is new"))
+    for title, when, codes in (("at the first moment of the period belongs to it", DAY0, ["SELLER_RECORD_MISSING"]), ("a nanosecond before is not in it", "2027-01-11T23:59:59.999999999Z", []),
+                               ("at the last moment of the period belongs to it", "2027-01-12T23:59:59.999999999Z", ["SELLER_RECORD_MISSING"]), ("as the period ends is not in it", DAY1, [])):
+        lone = resign(one[1], issued_at=when, receipts=[])
+        add("R-9.2", f"A countersignature with no record, signed {title}", "reconcile", {**bundle(), "buyer_log": [lone]}, {"codes": codes})
     early = resign(one[1], issued_at=at(T, 90_000), receipts=chunks(T, [(540, 1), (580, 95)]))
     losing = bundle((one[0], None), probes=[probe(delivery=loss(2))])
     add("R-9.22", "A late countersignature dated before the first settlement is used", "settle_again", {"first": losing, "again": again((one[0], early))}, {"counts": {"governing": 96}, "refund": "0.000216"}, "R-9.9")

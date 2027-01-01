@@ -26,7 +26,8 @@ KEYWORD = re.compile(r"\b(MUST NOT|MUST|SHALL NOT|SHALL|SHOULD NOT|SHOULD|REQUIR
 
 # What each vector operation returns. Its input members are read from the vectors themselves.
 GIVES = {
-    "settle_again": "The report when a period is settled a second time (R-9.22)",
+    "settle_again": "The report when a period is settled again (R-9.22). `first` is the bundle first settled, and for a third settlement it holds "
+                    "the two logs of the second. `again` holds the new `settled_at`, `seller_log`, `buyer_log` and `keys`",
     "classify": "The outcome of each token, in order (Section 2)",
     "reconcile": "The report, plus `codes` and `report_digest`",
     "cuw": "The figure", "compare": "`same_model`, `assurance_level`, `rankings_differ`, `provenance`, and `governing_unit`: `served_token` or `compliant_task`. `cheaper_by_served_token`, `cheaper_by_compliant_task` and `governing` are `a`, `b`, `tie`, or null when a figure has no such cost (Section 12)",
