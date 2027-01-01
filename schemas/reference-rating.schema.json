@@ -54,9 +54,7 @@
       "minLength": 1
     },
     "panel_year": {
-      "type": "integer",
-      "minimum": 2027,
-      "maximum": 2100
+      "const": 2027
     },
     "service_class": {
       "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/service_class"
@@ -109,13 +107,13 @@
           "assurance_level": {
             "anyOf": [
               {
-                "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/assurance_level"
+                "const": "A0"
               },
               {
                 "type": "null"
               }
             ],
-            "description": "As R-15.5 defines the levels for a rating."
+            "description": "Always A0: no unmarked probe stands behind a rating (R-15.5)."
           },
           "quality_evidence": {
             "anyOf": [
@@ -126,7 +124,7 @@
                 "type": "null"
               }
             ],
-            "description": "Digest of the scores and checks behind the level, which the Meter publishes. Null at A0."
+            "description": "Digest of the open test of the Grade on this unit, which the Meter publishes. Null when there was none."
           },
           "precision": {
             "anyOf": [
@@ -154,10 +152,10 @@
             "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
           },
           "served_tokens_per_unit_hour": {
-            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money"
           },
           "served_tokens_per_accelerator_hour": {
-            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money"
           },
           "provenance": {
             "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/provenance"
@@ -169,6 +167,25 @@
               "properties": {
                 "served_tokens_per_unit_hour": {
                   "const": "0.000000"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "grade": {
+                  "type": "null"
+                },
+                "assurance_level": {
+                  "type": "null"
+                },
+                "quality_evidence": {
+                  "type": "null"
+                },
+                "precision": {
+                  "type": "null"
+                },
+                "serving_system": {
+                  "type": "null"
                 }
               }
             },

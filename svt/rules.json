@@ -579,8 +579,9 @@
  },
  {
   "id": "R-6.12",
-  "text": "A Meter MUST ask and score every qualification, reference run and probe by the manifest of Section 6.2.",
+  "text": "A Meter MUST ask and score every qualification, and the reference run beside it, by the manifest of Section 6.2. A probe MUST NOT carry the manifest's wording. For each probe item the sealed file (R-10.2) MUST hold the exact message sent, the right answer and the pattern or check that reads it, and the reference run MUST be asked the same message and scored the same way. An item used in a qualification MUST NOT be used in a probe.",
   "articles": [
+   "IV.1",
    "V.5",
    "VI.1"
   ],
@@ -804,7 +805,7 @@
  },
  {
   "id": "R-9.1",
-  "text": "The Meter MUST exclude a Seller record that fails its schema, its signature or R-3.8; names another class or Deployment; differs from the signed request (R-5.6); arrived too far from the time the request was signed (R-8.5); reports more cached input than input; claims fewer output tokens than it logged as delivered; has times that run backwards, a delivery before the arrival included; has an `issued_at` before its arrival or its last delivery, or after `settled_at`; follows another version of this Specification than the label; shares its request ID with a different record (R-8.12); or lacks a request signed by the Buyer. Nothing is owed on an excluded record, and any charge on it is refunded in full.",
+  "text": "The Meter MUST exclude a Seller record that fails its schema, its signature or R-3.8; names another class or Deployment; differs from the signed request (R-5.6); arrived too far from the time the request was signed (R-8.5); reports more cached input than input; claims fewer output tokens than it logged as delivered; has times that run backwards, a delivery before the arrival included; has an `issued_at` before its arrival or its last delivery, or after `settled_at`; follows another version of this Specification than the label, or holds a signed request that does; shares its request ID with a different record (R-8.12); or lacks a request signed by the Buyer. Nothing is owed on an excluded record, and any charge on it is refunded in full.",
   "articles": [
    "III.1",
    "III.7",
@@ -1035,7 +1036,7 @@
  },
  {
   "id": "R-10.1",
-  "text": "Probes MUST make up at least 1% of a Deployment's requests in a window. A window with fewer MUST NOT have the verdict `pass`. The Meter MUST watch the rate, and when traffic is about to push it below 1%, close the window at once and open another.",
+  "text": "Probes MUST make up at least 1% of a Deployment's requests in a window. A window with fewer MUST NOT have the verdict `pass`. The Meter MUST watch the rate and send more probes when it falls. It MUST keep a window open until the registered items (R-10.2) are scored, or for 31 days if that comes first.",
   "articles": [
    "IV.1",
    "X.1"
@@ -1047,7 +1048,7 @@
  },
  {
   "id": "R-10.2",
-  "text": "The Meter MUST set probe times and items with a cryptographically secure random generator and keep the schedule secret until the window closes. Before the window opens it MUST publish how many items it will score on each suite and the SHA-256 of the sealed schedule and items, and it MUST publish a result for every window it opens.",
+  "text": "The Meter MUST set probe times and items with a cryptographically secure random generator and keep the schedule secret until the window closes. Before the window opens it MUST publish how many items it will score on each suite, from 1,000 to 10,000, and the SHA-256 of the sealed schedule and items, and it MUST publish a result for every window it opens.",
   "articles": [
    "IV.1",
    "V.6"
@@ -1059,7 +1060,7 @@
  },
  {
   "id": "R-10.3",
-  "text": "A probe MUST carry no mark and run under the contract of a consenting Buyer and never one the Meter holds. That Buyer MUST NOT be an Affiliate of the Seller, and MUST be bound not to say which requests were probes. A probe's items MUST be sealed: new or reworded items, never the text of a published one. Items are calibrated so that the reference run scores the same on them as on the public suite. Length and arrival pattern MUST be drawn to match live traffic, using only the counts and times in token records. Retired items MUST be published with their answers by the next renewal of the floor.",
+  "text": "A probe MUST carry no mark and run under the contract of a consenting Buyer and never one the Meter holds. That Buyer MUST NOT be an Affiliate of the Seller, and MUST be bound not to say which requests were probes. A probe's items MUST be sealed: new or reworded items, never the text of a published one, in wording that varies from probe to probe. Items are calibrated so that the reference run scores the same on them as on the public suite. Length and arrival pattern MUST be drawn to match live traffic, using only the counts and times in token records. Retired items MUST be published with their answers by the next renewal of the floor.",
   "articles": [
    "III.6",
    "IV.1",
@@ -1096,7 +1097,7 @@
  },
  {
   "id": "R-10.6",
-  "text": "The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference run's score on the same items. The bound is the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128. Otherwise the verdict is `pass`, if R-10.1, R-10.4 and R-10.7 allow it. Those three do not stand in the way of a `fail`: a Seller that does badly on few probes, or on ones it could recognize, has still done badly. Scores under another Grade or floor version give no verdict for the contract.",
+  "text": "The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference run's score on the same items. The bound is the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128. Otherwise the verdict is `pass`, if R-10.1, R-10.4 and R-10.7 allow it. A low probe rate, a failed R-10.4 or probes that moved no token do not stand in the way of a `fail`: a Seller that does badly on probes it could recognize has still done badly. Too few scored items do (R-10.7). Scores under another Grade or floor version give no verdict for the contract.",
   "articles": [
    "III.3",
    "X.1"
@@ -1500,7 +1501,7 @@
  },
  {
   "id": "R-15.5",
-  "text": "A rating states an Assurance Level for the Grade in each cell, and MUST NOT state one above A0 without the digest of its evidence.",
+  "text": "The Assurance Level of a rating MUST be A0.",
   "articles": [
    "III.3",
    "X.1"
@@ -1509,7 +1510,7 @@
    "seller",
    "meter"
   ],
-  "check": "computed"
+  "check": "schema"
  },
  {
   "id": "R-16.1",

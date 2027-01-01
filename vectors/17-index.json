@@ -7453,6 +7453,38 @@
     "net_charge": "0.008000"
    },
    "expect": "10.000000"
+  },
+  {
+   "id": "V-17.11-o",
+   "title": "A shortfall of exactly 0.000002 is rounding",
+   "rules": [
+    "R-17.11"
+   ],
+   "op": "input_price",
+   "input": {
+    "label_price": "20.000000",
+    "charged": "0.099998",
+    "refund": "0.000000",
+    "additional_charge": "0.000000",
+    "net_charge": "0.100000"
+   },
+   "expect": "20.000000"
+  },
+  {
+   "id": "V-17.11-p",
+   "title": "More paid than owed does not raise the price",
+   "rules": [
+    "R-17.11"
+   ],
+   "op": "input_price",
+   "input": {
+    "label_price": "20.000000",
+    "charged": "0.200000",
+    "refund": "0.000000",
+    "additional_charge": "0.000000",
+    "net_charge": "0.100000"
+   },
+   "expect": "20.000000"
   }
  ]
 }

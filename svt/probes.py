@@ -8,7 +8,7 @@ from typing import Any
 from .errors import SvtError
 from .numbers import CTX, dec, fmt, wilson
 from .params import GRADES, PPM, SUITES, P
-from .timeutil import parse
+from .timeutil import NS, parse
 
 
 def floor_verdict(grade: str, scores: dict[str, dict[str, int]]) -> str:
@@ -44,8 +44,10 @@ def check_result(r: dict[str, Any]) -> None:
     if (b["correct"] > b["samples"] or any(max(x["passed"], x["reference_passed"]) > x["tested"] for x in s)
             or (r["integrity"] or {}).get("failures", 0) > (r["integrity"] or {}).get("samples", 0)
             or r["probes_sent"] > r["requests_observed"] or any(x["tested"] > r["items_registered"] for x in s)
+            or sum(x["tested"] for x in s) > r["probes_sent"]  # each item is a probe of its own
+            or parse(r["window"]["end"]) - parse(r["window"]["start"]) > P["probe_window_max_days"] * 86400 * NS
             or not parse(r["window"]["start"]) < parse(r["window"]["end"]) <= parse(r["issued_at"])):
-        raise SvtError("probe result is impossible: a part exceeds its whole, or the window is empty or not yet over")
+        raise SvtError("probe result is impossible: a part exceeds its whole, or the window is empty, too long or not yet over")
 
 
 def sound(result: dict[str, Any]) -> bool:

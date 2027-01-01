@@ -167,6 +167,8 @@ def check_record(rec: dict[str, Any], terms: dict[str, Any], keys: dict[str, Any
     for name in ("request_id", "contract_id", "deployment_id", "service_class", "input_tokens"):
         if auth[name] != rec[name]:
             raise SvtError(f"record {name} differs from the Buyer's signed request")
+    if auth["spec_version"] != rec["spec_version"]:
+        raise SvtError("the signed request follows another version of the Specification than the record")
     if auth["label_digest"] != priced:
         raise SvtError("the Buyer signed this request under another price label")
     _check_clock(auth)
@@ -292,6 +294,8 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
     validate(keys)
     label = terms["price_label"]
     verify(label, keys, role="seller", owner=terms["seller_id"])
+    if label["spec_version"] != SPEC_VERSION:
+        raise SvtError(f"the contract follows version {label['spec_version']}, and this implementation settles {SPEC_VERSION}")
     check_label(label)
     check_key_list(keys)
     if parse(terms["period"]["start"]) >= parse(terms["period"]["end"]):

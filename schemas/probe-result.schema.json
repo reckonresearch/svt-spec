@@ -68,8 +68,8 @@
     },
     "items_registered": {
       "type": "integer",
-      "minimum": 1,
-      "maximum": 9007199254740991,
+      "minimum": 1000,
+      "maximum": 10000,
       "description": "Items to be scored on each suite, as published before the window opened."
     },
     "schedule_digest": {

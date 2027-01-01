@@ -16,7 +16,8 @@ import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-MODULES = ("served", "reconcile", "cuw", "probes", "index", "convert", "notices", "loss", "sign", "numbers", "provenance", "paramlog")
+MODULES = ("served", "reconcile", "cuw", "probes", "index", "convert", "notices", "loss", "sign", "numbers", "provenance", "paramlog",
+           "scoring", "schema", "canonical", "reasoning", "timeutil", "curve", "conform")
 SWAP = {ast.Lt: ast.LtE, ast.LtE: ast.Lt, ast.Gt: ast.GtE, ast.GtE: ast.Gt, ast.Eq: ast.NotEq, ast.NotEq: ast.Eq, ast.Is: ast.IsNot,
         ast.IsNot: ast.Is, ast.In: ast.NotIn, ast.NotIn: ast.In, ast.Add: ast.Sub, ast.Sub: ast.Add, ast.Mult: ast.Add, ast.Div: ast.Mult,
         ast.And: ast.Or, ast.Or: ast.And}

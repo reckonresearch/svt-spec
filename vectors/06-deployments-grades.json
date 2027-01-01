@@ -2089,6 +2089,35 @@
    "expect": true
   },
   {
+   "id": "V-6.6-f",
+   "title": "999 items on one suite do not qualify",
+   "rules": [
+    "R-6.6"
+   ],
+   "op": "qualification",
+   "input": {
+    "grade": "G2",
+    "scores": {
+     "mmlu_pro": {
+      "tested": 1000,
+      "passed": 700,
+      "reference_passed": 700
+     },
+     "gpqa_diamond": {
+      "tested": 1000,
+      "passed": 500,
+      "reference_passed": 500
+     },
+     "ifeval": {
+      "tested": 999,
+      "passed": 900,
+      "reference_passed": 900
+     }
+    }
+   },
+   "expect": false
+  },
+  {
    "id": "V-6.7-a",
    "title": "Figures from two grades are not ranked",
    "rules": [
@@ -7361,6 +7390,84 @@
   },
   {
    "id": "V-6.12-j",
+   "title": "Letter given by: The answer is I’d say D",
+   "rules": [
+    "R-6.12"
+   ],
+   "op": "suite_choice",
+   "input": {
+    "suite": "mmlu_pro",
+    "answer": "The answer is I’d say D"
+   },
+   "expect": null
+  },
+  {
+   "id": "V-6.12-k",
+   "title": "Letter given by: The answer is I'd say D",
+   "rules": [
+    "R-6.12"
+   ],
+   "op": "suite_choice",
+   "input": {
+    "suite": "mmlu_pro",
+    "answer": "The answer is I'd say D"
+   },
+   "expect": null
+  },
+  {
+   "id": "V-6.12-l",
+   "title": "Letter given by: The answer is B2",
+   "rules": [
+    "R-6.12"
+   ],
+   "op": "suite_choice",
+   "input": {
+    "suite": "mmlu_pro",
+    "answer": "The answer is B2"
+   },
+   "expect": null
+  },
+  {
+   "id": "V-6.12-m",
+   "title": "Letter given by: The answer is **C**",
+   "rules": [
+    "R-6.12"
+   ],
+   "op": "suite_choice",
+   "input": {
+    "suite": "mmlu_pro",
+    "answer": "The answer is **C**"
+   },
+   "expect": "C"
+  },
+  {
+   "id": "V-6.12-n",
+   "title": "Letter given by: The answer is _C_",
+   "rules": [
+    "R-6.12"
+   ],
+   "op": "suite_choice",
+   "input": {
+    "suite": "mmlu_pro",
+    "answer": "The answer is _C_"
+   },
+   "expect": "C"
+  },
+  {
+   "id": "V-6.12-o",
+   "title": "Letter given by: The answer is _C",
+   "rules": [
+    "R-6.12"
+   ],
+   "op": "suite_choice",
+   "input": {
+    "suite": "mmlu_pro",
+    "answer": "The answer is _C"
+   },
+   "expect": "C"
+  },
+  {
+   "id": "V-6.12-p",
    "title": "Letter given by: The answer is a mix of both effects.",
    "rules": [
     "R-6.12"
@@ -7373,7 +7480,7 @@
    "expect": null
   },
   {
-   "id": "V-6.12-k",
+   "id": "V-6.12-q",
    "title": "Letter given by: The answer is İ",
    "rules": [
     "R-6.12"
@@ -7386,7 +7493,7 @@
    "expect": null
   },
   {
-   "id": "V-6.12-l",
+   "id": "V-6.12-r",
    "title": "Letter given by: The anſwer is (C)",
    "rules": [
     "R-6.12"
@@ -7399,7 +7506,7 @@
    "expect": null
   },
   {
-   "id": "V-6.12-m",
+   "id": "V-6.12-s",
    "title": "An MMLU-Pro prompt, byte for byte",
    "rules": [
     "R-6.12"
@@ -7432,7 +7539,7 @@
    }
   },
   {
-   "id": "V-6.12-n",
+   "id": "V-6.12-t",
    "title": "One choice is no question",
    "rules": [
     "R-6.12"
@@ -7452,7 +7559,7 @@
    }
   },
   {
-   "id": "V-6.12-o",
+   "id": "V-6.12-u",
    "title": "GPQA shows no examples",
    "rules": [
     "R-6.12"
@@ -7483,7 +7590,46 @@
    }
   },
   {
-   "id": "V-6.12-p",
+   "id": "V-6.12-v",
+   "title": "Examples in file order, and white space kept as in the file",
+   "rules": [
+    "R-6.12"
+   ],
+   "op": "suite_prompt",
+   "input": {
+    "suite": "mmlu_pro",
+    "category": "math",
+    "question": "2 + 2? ",
+    "options": [
+     "3 ",
+     "4"
+    ],
+    "examples": [
+     {
+      "question": "1 + 1?",
+      "options": [
+       "1",
+       "2",
+       "N/A"
+      ],
+      "cot_content": "A: Let's think step by step. One and one make two. The answer is (B)."
+     },
+     {
+      "question": " 3 + 3? ",
+      "options": [
+       "6",
+       " 7"
+      ],
+      "cot_content": "A: Let's think step by step. Three twice. The answer is (A). "
+     }
+    ]
+   },
+   "expect": {
+    "prompt": "Each question about math has one right choice. Reason step by step. Then end with: the answer is (X), where X is the letter of your choice.\n\nQuestion:\n1 + 1?\nOptions:\nA. 1\nB. 2\nAnswer: Let's think step by step. One and one make two. The answer is (B).\n\nQuestion:\n 3 + 3? \nOptions:\nA. 6\nB.  7\nAnswer: Let's think step by step. Three twice. The answer is (A).\n\nQuestion:\n2 + 2? \nOptions:\nA. 3 \nB. 4\nAnswer: Let's think step by step."
+   }
+  },
+  {
+   "id": "V-6.12-w",
    "title": "A GPQA prompt: choices in the order of their hashes",
    "rules": [
     "R-6.12"

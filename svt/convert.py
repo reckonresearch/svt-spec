@@ -53,8 +53,6 @@ def rating_valid(rating: dict[str, Any]) -> bool:
         exact = Fraction(x["served_tokens_per_unit_hour"]) / rating["accelerators_per_unit"]
         if abs(Fraction(x["served_tokens_per_accelerator_hour"]) - exact) > Fraction(1, PPM):
             return False
-        if x["assurance_level"] not in (None, "A0") and x["quality_evidence"] is None:
-            return False
     if rating["service_class"] not in ("interactive", "batch") or rating["limits"] != class_ceilings(rating["service_class"]):
         return False
     want = {(m["model"], s["shape"]) for m in P["rating_panel"] for s in P["rating_shapes"]}

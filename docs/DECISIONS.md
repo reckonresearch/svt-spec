@@ -153,3 +153,7 @@ The G2 value rests on an inferred anchor (Table A.2). The first reference runs s
 ## D30. The Buyer signs the price
 
 **Convention.** A label carries its own date, and that is the Seller's word. Without more, a Seller could put a dearer label in the settlement terms than the Buyer agreed to, and only the Buyer's own check would show it. So each signed request carries the digest of the label. It costs 64 characters per request. The Buyer's client has to fetch the label once. A Seller that changes its label closes the period first.
+
+## D31. Open tests have public wording, probes do not
+
+**Constraint.** A qualification has to give the same score whoever runs it, so its prompt is fixed to the byte. An earlier draft fixed the prompt of probes too. Every probe then held the same sentence, and a one-line filter could find them all, which Article IV, Section 1 and Article X, Section 1 rule out. So a probe's wording is sealed before the window and published afterwards. The same draft called an open test of a rented unit "A1". It is A0 with its evidence attached.

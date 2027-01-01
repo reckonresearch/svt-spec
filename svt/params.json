@@ -450,7 +450,7 @@
    "value": "see Section 6.2",
    "unit": "",
    "article": "V.5; VI.1",
-   "parameter": "How each suite is asked and scored: items, prompt, output limit, scoring",
+   "parameter": "How each suite is asked and scored in the open: items, prompt, output limit, scoring",
    "rationale": "Two Meters that ask differently get different scores, and a verdict moves money. MMLU-Pro and GPQA Diamond follow the setting behind their anchors (five examples and none, both with reasoning). IFEval uses the one of its four scores that gives each item a pass or a fail. The output limit leaves room for a reasoning model. My pick.",
    "source": "Llama 3.1 evaluation details; MMLU-Pro repository; IFEval paper, arXiv 2311.07911; my pick for the output limit and the wording of the prompts",
    "tier": 2
@@ -536,12 +536,32 @@
    "tier": 3
   },
   {
+   "id": "probe_max_items",
+   "value": 10000,
+   "unit": "items per suite per window",
+   "article": "V.6; X.1",
+   "parameter": "Most items a Meter may register for a window",
+   "rationale": "A Meter that registers more items than it will ever send never gives a verdict. Ten times the minimum leaves room for a finer test. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "probe_window_max_days",
+   "value": 31,
+   "unit": "days",
+   "article": "V.6; X.1",
+   "parameter": "Longest probe window",
+   "rationale": "A window stays open until its registered items are scored, so a slow one must end somewhere. A month also fits the usual billing period. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
    "id": "probe_z",
    "value": "2.128045234184984",
    "unit": "standard normal quantile",
    "article": "X.1",
    "parameter": "Quantile for the floor verdict: one-sided, 5% across three suites",
-   "rationale": "5% is the largest share of unchanged days the pilot allows to be flagged. Divided by three suites, each gets 1.67%.",
+   "rationale": "5% is the largest share of unchanged days the pilot allows to be flagged. Divided by three suites, each gets 1.67%. The chance is for one window. Over 30 daily windows a Deployment exactly on its floor is flagged at least once about 79% of the time.",
    "source": "Goodput Is Not a Unit of Account, pre-registered studies",
    "tier": 3
   },
