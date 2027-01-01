@@ -10,7 +10,7 @@ from typing import Any
 from . import SPEC_VERSION
 from .canonical import digest
 from .errors import SignatureError, SvtError
-from .notices import check_key_list, read_key
+from .notices import KEY_MEMBERS, check_key_list, read_key
 from .numbers import fmt
 from .params import PPM, P
 from .probes import check_result, sound, supported_levels, verdict
@@ -209,7 +209,7 @@ def usable_keys(keys: dict[str, Any], terms: dict[str, Any]) -> tuple[dict[str, 
             bad += 1
             continue
         first, _ = used.setdefault(read["key_id"], (k, read))  # the first usable entry for a key holds
-        bad += fault or k != first
+        bad += fault or any((n in k, k.get(n)) != (n in first, first.get(n)) for n in KEY_MEMBERS)
     return {**top, "keys": [read for _, read in used.values()]}, {**keys, "keys": kept}, bad
 
 
@@ -762,6 +762,7 @@ def check_settleable(report: dict[str, Any], keys: dict[str, Any], certificates:
 
 def settle_again(first: dict[str, Any], again: dict[str, Any]) -> dict[str, Any]:
     """R-9.22: settle a period a second time. Only records, countersignatures, keys and the date are new."""
+    reconcile(**first)  # a first settlement that would be refused was none
     terms, now = first["terms"], parse(again["settled_at"])
     if now <= parse(terms["settled_at"]):
         raise SvtError("a second settlement is later than the first")

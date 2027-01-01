@@ -1771,6 +1771,10 @@ def round19() -> None:
     add("R-8.1", "An integer of 5,000 digits can be read, and has no canonical form", "canonicalize", {"json": "[" + "9" * 5000 + "]"}, refuse("2^53"))
     for title, odd in (("no end", {"not_before": "9999-06-01T00:00:00.000000000Z", "not_after": None}), ("an end before it", {"not_before": "9999-12-31T23:59:59.999999999Z", "not_after": jan(1)})):
         add("R-9.24", f"An entry that begins in the year 9999 with {title} stops nothing", "reconcile", listed(buyer, {**buyer, "key_id": "ed25519:" + "0" * 64, **odd}), fault)
+    add("R-9.24", "Two entries that differ only in a member no schema names are copies", "reconcile", listed(buyer, {**buyer, "region": "x"}), {"counts": {"governing": 100}, "codes": []})
+    last = "9999-12-31T23:59:59.999999999Z"
+    add("R-9.24", "An entry that begins at the last moment there is has no time left, and the next one holds", "reconcile", listed({**buyer, "not_before": last}, buyer), fault)
+    add("R-9.24", "A revocation in the year 0000 cannot be read", "reconcile", listed({**buyer, "revoked_at": "0000-06-01T00:00:00.000000000Z"}), fault, "R-3.6")
     gone = {"revoked_at": jan(14), "invalid_from": "0001-01-01T00:00:00.000000000Z"}
     add("R-9.24", "A loss stated for the year 1 and not proved changes nothing", "reconcile", listed({**buyer, **gone}), {"counts": {"governing": 100}, "refund": "0.000000", "codes": []}, "R-20.3")
     add("R-9.24", "An ordinary revocation, lost and published at one moment, is no fault", "reconcile", listed({**buyer, "revoked_at": jan(14), "invalid_from": jan(14)}), {"counts": {"governing": 100}, "codes": []}, "R-20.3")
@@ -1837,6 +1841,9 @@ def round20() -> None:
                                ("at the last moment of the period belongs to it", "2027-01-12T23:59:59.999999999Z", ["SELLER_RECORD_MISSING"]), ("as the period ends is not in it", DAY1, [])):
         lone = resign(one[1], issued_at=when, receipts=[])
         add("R-9.2", f"A countersignature with no record, signed {title}", "reconcile", {**bundle(), "buyer_log": [lone]}, {"codes": codes})
+    for title, broken, why in (("without a key list that proves its label", {**first, "keys": {**key_list(), "keys": []}}, "not on the published key list"),
+                               ("that came before the period closed", bundle(one, settled_at=DAY1, issued_at=DAY1), "before its last request")):
+        add("R-9.22", f"A first settlement {title} was none", "settle_again", {"first": broken, "again": again(one, two)}, refuse(why), "R-9.23")
     early = resign(one[1], issued_at=at(T, 90_000), receipts=chunks(T, [(540, 1), (580, 95)]))
     losing = bundle((one[0], None), probes=[probe(delivery=loss(2))])
     add("R-9.22", "A late countersignature dated before the first settlement is used", "settle_again", {"first": losing, "again": again((one[0], early))}, {"counts": {"governing": 96}, "refund": "0.000216"}, "R-9.9")

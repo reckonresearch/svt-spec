@@ -132,6 +132,8 @@ Article VII, Section 3 says latency scales with prompt length. The time to first
 
 **R-3.6** Every timestamp MUST be a real date and time in RFC 3339 form, in UTC with the suffix `Z` and exactly nine fractional digits. Second 60 is not valid. `[VII.3 · seller, buyer, meter, administrator · schema]`
 
+The year runs from 0001 to 9999. A time in the year 0000 cannot be read.
+
 **R-3.7** The Seller MUST take `received_at` and every delivery time at its network edge: the first point that holds the complete request, and the last point it controls before the token enters the public network. `[VII.3 · seller · declared]`
 
 **R-3.8** Every record, request authorization and countersignature MUST declare its clock source and uncertainty. One whose uncertainty exceeds the limit in Table A.2 MUST NOT be used in settlement, and a record falls with its authorization. `[VII.3 · seller, buyer, meter · computed]`
@@ -578,23 +580,29 @@ A failed window counts whenever it fell (R-6.11). Cache findings, reasoning audi
 
 **R-9.22** A period already settled MUST be settled again when a record or countersignature that was not in the first settlement reaches the logs within 38 days of the period's end, and its request belongs to the period (R-9.2). It MUST NOT be settled again for any other reason. The later report replaces the earlier one. It MUST use the inputs in the table below. `[III.7; V.6; VII.2; VII.4 · seller, buyer, meter · computed and declared]`
 
-The 38 days leave a week to settle before the 45 days of R-9.21 are over. New requests of later periods reopen nothing.
+The 38 days leave a week to settle before the 45 days of R-9.21 are over. New requests of later periods reopen nothing. Whether a request belongs to the period is judged on the logs as they now stand. A line dated after the new `settled_at` reopens nothing, and one whose date cannot be read does.
+
+A first settlement that R-9.23 would refuse was none, and there is nothing to settle again. The period is then still to be settled for the first time.
 
 | Input | In the second settlement |
 | --- | --- |
-| `settled_at`, and the `issued_at` of the terms | New, later than before, and within the 45 days |
+| `settled_at` | New, later than before, and within the 45 days. The `issued_at` of the terms is set to the same moment |
 | Seller's log, Buyer's log | Every line they held before, and every other document issued by the new `settled_at`, whether it is dated before the first settlement or after |
-| Key list | The last one published by the new `settled_at`, because a late record may be signed with a newer key |
+| Key list | The last one published by the new `settled_at`, because a late record may be signed with a newer key. It is used for every document, those of the first settlement included |
 | The rest of the terms: registry, bond balance, amount charged, earlier periods | As in the first settlement |
 | Probe log, notice log | As in the first settlement, without any line whose `issued_at` is later than the first `settled_at`. Such a line was not used then, and is not used now |
 
+A line of either party dated after the new `settled_at` should not be in its log. If it is, it is treated as in any settlement: the line is not used (R-9.1), and it still conflicts with another of its request.
+
 What did not change is frozen for a reason. A party could otherwise hold back one record until a probe result, a suspension or a notice came out that it liked, and then send it.
+
+The key list is not frozen, and that is intended. If a panel has meanwhile proved that a key was lost (R-20.3), a document signed by the thief should not decide the later report, even if it decided the first. Only such a decision, or a revocation as of its own publication, can change what a key signed.
 
 A stream that outlasts the hour is made good this way. For anything else, and after the 38 days, a party that wants the period changed opens a dispute (Article VII, Section 5).
 
 The later report states whole amounts and not differences. What was already refunded or collected for the period counts toward them.
 
-Late documents may come on different days, so a period can be settled more than twice. Each further settlement is later than the one before and its two logs hold every line that one used. The terms, probe log and notice log stay those of the first.
+Late documents may come on different days, so a period can be settled more than twice. Each further settlement is later than the one before and its two logs hold every line that one used. The terms, probe log and notice log stay those of the first. The Meter checks the order itself, because the operation `settle_again` is given only the first date.
 
 **R-9.23** A settlement MUST be refused, because no result would mean anything, when the terms, the price label in them or the key list hold any of the following. Nothing else MAY stop one: no line of a party's log, no probe result and no Material Change notice. `[III.7; V.5; VII.2 · meter · computed]`
 
@@ -611,11 +619,11 @@ A fault in an entry does not void what its key signed wherever the entry can sti
 | --- | --- |
 | Has no canonical form where it stands, two levels inside the list (R-8.1) | Drops it. The list's digest is taken without it |
 | `key_id`, `public_key`, `owner`, `role` or `not_before` is missing or does not fit the schema; `key_id` is not the hash of the key; or R-8.2 refuses the key | Ignores it |
-| `not_after` is missing, unreadable, no later than `not_before`, or more than 366 days after it | Takes the key as valid for 366 days, or to the end of the year 9999 if that is sooner |
+| `not_after` is missing, unreadable, no later than `not_before`, or more than 366 days after it | Takes the key as valid for 366 days, or up to `9999-12-31T23:59:59.999999999Z`, that moment left out, if that is sooner. An entry with no time left is ignored |
 | `revoked_at` is missing or unreadable | Takes the key as not revoked, whatever `invalid_from` and `proof` say |
 | `revoked_at` can be read, and `invalid_from` is missing, unreadable or later than it | Uses `revoked_at` alone |
 | `proof` is missing or does not fit the schema | Takes the loss as not proved |
-| Has the `key_id` of an earlier usable entry and differs from it | Ignores it. The first usable entry holds, so a revocation goes into that entry and never into a second one |
+| Has the `key_id` of an earlier usable entry and differs from it in a member the schemas name | Ignores it. The first usable entry holds, so a revocation goes into that entry and never into a second one |
 
 The first two rows do void what the key signed, as does an entry that is withdrawn or cut short. R-20.6 forbids a publisher to let that happen.
 
