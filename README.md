@@ -9,7 +9,7 @@
 <img src="https://img.shields.io/badge/code-Apache--2.0-257de0" alt="Code: Apache-2.0">
 </p>
 
-<p align="center"><a href="SPEC.md">Read the Specification</a> · <a href="#count-a-log-in-three-commands">Try it</a> · <a href="SPEC.md#appendix-a-parameters">Parameters</a> · <a href="docs/TRACEABILITY.md">Traceability</a> · <a href="docs/DECISIONS.md">Decisions</a> · <a href="#comment">Comment</a> · <a href="#limits">Limits</a></p>
+<p align="center"><a href="SPEC.md">Read the Specification</a> · <a href="#count-a-log">Try it</a> · <a href="SPEC.md#appendix-a-parameters">Parameters</a> · <a href="docs/TRACEABILITY.md">Traceability</a> · <a href="docs/DECISIONS.md">Decisions</a> · <a href="#comment">Comment</a> · <a href="#limits">Limits</a></p>
 
 **A served token is one output token, delivered to the buyer, from a qualified deployment, within its deadline.** This repository makes that sentence something two strangers can compute and agree on.
 
@@ -19,7 +19,7 @@
 
 ![Decision flow. Each output token is tested in order: qualified deployment, grade floor, time limit, delivery. The first failed test is its outcome. A token that passes all four is served.](assets/decision-flow.svg)
 
-## Count a log in three commands
+## Count a log
 
 [`examples/tiny`](examples/tiny) holds four signed requests, each claiming five output tokens, and the buyer's countersignatures. The label allows 1 second plus 0.1 ms per input token to the first token, then 50 ms per token.
 
@@ -92,7 +92,7 @@ See [COMMENTING.md](COMMENTING.md).
 - **It binds no one yet.** The Constitution is a draft, and this text takes effect only through contracts after it is ratified.
 - **No meter is certified.** The reference implementation computes. It does not measure live traffic. The harness that does is due January 12, 2027.
 - **The provisional numbers are proposals.** The input weights come from list prices, and the Grade thresholds from published scores. Neither has been tested in settlement.
-- **Probes find large faults.** At the minimum sample they miss a quality drop under 3.8 to 4.7 points, depending on the grade threshold. Whether sealed test items can pass for live traffic is the question the pilot study answers.
+- **Probes find large faults.** At the minimum sample they miss a score less than 3.8 to 4.7 points below the grade's threshold, and a drop of less than 4.1 to 5.4 points from the undamaged model. Whether sealed test items can pass for live traffic is the question the pilot study answers.
 - **A loss that strikes one buyer and no probe cannot be proved.** Probes decide when the two logs disagree, and a buyer's receipt is credited up to twice the loss they saw. Where there are no probes, a seller cannot prove delivery ([D17](docs/DECISIONS.md)).
 - **The author has an interest.** Reckon Research wrote this text and operates a meter (Constitution, Article V, Section 9).
 

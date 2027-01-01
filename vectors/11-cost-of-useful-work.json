@@ -97,6 +97,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -693,6 +694,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -1287,6 +1289,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -1713,6 +1716,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -2298,6 +2302,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -2886,6 +2891,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -3298,6 +3304,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -3719,6 +3726,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -4129,6 +4137,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -4462,6 +4471,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -4792,6 +4802,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -5396,6 +5407,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -5983,6 +5995,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -6580,6 +6593,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -7168,6 +7182,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -7560,6 +7575,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -8159,6 +8175,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -8402,6 +8419,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -9007,6 +9025,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -9406,6 +9425,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -9751,6 +9771,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -10099,6 +10120,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -10429,6 +10451,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -10900,6 +10923,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -11500,6 +11524,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -11922,6 +11947,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -12715,6 +12741,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -13329,6 +13356,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -13948,6 +13976,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -14544,6 +14573,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -14947,6 +14977,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -15279,6 +15310,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -15693,6 +15725,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -16290,6 +16323,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -16714,6 +16748,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -17137,6 +17172,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -17561,6 +17597,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -17985,6 +18022,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -18405,6 +18443,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []
@@ -21327,6 +21366,7 @@
         },
         "grade": "G2",
         "floor_version": "2027.1",
+        "open_weights": true,
         "qualified_from": "2027-01-05T00:00:00.000000000Z",
         "qualified_until": "2028-01-05T00:00:00.000000000Z",
         "suspensions": []

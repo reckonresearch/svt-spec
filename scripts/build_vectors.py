@@ -87,7 +87,7 @@ PRICED = digest(label())
 
 
 def registry(**over: Any) -> dict[str, Any]:
-    return {"deployment_id": DID, "deployment": DEP, "grade": "G2", "floor_version": "2027.1",
+    return {"deployment_id": DID, "deployment": DEP, "grade": "G2", "floor_version": "2027.1", "open_weights": True,
             "qualified_from": "2027-01-05T00:00:00.000000000Z", "qualified_until": "2028-01-05T00:00:00.000000000Z",
             "suspensions": [], **over}
 
@@ -291,9 +291,9 @@ def s3() -> None:
     add("R-3.6", "A line feed after the Z is refused", "validate", {**rec, "received_at": T + "\n"}, refuse("received_at"))
     add("R-3.6", "The same holds inside a label that the terms carry", "reconcile",
         bundle(request("r1", GOOD), lab=label(price_per_msvt="20.000000\n")), refuse("price_per_msvt"), "R-1.3")
-    add("R-3.6", "and inside a notice, even one for another Deployment", "reconcile",
+    add("R-3.6", "Inside a notice it makes the notice unusable, and the rest settles", "reconcile",
         bundle(request("r1", GOOD), material_changes=[change_notice(from_deployment_id="dep:" + "0" * 64, effective_at="2027-02-30T00:00:00.000000000Z")]),
-        refuse("effective_at"), "R-1.3")
+        {"counts": {"governing": 100}, "codes": ["MATERIAL_CHANGE_UNUSABLE"]}, "R-1.3")
     add("R-3.8", "A clock uncertain by more than 10 ms cannot be used", "reconcile",
         bundle(request("r1", GOOD, uncertainty=10 * MS + 1)),
         {"counts": {"governing": 0}, "refund": "0.005400", "codes": ["SELLER_RECORD_INVALID"]})
@@ -1527,8 +1527,8 @@ def round13() -> None:
     add("R-10.1", "A passing window that ran past a Material Change supports nothing after it", "reconcile", bundle((rec, receipt), (after, paper), probes=[probe()], **ran_on),
         {"assurance_supported": ["A0"], "counts": {"governing": 200}})
     later = registry(qualified_from="2027-01-12T12:00:00.000000001Z")
-    add("R-10.1", "A failing one fails only what came before", "reconcile", bundle((rec, receipt), (after, paper), probes=[probe((597, 500, 900))],
-        material_changes=[notice], registry=[registry(), later]), {"outcomes": {"BELOW_GRADE_FLOOR": 100, "SERVED": 100}})
+    add("R-10.1", "A failing one fails all it covers", "reconcile", bundle((rec, receipt), (after, paper), probes=[probe((597, 500, 900))],
+        material_changes=[notice], registry=[registry(), later]), {"outcomes": {"BELOW_GRADE_FLOOR": 200, "SERVED": 0}})
     add("R-10.1", "The same at the end of the last registry entry", "reconcile", bundle((rec, receipt), registry=[registry(qualified_until=NOON)]),
         {"assurance_supported": ["A0", "A1"], "counts": {"governing": 100}})
     cut = {"scores": {s: {"tested": 1099, "passed": 0, "reference_passed": 900} for s in ("mmlu_pro", "gpqa_diamond", "ifeval")}, "items_registered": 1100,
@@ -1539,9 +1539,11 @@ def round13() -> None:
         bundle((rec, receipt), probes=[probe(**cut)], material_changes=[change_notice(effective_at=NOON, issued_at=NOON)]), refuse("did not end then"))
     add("R-10.1", "A window that ended with its Deployment is reported as unfinished", "reconcile", bundle((rec, receipt), probes=[probe(**cut)], material_changes=[notice]),
         {"counts": {"governing": 100}, "codes": ["ASSURANCE_NOT_SUPPORTED", "PROBE_WINDOW_UNFINISHED"]})
-    add("R-9.19", "A notice of another version", "reconcile", bundle((rec, receipt), material_changes=[change_notice(spec_version="1.9.0")]), refuse("another version"))
-    add("R-9.19", "A notice dated after the settlement", "reconcile",
-        bundle((rec, receipt), material_changes=[change_notice(issued_at="2027-01-15T00:00:00.000000001Z")]), refuse("after the settlement"))
+    add("R-9.19", "A notice of another version ends the entry all the same", "reconcile", bundle((rec, receipt), material_changes=[change_notice(spec_version="1.9.0", effective_at=T)]),
+        {"counts": {"governing": 0}, "outcomes": {"UNQUALIFIED_DEPLOYMENT": 100}}, "R-6.4")
+    add("R-9.19", "A notice dated after the settlement is ignored and reported", "reconcile",
+        bundle((rec, receipt), material_changes=[change_notice(issued_at="2027-01-15T00:00:00.000000001Z", effective_at=T)]),
+        {"counts": {"governing": 100}, "codes": ["MATERIAL_CHANGE_UNUSABLE"]}, "R-6.4")
     for name, docs in (("declaration", {"declaration": resign(declaration(), spec_version="1.9.0")}),
                        ("task result", {"declaration": declaration(), "task_results": resign(task_results(r1=True), spec_version="1.9.0")})):
         add("R-11.3", f"A {name} of another version is refused", "cuw", {"bundle": bundle((rec, receipt)), **docs}, refuse("another version"))
@@ -1553,7 +1555,40 @@ def round13() -> None:
     blank = {s: {"tested": 1000, "passed": n, "reference_passed": None} for s, n in (("mmlu_pro", 640), ("gpqa_diamond", 460), ("ifeval", 800))}
     add("R-10.6", "Closed weights: the threshold alone", "floor_verdict", probe(scores=blank), "pass")
     add("R-9.19", "Open weights without a reference score", "reconcile", bundle((rec, receipt), probes=[probe(scores=blank)]), refuse("no reference score"))
-    add("R-10.6", "Closed weights reach A1 on the threshold", "reconcile", bundle((rec, receipt), lab=label(open_weights=False), probes=[probe(scores=blank)]), {"assurance_supported": ["A0", "A1"]})
+    add("R-10.6", "Closed weights reach A1 on the threshold", "reconcile", bundle((rec, receipt), lab=label(open_weights=False), registry=[registry(open_weights=False)], probes=[probe(scores=blank)]), {"assurance_supported": ["A0", "A1"]})
+
+
+def round14() -> None:
+    """Gaps that the fourteenth review found."""
+    rec, receipt = request("r1", GOOD)
+    jan = "2027-01-{:02d}T00:00:00.000000000Z".format
+    failed = probe((597, 500, 900), window={"start": jan(6), "end": jan(11)})
+    renewed = [registry(), registry(qualified_from=jan(8))]
+    lost = {"counts": {"governing": 0}, "refund": "0.005400"}
+    add("R-6.11", "A failed window suspends an entry that began inside it", "reconcile", bundle((rec, receipt), probes=[probe(), failed], registry=renewed), lost, "R-10.1")
+    add("R-6.11", "A notice set back to before that entry changes nothing", "reconcile",
+        bundle((rec, receipt), probes=[probe(), failed], registry=renewed, material_changes=[change_notice(issued_at=jan(14), effective_at=jan(7))]), lost, "R-10.1")
+    gap = [registry(qualified_until=jan(8)), registry(qualified_from="2027-01-08T00:00:00.000000001Z")]
+    add("R-6.11", "Nor does a gap of a nanosecond between two entries", "reconcile", bundle((rec, receipt), probes=[probe(), failed], registry=gap), lost, "R-10.1")
+    full = {"scores": {s: {"tested": 1100, "passed": 1000, "reference_passed": 1000} for s in ("mmlu_pro", "gpqa_diamond", "ifeval")}, "items_registered": 1100, "probes_sent": 3300}
+    month = {"start": "2026-12-13T00:00:00.000000000Z", "end": DAY1}
+    add("R-10.1", "A window with every item scored did not end for lack of time", "reconcile", bundle((rec, receipt), probes=[probe(closed_by="time", window=month, **full)]), refuse("wrong reason"), "R-9.19")
+    cut = {**full, "scores": {k: {**v, "tested": 1099} for k, v in full["scores"].items()}, "closed_by": "deployment_ended", "window": {"start": DAY0, "end": NOON}}
+    add("R-10.1", "A window of another Grade that ended with its entry there does not stop this one", "reconcile", bundle((rec, receipt), probes=[probe(), probe(grade="G3", **cut)]),
+        {"counts": {"governing": 100}, "assurance_supported": ["A0", "A1"]}, "R-9.19")
+    add("R-10.1", "An entry in another Grade does not keep the Deployment alive in this one", "reconcile",
+        bundle((rec, receipt), probes=[probe(**cut)], registry=[registry(qualified_until=NOON), registry(grade="G1")]), {"counts": {"governing": 100}})
+    add("R-2.2", "A label that calls open weights closed is not qualified", "reconcile", bundle((rec, receipt), lab=label(open_weights=False)),
+        {"outcomes": {"UNQUALIFIED_DEPLOYMENT": 100}}, "R-6.6")
+    some = probe()["scores"]
+    some = {**some, "ifeval": {**some["ifeval"], "reference_passed": None}}
+    add("R-9.19", "A reference score on two suites of three", "reconcile", bundle((rec, receipt), probes=[probe(scores=some)]), refuse("impossible"))
+    for right, good in ((0, False), (943, False), (944, True), (1000, True)):  # lower bounds: 943 gives 0.449698 and 944 gives 0.450196
+        add("R-10.4", f"A classifier right {right} times in 2,000", "blind_test", {"correct": right, "samples": 2000}, {"indistinguishable": good})
+    for version, out in (("1.0.00", refuse("spec_version")), ("1.9.0", {"counts": {"governing": 100}, "codes": ["PROBE_RESULT_LEFT_OUT"]})):
+        add("R-9.17", f"A failing probe result of version {version}", "reconcile", bundle((rec, receipt), probes=[probe(), probe((597, 500, 900), spec_version=version)]), out)
+    close = "2027-01-13T01:00:01.000000000Z"
+    add("R-9.18", "Settled the moment the period closed", "reconcile", bundle((rec, receipt), settled_at=close, issued_at=close, probes=[probe(issued_at=DAY1)]), {"counts": {"governing": 100}})
 
 
 def strict() -> None:
@@ -1614,8 +1649,16 @@ def round10() -> None:
     stops("A key listed twice", "listed twice", keys={**twice, "keys": [*twice["keys"], twice["keys"][0]]})
     other = {**DEP, "precision": "fp4"}
     notice = change_notice(to_deployment=other, to_deployment_id=deployment_id(other), changed=["precision"], issued_at=DAY0, effective_at=NOON)
-    stops("A Material Change notice changed after signing", "signature does not match", terms={"material_changes": [{**notice, "effective_at": DAY1}]})
-    stops("A Material Change notice that names another Seller", "another Seller", terms={"material_changes": [resign(notice, seller_id="seller-z")]})
+    for title, odd in (("changed after signing", {**notice, "effective_at": T}), ("that names another Seller", resign(notice, seller_id="seller-z", effective_at=T)),
+                       ("without a date", resign({k: v for k, v in notice.items() if k != "effective_at"})), ("that is an empty object", {}),
+                       ("signed by the Buyer", sign({**{k: v for k, v in notice.items() if k != "signature"}, "effective_at": T}, KEYS["buyer-b"])),
+                       ("with a signature that is a number", {**notice, "signature": 7}), ("whose signature is empty", {**notice, "signature": {"alg": "Ed25519"}}),
+                       ("with a date that is a number", resign(notice, effective_at=7)), ("whose Deployment is a number", resign(notice, from_deployment_id=7)),
+                       ("that is a price label", usual)):
+        add("R-6.4", f"A notice {title} is ignored and reported", "reconcile", bundle((rec, receipt), material_changes=[odd]),
+            {"counts": {"governing": 100}, "codes": ["MATERIAL_CHANGE_UNUSABLE"]}, "R-9.19")
+    add("R-6.4", "A notice with a member it should not have still ends the entry", "reconcile",
+        bundle((rec, receipt), material_changes=[resign(notice, effective_at=T, description="", extra=1)]), {"outcomes": {"UNQUALIFIED_DEPLOYMENT": 100}})
     add("R-10.1", "A window of 31 days exactly", "reconcile",
         bundle((rec, receipt), probes=[probe(window={"start": "2026-12-13T00:00:00.000000000Z", "end": DAY1})]), {"counts": {"governing": 100}})
     mixed = resign(rec, authorization=resign(rec["authorization"], spec_version="1.9.0"))
@@ -1850,7 +1893,7 @@ def example() -> None:
 
 
 def main() -> None:
-    for build in (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s20, s21, s22, edges, round9, round10, round12, round13, strict):
+    for build in (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s20, s21, s22, edges, round9, round10, round12, round13, round14, strict):
         build()
     for old in (ROOT / "vectors").glob("*.json"):
         old.unlink()

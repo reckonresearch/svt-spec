@@ -245,27 +245,53 @@ def _excluded(rid: str, docs: list[dict[str, Any]], terms: dict[str, Any]) -> Re
     return Request(rid, claimed, gross, min((t for t in (_time(d, "received_at") for d in docs) if t is not None), default=None))
 
 
-def _deployment_ends(terms: dict[str, Any]) -> tuple[set[int], set[int]]:
+def _notices(terms: dict[str, Any], keys: dict[str, Any]) -> tuple[list[dict[str, Any]], int]:
+    """R-6.4: the usable Material Change notices, and how many others there are.
+
+    The Seller writes these. So none of them may stop a settlement, and one in another version, or with a
+    fault in a member that is not read here, still ends its entry.
+    """
+    good, bad = [], 0
+    for n in terms["material_changes"]:
+        try:
+            if n["type"] != "svt.material-change" or n["seller_id"] != terms["seller_id"] or not isinstance(n["from_deployment_id"], str):
+                raise SvtError("not a Material Change notice of this Seller")
+            verify(n, keys, role="seller", owner=terms["seller_id"])
+            if parse(n["issued_at"]) > parse(terms["settled_at"]):
+                raise SvtError("a notice from after the settlement")
+            parse(n["effective_at"])
+            good.append(n)
+        except (SvtError, KeyError, TypeError, AttributeError):  # the last three: a member is missing or of the wrong kind
+            bad += 1
+    return good, bad
+
+
+def _deployment_ends(terms: dict[str, Any], notices: list[dict[str, Any]]) -> tuple[set[int], set[int]]:
     """When the label's Deployment ended: as known beforehand, and in fact. A late notice ends it and was not known."""
     label = terms["price_label"]
-    notices = [n for n in terms["material_changes"] if n["from_deployment_id"] == label["deployment_id"]]
+    mine = [n for n in notices if n["from_deployment_id"] == label["deployment_id"]]
     entries = [(parse(e["qualified_from"]), parse(e["qualified_until"])) for e in terms["registry"]
                if all(e[k] == label[k] for k in ("deployment_id", "grade", "floor_version"))]
     expired = {until for _, until in entries if not any(a <= until < b for a, b in entries)}
-    timely = {parse(n["effective_at"]) for n in notices if parse(n["issued_at"]) < parse(n["effective_at"])}
-    return expired | timely, expired | {parse(n["effective_at"]) for n in notices}
+    timely = {parse(n["effective_at"]) for n in mine if parse(n["issued_at"]) < parse(n["effective_at"])}
+    return expired | timely, expired | {parse(n["effective_at"]) for n in mine}
 
 
-def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[str, Any]) -> list[dict[str, Any]]:
-    """Probe results on this Seller, with their verdicts. `own` marks those on this Deployment."""
-    label, out = terms["price_label"], []
-    announced, ends = _deployment_ends(terms)
+def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[str, Any],
+             notices: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
+    """Probe results on this Seller, with their verdicts, and how many were left out for their version.
+
+    `own` marks those on this Deployment.
+    """
+    label, out, skipped = terms["price_label"], [], 0
+    announced, ends = _deployment_ends(terms, notices)
     if len(_digests(probe_log)) != len(probe_log):
         raise SvtError("a line of the probe log is not a document")
     for pr in _distinct(probe_log):
         version = pr.get("spec_version")
         if (pr.get("type") == "svt.probe-result" and isinstance(version, str) and version != label["spec_version"]
                 and re.fullmatch(r"(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}", version, re.ASCII)):
+            skipped += 1
             continue  # the Meter publishes each result in the version of every contract it bears on (R-9.17)
         validate(pr, "svt.probe-result")
         verify(pr, keys, role="meter", owner=pr["meter"]["operator_id"])
@@ -275,21 +301,23 @@ def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[
         if pr["seller_id"] != terms["seller_id"]:
             continue
         opened, closed = parse(pr["window"]["start"]), parse(pr["window"]["end"])
+        same_floor = pr["grade"] == label["grade"] and pr["floor_version"] == label["floor_version"]
+        found = verdict(pr) if same_floor else "insufficient"
         if own := pr["deployment_id"] == label["deployment_id"]:
-            if pr["closed_by"] == "deployment_ended" and closed not in announced:
+            if same_floor and pr["closed_by"] == "deployment_ended" and closed not in announced:
                 raise SvtError("a probe window was closed for the end of a Deployment that did not end then")
             if label["open_weights"] and any(x["reference_passed"] is None for x in pr["scores"].values()):
                 raise SvtError("a probe result on open weights has no reference score")
-            closed = min([closed, *(t for t in ends if opened < t)])  # it says nothing about what came after its Deployment
-        same_floor = pr["grade"] == label["grade"] and pr["floor_version"] == label["floor_version"]
+            if found != "fail":  # it says nothing for what came after its Deployment. A failure stands whole.
+                closed = min([closed, *(t for t in ends if opened < t)])
         logged, got = pr["delivery"]["tokens_logged"], pr["delivery"]["tokens_received"]
         heard = sound(pr)  # only such probes speak for delivery and time
         apart = heard and not within_tolerance(logged, got)
         out.append({"start": opened, "end": closed, "doc": pr, "own": own,
-                    "heard": heard, "verdict": verdict(pr) if same_floor else "insufficient",
+                    "heard": heard, "verdict": found,
                     "loss": Fraction(logged - got, logged) if apart and got < logged else Fraction(0),
                     "unlogged": (Fraction(got - logged, logged) if logged else Fraction(1)) if apart and got > logged else Fraction(0)})
-    return out
+    return out, skipped
 
 
 def _is_qualified(terms: dict[str, Any], windows: list[dict[str, Any]], changes: list[int], at: int) -> bool:
@@ -338,15 +366,12 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
     if any(e["deployment_id"] != deployment_id(e["deployment"]) for e in terms["registry"]):
         raise SvtError("a registry entry's identifier is not the hash of its six fields")
     changes, late = [], False
-    for notice in terms["material_changes"]:
-        verify(notice, keys, role="seller", owner=terms["seller_id"])
-        _check_edition(notice, terms)
-        if notice["seller_id"] != terms["seller_id"]:
-            raise SvtError("a Material Change notice names another Seller")
+    notices, unusable = _notices(terms, keys)
+    for notice in notices:
         if notice["from_deployment_id"] == label["deployment_id"]:
             changes.append(parse(notice["effective_at"]))
             late = late or parse(notice["issued_at"]) >= changes[-1]
-    windows = _windows(terms, probe_log, keys)
+    windows, skipped = _windows(terms, probe_log, keys, notices)
     own = [w for w in windows if w["own"]]
     start, end = parse(terms["period"]["start"]), parse(terms["period"]["end"])
     now = [w["doc"] for w in own if w["start"] < end and start < w["end"]]
@@ -356,6 +381,10 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
     if any((d["delivery"]["tokens_received"] - d["delivery"]["tokens_recounted"]) * PPM
            > P["recount_tolerance_ppm"] * d["delivery"]["tokens_recounted"] for d in now):
         out.find("TOKEN_COUNT_INFLATED", "", "the Seller states more tokens than its published tokenizer gives for the same text")
+    if unusable:
+        out.find("MATERIAL_CHANGE_UNUSABLE", "", "the terms hold a notice that cannot be read or was not signed by this Seller")
+    if skipped:
+        out.find("PROBE_RESULT_LEFT_OUT", "", "a probe result follows another version of the Specification")
     if late:
         out.find("MATERIAL_CHANGE_LATE", "", "a Material Change was announced after it took effect")
 

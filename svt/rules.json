@@ -96,7 +96,7 @@
  },
  {
   "id": "R-2.2",
-  "text": "(D1) A Deployment MUST count as qualified at the moment a request arrived only if some entry in the public registry lists its identifier with the label's Grade and floor version, the moment lies in `[qualified_from, qualified_until)`, no suspension covers it (R-6.11), and neither a Material Change (R-6.4) nor a failed window (R-6.11) has ended the entry.",
+  "text": "(D1) A Deployment MUST count as qualified at the moment a request arrived only if some entry in the public registry lists its identifier with the label's Grade, floor version and `open_weights`, the moment lies in `[qualified_from, qualified_until)`, no suspension covers it (R-6.11), and neither a Material Change (R-6.4) nor a failed window (R-6.11) has ended the entry.",
   "articles": [
    "II.1",
    "IV.1",
@@ -1020,7 +1020,7 @@
  },
  {
   "id": "R-9.17",
-  "text": "A period MUST NOT be settled before the result of every probe window that overlaps it is published. The probe log MUST hold every published result, from every Meter on the register and from no other, on any Deployment the Seller offers in the label's Grade, whose window ends at or after the earliest `qualified_from` in the terms. The terms MUST hold every registry entry of the Seller in that Grade, for every Deployment, with its suspensions, and every Material Change notice for the label's Deployment. The Meter MUST NOT choose among them. A result MUST be published in the version of this Specification of every contract it bears on, and one in another version is left out. That holds for a line whose `type` is `svt.probe-result` and whose `spec_version` is three whole numbers joined by points, other than the label's. It is not checked further. Every other line MUST be a valid probe result.",
+  "text": "A period MUST NOT be settled before the result of every probe window that overlaps it is published. The probe log MUST hold every published result, from every Meter on the register and from no other, on any Deployment the Seller offers in the label's Grade, whose window ends at or after the earliest `qualified_from` in the terms. The terms MUST hold every registry entry of the Seller in that Grade, for every Deployment, with its suspensions, and every Material Change notice for the label's Deployment. The Meter MUST NOT choose among them. A result MUST be published in the version of this Specification of every contract it bears on, and one in another version is left out. That holds for a line whose `type` is `svt.probe-result` and whose `spec_version` is three whole numbers joined by points, without needless leading zeros, other than the label's. It is not checked further. Every other line MUST be a valid probe result.",
   "articles": [
    "V.5",
    "V.6",
@@ -1049,8 +1049,9 @@
  },
  {
   "id": "R-9.19",
-  "text": "A settlement MUST be refused, because no result would mean anything, when its inputs hold any of the following.",
+  "text": "A settlement MUST be refused, because no result would mean anything, when the terms, the key list or the probe log hold any of the following. A line of a party's log or a Material Change notice MUST NOT stop a settlement.",
   "articles": [
+   "III.7",
    "V.5",
    "VII.2"
   ],
@@ -1061,7 +1062,7 @@
  },
  {
   "id": "R-10.1",
-  "text": "Probes MUST make up at least 1% of a Deployment's requests in a window. A window with fewer MUST NOT have the verdict `pass`. The Meter MUST watch the rate and send more probes when it falls. A window MUST end at the first of three moments, and the result MUST say which in `closed_by`: the last registered item (R-10.2) is finished (`complete`), which is when its last token arrives or, without one, when the time of R-9.18 after sending has passed; 31 days have passed (`time`); the Deployment ends, by a Material Change announced before it took effect or by the end of its last registry entry (`deployment_ended`). Items not sent by then are not scored. A result that names a reason its own numbers or the terms do not bear out stops the settlement.",
+  "text": "Probes MUST make up at least 1% of a Deployment's requests in a window. A window with fewer MUST NOT have the verdict `pass`. The Meter MUST watch the rate and send more probes when it falls. A window MUST end at the first of three moments, and the result MUST say which in `closed_by`: the last registered item (R-10.2) is finished (`complete`), which is when its last token arrives or, without one, when the time of R-9.18 after sending has passed; 31 days have passed (`time`); the Deployment ends, by a Material Change announced before it took effect or by the end of its last registry entry in the result's Grade and floor version (`deployment_ended`). A window whose items are all scored is `complete`. Items not sent by then are not scored. R-9.19 says when a wrong reason stops the settlement.",
   "articles": [
    "IV.1",
    "X.1"
@@ -1085,7 +1086,7 @@
  },
  {
   "id": "R-10.3",
-  "text": "A probe MUST carry no mark and run under the contract of a consenting Buyer and never one the Meter holds. That Buyer MUST NOT be an Affiliate of the Seller, and MUST be bound not to say which requests were probes. A probe's items MUST be sealed: new or reworded items, never the text of a published one, in wording that varies from probe to probe. Items are calibrated on an open model, so that its reference score on them is within 1 point of its score on the public suite. Length and arrival pattern MUST be drawn to match live traffic, using only the counts and times in token records. Retired items MUST be published with their answers by the next renewal of the floor.",
+  "text": "A probe MUST carry no mark and run under the contract of a consenting Buyer and never one the Meter holds. That Buyer MUST NOT be an Affiliate of the Seller, and MUST be bound not to say which requests were probes. A probe's items MUST be sealed: new or reworded items, never the text of a published one, in wording that varies from probe to probe. Items are calibrated on an open model, so that its reference score on them is within 1 point of its score on the public suite, each measured on at least 1,000 items in four runs. Every attempt at calibration is published, because chance alone fits or misfits many sets. Length and arrival pattern MUST be drawn to match live traffic, using only the counts and times in token records. Retired items MUST be published with their answers by the next renewal of the floor.",
   "articles": [
    "III.6",
    "IV.1",
@@ -1099,7 +1100,7 @@
  },
  {
   "id": "R-10.4",
-  "text": "Before a probe set is used, a classifier trained to tell its probes from other traffic MUST be tested on at least 2,000 samples it has not seen, half of them probes. The classifier is given everything a Seller sees, prompt text included. A set MUST NOT support the verdict `pass` if the upper end of the 95% Wilson interval on the classifier's accuracy exceeds 55%.",
+  "text": "Before a probe set is used, a classifier trained to tell its probes from other traffic MUST be tested on at least 2,000 samples it has not seen, half of them probes. The classifier is given everything a Seller sees, prompt text included. A set MUST NOT support the verdict `pass` if the upper end of the 95% Wilson interval on the classifier's accuracy exceeds 55%, or if its lower end is below 45%: a classifier that is always wrong tells as much as one that is always right.",
   "articles": [
    "IV.1",
    "V.6"

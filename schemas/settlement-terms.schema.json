@@ -67,6 +67,7 @@
           "deployment",
           "grade",
           "floor_version",
+          "open_weights",
           "qualified_from",
           "qualified_until",
           "suspensions"
@@ -84,6 +85,10 @@
           "floor_version": {
             "type": "string",
             "minLength": 1
+          },
+          "open_weights": {
+            "type": "boolean",
+            "description": "True when anyone can obtain the weights. The Meter states it (R-6.6)."
           },
           "qualified_from": {
             "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
@@ -157,7 +162,8 @@
     "material_changes": {
       "type": "array",
       "items": {
-        "$ref": "https://github.com/reckonresearch/svt-spec/schemas/material-change.schema.json"
+        "type": "object",
+        "description": "Any JSON objects: one that is no usable notice is reported and ignored, so that no notice can stop a settlement (R-6.4)."
       },
       "description": "Every Material Change notice this Seller issued for the label's Deployment (R-9.17)."
     }

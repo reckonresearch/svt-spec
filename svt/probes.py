@@ -46,6 +46,7 @@ def check_result(r: dict[str, Any]) -> None:
             or any(max(x["passed"], x["reference_passed"] or 0) > x["tested"] for x in s)
             or (r["integrity"] or {}).get("failures", 0) > (r["integrity"] or {}).get("samples", 0)
             or r["probes_sent"] > r["requests_observed"] or any(x["tested"] > r["items_registered"] for x in s)
+            or len({x["reference_passed"] is None for x in s}) > 1  # a model has a reference on every suite or on none
             or sum(x["tested"] for x in s) > r["probes_sent"]  # each item is a probe of its own
             or parse(r["window"]["end"]) - parse(r["window"]["start"]) > P["probe_window_max_days"] * 86400 * NS
             or not parse(r["window"]["start"]) < parse(r["window"]["end"]) <= parse(r["issued_at"])):
@@ -57,8 +58,8 @@ def check_close(r: dict[str, Any]) -> None:
     """R-10.1: a window ends when its items are scored, after 31 days, or with its Deployment. Nothing else closes it."""
     scored = all(x["tested"] == r["items_registered"] for x in r["scores"].values())
     full = parse(r["window"]["end"]) - parse(r["window"]["start"]) == P["probe_window_max_days"] * 86400 * NS
-    if (r["closed_by"] == "complete" and not scored) or (r["closed_by"] == "time" and not full):
-        raise SvtError("a probe window was closed before its items were scored or its time was up")
+    if (r["closed_by"] == "complete") != scored or (r["closed_by"] == "time" and not full):
+        raise SvtError("a probe window was closed before its items were scored or its time was up, or gives the wrong reason")
 
 
 def sound(result: dict[str, Any]) -> bool:
@@ -82,9 +83,10 @@ def blind_test(correct: int, n: int) -> dict[str, Any]:
     """Can a classifier tell probes from traffic? Pass when its accuracy is provably near chance."""
     if n < P["blind_min_n"]:
         raise SvtError(f"the indistinguishability test needs {P['blind_min_n']} samples, got {n}")
-    _, upper = wilson(Fraction(correct, n), n)
-    return {"accuracy": fmt(Fraction(correct, n)), "upper_95": fmt(upper),
-            "indistinguishable": upper <= dec(Fraction(P["blind_max_accuracy_ppm"], PPM))}
+    lower, upper = wilson(Fraction(correct, n), n)
+    most = Fraction(P["blind_max_accuracy_ppm"], PPM)
+    return {"accuracy": fmt(Fraction(correct, n)), "lower_95": fmt(lower), "upper_95": fmt(upper),
+            "indistinguishable": dec(1 - most) <= lower and upper <= dec(most)}  # always wrong tells as much as always right
 
 
 def _pooled_z(a: tuple[int, int], b: tuple[int, int]) -> Decimal:

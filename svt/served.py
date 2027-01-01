@@ -83,7 +83,7 @@ def check_label(label: dict[str, Any]) -> None:
 
 def qualified(entry: dict[str, Any], label: dict[str, Any], at: int) -> bool:
     """Does this registry entry cover the label's Grade and floor at this moment? Suspensions are judged apart."""
-    if entry["grade"] != label["grade"] or entry["floor_version"] != label["floor_version"]:
+    if any(entry[k] != label[k] for k in ("grade", "floor_version", "open_weights")):
         return False
     return parse(entry["qualified_from"]) <= at < parse(entry["qualified_until"])
 

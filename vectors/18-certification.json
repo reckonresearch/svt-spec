@@ -31,7 +31,7 @@
       "A1"
      ],
      "inputs": {
-      "terms": "c27cce41561c55bfc213edcde28244f556a9882dd77ab8baf31d77b5c398bd65",
+      "terms": "d61413b07262d06484afa85e33e1925c8d7bbac4d96c941c48ce094a430d9bec",
       "seller_log": "3947ee84ebc9cdfff9a78254cb7a5129309ceedf20dd0c401bdf4b59b3bb0e40",
       "buyer_log": "01632fa467e18deb0bff4f0073462001808297e2f9bb81fc2897c2fe47b1d6f3",
       "probe_log": "c1a1e348e57b4d875fcc3e123a3fb615508dbaa9a898ba8d70683b680eb217a9",
@@ -85,7 +85,7 @@
      "signature": {
       "alg": "Ed25519",
       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-      "value": "lQVXhRPBbntlHoaPl8dd-q_KLZRpW5U141Sb1uqEXm5LZSHLDtgEUswxTpbngboy49NmUP4pJ1zmeCN4vjbgBA"
+      "value": "beK9LwAcJ3TqlWnPZ6yPBSO7PlCuiFRwSQuBpENQaIsE7q00RrMWTlHOVIfdjdYyPkjt9fu1238rhMG8HJy6CA"
      }
     },
     "key_list": {
@@ -232,6 +232,7 @@
        },
        "grade": "G2",
        "floor_version": "2027.1",
+       "open_weights": true,
        "qualified_from": "2027-01-05T00:00:00.000000000Z",
        "qualified_until": "2028-01-05T00:00:00.000000000Z",
        "suspensions": []
@@ -544,7 +545,7 @@
     },
     "currency": "USD",
     "inputs": {
-     "terms": "c27cce41561c55bfc213edcde28244f556a9882dd77ab8baf31d77b5c398bd65",
+     "terms": "d61413b07262d06484afa85e33e1925c8d7bbac4d96c941c48ce094a430d9bec",
      "seller_log": "6ee51deb8883dafeb10909e17dc8a4bac1db4dbeda4d060025befb49f91f7f8a",
      "buyer_log": "a8263e8af08c20a3c8af973a3208166e1e567ad44b8970a570b8e13b6a03a050",
      "probe_log": "c1a1e348e57b4d875fcc3e123a3fb615508dbaa9a898ba8d70683b680eb217a9",
@@ -599,7 +600,7 @@
      }
     ],
     "findings": [],
-    "report_digest": "9e60d49a49ae4524ba9c2a751d361487eaf289bfb170ed3d8a24015641e6b7bb"
+    "report_digest": "217c379ab6c739ba9e3ce01e9f923d41dd9d7b73db68bee977fe5d3de0dd4e8e"
    }
   },
   {
@@ -696,6 +697,7 @@
        },
        "grade": "G2",
        "floor_version": "2027.1",
+       "open_weights": true,
        "qualified_from": "2027-01-05T00:00:00.000000000Z",
        "qualified_until": "2028-01-05T00:00:00.000000000Z",
        "suspensions": []
@@ -983,7 +985,7 @@
     }
    },
    "expect": {
-    "report_digest": "9e60d49a49ae4524ba9c2a751d361487eaf289bfb170ed3d8a24015641e6b7bb"
+    "report_digest": "217c379ab6c739ba9e3ce01e9f923d41dd9d7b73db68bee977fe5d3de0dd4e8e"
    }
   },
   {

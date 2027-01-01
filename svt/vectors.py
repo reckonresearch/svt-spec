@@ -42,8 +42,18 @@ def _reasoning(x: dict[str, Any]) -> Any:
             "opens_with_wrong_count": reasoning.verify(root, len(leaves) + 1, i, salt, fingerprint, path, table)}
 
 
+def _valid(doc: dict[str, Any], kind: str) -> dict[str, Any]:
+    """Whatever this implementation produces must pass its own schema. A failure here is a fault, not a refusal."""
+    try:
+        validate(doc, kind)
+    except SvtError as exc:
+        raise AssertionError(f"an invalid {kind} was produced: {exc}") from exc
+    return doc
+
+
 def _reconcile(x: dict[str, Any]) -> Any:
     report = reconcile.reconcile(**x)
+    _valid(report, "svt.reconciliation-report")
     return {**report, "report_digest": canonical.digest(report), "codes": [f["code"] for f in report["findings"]]}
 
 
@@ -72,7 +82,8 @@ def _log(x: dict[str, Any]) -> Any:
 OPS: dict[str, Callable[[dict[str, Any]], Any]] = {
     "classify": _classify,
     "reconcile": _reconcile,
-    "cuw": lambda x: cuw.figure(x["declaration"], **x["bundle"], task_results=x.get("task_results")),
+    "cuw": lambda x: _valid(cuw.figure(x["declaration"], **x["bundle"], task_results=x.get("task_results")),
+                            "svt.cost-of-useful-work-figure"),
     "compare": lambda x: cuw.compare(x["a"], x["b"]),
     "validate": lambda x: _ok(validate, x),
     "parse": lambda x: canonical.loads(x["text"]),

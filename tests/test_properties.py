@@ -15,6 +15,7 @@ from svt import canonical, reasoning
 from svt.errors import SvtError
 from svt.numbers import Z95, fmt, wilson
 from svt.reconcile import reconcile, within_tolerance
+from svt.schema import validate
 from svt.served import OUTCOMES, Context, classify, deployment_id
 
 
@@ -205,3 +206,45 @@ def test_every_reasoning_leaf_opens_and_only_in_its_place():
             assert reasoning.verify(root, n, i, b"s" * 16, fps[i], path, table)
             assert not reasoning.verify(root, n + 1, i, b"s" * 16, fps[i], path, table)
             assert n == 1 or not reasoning.verify(root, n, (i + 1) % n, b"s" * 16, fps[i], path, table)
+
+
+def junk(rng, doc):
+    """The same document with one member removed or replaced by something of another kind, often signed again."""
+    doc = node = copy.deepcopy(doc)
+    while (inner := [k for k, v in node.items() if isinstance(v, dict) and v]) and rng.random() < 0.5:
+        node = node[rng.choice(inner)]
+    if node:
+        k = rng.choice(list(node))
+        if rng.random() < 0.3:
+            del node[k]
+        else:
+            node[k] = rng.choice([None, 7, -1, 1.5, "", "x", [], {}, [1], {"a": 1}, True, "2027-02-30T00:00:00.000000000Z"])
+    if isinstance(doc.get("type"), str) and "issued_at" in doc and rng.random() < 0.7:
+        who = rng.choice(list(bv.KEYS.values()))
+        doc = bv.sign({k: v for k, v in doc.items() if k != "signature"}, who)
+    return doc
+
+
+def test_no_document_in_the_wrong_place_crashes_and_no_party_can_stop_a_settlement():
+    """Every kind of document, whole or damaged, in every place. A party's line or a Seller's notice always leaves a valid report (R-9.19)."""
+    rng = random.Random(9)  # noqa: S311
+    rec, receipt = bv.request("r1", [(1101, 100)])
+    base = bv.bundle((rec, receipt))
+    kinds = [rec, receipt, bv.probe(), bv.label(), bv.change_notice(), bv.key_list(), bv.terms(), bv.rating(), bv.declaration(),
+             bv.task_results(r1=True), bv.fig("1.000000"), reconcile(**base), {}, {"type": 7}, {"type": []}]
+    for _ in range(1500):
+        place, doc = rng.choice(["seller_log", "buyer_log", "notice", "probe_log", "keys", "terms", "label"]), rng.choice(kinds)
+        doc = junk(rng, doc) if rng.random() < 0.8 else doc
+        b = copy.deepcopy(base)
+        if place in ("keys", "terms"):
+            b[place] = doc
+        elif place == "label":
+            b["terms"]["price_label"] = doc
+        elif place == "notice":
+            b["terms"]["material_changes"] = [doc]
+        else:
+            b[place].append(doc)
+        try:
+            validate(reconcile(**b), "svt.reconciliation-report")
+        except SvtError:
+            assert place in ("probe_log", "keys", "terms", "label"), (place, doc)
