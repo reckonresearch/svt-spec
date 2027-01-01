@@ -784,6 +784,11 @@ The *attempted* work is every output token position tested in Section 2, or ever
 
 *S* has a declared basis. `billed` counts the gross charge of every request. If the terms state an amount charged above the total of those, the excess is added as spend not tied to a request. If it is below, every gross charge is scaled by the amount charged over that total. `settled` counts the charge owed (R-9.11). If the amount charged less the refund, plus the additional charge, is below the total owed, every charge owed is scaled by that sum over the total. The amount charged leaves out the reservation fee, which belongs in the declared fixed spend. A figure is refused when the label has a fee and the fixed spend is zero, and every figure prints both, so that a reader can see whether one covers the other. An excluded record adds its gross charge to `billed` and nothing to `settled`, and its tokens count as attempted in both.
 
+Two cautions for readers of a figure:
+
+- *Fixed charges.* Under a take-or-pay contract *S* is the same however much is used. *C* then falls as more work is delivered, though nothing became cheaper. Read it beside the fixed spend and *W* ([The Denominator Problem](https://www.sidney.fyi/papers/the-denominator-problem.pdf), Section 3.3).
+- *Agents.* A figure covers one contract. An agent's task may draw on several, as when one model directs cheaper ones. Its cost is the spend on all of them, the directing model and failed attempts included. In one small study of 11 coding tasks, the directing model cost 6.1 times what the workers did, with a 95% interval of 2.8 to 24 ([The Oversight Tax](https://www.sidney.fyi/papers/01-the-oversight-tax-positioning.pdf), Section 2.3).
+
 **R-11.2** When *W* is zero, *C* MUST be reported as undefined, and never as zero or as a large number. `[II.8 · meter · computed]`
 
 **R-11.3** A figure MUST rest on a signed `figure-declaration` issued before the window opens, and MUST cover every request in the settlement. Results MUST be reported for each group and in aggregate. Groups are the tags the declaration names, as the Buyer signed them in each request. Every other request, an excluded or unrecorded one included, is in the group `other`. `[II.10 · seller, buyer, meter · computed]`
@@ -1085,6 +1090,8 @@ The nine problems come from the paper. Each has its current answer and its statu
 | 8 | Metering without reading content | Two signed logs, with unmarked probes to judge between them (Sections 8 to 10). A loss that strikes one Buyer and no probe cannot be proved, and a receipt that asks for more than the limit gets nothing. Without sound probes a Buyer can deny delivery. A Seller that states up to 1% too many tokens is not seen, and one that inserts a first token is seen only by reading an answer. A Buyer that disputes honest delivery pays for the reconstruction when sound probes hold the traffic, and the Seller pays when none do (R-9.10). A Buyer that carries probes knows them, and only its word keeps that from the Seller. Not yet run in the field | **Partial** |
 | 9 | Reservation and readiness | A reservation fee beside the token price, with availability as a term of the fee (Section 9) | **Addressed** |
 
+One question lies outside the nine. This Specification measures work after it is delivered. What a placement will deliver, asked before a contract is signed, needs a model of performance and not a unit ([The Denominator Problem](https://www.sidney.fyi/papers/the-denominator-problem.pdf), Section 10.4). **Open.**
+
 ---
 
 ## 24. What would falsify this specification
@@ -1232,6 +1239,8 @@ Tier 1 is primary material from the party that sets the rule or makes the claim.
 | 3 | [Goodput Is Not a Unit of Account v1.0](https://github.com/reckonresearch/compute-constitution/blob/main/papers/goodput-is-not-a-unit-of-account.md) | Probe rate, error rate, open problems, studies |
 | 3 | [The Missing Meter, Appendix A](https://themissingmeter.org/downloads/The_Missing_Meter.pdf) ([site](https://themissingmeter.org)) | First draft of the unit; basis of Article II, Sections 8 to 10 and 12, and so of Sections 11, 12 and 14 here |
 | 3 | [The Mismatch Tax v1.2](https://www.sidney.fyi/papers/the-mismatch-tax.pdf) | Basis of Article II, Section 11, and so of the layers in Section 13 |
+| 3 | [The Denominator Problem](https://www.sidney.fyi/papers/the-denominator-problem.pdf) | Fixed charges in Section 11; forecasting in Section 23 |
+| 3 | [The Oversight Tax](https://www.sidney.fyi/papers/01-the-oversight-tax-positioning.pdf) and its methods paper, [The Meter and the Brake](https://www.sidney.fyi/papers/02-reckon-methodology-and-results.pdf) | Cost of a directing model in Section 11 |
 | 1 | RFC 2119, RFC 8174, RFC 3339, RFC 8785, RFC 8032 | Key words, timestamps, canonical JSON, Ed25519 |
 | 1 | [MLCommons inference rules](https://github.com/mlcommons/inference_policies/blob/master/inference_rules.adoc), commit d3eba2f | Latency limits, 99% accuracy gate, panel models, GPQA Diamond in a serving benchmark |
 | 1 | [MLCommons, LLM benchmarks in Inference v5.0](https://mlcommons.org/?p=2670) | 9,400-token mean input of Llama 3.1 405B |

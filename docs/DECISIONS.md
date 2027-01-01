@@ -209,3 +209,26 @@ R-20.6 closes the last row: the publisher may not withdraw or shorten an entry. 
 | Never settle again | A party whose counterpart's document came first, and a Seller loses a stream that outlasted the hour |
 | Settle again on everything known by then | A party that holds back one record until a probe result, a suspension or a notice comes out that it likes |
 | Settle again with the late records and a newer key list only (chosen) | A Buyer that reads the published loss rate and only then sends a receipt that asks for as much as the limit of R-9.9 allows. It gains at most twice what the probes saw lost, as it could have by guessing. A late `fail` has to be raised in a dispute |
+
+## D36. What came from three later papers
+
+None of the three sets a rule here. Each was read in full on January 1, 2027, and compared with the text.
+
+[The Denominator Problem](https://www.sidney.fyi/papers/the-denominator-problem.pdf) restates Appendix A of The Missing Meter and names six clauses that a contract for delivered work would need (Section 8.3).
+
+| Clause | Here |
+| --- | --- |
+| Declared service classes | Section 3. Each token is tested on its own, where the paper uses percentiles (D33) |
+| A declared quality floor, with the share tested | Section 6 and R-11.9 |
+| Spend shown on a reserved-share and a token-share basis | **Not carried over**, as in D33 |
+| A window that is stationary | R-11.8. The ratio of window length to 99th-percentile latency is **not carried over**, as in D33 |
+| No comparison of token prices across models | Section 12 |
+| Measurement not commissioned by the party measured | Section 18 |
+
+The paper proposes a fixed floor with settlement for delivered work above it (Section 8.2). A reservation fee beside the price per Served Token has that form. Training has no denominator in either text.
+
+[The Meter and the Brake](https://www.sidney.fyi/papers/02-reckon-methodology-and-results.pdf) gives a served-token cost in equation (1) that counts all the output tokens of a call when the call's latency is within one target. **This Specification differs:** it tests every token against its own limit (R-3.3), and a late first token fails the whole request (R-3.2). The two can give different counts for the same call. A figure from that equation is not a count of Served Tokens under v1.0.
+
+[The Oversight Tax](https://www.sidney.fyi/papers/01-the-oversight-tax-positioning.pdf) measures what a model spends directing others. The figure is quoted in Section 11 as a caution. It comes from 11 small tasks, one harness and one provider, and the author builds the software it measures.
+
+The two papers' runtime for agents, its budget ledger, loop breaker and security gate, is outside the scope of a unit of account.

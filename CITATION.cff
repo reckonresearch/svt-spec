@@ -27,3 +27,18 @@ references:
     authors: [{family-names: Scott, given-names: Sidney}]
     year: 2026
     url: "https://www.sidney.fyi/papers/the-mismatch-tax.pdf"
+  - type: article
+    title: "The Denominator Problem: Compute Commitments and Delivered Work"
+    authors: [{family-names: Scott, given-names: Sidney}]
+    year: 2026
+    url: "https://www.sidney.fyi/papers/the-denominator-problem.pdf"
+  - type: article
+    title: "The Oversight Tax: Self-Monitoring and Hard Budget Limits for Autonomous Coding Agents"
+    authors: [{family-names: Scott, given-names: Sidney}]
+    year: 2026
+    url: "https://www.sidney.fyi/papers/01-the-oversight-tax-positioning.pdf"
+  - type: article
+    title: "The Meter and the Brake: A Two-Tier Economic Runtime for Autonomous Coding Agents"
+    authors: [{family-names: Scott, given-names: Sidney}]
+    year: 2026
+    url: "https://www.sidney.fyi/papers/02-reckon-methodology-and-results.pdf"

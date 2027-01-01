@@ -6,7 +6,7 @@
   "creators": [{"name": "Scott, Sidney", "affiliation": "Reckon Research"}],
   "license": "cc-by-4.0",
   "keywords": ["AI compute", "served token", "unit of account", "inference", "metering", "settlement", "standards", "goodput"],
-  "related_identifiers": [{"identifier": "https://github.com/reckonresearch/compute-constitution", "relation": "isSupplementTo", "scheme": "url"}, {"identifier": "https://themissingmeter.org/downloads/The_Missing_Meter.pdf", "relation": "isDerivedFrom", "scheme": "url"}, {"identifier": "https://www.sidney.fyi/papers/the-mismatch-tax.pdf", "relation": "references", "scheme": "url"}],
+  "related_identifiers": [{"identifier": "https://github.com/reckonresearch/compute-constitution", "relation": "isSupplementTo", "scheme": "url"}, {"identifier": "https://themissingmeter.org/downloads/The_Missing_Meter.pdf", "relation": "isDerivedFrom", "scheme": "url"}, {"identifier": "https://www.sidney.fyi/papers/the-mismatch-tax.pdf", "relation": "references", "scheme": "url"}, {"identifier": "https://www.sidney.fyi/papers/the-denominator-problem.pdf", "relation": "references", "scheme": "url"}, {"identifier": "https://www.sidney.fyi/papers/01-the-oversight-tax-positioning.pdf", "relation": "references", "scheme": "url"}, {"identifier": "https://www.sidney.fyi/papers/02-reckon-methodology-and-results.pdf", "relation": "references", "scheme": "url"}],
   "language": "eng",
   "version": "1.0.0"
 }
