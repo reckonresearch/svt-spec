@@ -1761,6 +1761,14 @@ def round19() -> None:
     for title, mine in (("an unreadable revocation", {**buyer, "revoked_at": "soon"}), ("no end", {k: v for k, v in buyer.items() if k != "not_after"}), ("an unreadable end", {**buyer, "not_after": 7}),
                         ("an end before its start", {**buyer, "not_after": jan(1)}), ("a proof that is a number", {**buyer, "revoked_at": jan(14), "invalid_from": jan(1), "proof": 7})):
         add("R-9.19", f"A Buyer cannot void its bill by an entry with {title}", "reconcile", listed(mine), fault, "R-20.3")
+    def deep(n: int) -> Any:
+        return [deep(n - 1)] if n else 1
+
+    for levels in (61, 62, 63, 64, 70):
+        add("R-9.19", f"An entry of {levels + 1} levels stops nothing", "reconcile", listed(buyer, {"x": deep(levels)}), fault, "R-8.1")
+    missing = resign(rec, received_at="garbage", issued_at="garbage")
+    add("R-9.18", "A countersigned request whose only record belongs to no period", "reconcile", bundle((missing, receipt)), {"refund": "0.000000", "requests": [], "codes": ["LINE_UNPLACED"]}, "R-8.3")
+    add("R-8.1", "An integer of 5,000 digits can be read, and has no canonical form", "canonicalize", {"json": "[" + "9" * 5000 + "]"}, refuse("2^53"))
     add("R-9.19", "A revocation in a second entry is ignored", "reconcile", listed(buyer, {**buyer, "revoked_at": jan(6), "invalid_from": jan(6)}), fault, "R-20.3")
     add("R-9.19", "An owner that is no name makes an entry useless", "reconcile", listed({**buyer, "owner": 7}), {"counts": {"governing": 0}, "refund": "0.005400"})
     add("R-9.19", "A later minor version may add members to the list and its entries", "reconcile", {**bundle((rec, receipt)), "keys": {**keys, "spec_version": "1.1.0", "note": "x", "keys": [{**k, "region": "x"} for k in keys["keys"]]}},

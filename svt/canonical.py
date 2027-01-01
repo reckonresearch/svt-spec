@@ -111,11 +111,18 @@ def _float(text: str) -> float | int:
     return int(x) if x.is_integer() and abs(x) <= MAX_SAFE_INTEGER else x
 
 
+def _int(text: str) -> int:
+    """Python refuses to read an integer of more than 4,300 digits, which would make the whole file unreadable.
+    Any integer past 2^53 - 1 has no canonical form, so a stand-in of that kind has the same effect."""
+    return int(text) if len(text) <= 20 else 2**64
+
+
 def loads(text: str | bytes) -> Any:
     """Parse JSON in UTF-8, rejecting duplicate keys, non-finite numbers and a byte order mark."""
     try:
         text = text.decode("utf-8") if isinstance(text, bytes) else text
-        return json.loads(text, object_pairs_hook=_no_duplicates, parse_constant=_reject_constant, parse_float=_float)
+        return json.loads(text, object_pairs_hook=_no_duplicates, parse_constant=_reject_constant, parse_float=_float,
+                          parse_int=_int)
     except CanonicalError:
         raise
     except (ValueError, RecursionError) as exc:  # bad JSON, bad UTF-8, thousands of digits, deep nesting

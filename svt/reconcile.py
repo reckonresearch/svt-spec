@@ -196,7 +196,7 @@ def usable_keys(keys: dict[str, Any], terms: dict[str, Any]) -> tuple[dict[str, 
     bad = 0
     for k in keys["keys"]:
         try:
-            digest(k)
+            digest({"keys": [k]})  # inside the list, where it is two levels deeper
         except SvtError:
             bad += 1
             continue

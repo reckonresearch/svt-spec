@@ -437,7 +437,7 @@ The inputs are the settlement terms, the key list, the Seller's log, the Buyer's
 
 - A line of the Seller's log that names this contract, and no request or no time by which to place it, is reported once as `LINE_UNPLACED`. It claims nothing. If the Seller invoiced for it, the terms state the amount charged (R-9.8), and the money comes back that way.
 - A line that is not of this contract, or whose `request_id` is not a string or is empty, is left out.
-- A record belongs to the period that holds its `received_at`. One with no readable `received_at` belongs to the period that holds its `issued_at`. One with neither belongs to no period and is reported as `LINE_UNPLACED`. If it names a request, it still conflicts with another record of that request (R-9.1).
+- A record belongs to the period that holds its `received_at`. One with no readable `received_at` belongs to the period that holds its `issued_at`. One with neither belongs to no period and is reported as `LINE_UNPLACED`. If it names a request, it still conflicts with another record of that request (R-9.1), and a countersignature for that request is not reported as `SELLER_RECORD_MISSING`.
 - A countersignature goes with the record of the same request ID. With no such record among this contract's lines in the Seller's log, it belongs to the period that holds its `issued_at`, and to this one if that cannot be read. Conflicting ones belong here if any of them does.
 
 Exact copies then count once, in every log. An invalid countersignature is treated as absent, and so are two that conflict. A request is *usable* when its record is not excluded.
@@ -553,13 +553,13 @@ Disputes follow Article VII, Section 5.
 - *Any of them:* it is a document of another type, or fails its schema, or fails its signature if it is signed. The entries of the key list are left out of this test
 - *Price label:* R-3.1 or R-5.3 refuses it; its `deployment_id` is not the hash of its six fields; it follows a version of this Specification that the Meter does not implement; it names another Seller or an unknown floor version; its UTC issue date is before that floor version was published or more than 12 months after
 - *Terms:* they follow another version than the label; the period is empty, began before the label was issued (R-8.7) or was settled before it closed (R-9.18); a registry entry has an identifier that is not the hash of its six fields, or lasts for no time or more than 366 days, or names another Seller; a suspension ends no later than it begins
-- *Key list:* it was issued after `settled_at`. It may follow any 1.x version
+- *Key list:* it is not JSON or repeats a key within any object (R-1.3), or was issued after `settled_at`. It may follow any 1.x version
 
 The schema test of the key list leaves out its entries, which are read one by one. A member that the schemas do not name is ignored, so a list of a later 1.x version serves an older contract. A fault in an entry must not void what its key signed wherever the entry can still be read, because a key's owner could then erase its own debts:
 
 | Entry of the key list | What a settlement does |
 | --- | --- |
-| Has no canonical form | Drops it. The list's digest is taken without it |
+| Has no canonical form where it stands, two levels inside the list (R-8.1) | Drops it. The list's digest is taken without it |
 | `key_id`, `public_key`, `owner`, `role` or `not_before` is missing or does not fit the schema; `key_id` is not the hash of the key; or R-8.2 refuses the key | Ignores it |
 | `not_after` is missing, unreadable, no later than `not_before`, or more than 366 days after it | Takes the key as valid for 366 days |
 | `revoked_at` is missing or unreadable | Takes the key as not revoked, whatever `invalid_from` and `proof` say |
