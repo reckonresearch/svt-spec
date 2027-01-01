@@ -1054,6 +1054,8 @@ Without this, a Buyer could erase a bill by having its own entry shortened or wi
 
 The Schedule begins energy disclosure with version 1.1. The fields are defined now so that records need no new format: `energy_j` in the token record (joules for the request at the rented unit's power input), and `energy_j_per_thousand_svt` in the price label.
 
+`energy_j` for one request is a share of what the unit drew for all the requests it served together. It is an allocation and not a measurement, and the rule used to allocate changes it. What a power meter can show is the energy of the unit over a window. Version 1.1 is planned on that basis ([DECISIONS](docs/DECISIONS.md), D38).
+
 **R-21.1** In version 1.0 the two fields are optional. A document MUST NOT be refused because an energy field is absent, null or filled with a valid value. `[IV.1 · seller, meter, venue, administrator · schema]`
 
 ---
@@ -1087,7 +1089,7 @@ The nine problems come from the paper. Each has its current answer and its statu
 | # | Problem | Answer in v1.0 | Status |
 | --- | --- | --- | --- |
 | 1 | Training output | None. The candidate is a trained token: one token of training data consumed in a step that reaches a durable checkpoint within a declared step time, with loss parity as the floor | **Open** |
-| 2 | Cost of checking the floor | Sampled probes with a stated error rate (Section 10). At 1,000 items per suite they miss scores less than 3.8 to 4.7 points below the threshold, and drops of less than 4.1 to 5.4 points from the undamaged model, so a light quantization can pass. Closed weights are tested against the threshold alone. Each window risks a false alarm, and the risk adds up over many windows. Whether sealed test items can pass for live traffic when the text is visible (R-10.4) is not yet known. The hash tree of Section 4 proves a count and not usefulness | **Partial** |
+| 2 | Cost of checking the floor | Sampled probes with a stated error rate (Section 10). At 1,000 items per suite they miss scores less than 3.8 to 4.7 points below the threshold, and drops of less than 4.1 to 5.4 points from the undamaged model, so a light quantization can pass. One study finds about 2.5 points lost per step from 16-bit to 8-bit to 4-bit, averaged over three suites ([Intelligence per Watt](https://arxiv.org/abs/2511.07885v7), Appendix E.5). At the minimum sample the first step would usually pass and the second is at the edge. Closed weights are tested against the threshold alone. Each window risks a false alarm, and the risk adds up over many windows. Whether sealed test items can pass for live traffic when the text is visible (R-10.4) is not yet known. The hash tree of Section 4 proves a count and not usefulness | **Partial** |
 | 3 | Input and prefill | Published weights in two context bands (Section 5), set from list prices until a prefill study measures cost | **Addressed**, values provisional |
 | 4 | Tokenizer inflation | A byte-based reference tokenizer with measured language bands (Section 7). Code and mixed-language text have no band of their own | **Addressed**, values provisional |
 | 5 | Fungibility across models | Three Grades on three public suites, with the price per Compliant Task governing across models (Sections 6 and 12). Whether three suites capture what Buyers value is untested | **Partial** |
@@ -1258,6 +1260,8 @@ Tier 1 is primary material from the party that sets the rule or makes the claim.
 | 1 | [Meta, Llama 3.3 model card](https://build.nvidia.com/meta/llama-3_3-70b-instruct.md); [DeepSeek-V3.2 report](https://arxiv.org/pdf/2512.02556) | Grade anchors |
 | 1 | Universal Declaration of Human Rights, npm `udhr` 6.0.0 | Language bands |
 | 2 | [Babbage Research, The GPU Hour Is the Wrong Unit of Compute](https://www.babbageindex.com/research/gpu-hour-wrong-unit), October 3, 2026. The publisher sells compute price indices | Use and limits of a rating in Section 15 |
+| 2 | [Intelligence per Watt, Saad-Falcon, Narayan et al.](https://arxiv.org/abs/2511.07885v7), version 7, October 2026, with its [open-source harness](https://github.com/HazyResearch/intelligence-per-watt) | Loss from quantization in Section 23; plan for energy in Section 21 |
+| 2 | [Joules-to-GDP, Zeinali, Saad-Falcon, Narayan et al.](https://arxiv.org/abs/2610.30858v2), version 2, November 2026 | Plan for energy in Section 21 |
 | 2 | [CoIn, Sun et al.](https://arxiv.org/pdf/2505.13778) | Reasoning Token commitment |
 | 2 | [TOPLOC, ICML 2025](https://proceedings.mlr.press/v267/ong25a.html) | Evidence for A2 |
 | 2 | [DistServe, OSDI 2024](https://arxiv.org/pdf/2401.09670) | Goodput definition and 90% goal |

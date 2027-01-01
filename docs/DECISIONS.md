@@ -273,3 +273,17 @@ The total is the sum of weight times score, over 5.
 | The Buyer until the body is seated, then the body from dues (chosen) | 5 | 5 | 5 | 4 | 97 |
 
 A Seller's fee that passes through the charter body is still a Seller's money paid for a measurement, and rating agencies show where that leads. Dues are equal within a class and do not follow results (Article XIII, Sections 1 and 3). The lot keeps a Seller from shopping for a lenient Meter. Only the first test of a Deployment in each floor version is paid from dues, so nobody can empty the fund by asking again. What it costs: the first Buyer pays for a result that later Buyers read for free. Sharing the fee softens that, and it ends when the body is seated.
+
+## D38. What energy disclosure in version 1.1 has to settle
+
+**Plan, open for comment. No rule in v1.0 depends on it.** Two papers from one Stanford group measured the energy of inference at scale. Both were read on January 1, 2027. Their figures of merit, accuracy per watt or per joule and net value per joule, rank systems. They do not add up across a fleet and cannot be invoiced, so they stand beside the Served Token and do not replace it. Their measurements show where a disclosure rule would fail.
+
+| Question | Evidence | Plan for v1.1 |
+| --- | --- | --- |
+| What is measured | [Intelligence per Watt](https://arxiv.org/abs/2511.07885v7) reads the accelerator alone on NVIDIA and AMD. [Joules-to-GDP](https://arxiv.org/abs/2610.30858v2) adds processor and memory, and leaves out the facility | The whole rented unit at its power input, as Section 21 already says. Facility overhead is stated apart |
+| How well | Software telemetry can be off by 10% to 15% (Intelligence per Watt, Section 3.2) | A disclosure names its instrument and its error. Software readings are labeled as such |
+| Per request or per window | With 20 requests at once, two fair ways to divide the same energy changed the rank of 8 of 13 job categories by net value per joule, and the leader by time saved (Joules-to-GDP, Appendix F) | Energy of the window over Served Tokens of the window. No settlement rests on `energy_j` of one request |
+| At what load | On one B200, energy per query fell about 12 to 20 times from 1 request at a time to 64 (Intelligence per Watt, Appendix E.9) | The offered load is stated, as for every figure (R-11.9) |
+| What work counts | Joules-to-GDP charges the energy of failed and timed-out runs to the work that succeeded | The same: all energy in the numerator, only Served Tokens in the denominator, as for cost (R-11.1) |
+
+The formula would be: joules per thousand Served Tokens = 1,000 × energy of the unit in the window / Served Tokens in the window, by Grade and Service Class, as Article IV, Section 1, item 9 asks.

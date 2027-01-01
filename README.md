@@ -136,6 +136,7 @@ See [CITATION.cff](CITATION.cff).
 - [The Compute Constitution](https://github.com/reckonresearch/compute-constitution), which governs this Specification.
 - [The Missing Meter](https://themissingmeter.org) ([PDF](https://themissingmeter.org/downloads/The_Missing_Meter.pdf)), whose Appendix A is the first draft of the unit. [DECISIONS](docs/DECISIONS.md), D33, lists what was kept, changed and left out.
 - [The GPU Hour Is the Wrong Unit of Compute](https://www.babbageindex.com/research/gpu-hour-wrong-unit) (Babbage Research, October 2026), which argues from an index publisher's side for a denominator of work that meets a quality threshold and a deadline.
+- [Intelligence per Watt](https://arxiv.org/abs/2511.07885v7) and [Joules-to-GDP](https://arxiv.org/abs/2610.30858v2) (Stanford University and co-authors), which measure what intelligence costs in energy. [DECISIONS](docs/DECISIONS.md), D38, draws on them for the energy disclosure of version 1.1.
 - [The Mismatch Tax](https://www.sidney.fyi/papers/the-mismatch-tax.pdf), on which the accounting of loss in Section 13 is based.
 - [The Denominator Problem](https://www.sidney.fyi/papers/the-denominator-problem.pdf), [The Oversight Tax](https://www.sidney.fyi/papers/01-the-oversight-tax-positioning.pdf) and [The Meter and the Brake](https://www.sidney.fyi/papers/02-reckon-methodology-and-results.pdf), which set no rule here. [DECISIONS](docs/DECISIONS.md), D36, says where they agree with this text and where they differ.
 
