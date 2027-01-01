@@ -1,6 +1,7 @@
 """Section 9: reconcile the Seller's and the Buyer's records, settle the count, compute refunds."""
 from __future__ import annotations
 
+import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from fractions import Fraction
@@ -144,7 +145,7 @@ def _check_edition(doc: dict[str, Any], terms: dict[str, Any]) -> None:
 
 def check_record(rec: dict[str, Any], terms: dict[str, Any], keys: dict[str, Any], priced: str) -> None:
     """Raise unless this Seller record may be used in settlement (R-9.1). `priced` is the digest of the label."""
-    validate(rec)
+    validate(rec, "svt.token-record")
     verify(rec, keys, role="seller", owner=terms["seller_id"])
     _check_edition(rec, terms)
     label = terms["price_label"]
@@ -185,7 +186,7 @@ def closes_at(terms: dict[str, Any]) -> int:
 
 
 def check_receipt(receipt: dict[str, Any], terms: dict[str, Any], keys: dict[str, Any]) -> None:
-    validate(receipt)
+    validate(receipt, "svt.countersignature")
     verify(receipt, keys, role="buyer", owner=terms["buyer_id"])
     _check_edition(receipt, terms)
     _check_clock(receipt)
@@ -244,32 +245,47 @@ def _excluded(rid: str, docs: list[dict[str, Any]], terms: dict[str, Any]) -> Re
     return Request(rid, claimed, gross, min((t for t in (_time(d, "received_at") for d in docs) if t is not None), default=None))
 
 
+def _deployment_ends(terms: dict[str, Any]) -> tuple[set[int], set[int]]:
+    """When the label's Deployment ended: as known beforehand, and in fact. A late notice ends it and was not known."""
+    label = terms["price_label"]
+    notices = [n for n in terms["material_changes"] if n["from_deployment_id"] == label["deployment_id"]]
+    entries = [(parse(e["qualified_from"]), parse(e["qualified_until"])) for e in terms["registry"]
+               if all(e[k] == label[k] for k in ("deployment_id", "grade", "floor_version"))]
+    expired = {until for _, until in entries if not any(a <= until < b for a, b in entries)}
+    timely = {parse(n["effective_at"]) for n in notices if parse(n["issued_at"]) < parse(n["effective_at"])}
+    return expired | timely, expired | {parse(n["effective_at"]) for n in notices}
+
+
 def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[str, Any]) -> list[dict[str, Any]]:
     """Probe results on this Seller, with their verdicts. `own` marks those on this Deployment."""
     label, out = terms["price_label"], []
+    announced, ends = _deployment_ends(terms)
     if len(_digests(probe_log)) != len(probe_log):
         raise SvtError("a line of the probe log is not a document")
     for pr in _distinct(probe_log):
-        if pr.get("spec_version") != label["spec_version"]:
+        version = pr.get("spec_version")
+        if (pr.get("type") == "svt.probe-result" and isinstance(version, str) and version != label["spec_version"]
+                and re.fullmatch(r"(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}", version, re.ASCII)):
             continue  # the Meter publishes each result in the version of every contract it bears on (R-9.17)
-        validate(pr)
+        validate(pr, "svt.probe-result")
         verify(pr, keys, role="meter", owner=pr["meter"]["operator_id"])
         check_result(pr)
         if max(parse(pr["issued_at"]), parse(pr["window"]["end"])) > parse(terms["settled_at"]):
             raise SvtError("a probe result was not out when the period was settled")
         if pr["seller_id"] != terms["seller_id"]:
             continue
-        if pr["closed_by"] == "deployment_ended" and pr["deployment_id"] == label["deployment_id"]:
-            ends = {n["effective_at"] for n in terms["material_changes"] if n["from_deployment_id"] == label["deployment_id"]}
-            ends |= {e["qualified_until"] for e in terms["registry"] if e["deployment_id"] == label["deployment_id"]}
-            if parse(pr["window"]["end"]) not in {parse(t) for t in ends}:
+        opened, closed = parse(pr["window"]["start"]), parse(pr["window"]["end"])
+        if own := pr["deployment_id"] == label["deployment_id"]:
+            if pr["closed_by"] == "deployment_ended" and closed not in announced:
                 raise SvtError("a probe window was closed for the end of a Deployment that did not end then")
+            if label["open_weights"] and any(x["reference_passed"] is None for x in pr["scores"].values()):
+                raise SvtError("a probe result on open weights has no reference score")
+            closed = min([closed, *(t for t in ends if opened < t)])  # it says nothing about what came after its Deployment
         same_floor = pr["grade"] == label["grade"] and pr["floor_version"] == label["floor_version"]
         logged, got = pr["delivery"]["tokens_logged"], pr["delivery"]["tokens_received"]
         heard = sound(pr)  # only such probes speak for delivery and time
         apart = heard and not within_tolerance(logged, got)
-        out.append({"start": parse(pr["window"]["start"]), "end": parse(pr["window"]["end"]), "doc": pr,
-                    "own": pr["deployment_id"] == label["deployment_id"],
+        out.append({"start": opened, "end": closed, "doc": pr, "own": own,
                     "heard": heard, "verdict": verdict(pr) if same_floor else "insufficient",
                     "loss": Fraction(logged - got, logged) if apart and got < logged else Fraction(0),
                     "unlogged": (Fraction(got - logged, logged) if logged else Fraction(1)) if apart and got > logged else Fraction(0)})
@@ -297,8 +313,8 @@ def _is_qualified(terms: dict[str, Any], windows: list[dict[str, Any]], changes:
 def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: list[dict[str, Any]],
          probe_log: list[dict[str, Any]], keys: dict[str, Any]) -> Settlement:
     """Steps 1 to 3: validate every document, pair the logs, and apply Section 2 three times."""
-    validate(terms)
-    validate(keys)
+    validate(terms, "svt.settlement-terms")
+    validate(keys, "svt.key-list")
     label = terms["price_label"]
     verify(label, keys, role="seller", owner=terms["seller_id"])
     if label["spec_version"] != SPEC_VERSION:
@@ -324,6 +340,7 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
     changes, late = [], False
     for notice in terms["material_changes"]:
         verify(notice, keys, role="seller", owner=terms["seller_id"])
+        _check_edition(notice, terms)
         if notice["seller_id"] != terms["seller_id"]:
             raise SvtError("a Material Change notice names another Seller")
         if notice["from_deployment_id"] == label["deployment_id"]:
@@ -342,9 +359,16 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
     if late:
         out.find("MATERIAL_CHANGE_LATE", "", "a Material Change was announced after it took effect")
 
+    def named(doc: dict[str, Any]) -> bool:
+        return isinstance(doc.get("request_id"), str) and bool(doc["request_id"])
+
+    if any(d.get("contract_id") == terms["contract_id"] and not named(d) for d in _distinct(seller_log)):
+        out.find("LINE_WITHOUT_REQUEST_ID", "", "a line of the Seller's log names this contract and no request")
+    if any(w["verdict"] == "insufficient" and w["doc"]["closed_by"] != "complete" and w["start"] < end and start < w["end"] for w in own):
+        out.find("PROBE_WINDOW_UNFINISHED", "", "a probe window ended before its registered items were scored")
+
     def ours(log: list[dict[str, Any]]) -> list[dict[str, Any]]:
-        return [d for d in _distinct(log) if d.get("contract_id") == terms["contract_id"]
-                and isinstance(d.get("request_id"), str) and d["request_id"]]
+        return [d for d in _distinct(log) if d.get("contract_id") == terms["contract_id"] and named(d)]
 
     def inside(doc: dict[str, Any], name: str) -> bool:
         t = _time(doc, name)
@@ -615,7 +639,7 @@ def reconcile(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log
 
 def check_settleable(report: dict[str, Any], keys: dict[str, Any], certificates: list[str]) -> None:
     """A report settles a contract only when a certified Meter has signed it."""
-    validate(report)
+    validate(report, "svt.reconciliation-report")
     if report["meter"]["certificate"] not in certificates:
         raise SvtError(f"meter certificate {report['meter']['certificate']} is not on the public register")
     verify(report, keys, role="meter", owner=report["meter"]["operator_id"])

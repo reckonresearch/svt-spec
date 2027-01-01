@@ -34,7 +34,7 @@
       "terms": "c27cce41561c55bfc213edcde28244f556a9882dd77ab8baf31d77b5c398bd65",
       "seller_log": "3947ee84ebc9cdfff9a78254cb7a5129309ceedf20dd0c401bdf4b59b3bb0e40",
       "buyer_log": "01632fa467e18deb0bff4f0073462001808297e2f9bb81fc2897c2fe47b1d6f3",
-      "probe_log": "15fbfdae1091f0420ef3b6f0967b629ff159c8d2a63f0d66902185986c086dea",
+      "probe_log": "c1a1e348e57b4d875fcc3e123a3fb615508dbaa9a898ba8d70683b680eb217a9",
       "key_list": "63edad19880ffd7140a7220b758ba5ec11627f235c31e50b42a28fa4ca645200"
      },
      "counts": {
@@ -85,7 +85,7 @@
      "signature": {
       "alg": "Ed25519",
       "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-      "value": "0INwMNX4-nBbeSVBtJoqOAqhaDg6-7JLKDTntPRwrWw-8ES40FUF2eETl_hJtW1CRgGcbP5s549BRh5x9x_1AQ"
+      "value": "lQVXhRPBbntlHoaPl8dd-q_KLZRpW5U141Sb1uqEXm5LZSHLDtgEUswxTpbngboy49NmUP4pJ1zmeCN4vjbgBA"
      }
     },
     "key_list": {
@@ -464,11 +464,16 @@
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
       "closed_by": "complete",
+      "reference_runs": 4,
+      "blind_control": {
+       "correct": 2000,
+       "samples": 2000
+      },
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
+       "value": "KYnwTK-R-w_b0d6yBdC1EDC8u4UwKBI3VpTB-uz9wEFk3Y_2QiBwuNeoQ2QbRxCbj18YrMZQx0frSit93YnBDQ"
       }
      }
     ],
@@ -542,7 +547,7 @@
      "terms": "c27cce41561c55bfc213edcde28244f556a9882dd77ab8baf31d77b5c398bd65",
      "seller_log": "6ee51deb8883dafeb10909e17dc8a4bac1db4dbeda4d060025befb49f91f7f8a",
      "buyer_log": "a8263e8af08c20a3c8af973a3208166e1e567ad44b8970a570b8e13b6a03a050",
-     "probe_log": "15fbfdae1091f0420ef3b6f0967b629ff159c8d2a63f0d66902185986c086dea",
+     "probe_log": "c1a1e348e57b4d875fcc3e123a3fb615508dbaa9a898ba8d70683b680eb217a9",
      "key_list": "63edad19880ffd7140a7220b758ba5ec11627f235c31e50b42a28fa4ca645200"
     },
     "counts": {
@@ -594,7 +599,7 @@
      }
     ],
     "findings": [],
-    "report_digest": "7952d07690bb5e6f04d4e87f3c2b1eb1455808bc621b01845be894f9976ca079"
+    "report_digest": "9e60d49a49ae4524ba9c2a751d361487eaf289bfb170ed3d8a24015641e6b7bb"
    }
   },
   {
@@ -923,11 +928,16 @@
       "preregistration": "https://example.org/prereg/1",
       "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
       "closed_by": "complete",
+      "reference_runs": 4,
+      "blind_control": {
+       "correct": 2000,
+       "samples": 2000
+      },
       "items_registered": 1000,
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-       "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
+       "value": "KYnwTK-R-w_b0d6yBdC1EDC8u4UwKBI3VpTB-uz9wEFk3Y_2QiBwuNeoQ2QbRxCbj18YrMZQx0frSit93YnBDQ"
       }
      }
     ],
@@ -973,7 +983,7 @@
     }
    },
    "expect": {
-    "report_digest": "7952d07690bb5e6f04d4e87f3c2b1eb1455808bc621b01845be894f9976ca079"
+    "report_digest": "9e60d49a49ae4524ba9c2a751d361487eaf289bfb170ed3d8a24015641e6b7bb"
    }
   },
   {
@@ -1423,11 +1433,16 @@
     "integrity": null,
     "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
     "closed_by": "complete",
+    "reference_runs": 4,
+    "blind_control": {
+     "correct": 2000,
+     "samples": 2000
+    },
     "items_registered": 1000,
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
+     "value": "KYnwTK-R-w_b0d6yBdC1EDC8u4UwKBI3VpTB-uz9wEFk3Y_2QiBwuNeoQ2QbRxCbj18YrMZQx0frSit93YnBDQ"
     }
    },
    "expect": {
@@ -1495,11 +1510,16 @@
     "preregistration": "https://example.org/prereg/1",
     "schedule_digest": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
     "closed_by": "complete",
+    "reference_runs": 4,
+    "blind_control": {
+     "correct": 2000,
+     "samples": 2000
+    },
     "items_registered": 1000,
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "-o94CoWB4xUdXRYIEVgUFBkmmGcOTOTGpgAL-Qg6TlnNZkXezLqorYzoKHuKBOQs7vkQxxj_v3zTQBrrox2pCw"
+     "value": "KYnwTK-R-w_b0d6yBdC1EDC8u4UwKBI3VpTB-uz9wEFk3Y_2QiBwuNeoQ2QbRxCbj18YrMZQx0frSit93YnBDQ"
     }
    },
    "expect": {

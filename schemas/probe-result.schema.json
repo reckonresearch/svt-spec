@@ -28,7 +28,9 @@
     "timing_bias_ns",
     "stream_bias_ns",
     "delivery",
+    "reference_runs",
     "blind_test",
+    "blind_control",
     "integrity",
     "preregistration",
     "signature"
@@ -130,10 +132,17 @@
               "maximum": 9007199254740991
             },
             "reference_passed": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 9007199254740991,
-              "description": "Mean number of the same items that the reference runs passed, rounded down (R-10.6)."
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Null for closed weights, which have no reference. Otherwise the mean number of the same items that the reference runs passed, rounded down (R-10.6)."
             }
           }
         },
@@ -158,10 +167,17 @@
               "maximum": 9007199254740991
             },
             "reference_passed": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 9007199254740991,
-              "description": "Mean number of the same items that the reference runs passed, rounded down (R-10.6)."
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Null for closed weights, which have no reference. Otherwise the mean number of the same items that the reference runs passed, rounded down (R-10.6)."
             }
           }
         },
@@ -186,10 +202,17 @@
               "maximum": 9007199254740991
             },
             "reference_passed": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 9007199254740991,
-              "description": "Mean number of the same items that the reference runs passed, rounded down (R-10.6)."
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Null for closed weights, which have no reference. Otherwise the mean number of the same items that the reference runs passed, rounded down (R-10.6)."
             }
           }
         }
@@ -300,6 +323,10 @@
       },
       "description": "On probes: output tokens the Seller logged as delivered, those it stated in the arrivals the Meter received, and those the published tokenizer gives for the text received."
     },
+    "reference_runs": {
+      "const": 4,
+      "description": "Runs behind each reference score."
+    },
     "blind_test": {
       "type": "object",
       "additionalProperties": false,
@@ -319,6 +346,27 @@
           "maximum": 9007199254740991
         }
       }
+    },
+    "blind_control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "correct",
+        "samples"
+      ],
+      "properties": {
+        "correct": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "description": "The same test with the probes asked in the open wording (R-10.15)."
     },
     "integrity": {
       "anyOf": [

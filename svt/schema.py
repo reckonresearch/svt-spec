@@ -60,11 +60,14 @@ def types() -> list[str]:
     return sorted(_all())
 
 
-def validate(doc: Any) -> None:
+def validate(doc: Any, expected: str | None = None) -> None:
+    """Check a document against the schema its `type` names. `expected` is the one type that belongs where it was found."""
     schemas = _all()
     kind = doc.get("type") if isinstance(doc, dict) else None
     if not isinstance(kind, str) or kind not in schemas:
         raise SvtError(f"unknown document type {kind!r}; expected one of {', '.join(sorted(schemas))}")
+    if expected is not None and kind != expected:
+        raise SvtError(f"a {kind} stands where a {expected} belongs")
     errors = sorted(schemas[kind].iter_errors(doc),
                     key=lambda e: list(map(str, e.absolute_path)))
     if errors:

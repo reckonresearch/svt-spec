@@ -471,7 +471,7 @@
    "unit": "runs on the same items",
    "article": "IV.1; VI.1",
    "parameter": "Reference runs behind one reference score",
-   "rationale": "One run is a sample too. With one, a faithful Deployment is flagged in up to 9% of windows, and with four in at most about 3% (scripts/false_alarms.py). My pick.",
+   "rationale": "One run is a sample too. With one, a faithful Deployment is flagged in up to about 12% of windows, and with four in up to about 4% (scripts/false_alarms.py). The number is fixed, so that no one runs until the mean suits. My pick.",
    "source": "my pick; simulation",
    "tier": 3
   },
@@ -620,8 +620,18 @@
    "value": 950000,
    "unit": "ppm (95%)",
    "article": "IV.1; V.6",
-   "parameter": "Indistinguishability test: smallest accuracy the classifier must reach on probes that carry a mark",
+   "parameter": "Indistinguishability test: smallest accuracy of the same classifier on probes that carry a mark",
    "rationale": "A classifier that cannot find a marked probe proves nothing by missing an unmarked one. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "calibration_ppm",
+   "value": 10000,
+   "unit": "ppm (1 point)",
+   "article": "V.5; VI.1",
+   "parameter": "Largest gap between the reference score on sealed items and on the public suite",
+   "rationale": "Sealed items that are harder or easier than the public ones move the Grade. One point is about the standard error of four runs of 1,000 items. My pick.",
    "source": "my pick",
    "tier": 3
   },

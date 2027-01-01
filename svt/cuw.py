@@ -145,9 +145,11 @@ def figure(declaration: dict[str, Any], terms: dict[str, Any], seller_log: list[
            buyer_log: list[dict[str, Any]], probe_log: list[dict[str, Any]], keys: dict[str, Any],
            task_results: dict[str, Any] | None = None) -> dict[str, Any]:
     """Compute a complete cost-of-useful-work figure from the logs and a declaration made beforehand."""
-    validate(declaration)
-    validate(terms)
-    validate(keys)
+    validate(declaration, "svt.figure-declaration")
+    validate(terms, "svt.settlement-terms")
+    validate(keys, "svt.key-list")
+    if task_results is not None:
+        validate(task_results, "svt.task-results")
     parties = {(terms["seller_id"], "seller"), (terms["buyer_id"], "buyer"), (terms["meter"]["operator_id"], "meter")}
     _signed_by_party(declaration, keys, parties)
     start, end = parse(terms["period"]["start"]), parse(terms["period"]["end"])
@@ -155,6 +157,8 @@ def figure(declaration: dict[str, Any], terms: dict[str, Any], seller_log: list[
         raise SvtError("the scope must be declared before the window of measurement opens")
     if declaration["contract_id"] != terms["contract_id"]:
         raise SvtError("the declaration belongs to another contract")
+    if any(d is not None and d["spec_version"] != terms["price_label"]["spec_version"] for d in (declaration, task_results)):
+        raise SvtError("the declaration or the task results follow another version of the Specification than the contract")
     s = load(terms, seller_log, buyer_log, probe_log, keys)
     if not s.requests:
         raise SvtError("no request fell in the window, so there is no figure")
@@ -162,7 +166,6 @@ def figure(declaration: dict[str, Any], terms: dict[str, Any], seller_log: list[
     label, mid = terms["price_label"], (start + end) // 2
     tasks = None
     if task_results is not None:
-        validate(task_results)
         _signed_by_party(task_results, keys, parties)
         tasks = task_results["results"]
         if parse(task_results["issued_at"]) < end:
@@ -215,7 +218,9 @@ def figure(declaration: dict[str, Any], terms: dict[str, Any], seller_log: list[
 def compare(a: dict[str, Any], b: dict[str, Any]) -> dict[str, Any]:
     """Rank two figures of like kind. Where the two prices disagree, the task price governs (Section 12)."""
     for f in (a, b):
-        validate(f)
+        validate(f, "svt.cost-of-useful-work-figure")
+        if f["spec_version"] != SPEC_VERSION:
+            raise SvtError(f"a figure follows version {f['spec_version']}, and this implementation compares {SPEC_VERSION}")
     for name, get in (("Grade and floor version", lambda f: (f["quality_floor"]["grade"], f["quality_floor"]["floor_version"])),
                       ("Service Class and limits", lambda f: f["objective"]), ("workload", lambda f: f["workload"]),
                       ("offered load", lambda f: f["offered_load"]), ("spend basis", lambda f: f["spend_basis"]),

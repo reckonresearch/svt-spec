@@ -15,14 +15,15 @@ def floor_verdict(grade: str, scores: dict[str, dict[str, int]]) -> str:
     """`fail` when, on some suite, the score is provably below the floor.
 
     The floor is the higher of the Grade's threshold and 99% of what the reference run scored on
-    the same items, so a strong model cannot be cut back to its Grade's threshold unseen.
+    the same items, so a strong model cannot be cut back to its Grade's threshold unseen. Closed weights
+    have no reference, and only the threshold applies.
     """
     if any(scores[s]["tested"] < P["probe_min_items"] for s in SUITES):
         return "insufficient"
     for s in SUITES:
         n = scores[s]["tested"]
         _, upper = wilson(Fraction(scores[s]["passed"], n), n, Decimal(P["probe_z"]))
-        floor = max(Fraction(GRADES[grade][s], PPM), Fraction(scores[s]["reference_passed"] * P["fidelity_ppm"], n * PPM))
+        floor = max(Fraction(GRADES[grade][s], PPM), Fraction((scores[s]["reference_passed"] or 0) * P["fidelity_ppm"], n * PPM))
         if upper < dec(floor):
             return "fail"
     return "pass"
@@ -40,8 +41,9 @@ def probe_rate_ok(probes: int, requests: int) -> bool:
 
 def check_result(r: dict[str, Any]) -> None:
     """Refuse a probe result whose numbers cannot all be true."""
-    b, s = r["blind_test"], r["scores"].values()
-    if (b["correct"] > b["samples"] or any(max(x["passed"], x["reference_passed"]) > x["tested"] for x in s)
+    b, c, s = r["blind_test"], r["blind_control"], r["scores"].values()
+    if (b["correct"] > b["samples"] or c["correct"] > c["samples"]
+            or any(max(x["passed"], x["reference_passed"] or 0) > x["tested"] for x in s)
             or (r["integrity"] or {}).get("failures", 0) > (r["integrity"] or {}).get("samples", 0)
             or r["probes_sent"] > r["requests_observed"] or any(x["tested"] > r["items_registered"] for x in s)
             or sum(x["tested"] for x in s) > r["probes_sent"]  # each item is a probe of its own
@@ -61,9 +63,10 @@ def check_close(r: dict[str, Any]) -> None:
 
 def sound(result: dict[str, Any]) -> bool:
     """R-10.1, R-10.4 and R-10.7: enough probes, hard to tell from other traffic, that moved some token."""
-    b, d = result["blind_test"], result["delivery"]
+    b, c, d = result["blind_test"], result["blind_control"], result["delivery"]
     return (max(d["tokens_logged"], d["tokens_received"]) > 0
             and probe_rate_ok(result["probes_sent"], result["requests_observed"])
+            and c["samples"] >= P["blind_min_n"] and c["correct"] * PPM >= c["samples"] * P["blind_control_ppm"]
             and b["samples"] >= P["blind_min_n"] and blind_test(b["correct"], b["samples"])["indistinguishable"])
 
 

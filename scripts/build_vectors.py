@@ -160,7 +160,7 @@ def probe(passed: tuple[int, int, int] = (700, 500, 900), **over: Any) -> dict[s
            "window": {"start": DAY0, "end": DAY1}, "probes_sent": 3000, "requests_observed": 200000, "provenance": "measured",
            "scores": {s: {"tested": 1000, "passed": n, "reference_passed": n} for s, n in zip(("mmlu_pro", "gpqa_diamond", "ifeval"), passed, strict=True)},
            "cache_findings": [], "reasoning_audits": [], "timing_bias_ns": 0, "stream_bias_ns": 0, "delivery": delivered(100000, 100000),
-           "blind_test": {"correct": 1000, "samples": 2000}, "integrity": None, "preregistration": "https://example.org/prereg/1", "schedule_digest": "cd" * 32, "closed_by": "complete", **over}
+           "blind_test": {"correct": 1000, "samples": 2000}, "integrity": None, "preregistration": "https://example.org/prereg/1", "schedule_digest": "cd" * 32, "closed_by": "complete", "reference_runs": 4, "blind_control": {"correct": 2000, "samples": 2000}, **over}
     doc.setdefault("items_registered", max(1000, *(s["tested"] for s in doc["scores"].values())))
     return sign(doc, KEYS["meter-m"])
 
@@ -435,7 +435,7 @@ def s6() -> None:
         bundle(*both, material_changes=[same], registry=[registry(), registry(qualified_from=NOON)]), {"counts": {"governing": 200}}, "R-2.2")
     add("R-6.4", "A late notice ends the entry all the same and is reported", "reconcile",
         bundle(*both, material_changes=[change_notice(to_deployment=DEP, to_deployment_id=DID, changed=["chat_template"], issued_at=NOON, effective_at=NOON)]),
-        {"counts": {"governing": 100}, "codes": ["MATERIAL_CHANGE_LATE"]})
+        {"counts": {"governing": 100}, "codes": ["ASSURANCE_NOT_SUPPORTED", "MATERIAL_CHANGE_LATE", "NO_PROBE_EVIDENCE"]})
     lab = label()
     bare = {k: v for k, v in lab.items() if k != "signature"}
     add("R-6.5", "A label that hides its silicon is refused", "validate",
@@ -1465,7 +1465,7 @@ def round12() -> None:
         b = bundle((late, receipt))
         b[log].append(junk)
         add("R-9.1", f"An empty request ID in the {log.split('_')[0]}'s log cannot stop a refund", "reconcile", b,
-            {"refund": "0.005400", "codes": [], "requests": [{"request_id": "r1"}]}, "R-9.14")
+            {"refund": "0.005400", "codes": ["LINE_WITHOUT_REQUEST_ID"] if log == "seller_log" else [], "requests": [{"request_id": "r1"}]}, "R-9.14")
     rec, receipt = request("r1", GOOD)
     names = ("mmlu_pro", "gpqa_diamond", "ifeval")
 
@@ -1498,6 +1498,62 @@ def round12() -> None:
     long = registry(qualified_until="2028-01-06T00:00:00.000000001Z")
     add("R-9.19", "A registry entry of 366 days and a nanosecond", "reconcile", bundle((rec, receipt), registry=[long]), refuse("366 days"))
     add("R-9.19", "One of 366 days", "reconcile", bundle((rec, receipt), registry=[registry(qualified_until="2028-01-06T00:00:00.000000000Z")]), {"counts": {"governing": 100}})
+
+
+def round13() -> None:
+    """Gaps that the thirteenth review found."""
+    late, receipt = request("r1", [(1101, 100)])
+    usual = {k: v for k, v in receipt.items() if k not in ("signature", "request_id")}
+    wrong = sign({**usual, "request_id": "r2"}, KEYS["seller-a"])
+    b = bundle((late, receipt))
+    b["seller_log"].append(wrong)
+    add("R-9.1", "A signed countersignature in the Seller's log is a bad record, and the rest settles", "reconcile", b,
+        {"refund": "0.005400", "codes": ["SELLER_RECORD_INVALID"]}, "R-1.3")
+    other = resign(request("r2", GOOD)[0])
+    b = bundle((late, receipt))
+    b["buyer_log"].append(sign({**{k: v for k, v in other.items() if k != "signature"}, "issued_at": NOON}, KEYS["buyer-b"]))
+    add("R-9.1", "A signed token record in the Buyer's log is a bad countersignature, and the rest settles", "reconcile", b,
+        {"refund": "0.005400", "codes": ["COUNTERSIGNATURE_INVALID"]}, "R-1.3")
+    rec, receipt = request("r1", GOOD)
+    for title, line in (("An empty object", {}), ("A version that is none", {**probe(), "spec_version": "banana"}), ("A result without a version", {k: v for k, v in probe().items() if k != "spec_version"}),
+                        ("A label signed by the Meter", sign({k: v for k, v in label().items() if k != "signature"}, KEYS["meter-m"]))):
+        add("R-9.19", f"{title} in the probe log stops the settlement", "reconcile", {**bundle((rec, receipt)), "probe_log": [probe(), line]}, refuse(""), "R-9.17")
+    early = "2027-01-11T00:00:00.000000000Z"
+    notice = change_notice(effective_at=NOON, issued_at=early)
+    evening = "2027-01-12T18:00:00.000000000Z"
+    after, paper = request("r2", GOOD, base=evening)
+    back = registry(qualified_from=NOON)
+    ran_on = {"material_changes": [notice], "registry": [registry(), back]}
+    add("R-10.1", "A passing window that ran past a Material Change supports nothing after it", "reconcile", bundle((rec, receipt), (after, paper), probes=[probe()], **ran_on),
+        {"assurance_supported": ["A0"], "counts": {"governing": 200}})
+    later = registry(qualified_from="2027-01-12T12:00:00.000000001Z")
+    add("R-10.1", "A failing one fails only what came before", "reconcile", bundle((rec, receipt), (after, paper), probes=[probe((597, 500, 900))],
+        material_changes=[notice], registry=[registry(), later]), {"outcomes": {"BELOW_GRADE_FLOOR": 100, "SERVED": 100}})
+    add("R-10.1", "The same at the end of the last registry entry", "reconcile", bundle((rec, receipt), registry=[registry(qualified_until=NOON)]),
+        {"assurance_supported": ["A0", "A1"], "counts": {"governing": 100}})
+    cut = {"scores": {s: {"tested": 1099, "passed": 0, "reference_passed": 900} for s in ("mmlu_pro", "gpqa_diamond", "ifeval")}, "items_registered": 1100,
+           "probes_sent": 3300, "closed_by": "deployment_ended", "window": {"start": DAY0, "end": NOON}}
+    add("R-10.1", "An entry that ends under a longer one does not end the Deployment", "reconcile",
+        bundle((rec, receipt), probes=[probe(**cut)], registry=[registry(), registry(qualified_until=NOON)]), refuse("did not end then"))
+    add("R-10.1", "A late notice does not close a window", "reconcile",
+        bundle((rec, receipt), probes=[probe(**cut)], material_changes=[change_notice(effective_at=NOON, issued_at=NOON)]), refuse("did not end then"))
+    add("R-10.1", "A window that ended with its Deployment is reported as unfinished", "reconcile", bundle((rec, receipt), probes=[probe(**cut)], material_changes=[notice]),
+        {"counts": {"governing": 100}, "codes": ["ASSURANCE_NOT_SUPPORTED", "PROBE_WINDOW_UNFINISHED"]})
+    add("R-9.19", "A notice of another version", "reconcile", bundle((rec, receipt), material_changes=[change_notice(spec_version="1.9.0")]), refuse("another version"))
+    add("R-9.19", "A notice dated after the settlement", "reconcile",
+        bundle((rec, receipt), material_changes=[change_notice(issued_at="2027-01-15T00:00:00.000000001Z")]), refuse("after the settlement"))
+    for name, docs in (("declaration", {"declaration": resign(declaration(), spec_version="1.9.0")}),
+                       ("task result", {"declaration": declaration(), "task_results": resign(task_results(r1=True), spec_version="1.9.0")})):
+        add("R-11.3", f"A {name} of another version is refused", "cuw", {"bundle": bundle((rec, receipt)), **docs}, refuse("another version"))
+    add("R-12.1", "A figure of another version is not compared", "compare", {"a": fig("30.000000"), "b": {**fig("20.000000"), "spec_version": "1.9.0"}}, refuse("follows version"))
+    for right, n, want in ((1900, 2000, "pass"), (1899, 2000, "insufficient"), (1999, 1999, "insufficient")):
+        add("R-10.15", f"The classifier finds marked probes {right} times in {n}", "floor_verdict", probe(blind_control={"correct": right, "samples": n}), want)
+    add("R-10.15", "A control right more often than it was asked", "reconcile", bundle((rec, receipt), probes=[probe(blind_control={"correct": 2001, "samples": 2000})]), refuse("impossible"))
+    add("R-10.6", "Three reference runs are too few", "validate", probe(reference_runs=3), refuse("reference_runs"))
+    blank = {s: {"tested": 1000, "passed": n, "reference_passed": None} for s, n in (("mmlu_pro", 640), ("gpqa_diamond", 460), ("ifeval", 800))}
+    add("R-10.6", "Closed weights: the threshold alone", "floor_verdict", probe(scores=blank), "pass")
+    add("R-9.19", "Open weights without a reference score", "reconcile", bundle((rec, receipt), probes=[probe(scores=blank)]), refuse("no reference score"))
+    add("R-10.6", "Closed weights reach A1 on the threshold", "reconcile", bundle((rec, receipt), lab=label(open_weights=False), probes=[probe(scores=blank)]), {"assurance_supported": ["A0", "A1"]})
 
 
 def strict() -> None:
@@ -1794,7 +1850,7 @@ def example() -> None:
 
 
 def main() -> None:
-    for build in (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s20, s21, s22, edges, round9, round10, round12, strict):
+    for build in (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s20, s21, s22, edges, round9, round10, round12, round13, strict):
         build()
     for old in (ROOT / "vectors").glob("*.json"):
         old.unlink()

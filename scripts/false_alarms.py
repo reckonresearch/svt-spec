@@ -1,7 +1,8 @@
 """How often the 99% test flags a Deployment that runs exactly the reference weights (Section 10.2).
 
 The reference score is a sample as well. `within` is the share of the score's variance that is redrawn in
-each run on the same items. 1 is the worst case. Each setting uses 40,000 windows and a fixed seed.
+each run on the same items. 1 is the worst case. The normal approximation is used;
+an exact binomial gives up to 11.5% and 3.8% where this gives 10.8% and 3.7%. Each setting uses 40,000 windows and a fixed seed.
 Run: python scripts/false_alarms.py
 """
 from __future__ import annotations
@@ -22,9 +23,9 @@ def upper(p: float) -> float:
     return (p + z * z / (2 * N) + z * math.sqrt(p * (1 - p) / N + z * z / (4 * N * N))) / (1 + z * z / N)
 
 
-def flagged(scores: tuple[float, ...], runs: int, within: float) -> float:
+def flagged(grade: str, scores: tuple[float, ...], runs: int, within: float) -> float:
     rng, count = random.Random(1), 0  # noqa: S311
-    floors = [GRADES["G2"][s] / PPM for s in SUITES]
+    floors = [GRADES[grade][s] / PPM for s in SUITES]
     for _ in range(WINDOWS):
         bad = False
         for p, threshold in zip(scores, floors, strict=True):
@@ -38,9 +39,10 @@ def flagged(scores: tuple[float, ...], runs: int, within: float) -> float:
 
 
 def main() -> None:
-    for name, scores in (("the G2 anchors", (0.664, 0.480, 0.819)), ("a strong model", (0.80, 0.70, 0.88))):
+    for name, grade, scores in (("the G1 anchors", "G1", (0.483, 0.318, 0.734)), ("the G2 anchors", "G2", (0.664, 0.480, 0.819)),
+                                ("a strong model in G2", "G2", (0.80, 0.70, 0.88))):
         for runs in (1, P["reference_runs"]):
-            worst, half = (flagged(scores, runs, w) for w in (1.0, 0.5))
+            worst, half = (flagged(grade, scores, runs, w) for w in (1.0, 0.5))
             print(f"{name}, {runs} reference run(s): {worst:.1%} of windows at worst, {half:.1%} if half the variance lies between items")
 
 

@@ -26,7 +26,7 @@ def declared_rules(role: str) -> set[str]:
 
 
 def check_statement(doc: dict[str, Any]) -> None:
-    validate(doc)
+    validate(doc, "svt.conformance-statement")
     stated = {r["id"]: r for r in doc["rules"]}
     need = declared_rules(doc["role"])
     met = {i for i, r in stated.items() if r["met"]}

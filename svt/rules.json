@@ -592,7 +592,7 @@
  },
  {
   "id": "R-6.13",
-  "text": "Before a qualification the Meter MUST publish the number of items on each suite and the SHA-256 of their list, drawn with a cryptographically secure random generator, in equal numbers per `category` on MMLU-Pro, give or take one. It MUST publish the result of every attempt, and MUST NOT stop one early.",
+  "text": "Before a qualification the Meter MUST publish the number of items on each suite and the SHA-256 of their list, drawn with a cryptographically secure random generator, in equal numbers per `category` on MMLU-Pro, give or take one. The list is a JSON array of item identifiers in canonical form. A suite with fewer than 1,000 public items MUST be asked in full first, and sealed items fill the rest. It MUST publish the result of every attempt, and MUST NOT stop one early.",
   "articles": [
    "V.6",
    "VI.1"
@@ -830,7 +830,7 @@
  },
  {
   "id": "R-9.1",
-  "text": "The Meter MUST exclude a Seller record that fails its schema, its signature or R-3.8; names another class or Deployment; differs from the signed request (R-5.6); arrived too far from the time the request was signed (R-8.5); reports more cached input than input; claims fewer output tokens than it logged as delivered; has times that run backwards, a delivery before the arrival included; has an `issued_at` before its arrival or its last delivery, or after `settled_at`; follows another version of this Specification than the label, or holds a signed request that does; shares its request ID with a different record (R-8.12); or lacks a request signed by the Buyer. Nothing is owed on an excluded record, and any charge on it is refunded in full.",
+  "text": "The Meter MUST exclude a Seller record that fails its schema, its signature or R-3.8; names another class or Deployment; differs from the signed request (R-5.6); arrived too far from the time the request was signed (R-8.5); reports more cached input than input; claims fewer output tokens than it logged as delivered; has times that run backwards, a delivery before the arrival included; has an `issued_at` before its arrival or its last delivery, or after `settled_at`; follows another version of this Specification than the label, or holds a signed request that does; shares its request ID with a different record (R-8.12); or lacks a request signed by the Buyer. Nothing is owed on an excluded record, and any charge on it is refunded in full. A line that names no request is not a record and is left out.",
   "articles": [
    "III.1",
    "III.7",
@@ -1020,7 +1020,7 @@
  },
  {
   "id": "R-9.17",
-  "text": "A period MUST NOT be settled before the result of every probe window that overlaps it is published. The probe log MUST hold every published result, from every Meter on the register and from no other, on any Deployment the Seller offers in the label's Grade, whose window ends at or after the earliest `qualified_from` in the terms. The terms MUST hold every registry entry of the Seller in that Grade, for every Deployment, with its suspensions, and every Material Change notice for the label's Deployment. The Meter MUST NOT choose among them. A result MUST be published in the version of this Specification of every contract it bears on, and one in another version is left out.",
+  "text": "A period MUST NOT be settled before the result of every probe window that overlaps it is published. The probe log MUST hold every published result, from every Meter on the register and from no other, on any Deployment the Seller offers in the label's Grade, whose window ends at or after the earliest `qualified_from` in the terms. The terms MUST hold every registry entry of the Seller in that Grade, for every Deployment, with its suspensions, and every Material Change notice for the label's Deployment. The Meter MUST NOT choose among them. A result MUST be published in the version of this Specification of every contract it bears on, and one in another version is left out. That holds for a line whose `type` is `svt.probe-result` and whose `spec_version` is three whole numbers joined by points, other than the label's. It is not checked further. Every other line MUST be a valid probe result.",
   "articles": [
    "V.5",
    "V.6",
@@ -1061,7 +1061,7 @@
  },
  {
   "id": "R-10.1",
-  "text": "Probes MUST make up at least 1% of a Deployment's requests in a window. A window with fewer MUST NOT have the verdict `pass`. The Meter MUST watch the rate and send more probes when it falls. A window MUST end at the first of three moments, and the result MUST say which in `closed_by`: the last registered item (R-10.2) is finished (`complete`); 31 days have passed (`time`); the Deployment ends, by a Material Change or with its registry entry (`deployment_ended`). Items not sent by then are not scored. A result that names a reason its own numbers or the terms do not bear out stops the settlement.",
+  "text": "Probes MUST make up at least 1% of a Deployment's requests in a window. A window with fewer MUST NOT have the verdict `pass`. The Meter MUST watch the rate and send more probes when it falls. A window MUST end at the first of three moments, and the result MUST say which in `closed_by`: the last registered item (R-10.2) is finished (`complete`), which is when its last token arrives or, without one, when the time of R-9.18 after sending has passed; 31 days have passed (`time`); the Deployment ends, by a Material Change announced before it took effect or by the end of its last registry entry (`deployment_ended`). Items not sent by then are not scored. A result that names a reason its own numbers or the terms do not bear out stops the settlement.",
   "articles": [
    "IV.1",
    "X.1"
@@ -1085,7 +1085,7 @@
  },
  {
   "id": "R-10.3",
-  "text": "A probe MUST carry no mark and run under the contract of a consenting Buyer and never one the Meter holds. That Buyer MUST NOT be an Affiliate of the Seller, and MUST be bound not to say which requests were probes. A probe's items MUST be sealed: new or reworded items, never the text of a published one, in wording that varies from probe to probe. Items are calibrated so that the reference run scores the same on them as on the public suite. Length and arrival pattern MUST be drawn to match live traffic, using only the counts and times in token records. Retired items MUST be published with their answers by the next renewal of the floor.",
+  "text": "A probe MUST carry no mark and run under the contract of a consenting Buyer and never one the Meter holds. That Buyer MUST NOT be an Affiliate of the Seller, and MUST be bound not to say which requests were probes. A probe's items MUST be sealed: new or reworded items, never the text of a published one, in wording that varies from probe to probe. Items are calibrated on an open model, so that its reference score on them is within 1 point of its score on the public suite. Length and arrival pattern MUST be drawn to match live traffic, using only the counts and times in token records. Retired items MUST be published with their answers by the next renewal of the floor.",
   "articles": [
    "III.6",
    "IV.1",
@@ -1122,7 +1122,7 @@
  },
  {
   "id": "R-10.6",
-  "text": "The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference score on the same items. The reference score MUST be the mean number of items passed over at least four reference runs, rounded down. The bound is the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128. Otherwise the verdict is `pass`, if R-10.1, R-10.4 and R-10.7 allow it. A low probe rate, a failed R-10.4 or probes that moved no token do not stand in the way of a `fail`: a Seller that does badly on probes it could recognize has still done badly. Too few scored items do (R-10.7). Scores under another Grade or floor version give no verdict for the contract.",
+  "text": "The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference score on the same items. The reference score MUST be the mean number of items passed over exactly four reference runs, rounded down. Closed weights have none, and the threshold alone applies. The bound is the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128. Otherwise the verdict is `pass`, if R-10.1, R-10.4 and R-10.7 allow it. A low probe rate, a failed R-10.4 or probes that moved no token do not stand in the way of a `fail`: a Seller that does badly on probes it could recognize has still done badly. Too few scored items do (R-10.7). Scores under another Grade or floor version give no verdict for the contract.",
   "articles": [
    "III.3",
    "X.1"
@@ -1234,7 +1234,7 @@
  },
  {
   "id": "R-10.15",
-  "text": "The Meter MUST publish the classifier of R-10.4 and the data it was trained on, and MUST first show that it finds at least 95% of the same items when they are asked in the open wording of Section 6.2.",
+  "text": "The Meter MUST publish the classifier of R-10.4 and the data it was trained on, and MUST test the same training procedure on the same items asked in the open wording of Section 6.2. There it must be right on at least 95% of at least 2,000 samples, half of them probes, or the set does not support the verdict `pass`.",
   "articles": [
    "IV.1",
    "V.6"
@@ -1242,7 +1242,7 @@
   "roles": [
    "meter"
   ],
-  "check": "declared"
+  "check": "computed and declared"
  },
  {
   "id": "R-11.1",
@@ -1355,7 +1355,7 @@
  },
  {
   "id": "R-12.1",
-  "text": "Two figures MUST NOT be compared unless they share workload, offered load, Service Class, limits, Grade, floor version, spend basis and currency, and either both or neither rest on probes. The comparison is made, and MUST be stated, at the highest Assurance Level that both support. They MAY be compared per Served Token alone only when model, version, precision and tokenizer are also equal. Any other comparison MUST use the price per Compliant Task, and is refused when either side lacks one.",
+  "text": "Two figures MUST NOT be compared unless they follow one version of this Specification and share workload, offered load, Service Class, limits, Grade, floor version, spend basis and currency, and either both or neither rest on probes. The comparison is made, and MUST be stated, at the highest Assurance Level that both support. They MAY be compared per Served Token alone only when model, version, precision and tokenizer are also equal. Any other comparison MUST use the price per Compliant Task, and is refused when either side lacks one.",
   "articles": [
    "II.9",
    "II.10",
