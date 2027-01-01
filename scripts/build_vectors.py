@@ -1416,6 +1416,19 @@ def edges() -> None:
     add("R-9.3", "In overlapping windows the larger stream bias counts", "reconcile",
         bundle(even, probes=[probe(stream_bias_ns=200 * MS, probe_set_version="a"), probe(probe_set_version="b")]), {"counts": {"governing": 1}})
 
+    add("R-10.12", "One request in a passing window and one outside it: only A0", "reconcile",
+        bundle(request("r1", GOOD), request("r2", GOOD, base=NOON), probes=[probe(window=until_noon)]),
+        {"assurance_supported": ["A0"], "codes": ["ASSURANCE_NOT_SUPPORTED", "NO_PROBE_EVIDENCE"]})
+    # Logged 1,100 ms, exactly the limit. Allowance: 1,000 + 10 (record) + 1 (receipt) = 1,011 ms.
+    for ms, n in ((2111, 100), (2112, 0)):
+        add("R-9.3", f"The allowance holds both clocks' uncertainties: received at {ms:,} ms", "reconcile",
+            bundle(request("r1", [(1100, 100)], got=[(ms, 100)], uncertainty=10 * MS)), {"counts": {"buyer": n}})
+    # Two conflicting records, arriving before and after noon: the earlier arrival puts the request in the first half.
+    clash = {**bundle(at_noon, request("r2", [(400, 100)])), "seller_log": [request("r1", GOOD, base=T)[0], at_noon[0], request("r2", [(400, 100)], base="2027-01-12T18:00:00.000000000Z")[0]],
+             "buyer_log": []}
+    add("R-11.8", "Conflicting records count from the earlier arrival", "cuw", {"bundle": clash, "declaration": declaration()},
+        {"results": {"aggregate": {"spend": "0.016200", "per_served_token": {"halves": [None, "54.000000"]}}}})
+
     def lean(*d: int) -> dict[str, Any]:
         """This period: 2,000 sent and 1,999 received, a difference of 1."""
         return bundle(request("r1", [(500, 1), (540, 1999)], got=[(540, 1), (580, 1998)]), prior_periods=[{"difference": x, "seller_count": 2000} for x in d],
