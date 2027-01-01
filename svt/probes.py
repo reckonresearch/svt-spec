@@ -63,7 +63,7 @@ def check_close(r: dict[str, Any]) -> None:
 
 
 def sound(result: dict[str, Any]) -> bool:
-    """R-10.1, R-10.4 and R-10.7: enough probes, hard to tell from other traffic, that moved some token."""
+    """R-10.1, R-10.4 and R-10.8: enough probes, hard to tell from other traffic, that moved some token."""
     b, c, d = result["blind_test"], result["blind_control"], result["delivery"]
     return (max(d["tokens_logged"], d["tokens_received"]) > 0
             and probe_rate_ok(result["probes_sent"], result["requests_observed"])

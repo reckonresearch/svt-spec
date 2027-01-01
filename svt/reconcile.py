@@ -53,7 +53,7 @@ class Request:
     probed: bool = False
     loss_rate: Fraction = Fraction(0)
     produced: Fraction = Fraction(0)  # output tokens the input is spread over (R-5.4)
-    receipt_holds: bool = False  # the reconstruction follows the Buyer's receipt (R-9.6)
+    receipt_holds: bool = False  # the reconstruction follows the Buyer's receipt (R-9.7)
     reasoning_ok: bool = True
     tag: str | None = None
     unlogged: int = 0  # tokens countersigned on a request the Seller never recorded
@@ -99,7 +99,7 @@ def log_digest(log: list[dict[str, Any]]) -> str:
 
 
 def one_sided(periods: list[dict[str, int]]) -> bool:
-    """R-9.12: ten periods all on one side, or whose sum exceeds half the tolerance."""
+    """R-9.14: ten periods all on one side, or whose sum exceeds half the tolerance."""
     run = periods[-P["predominance_periods"]:]
     if len(run) < P["predominance_periods"]:
         return False
@@ -115,7 +115,7 @@ def bond_required(trailing_90_day_billings: str) -> str:
 
 def charge(rec: dict[str, Any], served: int | None, label: dict[str, Any], cached: int | None = None,
            reasoning_ok: bool = True, produced: Fraction | None = None) -> Fraction:
-    """Charge for one request. With served=None, the gross charge its record claims (R-9.8)."""
+    """Charge for one request. With served=None, the gross charge its record claims (R-9.10)."""
     claimed = rec["output_tokens"]
     count = claimed if served is None else served
     if count == 0:
@@ -181,7 +181,7 @@ def check_record(rec: dict[str, Any], terms: dict[str, Any], keys: dict[str, Any
 
 
 def usable_keys(keys: dict[str, Any], terms: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any], int]:
-    """R-9.19: the key list as a settlement reads it, the list its digest is taken over, and how many entries had a fault.
+    """R-9.23: the key list as a settlement reads it, the list its digest is taken over, and how many entries had a fault.
 
     One party's bad entry must not stop another's refund, or void what its own key signed.
     """
@@ -214,7 +214,7 @@ def usable_keys(keys: dict[str, Any], terms: dict[str, Any]) -> tuple[dict[str, 
 
 
 def closes_at(terms: dict[str, Any]) -> int:
-    """R-9.18: the first moment at which a period may be settled."""
+    """R-9.20: the first moment at which a period may be settled."""
     longest = terms["price_label"]["limits"].get("window_ns", P["interactive_close_s"] * NS)
     return parse(terms["period"]["end"]) + longest + P["transit_allowance_ns"]
 
@@ -340,7 +340,7 @@ def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[
         if (pr.get("type") == "svt.probe-result" and isinstance(version, str) and version != label["spec_version"]
                 and re.fullmatch(r"(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}", version, re.ASCII)):
             skipped += 1
-            continue  # the Meter publishes each result in the version of every contract it bears on (R-9.17)
+            continue  # the Meter publishes each result in the version of every contract it bears on (R-9.19)
         try:
             validate(pr, "svt.probe-result")
             verify(pr, keys, role="meter", owner=pr["meter"]["operator_id"])
@@ -573,7 +573,7 @@ def _accept_up_to(cap: Fraction, asks: list[tuple[int, str]]) -> set[str]:
 
 
 def _weigh_receipts(usable: list[Request]) -> None:
-    """R-9.6: believe Buyers' receipts as far as the probes' own losses bear them out."""
+    """R-9.7: believe Buyers' receipts as far as the probes' own losses bear them out."""
     asks, cap = [], Fraction(0)
     for r in usable:
         if r.receipt is None:
@@ -644,7 +644,7 @@ def _stands(r: Request) -> list[int]:
 
 
 def times_for(r: Request, side: str) -> list[int]:
-    """Delivery times under one set of evidence: R-9.2, R-9.3 or R-9.6."""
+    """Delivery times under one set of evidence: R-9.3, R-9.4 or R-9.7."""
     if r.record is None:
         return []
     if side == "seller":
@@ -745,3 +745,23 @@ def check_settleable(report: dict[str, Any], keys: dict[str, Any], certificates:
     if report["meter"]["certificate"] not in certificates:
         raise SvtError(f"meter certificate {report['meter']['certificate']} is not on the public register")
     verify(report, keys, role="meter", owner=report["meter"]["operator_id"])
+
+
+def settle_again(first: dict[str, Any], again: dict[str, Any]) -> dict[str, Any]:
+    """R-9.21: settle a period a second time. Only records, countersignatures, keys and the date are new."""
+    terms, now = first["terms"], parse(again["settled_at"])
+    if now <= parse(terms["settled_at"]):
+        raise SvtError("a second settlement is later than the first")
+    if now > parse(terms["period"]["end"]) + P["settle_days"] * 86400 * NS:
+        raise SvtError(f"more than {P['settle_days']} days after its end a period is not settled again")
+    fresh = False
+    for log in ("seller_log", "buyer_log"):
+        before, after = dict(_digests(first[log])), dict(_digests(again[log]))
+        if not before.keys() <= after.keys():
+            raise SvtError("a line of the first settlement is missing from the log")
+        fresh = fresh or any(d.get("contract_id") == terms["contract_id"] for h, d in after.items() if h not in before)
+    if not fresh:
+        raise SvtError("no record or countersignature is new, so the first settlement stands")
+    now_terms = {**terms, "settled_at": again["settled_at"], "issued_at": again["settled_at"]}
+    return reconcile(now_terms, again["seller_log"], again["buyer_log"],
+                     first["probe_log"], first["notice_log"], again["keys"])

@@ -2027,7 +2027,7 @@
    "title": "A probed figure and a declared one are not ranked",
    "rules": [
     "R-12.1",
-    "R-10.11"
+    "R-10.12"
    ],
    "op": "compare",
    "input": {

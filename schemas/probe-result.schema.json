@@ -366,7 +366,7 @@
           "maximum": 9007199254740991
         }
       },
-      "description": "The same test with the probes asked in the open wording (R-10.15)."
+      "description": "The same test with the probes asked in the open wording (R-10.16)."
     },
     "integrity": {
       "anyOf": [

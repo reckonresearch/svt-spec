@@ -226,7 +226,7 @@ def junk(rng, doc):
 
 
 def test_no_document_in_the_wrong_place_crashes_and_no_party_can_stop_a_settlement():
-    """Every kind of document, whole or damaged, in every place. A party's line or a Seller's notice always leaves a valid report (R-9.19)."""
+    """Every kind of document, whole or damaged, in every place. A party's line or a Seller's notice always leaves a valid report (R-9.22)."""
     rng = random.Random(9)  # noqa: S311
     rec, receipt = bv.request("r1", [(1101, 100)])
     base = bv.bundle((rec, receipt))
@@ -276,3 +276,9 @@ def test_times_read_back_as_they_were_written():
     for text in ("0001-01-01T00:00:00.000000000Z", "0999-12-31T23:59:59.999999999Z", "1969-12-31T23:59:59.000000001Z", "9999-12-31T23:59:59.999999999Z"):
         assert timeutil.render(timeutil.parse(text)) == text
     assert timeutil.parse("9999-12-31T23:59:59.999999999Z") == timeutil.LAST
+
+
+def test_months_later_stays_inside_the_calendar():
+    for text, months, want in (("2028-02-29T01:02:03.000000004Z", 12, "2029-02-28T01:02:03.000000004Z"), ("9998-12-31T00:00:00.000000000Z", 12, "9999-12-31T00:00:00.000000000Z"),
+                               ("9999-06-01T00:00:00.000000000Z", 12, "9999-12-31T23:59:59.999999999Z")):
+        assert timeutil.render(timeutil.months_later(timeutil.parse(text), months)) == want

@@ -68,7 +68,7 @@ KEY_MEMBERS = ("key_id", "public_key", "owner", "role", "not_before", "not_after
 
 
 def read_key(k: Any) -> tuple[dict[str, Any], bool]:
-    """R-9.19: what a settlement takes from one entry, and whether it had a fault. SvtError if nothing can be used.
+    """R-9.23: what a settlement takes from one entry, and whether it had a fault. SvtError if nothing can be used.
 
     A fault in an entry must not void what its key signed, or an owner could void its own debts by it. So only
     the members that say whose key this is and when it began are needed.

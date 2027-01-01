@@ -86,6 +86,7 @@ OPS: dict[str, Callable[[dict[str, Any]], Any]] = {
                             "svt.cost-of-useful-work-figure"),
     "compare": lambda x: cuw.compare(x["a"], x["b"]),
     "validate": lambda x: _ok(validate, x),
+    "settle_again": lambda x: _valid(reconcile.settle_again(x["first"], x["again"]), "svt.reconciliation-report"),
     "parse": lambda x: canonical.loads(x["text"]),
     "log": _log,
     "canonicalize": lambda x: {"canonical": canonical.canonicalize(canonical.loads(x["json"])).decode(),

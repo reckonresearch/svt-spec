@@ -26,13 +26,14 @@ KEYWORD = re.compile(r"\b(MUST NOT|MUST|SHALL NOT|SHALL|SHOULD NOT|SHOULD|REQUIR
 
 # What each vector operation returns. Its input members are read from the vectors themselves.
 GIVES = {
+    "settle_again": "The report when a period is settled a second time (R-9.21)",
     "classify": "The outcome of each token, in order (Section 2)",
     "reconcile": "The report, plus `codes` and `report_digest`",
     "cuw": "The figure", "compare": "`same_model`, `assurance_level`, `rankings_differ`, `provenance`, and `governing_unit`: `served_token` or `compliant_task`. `cheaper_by_served_token`, `cheaper_by_compliant_task` and `governing` are `a`, `b`, `tie`, or null when a figure has no such cost (Section 12)",
     "validate": "`ok`", "parse": "The parsed value", "suite_prompt": "`prompt`, and its `sha256` in UTF-8 (R-6.12)", "suite_choice": "The letter, or null (R-6.12)", "log": "`documents`: lines of a log in JSON Lines that are not dropped (Section 9). `digest`: the digest of the log in a report", "canonicalize": "The canonical form and its SHA-256",
     "verify_signature": "`ok`", "check_key_list": "`ok` (R-8.2, R-20.2, R-20.3)", "check_label": "`ok` (R-3.1, R-5.3, R-6.8)",
     "deployment_id": "The identifier", "input_equivalents": "Served Token equivalents", "bond": "The bond required",
-    "round": "numerator / denominator, rounded by R-9.15",
+    "round": "numerator / denominator, rounded by R-9.17",
     "reasoning": "The root, the path of leaf `open`, and whether it opens with the right count and with one more",
     "qualification": "True or false", "floor_verdict": "`pass`, `fail` or `insufficient`", "probe_rate": "True or false",
     "blind_test": "Accuracy, its two bounds, and whether the set may be used", "gaming": "z and flag of each run, and the finding",

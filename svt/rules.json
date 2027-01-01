@@ -344,7 +344,7 @@
  },
  {
   "id": "R-4.5",
-  "text": "On audit, the Meter MUST choose 32 leaves at random, or all if there are fewer, and check each against the signed root and count, and that each fingerprint equals a row of the named model's embedding table, bit for bit. It reports each audited request under `reasoning_audits` in its probe result. If any opening fails, the request's Reasoning Tokens MUST NOT be billed, and the Meter reports `REASONING_AUDIT_FAILED`. Other requests keep their charge: a failed audit is evidence about them, and the remedy is a wider audit (R-9.16).",
+  "text": "On audit, the Meter MUST choose 32 leaves at random, or all if there are fewer, and check each against the signed root and count, and that each fingerprint equals a row of the named model's embedding table, bit for bit. It reports each audited request under `reasoning_audits` in its probe result. If any opening fails, the request's Reasoning Tokens MUST NOT be billed, and the Meter reports `REASONING_AUDIT_FAILED`. Other requests keep their charge: a failed audit is evidence about them, and the remedy is a wider audit (R-9.18).",
   "articles": [
    "II.3"
   ],
@@ -482,7 +482,7 @@
  },
  {
   "id": "R-6.4",
-  "text": "A Material Change notice MUST be issued before the change takes effect, and the changed Deployment MUST requalify. Each registry entry for the Deployment named as `from_deployment_id` that began before `effective_at` MUST end at that moment, and its published `qualified_until` MUST be set to it.",
+  "text": "A Material Change notice MUST be issued before the change takes effect, and the changed Deployment MUST requalify. Each registry entry for the Deployment named as `from_deployment_id` that began before `effective_at` MUST end at that moment. The Meter MUST set its published `qualified_until` to that moment, or to the moment the registry received the notice if that is later.",
   "articles": [
    "IV.1"
   ],
@@ -568,7 +568,7 @@
  },
  {
   "id": "R-6.11",
-  "text": "A `fail` verdict MUST suspend the Seller from that Grade, for every Deployment it offers in it, from the end of the failed window. The suspension ends for a Deployment when it requalifies under a new registry entry whose `qualified_from` is later than the window's `end`. Every suspension MUST be published in the registry with its dates and reason. A published suspension on any of the Seller's entries in a Grade MUST cover all its Deployments in that Grade, from `from` until `to`. A suspension for a failed audit does not reach an entry that starts later than `from`. One for gaming (R-10.9) or an unrestored bond (R-9.11) MUST run to its end whatever entries exist, and one for gaming lasts exactly 12 months from `from`, whatever `to` says: to the same date and time of day, or to the last day of the month where that date does not exist. For gaming, `from` is when the finding became final. For the other two reasons, a `to` of null means that the suspension still runs. Tokens served while suspended fail D1.",
+  "text": "A `fail` verdict MUST suspend the Seller from that Grade, for every Deployment it offers in it. Every suspension MUST be published in the registry with its dates and reason, and MUST cover all the Seller's Deployments in that Grade, whichever entry it stands on, for the time in the table below. Tokens served while suspended fail D1.",
   "articles": [
    "VII.6"
   ],
@@ -709,7 +709,7 @@
  },
  {
   "id": "R-8.5",
-  "text": "The Buyer's client MUST sign each request before sending it, with the digest of the price label it accepts, after checking that R-9.19 does not refuse that label, and MUST countersign what it received: the digest of the Seller's record, and the time and number of tokens in each arrival.",
+  "text": "The Buyer's client MUST sign each request before sending it, with the digest of the price label it accepts, after checking that R-9.22 does not refuse that label, and MUST countersign what it received: the digest of the Seller's record, and the time and number of tokens in each arrival.",
   "articles": [
    "III.5",
    "VII.2"
@@ -831,7 +831,7 @@
  },
  {
   "id": "R-9.1",
-  "text": "The Meter MUST exclude a Seller record that fails its schema, its signature or R-3.8; names another class or Deployment; differs from the signed request (R-5.6); arrived too far from the time the request was signed (R-8.5); reports more cached input than input; claims fewer output tokens than it logged as delivered; has times that run backwards, a delivery before the arrival included; has an `issued_at` before its arrival or its last delivery, or after `settled_at`; follows another version of this Specification than the label, or holds a signed request that does; shares its request ID with a different record (R-8.12); or lacks a request signed by the Buyer. Nothing is owed on an excluded record, and any charge on it is refunded in full. A line that names no request is not a record and is left out.",
+  "text": "The Meter MUST exclude a Seller record for which any line of the list below holds. Nothing is owed on an excluded record, and any charge on it is refunded in full. A line that names no request is not a record and is left out.",
   "articles": [
    "III.1",
    "III.7",
@@ -844,6 +844,18 @@
  },
  {
   "id": "R-9.2",
+  "text": "The Meter MUST decide in this order what belongs to the settlement: drop lines that are no document, leave out lines of another contract, judge conflicts over everything that remains in the two logs, and then keep what belongs to the period.",
+  "articles": [
+   "V.5",
+   "VII.2"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-9.3",
   "text": "The **Seller's count** MUST use the Seller's delivery times, up to the number of tokens the Seller claims.",
   "articles": [
    "VII.2"
@@ -854,7 +866,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.3",
+  "id": "R-9.4",
   "text": "The **Buyer's count** MUST cover only tokens the Buyer countersigned. Token *i*'s delivery time is the later of two moments: the Seller's time for it plus its bias, and the Buyer's arrival time less an allowance. The allowance is the transit allowance (1 s) plus both clocks' declared uncertainties. A token the Seller did not log takes the Buyer's arrival time.",
   "articles": [
    "VII.2"
@@ -865,7 +877,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.4",
+  "id": "R-9.5",
   "text": "The two counts agree when their difference is at most 0.1% of the larger. The test MUST be the same for excess and for deficiency. When they agree, the Seller's count MUST govern.",
   "articles": [
    "VII.2",
@@ -877,7 +889,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.5",
+  "id": "R-9.6",
   "text": "When they do not agree, the Meter's reconstruction MUST govern.",
   "articles": [
    "VII.2"
@@ -888,7 +900,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.6",
+  "id": "R-9.7",
   "text": "The reconstruction MUST set each request's delivery times from the first line that applies:",
   "articles": [
    "VII.2"
@@ -899,7 +911,19 @@
   "check": "computed"
  },
  {
-  "id": "R-9.7",
+  "id": "R-9.8",
+  "text": "The Meter MUST credit receipts under line 2 smallest ask first, ties by `request_id`, each while the running sum of the asks stays at or below the limit, and MUST stop at the first that would pass it.",
+  "articles": [
+   "VII.2",
+   "VII.5"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-9.9",
   "text": "The party whose count lies further from the reconstruction MUST bear its cost. If both lie equally far, they share it equally.",
   "articles": [
    "VII.2"
@@ -912,7 +936,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.8",
+  "id": "R-9.10",
   "text": "The gross charge of a request is what its record claims: `(tokens claimed + input equivalents as recorded) × price + Reasoning Tokens × their price`, or zero when no output is claimed. The charge owed is `(Served Tokens + served share × input equivalents) × price + served share × Reasoning Tokens × their price`, with cached input as corrected by R-5.5. The refund MUST be the sum, over requests, of gross less owed, wherever that is positive, plus the amount charged less the total of the gross charges, and never below zero. The amount charged is stated in the settlement terms and leaves out the reservation fee. When it is null, the Seller charged what its records claim. Undercharges are totaled apart and MUST NOT reduce a refund.",
   "articles": [
    "III.1",
@@ -926,7 +950,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.9",
+  "id": "R-9.11",
   "text": "A refund on charges already paid MUST be drawn from the Seller's bond without a claim by the Buyer. The Seller owes whatever the bond does not cover. Where the Buyer has not yet paid, the Seller invoices only what is owed.",
   "articles": [
    "III.7",
@@ -939,7 +963,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.10",
+  "id": "R-9.12",
   "text": "The bond MUST be at least the greater of the published floor and 10% of the trailing 90 days' billings, held by an independent custodian in a bankruptcy-remote account.",
   "articles": [
    "IV.1"
@@ -950,7 +974,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.11",
+  "id": "R-9.13",
   "text": "A Seller MUST restore a drawn bond within 30 days and is suspended from its Grades if it does not.",
   "articles": [
    "IV.1",
@@ -962,7 +986,7 @@
   "check": "declared"
  },
  {
-  "id": "R-9.12",
+  "id": "R-9.14",
   "text": "Over countersigned requests only, the Meter MUST report the Seller's count, and that count less the Buyer's. It MUST report `ONE_SIDED_DIFFERENCES` to both parties when, over this period and the nine before it, either the differences all have the same sign, or the size of their sum exceeds half the acceptance tolerance (0.05%) of the sum of the Seller's counts. With fewer than ten periods there is no finding. The finding changes no charge.",
   "articles": [
    "VII.2",
@@ -974,7 +998,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.13",
+  "id": "R-9.15",
   "text": "A guarantee of availability MUST be a term of the reservation fee and MUST NOT be converted to Served Tokens.",
   "articles": [
    "VII.1"
@@ -985,8 +1009,8 @@
   "check": "declared"
  },
  {
-  "id": "R-9.14",
-  "text": "A reconciliation report MUST state the Assurance Level the label claims and the levels its probes support (R-10.12), and MUST carry the Meter's certificate number and signature before it is used in settlement.",
+  "id": "R-9.16",
+  "text": "A reconciliation report MUST state the Assurance Level the label claims and the levels its probes support (R-10.13), and MUST carry the Meter's certificate number and signature before it is used in settlement.",
   "articles": [
    "V.4",
    "X.1",
@@ -998,7 +1022,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.15",
+  "id": "R-9.17",
   "text": "Every quantity MUST be computed as an exact rational number and rounded once, at the end, to six decimal places, half to even. Square roots and the values derived from them use 50 significant decimal digits before that rounding.",
   "articles": [
    "V.5"
@@ -1009,7 +1033,7 @@
   "check": "computed"
  },
  {
-  "id": "R-9.16",
+  "id": "R-9.18",
   "text": "A Seller MUST admit an audit by any certified Meter a Buyer chooses, and MUST bear its cost when it finds a breach beyond tolerance.",
   "articles": [
    "III.13"
@@ -1020,7 +1044,7 @@
   "check": "declared"
  },
  {
-  "id": "R-9.17",
+  "id": "R-9.19",
   "text": "The Meter MUST settle on the whole public record, and MUST NOT choose among its parts.",
   "articles": [
    "V.5",
@@ -1033,7 +1057,7 @@
   "check": "computed and declared"
  },
  {
-  "id": "R-9.18",
+  "id": "R-9.20",
   "text": "A period MUST NOT be settled before it closes: its end, plus the label's completion window or, for the interactive class, 1 hour, plus the transit allowance. Terms with an earlier `settled_at` are refused. The Seller's log and the Buyer's log MUST each hold every document of the contract since it began. An invoice covers the requests that arrived in its period, whenever they finished. A period MUST be settled, and its refund paid, within 45 days of its end.",
   "articles": [
    "III.1",
@@ -1049,11 +1073,53 @@
   "check": "computed and declared"
  },
  {
-  "id": "R-9.19",
+  "id": "R-9.21",
+  "text": "A period already settled MUST be settled again when a record or countersignature of its contract that was not in the first settlement reaches the logs within 45 days of the period's end, and for no other reason. The later report replaces the earlier one. It MUST use the inputs in the table below.",
+  "articles": [
+   "III.7",
+   "V.6",
+   "VII.2",
+   "VII.4"
+  ],
+  "roles": [
+   "seller",
+   "buyer",
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-9.22",
   "text": "A settlement MUST be refused, because no result would mean anything, when the terms, the price label in them or the key list hold any of the following. Nothing else MAY stop one: no line of a party's log, no probe result and no Material Change notice.",
   "articles": [
    "III.7",
    "V.5",
+   "VII.2"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-9.23",
+  "text": "The Meter MUST read the entries of the key list one by one, as the table below says, and report each one with a fault as `KEY_UNUSABLE`. A member that the schemas do not name is ignored and is no fault, so a list of a later 1.x version serves an older contract.",
+  "articles": [
+   "V.5",
+   "VII.2",
+   "XI.1"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-9.24",
+  "text": "The Meter MUST use every probe result in the log except those left out for their version (R-9.19) and those for which any line of the list below holds. It MUST ignore the latter and report them as `PROBE_RESULT_UNUSABLE`.",
+  "articles": [
+   "V.5",
+   "V.6",
    "VII.2"
   ],
   "roles": [
@@ -1124,7 +1190,7 @@
  },
  {
   "id": "R-10.6",
-  "text": "The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference score on the same items. The reference score MUST be the mean number of items passed over exactly four reference runs, rounded down. Closed weights have none, and the threshold alone applies. Which weights are closed is for the registry to say, by the entries of the Deployment in force when the window opened (from its `qualified_from` to its `qualified_until` as published; notices are not read for this, because the Seller writes and dates them): open if any of them says so. A reference score given for closed weights is not used. Where no entry was in force, a score is used if given and not missed if absent. The bound is the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128. Otherwise the verdict is `pass`, if R-10.1, R-10.4 and R-10.7 allow it. A low probe rate, a failed R-10.4 or probes that moved no token do not stand in the way of a `fail`: a Seller that does badly on probes it could recognize has still done badly. Too few scored items do (R-10.7). Scores under another Grade or floor version give no verdict for the contract.",
+  "text": "The verdict MUST be `fail` when, on any suite, the upper confidence bound on the probe score lies below the floor. The floor is the higher of the Grade's threshold and 99% of the reference score on the same items. The reference score MUST be the mean number of items passed over exactly four reference runs, rounded down. Closed weights have none, and the threshold alone applies (R-10.7). The bound is the upper Wilson bound, one-sided, with the z of Table A.2, about 2.128. Otherwise the verdict is `pass`, if R-10.1, R-10.4 and R-10.8 allow it. Scores under another Grade or floor version give no verdict for the contract.",
   "articles": [
    "III.3",
    "X.1"
@@ -1136,6 +1202,19 @@
  },
  {
   "id": "R-10.7",
+  "text": "The Meter MUST take the weights as open when any registry entry of the Deployment in force as the window opened says so, and as closed when every such entry says closed. An entry is in force from its published `qualified_from` to its published `qualified_until`. A reference score given for closed weights MUST NOT be used. Where no entry was in force, a score is used if given and not missed if absent.",
+  "articles": [
+   "III.3",
+   "V.5",
+   "X.1"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-10.8",
   "text": "With fewer than 1,000 distinct scored items on any suite, or fewer than were registered, the verdict MUST be `insufficient`. When the probes logged and received no token at all it MUST NOT be `pass`. An item that was sent and never fully answered MUST count as tested and not passed. A complete answer that came late MUST be scored on its content. An item that failed through a fault of the Meter or of the Buyer that carries the probes, or that the Seller had to refuse (R-5.6), MUST be sent again and not counted. An item asked twice counts once, by its first answer. An insufficient verdict fails no token and supports no claim above A0.",
   "articles": [
    "X.1"
@@ -1146,7 +1225,7 @@
   "check": "computed"
  },
  {
-  "id": "R-10.8",
+  "id": "R-10.9",
   "text": "A test for gaming MUST be registered before it runs, and MUST use this protocol.",
   "articles": [
    "IV.2",
@@ -1158,7 +1237,7 @@
   "check": "computed and declared"
  },
  {
-  "id": "R-10.9",
+  "id": "R-10.10",
   "text": "A finding of gaming MUST rest on two consecutive independent runs, both flagged. Runs that were not valid are left out first, and a later clean run does not undo a finding. A Seller so found loses its Grade for 12 months.",
   "articles": [
    "IV.2"
@@ -1169,7 +1248,7 @@
   "check": "computed"
  },
  {
-  "id": "R-10.10",
+  "id": "R-10.11",
   "text": "The Meter MUST publish the protocol, the data and the final finding, after any appeal. It MUST also publish every failure of its own accuracy claims.",
   "articles": [
    "IV.2",
@@ -1182,7 +1261,7 @@
   "check": "declared"
  },
  {
-  "id": "R-10.11",
+  "id": "R-10.12",
   "text": "Every claim of quality, label and print MUST state its Assurance Level.",
   "articles": [
    "III.3",
@@ -1197,7 +1276,7 @@
   "check": "schema"
  },
  {
-  "id": "R-10.12",
+  "id": "R-10.13",
   "text": "A claim MUST NOT state a level its evidence does not support. When a label claims such a level, the Meter MUST report `ASSURANCE_NOT_SUPPORTED`, which changes no charge, and the Index MUST NOT use that traffic at the claimed level.",
   "articles": [
    "X.1"
@@ -1211,7 +1290,7 @@
   "check": "computed"
  },
  {
-  "id": "R-10.13",
+  "id": "R-10.14",
   "text": "A claim of verified integrity MUST rest on A2 or A3.",
   "articles": [
    "III.3"
@@ -1224,7 +1303,7 @@
   "check": "computed"
  },
  {
-  "id": "R-10.14",
+  "id": "R-10.15",
   "text": "A Seller that claims A3 MUST publish the weight hash and attestation report, and renew both after every Material Change.",
   "articles": [
    "IV.1"
@@ -1235,7 +1314,7 @@
   "check": "declared"
  },
  {
-  "id": "R-10.15",
+  "id": "R-10.16",
   "text": "The Meter MUST publish the classifier of R-10.4 and the data it was trained on, and MUST test the same training procedure on the same items asked in the open wording of Section 6.2. There it must be right on at least 95% of at least 2,000 samples, half of them probes, or the set does not support the verdict `pass` and its windows are not sound (Section 9).",
   "articles": [
    "IV.1",
@@ -1342,7 +1421,7 @@
  },
  {
   "id": "R-11.9",
-  "text": "A figure MUST state the workload; the model with its version, precision and tokenizer; the placement and offered load; the service-level objective; the quality floor, the Assurance Level claimed, the levels supported (R-10.12) and the share of output tested; the window; and everything this section requires. The share tested is the probes sent over the requests observed, summed over the Deployment's probe results whose window overlaps the period. A figure that lacks any of these is not valid.",
+  "text": "A figure MUST state the workload; the model with its version, precision and tokenizer; the placement and offered load; the service-level objective; the quality floor, the Assurance Level claimed, the levels supported (R-10.13) and the share of output tested; the window; and everything this section requires. The share tested is the probes sent over the requests observed, summed over the Deployment's probe results whose window overlaps the period. A figure that lacks any of these is not valid.",
   "articles": [
    "II.10"
   ],
@@ -1695,7 +1774,7 @@
  },
  {
   "id": "R-17.11",
-  "text": "The prices of a settled input, for Served Tokens and for Reasoning Tokens, MUST be the label's, each times what the Buyer paid over what it owed when that is below 1. Paid is the amount charged, less the refund, plus the additional charge. Owed is the net charge (R-9.8). All are taken as the report prints them, and a shortfall of at most 0.000002 is rounding and counts as none. For a contract or quote not yet settled they are the label's prices. Every input MUST have the print's Grade, Service Class and Assurance Level.",
+  "text": "The prices of a settled input, for Served Tokens and for Reasoning Tokens, MUST be the label's, each times what the Buyer paid over what it owed when that is below 1. Paid is the amount charged, less the refund, plus the additional charge. Owed is the net charge (R-9.10). All are taken as the report prints them, and a shortfall of at most 0.000002 is rounding and counts as none. For a contract or quote not yet settled they are the label's prices. Every input MUST have the print's Grade, Service Class and Assurance Level.",
   "articles": [
    "VI.1",
    "IX.3",
@@ -1933,7 +2012,7 @@
  },
  {
   "id": "R-20.6",
-  "text": "The charter body, or its interim steward, MUST publish the key list. It MUST refuse an entry that R-9.19 would not use in full, and one whose owner has not shown that it holds the key. An entry once published MUST stay on the list after it expires, and MUST NOT change except to add a revocation, or a `proof` and the moment it proves. `revoked_at` MUST NOT be earlier than its publication.",
+  "text": "The charter body, or its interim steward, MUST publish the key list. It MUST refuse an entry that R-9.23 would not use in full, and one whose owner has not shown that it holds the key. An entry once published MUST stay on the list after it expires, and MUST NOT change except to add a revocation, or a `proof` and the moment it proves. `revoked_at` MUST NOT be earlier than its publication.",
   "articles": [
    "VII.5",
    "XI.1"

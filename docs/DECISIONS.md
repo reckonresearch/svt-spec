@@ -48,7 +48,7 @@ The build brief lists it among the grounds on which a token fails. The token it 
 
 ## D9. Within tolerance, a known shortfall is not refunded
 
-Article VII, Section 2 lets the Seller's record govern within tolerance. Article III, Section 7 says no undelivered Served Token goes unrefunded. v1.0 reads them together: the tolerance decides whether a shortfall is established at all. To stop a Seller from living inside the tolerance, R-9.12 reports one-sided differences. Section 9 of the Specification states this reading beside the rule. **It should be confirmed in comment on the Constitution.**
+Article VII, Section 2 lets the Seller's record govern within tolerance. Article III, Section 7 says no undelivered Served Token goes unrefunded. v1.0 reads them together: the tolerance decides whether a shortfall is established at all. To stop a Seller from living inside the tolerance, R-9.14 reports one-sided differences. Section 9 of the Specification states this reading beside the rule. **It should be confirmed in comment on the Constitution.**
 
 ## D10. Equal distance from the reconstruction splits the cost
 
@@ -199,3 +199,13 @@ The two rows marked not carried over are candidates for v1.1. Comment on them is
 | Use what can be read, and ignore the rest (chosen) | An owner whose publisher lets it withdraw an entry whole |
 
 R-20.6 closes the last row: the publisher may not withdraw or shorten an entry. A settlement cannot check that, because it reads one list. Two published lists show it.
+
+## D35. A second settlement changes only what came late
+
+**Convention.** A record or countersignature that arrives after settlement reopens its period for 45 days. Everything else stays as it was the first time.
+
+| Option | Who can cheat |
+| --- | --- |
+| Never settle again | A party whose counterpart's document came first, and a Seller loses a stream that outlasted the hour |
+| Settle again on everything known by then | A party that holds back one record until a probe result, a suspension or a notice comes out that it likes |
+| Settle again with the late records and a newer key list only (chosen) | Nobody by timing. A late `fail` has to be raised in a dispute |

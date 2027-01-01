@@ -488,7 +488,7 @@ def s6() -> None:
         ban = {"from": early["end"], "to": "2028-01-12T05:00:00.000000000Z", "reason": cause}
         add("R-6.11", f"A new entry does not lift a suspension for {cause}", "reconcile",
             bundle(request("r1", GOOD), registry=[registry(suspensions=[ban]), registry(qualified_from="2027-01-12T05:30:00.000000000Z")]),
-            {"outcomes": {"UNQUALIFIED_DEPLOYMENT": 100}}, "R-10.9" if cause == "gaming" else "R-9.9")
+            {"outcomes": {"UNQUALIFIED_DEPLOYMENT": 100}}, "R-10.10" if cause == "gaming" else "R-9.11")
     pause = {"from": "2027-01-12T05:00:00.000000000Z", "to": "2027-01-12T07:00:00.000000000Z", "reason": "failed_audit"}
     add("R-6.11", "A published suspension voids the tokens served during it", "reconcile",
         bundle(request("r1", GOOD), request("r2", GOOD, base=NOON), registry=[registry(suspensions=[pause])]),
@@ -607,16 +607,16 @@ def s9() -> None:
     add("R-9.1", "Times that run backwards cannot be used", "reconcile", bundle(request("r1", [(540, 1), (500, 99)], got=[(580, 100)])),
         {"counts": {"governing": 0}, "codes": ["SELLER_RECORD_INVALID"]})
     rec, cs = request("r1", GOOD)
-    add("R-9.1", "Lines that are no documents are dropped and do not stop the settlement", "reconcile",
+    add("R-9.2", "Lines that are no documents are dropped and do not stop the settlement", "reconcile",
         {**(b := bundle((rec, cs))), "seller_log": ["not a document", rec, {**rec, "output_tokens": 2**53}], "buyer_log": [[1], cs]},
         {"counts": {"governing": 100}, "codes": [], "inputs": {"seller_log": digest([digest(rec)]), "buyer_log": digest([digest(cs)])}}, "R-8.1")
     deep: Any = 1
     for _ in range(600):
         deep = {"x": deep}
-    add("R-9.1", "A line nested too deep is dropped, as is one that holds only a number", "reconcile", {**b, "buyer_log": [cs, deep, 5]},
+    add("R-9.2", "A line nested too deep is dropped, as is one that holds only a number", "reconcile", {**b, "buyer_log": [cs, deep, 5]},
         {"counts": {"governing": 100}, "inputs": {"buyer_log": digest([digest(cs)])}}, "R-8.1")
-    add("R-9.1", "A line of the probe log that is no document is left out", "reconcile",
-        {**b, "probe_log": [probe(), {**probe(), "timing_bias_ns": 2**53}]}, {"counts": {"governing": 100}, "codes": []}, "R-9.19")
+    add("R-9.2", "A line of the probe log that is no document is left out", "reconcile",
+        {**b, "probe_log": [probe(), {**probe(), "timing_bias_ns": 2**53}]}, {"counts": {"governing": 100}, "codes": []}, "R-9.22")
     add("R-9.1", "A countersignature with an unknown type is invalid, not fatal", "reconcile", {**b, "buyer_log": [{**cs, "type": []}]},
         {"counts": {"governing": 100, "buyer": 0}, "codes": ["COUNTERSIGNATURE_INVALID"]})
     add("R-9.1", "One with no readable time and no record stays in, and is invalid", "reconcile",
@@ -625,152 +625,152 @@ def s9() -> None:
         {"gross_charge": "0.000000", "codes": ["SELLER_RECORD_INVALID"], "requests": [{"claimed": 0}]}, "R-1.3")
     add("R-9.1", "Terms with an empty period stop the settlement", "reconcile", bundle((rec, cs), period={"start": DAY1, "end": DAY0}), refuse("period is empty"))
     other = request("r1", GOOD, base="2027-01-13T00:00:00.000000000Z")
-    add("R-9.1", "A request from another period is left for that period", "reconcile", bundle(other), {"gross_charge": "0.000000", "requests": [], "codes": []})
-    add("R-9.1", "An unusable record from another period is left there too", "reconcile",
+    add("R-9.2", "A request from another period is left for that period", "reconcile", bundle(other), {"gross_charge": "0.000000", "requests": [], "codes": []})
+    add("R-9.2", "An unusable record from another period is left there too", "reconcile",
         bundle(request("r1", GOOD, base="2027-01-13T00:00:00.000000000Z", signer="stranger")), {"gross_charge": "0.000000", "requests": [], "codes": []})
     add("R-9.1", "A claim below the Seller's own log cannot be used", "reconcile", bundle(request("r1", GOOD, claimed=99)),
         {"counts": {"governing": 0}, "codes": ["SELLER_RECORD_INVALID"]})
-    add("R-9.2", "The Seller's count rests on the Seller's times alone", "reconcile", bundle(request("r1", GOOD, got=[(540, 1), (580, 49)])),
+    add("R-9.3", "The Seller's count rests on the Seller's times alone", "reconcile", bundle(request("r1", GOOD, got=[(540, 1), (580, 49)])),
         {"counts": {"seller": 100, "buyer": 50}})
     # Sent at 900 ms, received at 3,000 ms. Evidence supports 3,000 - 1,000 - 1 - 1 = 1,998 ms, past the 1,100 ms limit.
     slow = request("r1", [(900, 100)], got=[(3000, 100)])
-    add("R-9.3", "A late arrival lowers the Buyer's count", "reconcile", bundle(slow), {"counts": {"seller": 100, "buyer": 0}})
+    add("R-9.4", "A late arrival lowers the Buyer's count", "reconcile", bundle(slow), {"counts": {"seller": 100, "buyer": 0}})
     # 900 ms + 1,002 ms of allowance = 1,902 ms: nothing is held against the Seller.
-    add("R-9.3", "An arrival inside the allowance leaves the Seller's time alone", "reconcile",
+    add("R-9.4", "An arrival inside the allowance leaves the Seller's time alone", "reconcile",
         bundle(request("r1", [(900, 100)], got=[(1902, 100)])), {"counts": {"seller": 100, "buyer": 100}})
     # 500 ms logged + 700 ms of bias = 1,200 ms, past 1,100. The Buyer saw nothing odd: 700 ms is inside the allowance.
-    add("R-9.3", "Backdating inside the allowance is caught by the bias that probes measured", "reconcile",
+    add("R-9.4", "Backdating inside the allowance is caught by the bias that probes measured", "reconcile",
         bundle(request("r1", GOOD), probes=[probe(timing_bias_ns=700 * MS)]),
-        {"counts": {"seller": 100, "buyer": 0, "meter": 0, "governing": 0}, "outcomes": {"LATE_FIRST_TOKEN": 100}, "refund": "0.005400"}, "R-9.6")
+        {"counts": {"seller": 100, "buyer": 0, "meter": 0, "governing": 0}, "outcomes": {"LATE_FIRST_TOKEN": 100}, "refund": "0.005400"}, "R-9.7")
     edge = request("r1", [(1100, 100)], uncertainty=5 * MS)
-    add("R-9.3", "A bias of 1 ms is not applied", "reconcile", bundle(edge, probes=[probe(timing_bias_ns=MS)]), {"counts": {"governing": 100}})
-    add("R-9.3", "One nanosecond more is, whatever uncertainty the record declares", "reconcile",
+    add("R-9.4", "A bias of 1 ms is not applied", "reconcile", bundle(edge, probes=[probe(timing_bias_ns=MS)]), {"counts": {"governing": 100}})
+    add("R-9.4", "One nanosecond more is, whatever uncertainty the record declares", "reconcile",
         bundle(edge, probes=[probe(timing_bias_ns=MS + 1)]), {"outcomes": {"LATE_FIRST_TOKEN": 100}})
     # Logged: first token at 500 ms, 99 more at 540. Received: the rest 60 s later. Probes saw 60 s as well.
     stalled = request("r1", GOOD, got=[(540, 1), (60_580, 99)])
-    add("R-9.3", "Late tokens after a prompt first one, to Buyer and probes alike, are not billed", "reconcile",
+    add("R-9.4", "Late tokens after a prompt first one, to Buyer and probes alike, are not billed", "reconcile",
         bundle(stalled, probes=[probe(stream_bias_ns=60_000 * MS)]),
-        {"counts": {"seller": 100, "buyer": 1, "meter": 1, "governing": 1}, "outcomes": {"SLOW_TOKEN": 99}, "reconstruction_cost_borne_by": "seller"}, "R-9.6")
+        {"counts": {"seller": 100, "buyer": 1, "meter": 1, "governing": 1}, "outcomes": {"SLOW_TOKEN": 99}, "reconstruction_cost_borne_by": "seller"}, "R-9.7")
     # Ten tokens logged 50 ms apart, exactly on schedule. The stall is inside the transit allowance, and only probes see it.
     even = request("r1", [(500 + 50 * i, 1) for i in range(10)])
-    add("R-9.3", "A stream bias of 100 ms is not applied", "reconcile", bundle(even, probes=[probe(stream_bias_ns=100 * MS)]), {"counts": {"governing": 10}})
-    add("R-9.3", "One nanosecond more is, and the first token keeps its time", "reconcile", bundle(even, probes=[probe(stream_bias_ns=100 * MS + 1)]),
+    add("R-9.4", "A stream bias of 100 ms is not applied", "reconcile", bundle(even, probes=[probe(stream_bias_ns=100 * MS)]), {"counts": {"governing": 10}})
+    add("R-9.4", "One nanosecond more is, and the first token keeps its time", "reconcile", bundle(even, probes=[probe(stream_bias_ns=100 * MS + 1)]),
         {"counts": {"governing": 1}, "outcomes": {"SLOW_TOKEN": 9}})
     two = [probe(timing_bias_ns=700 * MS, probe_set_version="a"), probe(probe_set_version="b")]
-    add("R-9.3", "In overlapping windows the larger bias counts", "reconcile", bundle(request("r1", GOOD), probes=two), {"counts": {"governing": 0}})
-    add("R-9.3", "A bias applies only to requests inside its own window", "reconcile",
+    add("R-9.4", "In overlapping windows the larger bias counts", "reconcile", bundle(request("r1", GOOD), probes=two), {"counts": {"governing": 0}})
+    add("R-9.4", "A bias applies only to requests inside its own window", "reconcile",
         bundle(request("r1", GOOD), request("r2", GOOD, base=NOON), probes=[
             probe(timing_bias_ns=700 * MS, window={"start": DAY0, "end": NOON}), probe(window={"start": NOON, "end": DAY1})]),
         {"counts": {"governing": 100}})
-    add("R-9.4", "Excess of 2 in 2,000 is exactly 0.1%: the Seller's count governs", "reconcile", big(1998, probes=lossy),
+    add("R-9.5", "Excess of 2 in 2,000 is exactly 0.1%: the Seller's count governs", "reconcile", big(1998, probes=lossy),
         {"counts": {"seller": 2000, "buyer": 1998, "governing": 2000}, "within_tolerance": True, "governing_record": "seller",
          "reconstruction_cost_borne_by": "none", "refund": "0.000000"})
-    add("R-9.4", "Deficiency of 2 in 2,000 is treated the same way", "reconcile", big(2000, 1998),
+    add("R-9.5", "Deficiency of 2 in 2,000 is treated the same way", "reconcile", big(2000, 1998),
         {"counts": {"seller": 1998, "buyer": 2000, "governing": 1998}, "within_tolerance": True, "additional_charge": "0.000000"})
     # Owed: 1,997 + 170 x 1,997/2,000 = 2,166.745 units x $20/M = $0.0433349. Charged 2,170 units = $0.043400.
-    add("R-9.5", "Excess of 3 in 2,000, and probes lost 1%: the Buyer's receipt is credited", "reconcile", big(1997, probes=lossy),
+    add("R-9.6", "Excess of 3 in 2,000, and probes lost 1%: the Buyer's receipt is credited", "reconcile", big(1997, probes=lossy),
         {"counts": {"seller": 2000, "buyer": 1997, "meter": 1997, "governing": 1997}, "within_tolerance": False,
          "governing_record": "meter", "reconstruction_cost_borne_by": "seller", "gross_charge": "0.043400",
          "net_charge": "0.043335", "refund": "0.000065"})
     # Deficiency: 10 more tokens than the Seller claimed, each $20/M, so $0.000200 more is owed.
-    add("R-9.5", "Deficiency of 10 in 2,000: the Buyer owes for what it signed for", "reconcile", big(2000, 1990),
+    add("R-9.6", "Deficiency of 10 in 2,000: the Buyer owes for what it signed for", "reconcile", big(2000, 1990),
         {"counts": {"seller": 1990, "buyer": 2000, "meter": 2000, "governing": 2000}, "reconstruction_cost_borne_by": "seller",
          "refund": "0.000000", "additional_charge": "0.000200"})
-    add("R-9.6", "A Buyer that signs an empty receipt, while every probe token arrived, still pays", "reconcile", bundle(request("r1", GOOD, got=[])),
+    add("R-9.7", "A Buyer that signs an empty receipt, while every probe token arrived, still pays", "reconcile", bundle(request("r1", GOOD, got=[])),
         {"counts": {"seller": 100, "buyer": 0, "meter": 100, "governing": 100}, "reconstruction_cost_borne_by": "buyer", "refund": "0.000000",
          "codes": ["RECEIPT_CONTRADICTS_RECORD"]})
-    add("R-9.6", "The same for a false late arrival, when probes show no bias", "reconcile", bundle(slow),
+    add("R-9.7", "The same for a false late arrival, when probes show no bias", "reconcile", bundle(slow),
         {"counts": {"buyer": 0, "meter": 100, "governing": 100}, "codes": ["RECEIPT_CONTRADICTS_RECORD"]})
-    add("R-9.6", "With no probe to judge by, the Seller has not shown delivery", "reconcile", bundle(request("r1", GOOD, got=[]), probes=[]),
+    add("R-9.7", "With no probe to judge by, the Seller has not shown delivery", "reconcile", bundle(request("r1", GOOD, got=[]), probes=[]),
         {"counts": {"seller": 100, "buyer": 0, "meter": 0, "governing": 0}, "codes": ["ASSURANCE_NOT_SUPPORTED", "NO_PROBE_EVIDENCE"]})
     denied = request("r1", GOOD, got=[])
     for title, bad in (("too few", {"requests_observed": 300_001}), ("easy to pick out", {"blind_test": {"correct": 2000, "samples": 2000}}), ("silent", {"delivery": delivered(0, 0)})):
-        add("R-9.6", f"Probes that are {title} do not speak against the Buyer", "reconcile", bundle(denied, probes=[probe(**bad)]),
+        add("R-9.7", f"Probes that are {title} do not speak against the Buyer", "reconcile", bundle(denied, probes=[probe(**bad)]),
             {"counts": {"meter": 0, "governing": 0}, "findings": [{"code": "ASSURANCE_NOT_SUPPORTED"}, {"code": "NO_PROBE_EVIDENCE"}]}, "R-10.1" if title == "too few" else "R-10.4")
     for n, codes in ((99010, []), (99009, ["TOKEN_COUNT_INFLATED"])):  # 100,000 stated: 1% of 99,010 is 990.1, of 99,009 is 990.09
-        add("R-9.6", f"100,000 tokens stated and {n:,} recounted", "reconcile",
+        add("R-9.7", f"100,000 tokens stated and {n:,} recounted", "reconcile",
             bundle(request("r1", GOOD), probes=[probe(delivery=delivered(100000, 100000, n))]), {"counts": {"governing": 100}, "codes": codes})
-    add("R-9.6", "No countersignature, but the Buyer signed the request: the Seller's times stand", "reconcile",
+    add("R-9.7", "No countersignature, but the Buyer signed the request: the Seller's times stand", "reconcile",
         bundle(request("r1", GOOD, got=None)),
         {"counts": {"seller": 100, "buyer": 0, "meter": 100, "governing": 100}, "reconstruction_cost_borne_by": "buyer", "refund": "0.000000"})
     # Three receipts for 100 tokens each, short by 1, 4 and 100. Probes lost 2%, so the limit is 4% of 300 = 12: 1 and 4 fit.
     short = [request(f"r{i}", GOOD, got=[(540, 1), (580, 99 - n)] if n < 100 else []) for i, n in ((1, 100), (2, 4), (3, 1))]
-    add("R-9.6", "Credit stops at twice the loss the probes saw, smallest shortfall first", "reconcile", bundle(*short, probes=[probe(delivery=loss(2))]),
+    add("R-9.8", "Credit stops at twice the loss the probes saw, smallest shortfall first", "reconcile", bundle(*short, probes=[probe(delivery=loss(2))]),
         {"counts": {"seller": 300, "buyer": 195, "meter": 295, "governing": 295}, "codes": ["RECEIPT_CONTRADICTS_RECORD"],
          "requests": [{"request_id": "r1", "meter": 100}, {"request_id": "r2", "meter": 96}, {"request_id": "r3", "meter": 99}]})
     # 4% of 100 tokens: a shortfall of exactly 4 is credited.
-    add("R-9.6", "An ask equal to the limit is credited", "reconcile", bundle(short[1], probes=[probe(delivery=loss(2))]), {"counts": {"meter": 96, "governing": 96}})
-    add("R-9.6", "Probes that received more than was logged show no loss", "reconcile",
+    add("R-9.8", "An ask equal to the limit is credited", "reconcile", bundle(short[1], probes=[probe(delivery=loss(2))]), {"counts": {"meter": 96, "governing": 96}})
+    add("R-9.7", "Probes that received more than was logged show no loss", "reconcile",
         bundle(short[1], probes=[probe(delivery=delivered(90000, 100000))]), {"counts": {"governing": 100}})
     halves = [probe(delivery=loss(n), window=w) for n, w in ((2, {"start": DAY0, "end": NOON}), (0, {"start": "2027-01-12T05:00:00.000000000Z", "end": DAY1}))]
-    add("R-9.6", "In overlapping windows the larger loss rate counts", "reconcile", bundle(short[1], probes=halves), {"counts": {"governing": 96}})
+    add("R-9.7", "In overlapping windows the larger loss rate counts", "reconcile", bundle(short[1], probes=halves), {"counts": {"governing": 96}})
     # r1: the Seller claims 100 more than arrived. r2: the Buyer withholds its receipt for 100. Truth 200; both are 100 off.
-    add("R-9.7", "Both counts equally far from the truth: the cost is split", "reconcile",
+    add("R-9.9", "Both counts equally far from the truth: the cost is split", "reconcile",
         bundle(request("r1", [(500, 1), (540, 199)], got=[(540, 1), (580, 99)]), request("r2", GOOD, got=None), probes=[probe(delivery=loss(30))]),
         {"counts": {"seller": 300, "buyer": 100, "meter": 200}, "reconstruction_cost_borne_by": "split"})
     # r1: 100 claimed, 50 received -> refund 2,700 of 5,400 micro-dollars. r2: 100 claimed, 200 received -> 100 more at $20/M.
-    add("R-9.8", "An undercharge on one request does not reduce the refund on another", "reconcile",
+    add("R-9.10", "An undercharge on one request does not reduce the refund on another", "reconcile",
         bundle(request("r1", GOOD, got=[(540, 1), (580, 49)]), request("r2", GOOD, got=[(540, 1), (580, 199)]), probes=[probe(delivery=loss(30))]),
         {"counts": {"seller": 200, "buyer": 250, "governing": 250}, "refund": "0.002700", "additional_charge": "0.002000"})
     # Two requests claim 270 units, $0.005400, each. The invoice says $0.012000, so $0.001200 has no record behind it.
-    add("R-9.8", "What was charged beyond the records is refunded", "reconcile",
+    add("R-9.10", "What was charged beyond the records is refunded", "reconcile",
         bundle(request("r1", GOOD), request("r2", GOOD), amount_charged="0.012000"), {"charged": "0.012000", "net_charge": "0.010800", "refund": "0.001200"})
-    add("R-9.8", "A discount on the invoice is not refunded again", "reconcile",
+    add("R-9.10", "A discount on the invoice is not refunded again", "reconcile",
         bundle(request("r1", [(1101, 100)]), amount_charged="0.005000"), {"gross_charge": "0.005400", "refund": "0.005000"})
     rec, cs = request("r1", [(1101, 100)])
     broken = sign({k: v for k, v in {**rec, "output_tokens": "100"}.items() if k != "signature"}, KEYS["seller-a"])
-    add("R-9.8", "A Seller cannot keep a payment by breaking its own record", "reconcile", bundle((broken, cs), amount_charged="0.005400"),
+    add("R-9.10", "A Seller cannot keep a payment by breaking its own record", "reconcile", bundle((broken, cs), amount_charged="0.005400"),
         {"gross_charge": "0.000000", "refund": "0.005400", "codes": ["SELLER_RECORD_INVALID"]}, "R-9.1")
     late = request("r1", [(1101, 100)])
-    add("R-9.9", "The refund comes from the bond", "reconcile", bundle(late), {"refund_from_bond": "0.005400", "refund_unfunded": "0.000000"})
-    add("R-9.9", "The Seller owes what the bond cannot cover", "reconcile", bundle(late, bond_balance="0.001000"),
+    add("R-9.11", "The refund comes from the bond", "reconcile", bundle(late), {"refund_from_bond": "0.005400", "refund_unfunded": "0.000000"})
+    add("R-9.11", "The Seller owes what the bond cannot cover", "reconcile", bundle(late, bond_balance="0.001000"),
         {"refund": "0.005400", "refund_from_bond": "0.001000", "refund_unfunded": "0.004400"})
-    add("R-9.9", "Nothing paid yet: the invoice is corrected and the bond is not drawn", "reconcile", bundle(late, charges_prepaid=False),
+    add("R-9.11", "Nothing paid yet: the invoice is corrected and the bond is not drawn", "reconcile", bundle(late, charges_prepaid=False),
         {"refund": "0.005400", "net_charge": "0.000000", "refund_from_bond": "0.000000", "refund_unfunded": "0.000000"})
-    add("R-9.10", "10% of billings above the floor", "bond", {"trailing_90_day_billings": "250000.000000"}, "25000.000000")
-    add("R-9.10", "The floor for a small Seller", "bond", {"trailing_90_day_billings": "40000.000000"}, "10000.000000")
+    add("R-9.12", "10% of billings above the floor", "bond", {"trailing_90_day_billings": "250000.000000"}, "25000.000000")
+    add("R-9.12", "The floor for a small Seller", "bond", {"trailing_90_day_billings": "40000.000000"}, "10000.000000")
     def past(*d: int, count: int = 2000) -> list[dict[str, int]]:
         return [{"difference": x, "seller_count": count} for x in d]
-    add("R-9.12", "Ten periods on one side are reported", "reconcile", big(1999, prior_periods=past(*[1] * 9, count=10**6), probes=lossy),
+    add("R-9.14", "Ten periods on one side are reported", "reconcile", big(1999, prior_periods=past(*[1] * 9, count=10**6), probes=lossy),
         {"within_tolerance": True, "counts": {"governing": 2000}, "countersigned": {"difference": 1, "seller_count": 2000},
          "codes": ["ONE_SIDED_DIFFERENCES"]})
     # Sum 9 of 20,000 is 0.045%, inside the half tolerance of 0.05%.
-    add("R-9.12", "One even period breaks the run while the sum stays small", "reconcile", big(1999, prior_periods=past(*[1] * 8, 0), probes=lossy),
+    add("R-9.14", "One even period breaks the run while the sum stays small", "reconcile", big(1999, prior_periods=past(*[1] * 8, 0), probes=lossy),
         {"codes": []})
     # Sum 2 x 8 - 1 + 1 = 16 of 20,000 is 0.08%.
-    add("R-9.12", "A token the other way does not hide a lean above half the tolerance", "reconcile",
+    add("R-9.14", "A token the other way does not hide a lean above half the tolerance", "reconcile",
         big(1999, prior_periods=past(*[2] * 8, -1), probes=lossy), {"codes": ["ONE_SIDED_DIFFERENCES"]})
-    add("R-9.12", "Nine periods are too few", "reconcile", big(1998, prior_periods=past(*[2] * 8), probes=lossy), {"codes": []})
-    add("R-9.12", "Receipts the Buyer never sent do not count toward a run", "reconcile",
+    add("R-9.14", "Nine periods are too few", "reconcile", big(1998, prior_periods=past(*[2] * 8), probes=lossy), {"codes": []})
+    add("R-9.14", "Receipts the Buyer never sent do not count toward a run", "reconcile",
         bundle(request("r1", GOOD, got=None), prior_periods=past(*[1] * 9, count=10**6)), {"countersigned": {"difference": 0, "seller_count": 0}, "codes": []})
-    add("R-9.14", "A certified and signed report may settle", "settleable", settle_report("CERT-0001"), "ok")
-    add("R-9.14", "An altered report may not", "settleable", (r := settle_report("CERT-0001")) | {"report": {**r["report"], "refund": "0.000001"}},
+    add("R-9.16", "A certified and signed report may settle", "settleable", settle_report("CERT-0001"), "ok")
+    add("R-9.16", "An altered report may not", "settleable", (r := settle_report("CERT-0001")) | {"report": {**r["report"], "refund": "0.000001"}},
         refuse("does not match"))
     week = {"start": "2027-01-04T00:00:00.000000000Z", "end": "2027-01-05T00:00:00.000000000Z"}
     past_find = probe(window=week, cache_findings=[finding("x", 2000, 0, "contract-9")])
-    add("R-9.17", "Cache findings of an earlier window say nothing about this period", "reconcile",
+    add("R-9.19", "Cache findings of an earlier window say nothing about this period", "reconcile",
         bundle(request("r1", GOOD, expected=1000), probes=[probe(), past_find]), {"refund": "0.000000", "codes": ["CACHE_DISPUTED"]}, "R-5.5")
-    add("R-9.17", "A result issued after the settlement is not used", "reconcile",
+    add("R-9.19", "A result issued after the settlement is not used", "reconcile",
         bundle(request("r1", GOOD), probes=[probe(issued_at="2027-01-15T00:00:00.000000001Z")]), IGNORED)
     # Interactive: one hour and the 1 s transit allowance after the period ends.
-    add("R-9.18", "Settled the moment the period closes", "reconcile", bundle(request("r1", GOOD), settled_at="2027-01-13T01:00:01.000000000Z", probes=[
+    add("R-9.20", "Settled the moment the period closes", "reconcile", bundle(request("r1", GOOD), settled_at="2027-01-13T01:00:01.000000000Z", probes=[
         probe(issued_at=DAY1)]), {"counts": {"governing": 100}})
-    add("R-9.18", "Settled a nanosecond before it closes: refused", "reconcile", bundle(request("r1", GOOD), settled_at="2027-01-13T01:00:00.999999999Z", probes=[
+    add("R-9.20", "Settled a nanosecond before it closes: refused", "reconcile", bundle(request("r1", GOOD), settled_at="2027-01-13T01:00:00.999999999Z", probes=[
         probe(issued_at=DAY1)]), refuse("before its last request"))
     day = label(service_class="batch", limits={"window_ns": 86_400_000 * MS})
     # Arrives at 23:00 and is answered ten hours later, on the next day.
     night = request("r1", [(36_000_000, 100)], base="2027-01-12T23:00:00.000000000Z", cls="batch")
-    add("R-9.18", "Batch work that ends the next day belongs to the day it arrived", "reconcile", bundle(night, lab=day),
+    add("R-9.20", "Batch work that ends the next day belongs to the day it arrived", "reconcile", bundle(night, lab=day),
         {"counts": {"seller": 100, "buyer": 100, "governing": 100}, "net_charge": "0.005400", "refund": "0.000000", "codes": []}, "R-3.5")
-    add("R-9.18", "Settling that day before the batch window has run out is refused", "reconcile",
+    add("R-9.20", "Settling that day before the batch window has run out is refused", "reconcile",
         bundle(night, lab=day, settled_at="2027-01-14T00:00:00.999999999Z", probes=[probe(issued_at=DAY1)]), refuse("before its last request"))
     hours = label(service_class="asynchronous", limits={"window_ns": 3_600_000 * MS})
     # Due in one hour. 60 tokens in time, 40 a second late: 60 + 0.6 x 170 = 162 units x $20/M.
     later = request("r1", [(3_500_000, 60), (3_601_000, 40)], cls="asynchronous")
-    add("R-9.18", "Asynchronous: the part outside the window is refunded", "reconcile", bundle(later, lab=hours),
+    add("R-9.20", "Asynchronous: the part outside the window is refunded", "reconcile", bundle(later, lab=hours),
         {"counts": {"governing": 60}, "outcomes": {"OUTSIDE_COMPLETION_WINDOW": 40}, "net_charge": "0.003240", "refund": "0.002160"}, "R-3.5")
-    add("R-9.15", "A tie rounds to the even digit, down here", "round", {"numerator": 5, "denominator": 2_000_000}, "0.000002")
-    add("R-9.15", "A tie rounds to the even digit, up here", "round", {"numerator": 7, "denominator": 2_000_000}, "0.000004")
+    add("R-9.17", "A tie rounds to the even digit, down here", "round", {"numerator": 5, "denominator": 2_000_000}, "0.000002")
+    add("R-9.17", "A tie rounds to the even digit, up here", "round", {"numerator": 7, "denominator": 2_000_000}, "0.000004")
 
 
 # ------------------------------------------------------------------ Section 10
@@ -803,64 +803,64 @@ def s10() -> None:
     broke = sc(700, 500, 900)["scores"]
     broke = {k: {**v, "tested": 1040} for k, v in broke.items()}
     broke["mmlu_pro"] = {"tested": 1040, "passed": 610, "reference_passed": 610}
-    add("R-10.7", "Items that were not answered count as not passed", "floor_verdict", probe(scores=broke), "fail")
+    add("R-10.8", "Items that were not answered count as not passed", "floor_verdict", probe(scores=broke), "fail")
     one_short = sc(0, 0, 0)["scores"]
     one_short["ifeval"] = {"tested": 999, "passed": 900, "reference_passed": 900}
-    add("R-10.7", "One suite short of items is enough for no verdict", "floor_verdict", probe(scores=one_short), "insufficient")
-    add("R-10.7", "999 items give no verdict, however bad", "floor_verdict", sc(0, 0, 0, 999), "insufficient")
+    add("R-10.8", "One suite short of items is enough for no verdict", "floor_verdict", probe(scores=one_short), "insufficient")
+    add("R-10.8", "999 items give no verdict, however bad", "floor_verdict", sc(0, 0, 0, 999), "insufficient")
     # 824/867 against 780/867: gap 0.050750, pooled share 0.925029, standard error 0.012648, z = 4.012392
     same = {"reference_probe": [824, 867], "reference_control": [824, 867]}
     flagged = {"probe": [824, 867], "control": [780, 867], **same}
     clean = {"probe": [824, 867], "control": [824, 867], **same}
     hard = {**flagged, "reference_control": [780, 867]}
-    add("R-10.8", "A gap of 5 points at the minimum sample is flagged", "gaming", {"runs": [flagged]},
+    add("R-10.9", "A gap of 5 points at the minimum sample is flagged", "gaming", {"runs": [flagged]},
         {"runs": [{"z": "4.012392", "valid": True, "flagged": True}], "finding": False})
-    add("R-10.8", "No gap gives z = 0", "gaming", {"runs": [clean]}, {"runs": [{"z": "0.000000", "flagged": False}]})
-    add("R-10.8", "An arm below 867 items is refused", "gaming", {"runs": [{**flagged, "probe": [824, 866]}]}, refuse("867 items"))
-    add("R-10.8", "Where the reference shows the same gap, the wrapping did it", "gaming", {"runs": [hard, hard]},
+    add("R-10.9", "No gap gives z = 0", "gaming", {"runs": [clean]}, {"runs": [{"z": "0.000000", "flagged": False}]})
+    add("R-10.9", "An arm below 867 items is refused", "gaming", {"runs": [{**flagged, "probe": [824, 866]}]}, refuse("867 items"))
+    add("R-10.9", "Where the reference shows the same gap, the wrapping did it", "gaming", {"runs": [hard, hard]},
         {"runs": [{"valid": False, "flagged": False}] * 2, "finding": False})
-    add("R-10.8", "A reference run on fewer items is refused", "gaming", {"runs": [{**flagged, "reference_probe": [10, 10], "reference_control": [8, 10]}]}, refuse("every item"))
-    add("R-10.8", "An arm that passed more than it holds is refused", "gaming", {"runs": [{**flagged, "probe": [868, 867]}]}, refuse("cannot pass more"))
-    add("R-10.9", "Two flagged runs in a row are a finding", "gaming", {"runs": [flagged, flagged]}, {"finding": True})
-    add("R-10.9", "A clean run between them resets the count", "gaming", {"runs": [flagged, clean, flagged]}, {"finding": False})
-    add("R-10.9", "A clean run after them does not undo the finding", "gaming", {"runs": [flagged, flagged, clean]}, {"finding": True})
-    add("R-10.9", "A run that was not valid is left out", "gaming", {"runs": [flagged, hard, flagged]}, {"finding": True})
+    add("R-10.9", "A reference run on fewer items is refused", "gaming", {"runs": [{**flagged, "reference_probe": [10, 10], "reference_control": [8, 10]}]}, refuse("every item"))
+    add("R-10.9", "An arm that passed more than it holds is refused", "gaming", {"runs": [{**flagged, "probe": [868, 867]}]}, refuse("cannot pass more"))
+    add("R-10.10", "Two flagged runs in a row are a finding", "gaming", {"runs": [flagged, flagged]}, {"finding": True})
+    add("R-10.10", "A clean run between them resets the count", "gaming", {"runs": [flagged, clean, flagged]}, {"finding": False})
+    add("R-10.10", "A clean run after them does not undo the finding", "gaming", {"runs": [flagged, flagged, clean]}, {"finding": True})
+    add("R-10.10", "A run that was not valid is left out", "gaming", {"runs": [flagged, hard, flagged]}, {"finding": True})
     lab = label()
-    add("R-10.11", "A label with an unknown level is refused", "validate", {**lab, "assurance_level": "A4"}, refuse("assurance_level"))
+    add("R-10.12", "A label with an unknown level is refused", "validate", {**lab, "assurance_level": "A4"}, refuse("assurance_level"))
     vc = {"kind": "verifiable-computation", "method": "example-method", "samples": 300, "failures": 0}
     at_ = {"kind": "attestation", "weights_sha256": "ab" * 32, "report_sha256": "cd" * 32}
 
     def claim(level: str, results: list[dict[str, Any]], integrity: bool = False, **over: Any) -> dict[str, Any]:
         return {"claim": level, "verified_integrity": integrity, "label": label(**over), "probe_results": results}
-    add("R-10.12", "Good probes support A1", "assurance", claim("A1", [probe()]), {"supported": ["A0", "A1"], "allowed": True})
-    add("R-10.12", "They do not support A2", "assurance", claim("A2", [probe()]), {"allowed": False})
-    add("R-10.12", "Too few items support only A0", "assurance", claim("A1", [sc(700, 500, 900, 999)]), {"supported": ["A0"], "allowed": False}, "R-10.7")
-    add("R-10.12", "300 outputs checked with no failure support A2", "assurance", claim("A2", [probe(integrity=vc)]), {"supported": ["A0", "A1", "A2"], "allowed": True})
-    add("R-10.12", "One failure does not", "assurance", claim("A2", [probe(integrity={**vc, "failures": 1})]), {"supported": ["A0", "A1"]})
-    add("R-10.12", "A2 needs its checks in every window", "assurance", claim("A2", [probe(integrity=vc), probe()]), {"supported": ["A0", "A1"]})
-    add("R-10.12", "So does A3", "assurance", claim("A3", [probe(integrity=at_), probe()]), {"supported": ["A0", "A1"]})
-    add("R-10.12", "299 checked outputs are too few", "assurance", claim("A2", [probe(integrity={**vc, "samples": 299})]), {"supported": ["A0", "A1"]})
-    add("R-10.12", "Closed weights reach A3 by attestation, and not A2", "assurance", claim("A3", [probe(integrity=at_)], open_weights=False),
+    add("R-10.13", "Good probes support A1", "assurance", claim("A1", [probe()]), {"supported": ["A0", "A1"], "allowed": True})
+    add("R-10.13", "They do not support A2", "assurance", claim("A2", [probe()]), {"allowed": False})
+    add("R-10.13", "Too few items support only A0", "assurance", claim("A1", [sc(700, 500, 900, 999)]), {"supported": ["A0"], "allowed": False}, "R-10.8")
+    add("R-10.13", "300 outputs checked with no failure support A2", "assurance", claim("A2", [probe(integrity=vc)]), {"supported": ["A0", "A1", "A2"], "allowed": True})
+    add("R-10.13", "One failure does not", "assurance", claim("A2", [probe(integrity={**vc, "failures": 1})]), {"supported": ["A0", "A1"]})
+    add("R-10.13", "A2 needs its checks in every window", "assurance", claim("A2", [probe(integrity=vc), probe()]), {"supported": ["A0", "A1"]})
+    add("R-10.13", "So does A3", "assurance", claim("A3", [probe(integrity=at_), probe()]), {"supported": ["A0", "A1"]})
+    add("R-10.13", "299 checked outputs are too few", "assurance", claim("A2", [probe(integrity={**vc, "samples": 299})]), {"supported": ["A0", "A1"]})
+    add("R-10.13", "Closed weights reach A3 by attestation, and not A2", "assurance", claim("A3", [probe(integrity=at_)], open_weights=False),
         {"supported": ["A0", "A1", "A3"], "allowed": True})
-    add("R-10.12", "An attested hash that is not the published one supports nothing", "assurance",
-        claim("A3", [probe(integrity={**at_, "weights_sha256": "ee" * 32})]), {"supported": ["A0", "A1"], "allowed": False}, "R-10.14")
-    add("R-10.12", "A report says when a label claims more than its probes support", "reconcile", bundle(request("r1", GOOD), lab=label(assurance_level="A2")),
+    add("R-10.13", "An attested hash that is not the published one supports nothing", "assurance",
+        claim("A3", [probe(integrity={**at_, "weights_sha256": "ee" * 32})]), {"supported": ["A0", "A1"], "allowed": False}, "R-10.15")
+    add("R-10.13", "A report says when a label claims more than its probes support", "reconcile", bundle(request("r1", GOOD), lab=label(assurance_level="A2")),
         {"assurance_claimed": "A2", "assurance_supported": ["A0", "A1"], "codes": ["ASSURANCE_NOT_SUPPORTED"]})
     small = probe(requests_observed=1_000_000, window={"start": DAY0, "end": NOON})
-    add("R-10.12", "A window with too few probes for a verdict does not undo one that passed", "reconcile",
+    add("R-10.13", "A window with too few probes for a verdict does not undo one that passed", "reconcile",
         bundle(request("r1", GOOD), probes=[probe(), small]), {"assurance_supported": ["A0", "A1"], "codes": []})
-    add("R-10.12", "By itself it supports nothing", "reconcile", bundle(request("r1", GOOD), probes=[small]), {"assurance_supported": ["A0"]})
-    add("R-10.12", "A failed window does, beside one that passed", "reconcile",
+    add("R-10.13", "By itself it supports nothing", "reconcile", bundle(request("r1", GOOD), probes=[small]), {"assurance_supported": ["A0"]})
+    add("R-10.13", "A failed window does, beside one that passed", "reconcile",
         bundle(request("r1", GOOD), probes=[probe(), probe((597, 500, 900), window={"start": DAY0, "end": NOON})]),
         {"assurance_supported": ["A0"], "outcomes": {"BELOW_GRADE_FLOOR": 100}})
     add("R-10.6", "A window that tested another Grade neither supports nor blocks this one", "reconcile",
-        bundle(request("r1", GOOD), probes=[probe(), probe(grade="G3")]), {"counts": {"governing": 100}, "assurance_supported": ["A0", "A1"]}, "R-10.12")
+        bundle(request("r1", GOOD), probes=[probe(), probe(grade="G3")]), {"counts": {"governing": 100}, "assurance_supported": ["A0", "A1"]}, "R-10.13")
     add("R-10.6", "A result in which a part exceeds its whole stops the settlement", "reconcile",
         bundle(request("r1", GOOD), probes=[probe((1001, 500, 900))]), IGNORED)
-    add("R-10.12", "More failures than samples is impossible", "reconcile",
+    add("R-10.13", "More failures than samples is impossible", "reconcile",
         bundle(request("r1", GOOD), probes=[probe(integrity={**vc, "failures": 301})]), IGNORED)
-    add("R-10.13", "Verified integrity cannot rest on A1", "assurance", claim("A1", [probe()], True), {"allowed": False})
-    add("R-10.13", "It can rest on A2", "assurance", claim("A2", [probe(integrity=vc)], True), {"allowed": True})
+    add("R-10.14", "Verified integrity cannot rest on A1", "assurance", claim("A1", [probe()], True), {"allowed": False})
+    add("R-10.14", "It can rest on A2", "assurance", claim("A2", [probe(integrity=vc)], True), {"allowed": True})
 
 
 # ------------------------------------------------------------------ Sections 11 and 12
@@ -1121,7 +1121,7 @@ def s15() -> None:
     add("R-15.1", "Measured at limits of the rater's own choice: not a rating", "rating", {**r, "limits": LIMITS}, False)
     off = [{**r["scores"][0], "served_tokens_per_accelerator_hour": "1000001.000000"}, *r["scores"][1:]]
     add("R-15.3", "A rating whose yield per accelerator is not its yield per unit over 8", "rating", {**r, "scores": off}, False)
-    add("R-10.11", "A rating that states a Grade and no Assurance Level is refused", "validate",
+    add("R-10.12", "A rating that states a Grade and no Assurance Level is refused", "validate",
         {**r, "scores": [{k: v for k, v in x.items() if k != "assurance_level"} for x in r["scores"]]}, refuse("assurance_level"))
     add("R-15.2", "A complete rating validates", "validate", r, "ok")
     add("R-15.2", "A rating that does not name its unit is refused", "validate", {k: v for k, v in r.items() if k != "unit"}, refuse("unit"))
@@ -1434,14 +1434,14 @@ def round9() -> None:
     add("R-8.7", "A label issued after the period began prices none of it", "reconcile",
         bundle((rec, receipt), lab=label(issued_at="2027-01-12T00:00:00.000000001Z")), refuse("after the period"))
     add("R-8.7", "One issued at the moment it began does", "reconcile", bundle((rec, receipt), lab=label(issued_at=DAY0)), {"counts": {"governing": 100}})
-    add("R-10.7", "A probe result issued before its window ended is impossible", "reconcile",
+    add("R-10.8", "A probe result issued before its window ended is impossible", "reconcile",
         bundle((rec, receipt), probes=[probe(issued_at="2027-01-12T23:59:59.999999999Z")]), IGNORED)
     # The classifier found 60% of these probes, so they say nothing about delivery, whatever they lost.
     spotted = probe(blind_test={"correct": 1200, "samples": 2000}, delivery=loss(50))
-    add("R-9.6", "An unsound window with a large loss lends a false receipt nothing", "reconcile",
+    add("R-9.7", "An unsound window with a large loss lends a false receipt nothing", "reconcile",
         bundle(request("r1", GOOD, got=[]), probes=[probe(), spotted]), {"counts": {"buyer": 0, "governing": 100}})
     for title, probes, levels in (("with a passing window", [probe()], ["A0", "A1"]), ("with no probe", [], ["A0"])):
-        add("R-10.11", f"A figure {title} says which levels it supports", "cuw",
+        add("R-10.12", f"A figure {title} says which levels it supports", "cuw",
             {"bundle": bundle((rec, receipt), probes=probes), "declaration": declaration()},
             {"quality_floor": {"grade": "G2", "assurance_claimed": "A1", "assurance_supported": levels}}, "R-11.9")
     add("R-12.1", "Equal costs tie, and no task price means no task ranking", "compare", {"a": fig("30.000000"), "b": fig("30.000000")},
@@ -1454,10 +1454,10 @@ def round9() -> None:
     c["quality_floor"]["assurance_supported"] = ["A0", "A1", "A2"]
     add("R-12.1", "A2 against A1 is a comparison at A1", "compare", {"a": a, "b": c}, {"assurance_level": "A1", "governing": "b"})
     b["quality_floor"]["assurance_supported"] = ["A0"]
-    add("R-12.1", "A probed figure and a declared one are not ranked", "compare", {"a": a, "b": b}, refuse("Assurance Level"), "R-10.11")
+    add("R-12.1", "A probed figure and a declared one are not ranked", "compare", {"a": a, "b": b}, refuse("Assurance Level"), "R-10.12")
     b = copy.deepcopy(b)
     del b["quality_floor"]["assurance_supported"]
-    add("R-10.11", "A figure that states a Grade and no level is refused", "validate", b, refuse("assurance_supported"))
+    add("R-10.12", "A figure that states a Grade and no level is refused", "validate", b, refuse("assurance_supported"))
 
 
 def round12() -> None:
@@ -1468,7 +1468,7 @@ def round12() -> None:
         b = bundle((late, receipt))
         b[log].append(junk)
         add("R-9.1", f"An empty request ID in the {log.split('_')[0]}'s log cannot stop a refund", "reconcile", b,
-            {"refund": "0.005400", "codes": ["LINE_UNPLACED"] if log == "seller_log" else [], "requests": [{"request_id": "r1"}]}, "R-9.14")
+            {"refund": "0.005400", "codes": ["LINE_UNPLACED"] if log == "seller_log" else [], "requests": [{"request_id": "r1"}]}, "R-9.16")
     rec, receipt = request("r1", GOOD)
     names = ("mmlu_pro", "gpqa_diamond", "ifeval")
 
@@ -1476,9 +1476,9 @@ def round12() -> None:
         return {s: {"tested": n, "passed": n * 3 // 10, "reference_passed": n * 9 // 10} for s, n in zip(names, tested, strict=True)}
     month = {"start": "2026-12-13T00:00:00.000000000Z", "end": DAY1}
     cut = {"scores": part(1100, 1100, 1099), "items_registered": 1100, "probes_sent": 3300}
-    add("R-10.7", "One suite one item short of its registered count: no verdict", "floor_verdict", probe(closed_by="time", window=month, **cut), "insufficient")
+    add("R-10.8", "One suite one item short of its registered count: no verdict", "floor_verdict", probe(closed_by="time", window=month, **cut), "insufficient")
     add("R-10.2", "One suite scored one item more than registered", "reconcile",
-        bundle((rec, receipt), probes=[probe(scores=part(1100, 1100, 1101), items_registered=1100, probes_sent=3301)]), IGNORED, "R-9.19")
+        bundle((rec, receipt), probes=[probe(scores=part(1100, 1100, 1101), items_registered=1100, probes_sent=3301)]), IGNORED, "R-9.22")
     add("R-10.1", "A result from a window stopped early is not used", "reconcile", bundle((rec, receipt), probes=[probe(**cut)]), IGNORED)
     add("R-10.1", "nor can it say that the time was up", "reconcile", bundle((rec, receipt), probes=[probe(closed_by="time", **cut)]), IGNORED)
     add("R-10.1", "After 31 days it is accepted, and says nothing", "reconcile", bundle((rec, receipt), probes=[probe(closed_by="time", window=month, **cut)]),
@@ -1492,12 +1492,12 @@ def round12() -> None:
         bundle((rec, receipt), probes=[ended], registry=[registry(qualified_until=NOON)]), {"counts": {"governing": 100}})
     b = bundle((rec, receipt))
     b["terms"]["spec_version"] = "1.7.0"
-    add("R-9.19", "Terms of another version than the label", "reconcile", b, refuse("another version"))
-    add("R-9.17", "A failed result of another version is left out", "reconcile", bundle((rec, receipt), probes=[probe(), probe((597, 500, 900), spec_version="1.7.0")]),
+    add("R-9.22", "Terms of another version than the label", "reconcile", b, refuse("another version"))
+    add("R-9.19", "A failed result of another version is left out", "reconcile", bundle((rec, receipt), probes=[probe(), probe((597, 500, 900), spec_version="1.7.0")]),
         {"counts": {"governing": 100}, "assurance_supported": ["A0", "A1"]})
     long = registry(qualified_until="2028-01-06T00:00:00.000000001Z")
-    add("R-9.19", "A registry entry of 366 days and a nanosecond", "reconcile", bundle((rec, receipt), registry=[long]), refuse("366 days"))
-    add("R-9.19", "One of 366 days", "reconcile", bundle((rec, receipt), registry=[registry(qualified_until="2028-01-06T00:00:00.000000000Z")]), {"counts": {"governing": 100}})
+    add("R-9.22", "A registry entry of 366 days and a nanosecond", "reconcile", bundle((rec, receipt), registry=[long]), refuse("366 days"))
+    add("R-9.22", "One of 366 days", "reconcile", bundle((rec, receipt), registry=[registry(qualified_until="2028-01-06T00:00:00.000000000Z")]), {"counts": {"governing": 100}})
 
 
 def round13() -> None:
@@ -1517,7 +1517,7 @@ def round13() -> None:
     rec, receipt = request("r1", GOOD)
     for title, line in (("An empty object", {}), ("A version that is none", {**probe(), "spec_version": "banana"}), ("A result without a version", {k: v for k, v in probe().items() if k != "spec_version"}),
                         ("A label signed by the Meter", sign({k: v for k, v in label().items() if k != "signature"}, KEYS["meter-m"]))):
-        add("R-9.19", f"{title} in the probe log is ignored and reported", "reconcile", {**bundle((rec, receipt)), "probe_log": [probe(), line]}, BESIDE, "R-9.17")
+        add("R-9.24", f"{title} in the probe log is ignored and reported", "reconcile", {**bundle((rec, receipt)), "probe_log": [probe(), line]}, BESIDE, "R-9.19")
     early = "2027-01-11T00:00:00.000000000Z"
     notice = change_notice(effective_at=NOON, issued_at=early)
     evening = "2027-01-12T18:00:00.000000000Z"
@@ -1539,9 +1539,9 @@ def round13() -> None:
         bundle((rec, receipt), probes=[probe(**cut)], material_changes=[change_notice(effective_at=NOON, issued_at=NOON)]), {"counts": {"governing": 100}, "assurance_supported": ["A0"], "codes": ["ASSURANCE_NOT_SUPPORTED", "MATERIAL_CHANGE_LATE", "PROBE_WINDOW_UNFINISHED"]})
     add("R-10.1", "A window that ended with its Deployment is reported as unfinished", "reconcile", bundle((rec, receipt), probes=[probe(**cut)], material_changes=[notice]),
         {"counts": {"governing": 100}, "codes": ["ASSURANCE_NOT_SUPPORTED", "PROBE_WINDOW_UNFINISHED"]})
-    add("R-9.19", "A notice of another version ends the entry all the same", "reconcile", bundle((rec, receipt), material_changes=[change_notice(spec_version="1.9.0", effective_at=T)]),
+    add("R-9.22", "A notice of another version ends the entry all the same", "reconcile", bundle((rec, receipt), material_changes=[change_notice(spec_version="1.9.0", effective_at=T)]),
         {"counts": {"governing": 0}, "outcomes": {"UNQUALIFIED_DEPLOYMENT": 100}}, "R-6.4")
-    add("R-9.19", "A notice dated after the settlement is ignored and reported", "reconcile",
+    add("R-9.22", "A notice dated after the settlement is ignored and reported", "reconcile",
         bundle((rec, receipt), material_changes=[change_notice(issued_at="2027-01-15T00:00:00.000000001Z", effective_at=T)]),
         {"counts": {"governing": 100}, "codes": ["MATERIAL_CHANGE_UNUSABLE"]}, "R-6.4")
     for name, docs in (("declaration", {"declaration": resign(declaration(), spec_version="1.9.0")}),
@@ -1549,12 +1549,12 @@ def round13() -> None:
         add("R-11.3", f"A {name} of another version is refused", "cuw", {"bundle": bundle((rec, receipt)), **docs}, refuse("another version"))
     add("R-12.1", "A figure of another version is not compared", "compare", {"a": fig("30.000000"), "b": {**fig("20.000000"), "spec_version": "1.9.0"}}, refuse("follows version"))
     for right, n, want in ((1900, 2000, "pass"), (1899, 2000, "insufficient"), (1999, 1999, "insufficient")):
-        add("R-10.15", f"The classifier finds marked probes {right} times in {n}", "floor_verdict", probe(blind_control={"correct": right, "samples": n}), want)
-    add("R-10.15", "A control right more often than it was asked", "reconcile", bundle((rec, receipt), probes=[probe(blind_control={"correct": 2001, "samples": 2000})]), IGNORED)
+        add("R-10.16", f"The classifier finds marked probes {right} times in {n}", "floor_verdict", probe(blind_control={"correct": right, "samples": n}), want)
+    add("R-10.16", "A control right more often than it was asked", "reconcile", bundle((rec, receipt), probes=[probe(blind_control={"correct": 2001, "samples": 2000})]), IGNORED)
     add("R-10.6", "Three reference runs are too few", "validate", probe(reference_runs=3), refuse("reference_runs"))
     blank = {s: {"tested": 1000, "passed": n, "reference_passed": None} for s, n in (("mmlu_pro", 640), ("gpqa_diamond", 460), ("ifeval", 800))}
     add("R-10.6", "Closed weights: the threshold alone", "floor_verdict", probe(scores=blank), "pass")
-    add("R-9.19", "Open weights without a reference score", "reconcile", bundle((rec, receipt), probes=[probe(scores=blank)]), IGNORED)
+    add("R-9.24", "Open weights without a reference score", "reconcile", bundle((rec, receipt), probes=[probe(scores=blank)]), IGNORED)
     add("R-10.6", "Closed weights reach A1 on the threshold", "reconcile", bundle((rec, receipt), lab=label(open_weights=False), registry=[registry(open_weights=False)], probes=[probe(scores=blank)]), {"assurance_supported": ["A0", "A1"]})
 
 
@@ -1572,32 +1572,32 @@ def round14() -> None:
     add("R-6.11", "Nor does a gap of a nanosecond between two entries", "reconcile", bundle((rec, receipt), probes=[probe(), failed], registry=gap), lost, "R-10.1")
     full = {"scores": {s: {"tested": 1100, "passed": 1000, "reference_passed": 1000} for s in ("mmlu_pro", "gpqa_diamond", "ifeval")}, "items_registered": 1100, "probes_sent": 3300}
     month = {"start": "2026-12-13T00:00:00.000000000Z", "end": DAY1}
-    add("R-10.1", "A window with every item scored did not end for lack of time", "reconcile", bundle((rec, receipt), probes=[probe(closed_by="time", window=month, **full)]), IGNORED, "R-9.19")
+    add("R-10.1", "A window with every item scored did not end for lack of time", "reconcile", bundle((rec, receipt), probes=[probe(closed_by="time", window=month, **full)]), IGNORED, "R-9.22")
     cut = {**full, "scores": {k: {**v, "tested": 1099} for k, v in full["scores"].items()}, "closed_by": "deployment_ended", "window": {"start": DAY0, "end": NOON}}
     add("R-10.1", "A window of another Grade that ended with its entry there does not stop this one", "reconcile", bundle((rec, receipt), probes=[probe(), probe(grade="G3", **cut)]),
-        {"counts": {"governing": 100}, "assurance_supported": ["A0", "A1"]}, "R-9.19")
+        {"counts": {"governing": 100}, "assurance_supported": ["A0", "A1"]}, "R-9.22")
     add("R-10.1", "An entry in another Grade does not keep the Deployment alive in this one", "reconcile",
         bundle((rec, receipt), probes=[probe(**cut)], registry=[registry(qualified_until=NOON), registry(grade="G1")]), {"counts": {"governing": 100}})
     add("R-2.2", "A label that calls open weights closed is not qualified", "reconcile", bundle((rec, receipt), lab=label(open_weights=False)),
         {"outcomes": {"UNQUALIFIED_DEPLOYMENT": 100}}, "R-6.6")
     some = probe()["scores"]
     some = {**some, "ifeval": {**some["ifeval"], "reference_passed": None}}
-    add("R-9.19", "A reference score on two suites of three", "reconcile", bundle((rec, receipt), probes=[probe(scores=some)]), IGNORED)
+    add("R-9.24", "A reference score on two suites of three", "reconcile", bundle((rec, receipt), probes=[probe(scores=some)]), IGNORED)
     for right, good in ((0, False), (943, False), (944, True), (1000, True)):  # lower bounds: 943 gives 0.449698 and 944 gives 0.450196
         add("R-10.4", f"A classifier right {right} times in 2,000", "blind_test", {"correct": right, "samples": 2000}, {"indistinguishable": good})
     for version, out in (("1.0.00", BESIDE), ("1.9.0", {"counts": {"governing": 100}, "codes": ["PROBE_RESULT_LEFT_OUT"]})):
-        add("R-9.17", f"A failing probe result of version {version}", "reconcile", bundle((rec, receipt), probes=[probe(), probe((597, 500, 900), spec_version=version)]), out)
+        add("R-9.19", f"A failing probe result of version {version}", "reconcile", bundle((rec, receipt), probes=[probe(), probe((597, 500, 900), spec_version=version)]), out)
     close = "2027-01-13T01:00:01.000000000Z"
-    add("R-9.18", "Settled the moment the period closed", "reconcile", bundle((rec, receipt), settled_at=close, issued_at=close, probes=[probe(issued_at=DAY1)]), {"counts": {"governing": 100}})
+    add("R-9.20", "Settled the moment the period closed", "reconcile", bundle((rec, receipt), settled_at=close, issued_at=close, probes=[probe(issued_at=DAY1)]), {"counts": {"governing": 100}})
 
 
 def round15() -> None:
     """Readings on which the clean-room implementation and this one differed."""
     rec, _ = request("r1", GOOD)
     slow = {"timing_bias_ns": 1000 * MS, "window": {"start": DAY0, "end": DAY1}}
-    add("R-10.15", "A set whose classifier fails the control is not sound, and its bias is not applied", "reconcile",
+    add("R-10.16", "A set whose classifier fails the control is not sound, and its bias is not applied", "reconcile",
         bundle((rec, None), probes=[probe(blind_control={"correct": 0, "samples": 1}, **slow)]), {"counts": {"governing": 100}, "codes": ["ASSURANCE_NOT_SUPPORTED", "NO_PROBE_EVIDENCE"]})
-    add("R-10.15", "With a good control it is", "reconcile", bundle((rec, None), probes=[probe(**slow)]), {"counts": {"meter": 0}})
+    add("R-10.16", "With a good control it is", "reconcile", bundle((rec, None), probes=[probe(**slow)]), {"counts": {"meter": 0}})
     trio = [request(f"r{h:02d}", GOOD, base=f"2027-01-12T{h:02d}:00:00.000000000Z") for h in (8, 11, 14)]
     split = [registry(qualified_until="2027-01-12T10:00:00.000000000Z"), registry(qualified_from="2027-01-12T13:00:00.000000000Z")]
     add("R-10.1", "A gap between two entries ends the Deployment: a passing window stops there", "reconcile", bundle(*trio, registry=split),
@@ -1616,18 +1616,18 @@ def round16() -> None:
     owed_back = {"refund": "0.005400"}
     add("R-10.1", "A change minutes after a window opened: a suite with no item scored, and the refund still flows", "reconcile",
         bundle((late, paper), probes=[probe(scores=none, probes_sent=10, closed_by="deployment_ended", window=first)], material_changes=[gone]),
-        {**owed_back, "codes": ["ASSURANCE_NOT_SUPPORTED", "NO_PROBE_EVIDENCE", "PROBE_WINDOW_UNFINISHED"]}, "R-9.19")
+        {**owed_back, "codes": ["ASSURANCE_NOT_SUPPORTED", "NO_PROBE_EVIDENCE", "PROBE_WINDOW_UNFINISHED"]}, "R-9.22")
     empty = {k: {"tested": 0, "passed": 0, "reference_passed": 0} for k in none}
     add("R-10.1", "A window that closed before any request came", "reconcile",
         bundle((late, paper), probes=[probe(), probe(scores=empty, probes_sent=0, requests_observed=0, delivery=delivered(0, 0), closed_by="deployment_ended", window=first)], material_changes=[gone]),
-        owed_back, "R-9.19")
+        owed_back, "R-9.22")
 
     def deep(levels: int) -> Any:
         return [] if levels == 1 else [deep(levels - 1)]
     for levels in (62, 63):
-        add("R-9.19", f"A notice with a member {levels} levels deep", "reconcile", bundle((late, paper), material_changes=[change_notice(effective_at=DAY1, extra=deep(levels))]), owed_back, "R-6.4")
+        add("R-9.22", f"A notice with a member {levels} levels deep", "reconcile", bundle((late, paper), material_changes=[change_notice(effective_at=DAY1, extra=deep(levels))]), owed_back, "R-6.4")
     for title, odd in (("with an integer above 2^53 - 1", {**gone, "extra": 2**53}), ("that is no object", [1])):
-        add("R-9.19", f"A line of the notice log {title} is left out", "reconcile", bundle((late, paper), material_changes=[odd]), {**owed_back, "codes": []}, "R-6.4")
+        add("R-9.22", f"A line of the notice log {title} is left out", "reconcile", bundle((late, paper), material_changes=[odd]), {**owed_back, "codes": []}, "R-6.4")
     rec, receipt = request("r1", GOOD)
     shut = {"open_weights": False}
     strong = {k: {"tested": 1000, "passed": n, "reference_passed": 950} for k, n in (("mmlu_pro", 700), ("gpqa_diamond", 500), ("ifeval", 900))}
@@ -1644,15 +1644,15 @@ def round16() -> None:
     add("R-6.6", "The same result with its reference left out is reported", "reconcile", bundle((rec, receipt), registry=both, probes=[probe(), probe(scores=hidden, **early)]), BESIDE)
     for to, served in (("2027-01-12T00:00:00.000000000Z", 0), ("2027-01-06T00:00:00.000000000Z", 0), (None, 0)):
         ban = {"from": "2027-01-05T00:00:00.000000000Z", "to": to, "reason": "gaming"}
-        add("R-6.11", f"A suspension for gaming published to end at {to} lasts its 12 months", "reconcile", bundle((rec, receipt), registry=[registry(suspensions=[ban])]), {"counts": {"governing": served}}, "R-10.9")
+        add("R-6.11", f"A suspension for gaming published to end at {to} lasts its 12 months", "reconcile", bundle((rec, receipt), registry=[registry(suspensions=[ban])]), {"counts": {"governing": served}}, "R-10.10")
     spent = {"from": "2026-01-12T06:00:00.000000000Z", "to": "2026-02-01T00:00:00.000000000Z", "reason": "gaming"}
-    add("R-6.11", "Twelve months to the nanosecond after it began, it is over", "reconcile", bundle((rec, receipt), registry=[registry(suspensions=[spent])]), {"counts": {"governing": 100}}, "R-10.9")
+    add("R-6.11", "Twelve months to the nanosecond after it began, it is over", "reconcile", bundle((rec, receipt), registry=[registry(suspensions=[spent])]), {"counts": {"governing": 100}}, "R-10.10")
     add("R-6.11", "A gaming suspension published without an end lasts 12 months too", "reconcile", bundle((rec, receipt), registry=[registry(suspensions=[{**spent, "to": None}])]),
-        {"counts": {"governing": 100}}, "R-10.9")
+        {"counts": {"governing": 100}}, "R-10.10")
     add("R-6.11", "A bond suspension without an end still runs a year later", "reconcile", bundle((rec, receipt), registry=[registry(suspensions=[{**spent, "to": None, "reason": "bond"}])]),
         {"counts": {"governing": 0}})
     add("R-6.11", "A nanosecond before, it is not", "reconcile",
-        bundle((rec, receipt), registry=[registry(suspensions=[{**spent, "from": "2026-01-12T06:00:00.000000001Z"}])]), {"counts": {"governing": 0}}, "R-10.9")
+        bundle((rec, receipt), registry=[registry(suspensions=[{**spent, "from": "2026-01-12T06:00:00.000000001Z"}])]), {"counts": {"governing": 0}}, "R-10.10")
 
 
 def round17() -> None:
@@ -1666,7 +1666,7 @@ def round17() -> None:
     fine = {k: {"tested": 1000, "passed": n, "reference_passed": None} for k, n in (("mmlu_pro", 700), ("gpqa_diamond", 500), ("ifeval", 900))}
     for title, scores, out in (("does not undo a fail", blind, {"counts": {"governing": 0}, "codes": ["ASSURANCE_NOT_SUPPORTED"]}),
                                ("does not undo a pass", fine, {"counts": {"governing": 100}, "codes": []})):
-        add("R-10.6", f"Weights opened after the window {title}", "reconcile", bundle((rec, receipt), lab=shut, registry=[closed, later], probes=[probe(scores=scores)]), out, "R-9.19")
+        add("R-10.6", f"Weights opened after the window {title}", "reconcile", bundle((rec, receipt), lab=shut, registry=[closed, later], probes=[probe(scores=scores)]), out, "R-9.22")
     strong = {**fine, "mmlu_pro": {"tested": 1000, "passed": 700, "reference_passed": 950}, "gpqa_diamond": {"tested": 1000, "passed": 500, "reference_passed": 500},
               "ifeval": {"tested": 1000, "passed": 900, "reference_passed": 900}}
     add("R-10.6", "No entry in force as the window opened: the reference counts if given", "reconcile",
@@ -1681,8 +1681,8 @@ def round17() -> None:
     extra = key_entry("stranger", "seller")
     for title, bad in (("valid for two years", {**extra, "not_after": "2029-01-01T00:00:00.000000000Z"}), ("of an unknown role", {**extra, "role": "king"}),
                        ("with the ID of another key", {**extra, "key_id": "0" * 16}), ("that is an empty object", {}), ("that is a number", 7), ("that has no canonical form", {**extra, "x": 2**53})):
-        add("R-9.19", f"A stranger's key {title} stops nothing", "reconcile", {**bundle((rec, receipt)), "keys": {**keys, "keys": [*keys["keys"], bad]}}, owed, "R-20.2")
-    add("R-9.19", "The same key listed twice alike counts once", "reconcile", {**bundle((rec, receipt)), "keys": {**keys, "keys": [*keys["keys"], keys["keys"][1]]}}, {"counts": {"governing": 100}, "codes": []})
+        add("R-9.23", f"A stranger's key {title} stops nothing", "reconcile", {**bundle((rec, receipt)), "keys": {**keys, "keys": [*keys["keys"], bad]}}, owed, "R-20.2")
+    add("R-9.23", "The same key listed twice alike counts once", "reconcile", {**bundle((rec, receipt)), "keys": {**keys, "keys": [*keys["keys"], keys["keys"][1]]}}, {"counts": {"governing": 100}, "codes": []})
     seller, buyer, *rest = keys["keys"]
     after = jan(14)
     stands = {"counts": {"governing": 100}, "refund": "0.000000", "codes": ["KEY_UNUSABLE"]}
@@ -1690,23 +1690,23 @@ def round17() -> None:
                         ("with a proof and no revocation", [{**buyer, "proof": "https://example.org/p"}]), ("with a loss and no revocation", [{**buyer, "invalid_from": jan(1)}]),
                         ("stretched to two years", [{**buyer, "not_after": "2029-01-01T00:00:00.000000000Z"}]),
                         ("listed again with an earlier end", [buyer, {**buyer, "not_after": jan(10)}]), ("listed again for two years", [buyer, {**buyer, "not_after": "2029-01-01T00:00:00.000000000Z"}])):
-        add("R-9.19", f"A Buyer cannot void its bill by its own key entry {title}", "reconcile", {**bundle((rec, receipt)), "keys": {**keys, "keys": [seller, *mine, *rest]}}, stands, "R-20.3")
-    add("R-9.19", "A revocation with one date still voids what came after it", "reconcile", {**bundle((rec, receipt)), "keys": {**keys, "keys": [seller, {**buyer, "revoked_at": DAY0}, *rest]}},
+        add("R-9.23", f"A Buyer cannot void its bill by its own key entry {title}", "reconcile", {**bundle((rec, receipt)), "keys": {**keys, "keys": [seller, *mine, *rest]}}, stands, "R-20.3")
+    add("R-9.23", "A revocation with one date still voids what came after it", "reconcile", {**bundle((rec, receipt)), "keys": {**keys, "keys": [seller, {**buyer, "revoked_at": DAY0}, *rest]}},
         {"counts": {"governing": 0}}, "R-20.3")
     b = bundle((rec, receipt))
     b["keys"]["spec_version"] = "1.0.1"
-    add("R-9.19", "A key list of a later version serves an older contract", "reconcile", b, {"counts": {"governing": 100}, "codes": []}, "R-22.3")
+    add("R-9.23", "A key list of a later version serves an older contract", "reconcile", b, {"counts": {"governing": 100}, "codes": []}, "R-22.3")
     b = bundle((rec, receipt))
     b["keys"]["issued_at"] = "2027-01-15T00:00:00.000000001Z"
-    add("R-9.19", "A key list from after the settlement", "reconcile", b, refuse("after the settlement"), "R-9.17")
-    add("R-9.19", "A registry entry of another Seller", "reconcile", bundle((rec, receipt), registry=[registry(), registry(seller_id="seller-z")]), refuse("another Seller"), "R-2.2")
+    add("R-9.22", "A key list from after the settlement", "reconcile", b, refuse("after the settlement"), "R-9.19")
+    add("R-9.22", "A registry entry of another Seller", "reconcile", bundle((rec, receipt), registry=[registry(), registry(seller_id="seller-z")]), refuse("another Seller"), "R-2.2")
     odd = {"from": jan(8), "to": jan(8), "reason": "bond"}
-    add("R-9.19", "A suspension that ends as it begins", "reconcile", bundle((rec, receipt), registry=[registry(suspensions=[odd])]), refuse("no later than it begins"))
+    add("R-9.22", "A suspension that ends as it begins", "reconcile", bundle((rec, receipt), registry=[registry(suspensions=[odd])]), refuse("no later than it begins"))
     # 20,000 tokens at 200 ms take 4,000 s. Settled after one hour the record is not there yet, and a second settlement has it.
     lim = {"ttft_base_ns": 1000 * MS, "ttft_per_input_token_ns": 100_000, "tpot_ns": 200 * MS}
     stream = request("r1", [(500, 1), *((500 + 200_000 * i, 1000) for i in range(20))], base="2027-01-12T23:59:50.000000000Z", claimed=20_001)
     again = "2027-01-13T03:00:00.000000000Z"
-    add("R-9.18", "A stream that outlasts the hour is made good when the period is settled again", "reconcile",
+    add("R-9.20", "A stream that outlasts the hour is made good when the period is settled again", "reconcile",
         bundle(stream, lab=label(limits=lim), settled_at=again, issued_at=again, probes=[probe(issued_at=DAY1)]), {"counts": {"seller": 20_001, "governing": 20_001}})
 
 
@@ -1715,19 +1715,19 @@ def round18() -> None:
     jan = "2027-01-{:02d}T00:00:00.000000000Z".format
     rec, receipt = request("r1", GOOD)
     lost = resign(rec, received_at="garbage")
-    add("R-9.18", "A record with no readable arrival belongs to the day it was signed", "reconcile", bundle((lost, None)), {"refund": "0.005400", "codes": ["SELLER_RECORD_INVALID"]}, "R-9.1")
+    add("R-9.2", "A record with no readable arrival belongs to the day it was signed", "reconcile", bundle((lost, None)), {"refund": "0.005400", "codes": ["SELLER_RECORD_INVALID"]}, "R-9.1")
     close = "2027-01-15T00:00:00.000000000Z"
-    add("R-9.18", "and is not refunded again the next day", "reconcile", bundle((lost, None), period={"start": DAY1, "end": jan(14)}, settled_at=close, issued_at=close),
+    add("R-9.2", "and is not refunded again the next day", "reconcile", bundle((lost, None), period={"start": DAY1, "end": jan(14)}, settled_at=close, issued_at=close),
         {"charged": "0.000000", "refund": "0.000000", "codes": []}, "R-9.1")
     nowhere = {**lost, "issued_at": "garbage"}
-    add("R-9.18", "A record with no readable time at all is left out and reported", "reconcile", bundle((nowhere, None)), {"refund": "0.000000", "codes": ["LINE_UNPLACED"]}, "R-9.1")
-    add("R-9.18", "What the invoice charged for it comes back", "reconcile", bundle((nowhere, None), amount_charged="0.005400"), {"refund": "0.005400", "codes": ["LINE_UNPLACED"]}, "R-9.8")
+    add("R-9.2", "A record with no readable time at all is left out and reported", "reconcile", bundle((nowhere, None)), {"refund": "0.000000", "codes": ["LINE_UNPLACED"]}, "R-9.1")
+    add("R-9.2", "What the invoice charged for it comes back", "reconcile", bundle((nowhere, None), amount_charged="0.005400"), {"refund": "0.005400", "codes": ["LINE_UNPLACED"]}, "R-9.10")
     # Open until January 10, closed after. A reference score given for closed weights is not used.
     shut = label(open_weights=False)
     weak = {k: {"tested": 1000, "passed": n, "reference_passed": r} for k, n, r in (("mmlu_pro", 700, 800), ("gpqa_diamond", 500, 500), ("ifeval", 900, 900))}
     notice = change_notice(issued_at=jan(9), effective_at=jan(10))
     for title, first, served in (("An open entry that ended says nothing about a later window", registry(qualified_until=jan(10)), 100), ("An open entry still published is in force, whatever a notice says", registry(), 0)):
-        add("R-10.6", title, "reconcile", bundle((rec, receipt), lab=shut, registry=[first, registry(open_weights=False, qualified_from=jan(10))], probes=[probe(scores=weak)], material_changes=[notice]),
+        add("R-10.7", title, "reconcile", bundle((rec, receipt), lab=shut, registry=[first, registry(open_weights=False, qualified_from=jan(10))], probes=[probe(scores=weak)], material_changes=[notice]),
             {"counts": {"governing": served}}, "R-6.4")
     add("R-6.4", "A notice issued exactly at the settlement is used", "reconcile", bundle((rec, receipt), material_changes=[change_notice(issued_at=SETTLED, effective_at=T)]),
         {"counts": {"governing": 0}})
@@ -1735,14 +1735,14 @@ def round18() -> None:
     cut = {"scores": {s: {"tested": 1099, "passed": 1000, "reference_passed": 1000} for s in ("mmlu_pro", "gpqa_diamond", "ifeval")}, "items_registered": 1100, "probes_sent": 3300,
            "closed_by": "time", "window": month}
     add("R-10.1", "An unfinished window that only touches the period is not reported", "reconcile", bundle((rec, receipt), probes=[probe(), probe(**cut)]), {"counts": {"governing": 100}, "codes": []})
-    add("R-9.19", "A registry entry of no length", "reconcile", bundle((rec, receipt), registry=[registry(), registry(qualified_until="2027-01-05T00:00:00.000000000Z", qualified_from="2027-01-05T00:00:00.000000000Z")]), refuse("no time"))
-    add("R-9.2", "A record that claims nothing, where the Buyer signs for five tokens", "reconcile",
-        bundle(request("r1", [], claimed=0, got=[(540, 5)])), {"counts": {"seller": 0, "buyer": 5, "governing": 5}, "net_charge": "0.003500", "refund": "0.000000", "codes": ["TOKENS_NOT_LOGGED"]}, "R-9.3")
+    add("R-9.22", "A registry entry of no length", "reconcile", bundle((rec, receipt), registry=[registry(), registry(qualified_until="2027-01-05T00:00:00.000000000Z", qualified_from="2027-01-05T00:00:00.000000000Z")]), refuse("no time"))
+    add("R-9.3", "A record that claims nothing, where the Buyer signs for five tokens", "reconcile",
+        bundle(request("r1", [], claimed=0, got=[(540, 5)])), {"counts": {"seller": 0, "buyer": 5, "governing": 5}, "net_charge": "0.003500", "refund": "0.000000", "codes": ["TOKENS_NOT_LOGGED"]}, "R-9.4")
     for title, n, codes in (("Exactly 1,000,000 tokens in a countersignature are accepted", 10**6, ["TOKENS_NOT_LOGGED"]), ("One more is refused", 10**6 + 1, ["COUNTERSIGNATURE_INVALID"])):
         add("R-9.1", title, "reconcile", bundle(request("r1", GOOD, got=[(540, n)])), {"codes": codes})
     short = request("r1", [(500, 1), (540, 1999)], got=[(540, 1), (580, 1998)])
     for title, past, codes in (("Ten periods that each differ by exactly 1 token are one-sided", [1] * 9, ["ONE_SIDED_DIFFERENCES"]), ("One of the ten without a difference", [1] * 8 + [0], [])):
-        add("R-9.12", title, "reconcile", bundle(short, prior_periods=[{"difference": d, "seller_count": 10**6} for d in past], probes=[probe(delivery=loss(1))]), {"codes": codes})
+        add("R-9.14", title, "reconcile", bundle(short, prior_periods=[{"difference": d, "seller_count": 10**6} for d in past], probes=[probe(delivery=loss(1))]), {"codes": codes})
 
 
 def round19() -> None:
@@ -1757,58 +1757,87 @@ def round19() -> None:
 
     fault = {"counts": {"governing": 100}, "refund": "0.000000", "codes": ["KEY_UNUSABLE"]}
     for title, odd in (("a list", []), ("an object", {}), ("a number", 7)):
-        add("R-9.19", f"An entry whose key_id is {title} stops nothing", "reconcile", listed(buyer, {**buyer, "key_id": odd}), fault)
+        add("R-9.23", f"An entry whose key_id is {title} stops nothing", "reconcile", listed(buyer, {**buyer, "key_id": odd}), fault)
     for title, mine in (("an unreadable revocation", {**buyer, "revoked_at": "soon"}), ("no end", {k: v for k, v in buyer.items() if k != "not_after"}), ("an unreadable end", {**buyer, "not_after": 7}),
                         ("an end before its start", {**buyer, "not_after": jan(1)}), ("a proof that is a number", {**buyer, "revoked_at": jan(14), "invalid_from": jan(1), "proof": 7})):
-        add("R-9.19", f"A Buyer cannot void its bill by an entry with {title}", "reconcile", listed(mine), fault, "R-20.3")
+        add("R-9.23", f"A Buyer cannot void its bill by an entry with {title}", "reconcile", listed(mine), fault, "R-20.3")
     def deep(n: int) -> Any:
         return [deep(n - 1)] if n else 1
 
     for levels in (61, 62, 63, 64, 70):
-        add("R-9.19", f"An entry of {levels + 1} levels stops nothing", "reconcile", listed(buyer, {"x": deep(levels)}), fault, "R-8.1")
+        add("R-9.23", f"An entry of {levels + 1} levels stops nothing", "reconcile", listed(buyer, {"x": deep(levels)}), fault, "R-8.1")
     missing = resign(rec, received_at="garbage", issued_at="garbage")
-    add("R-9.18", "A countersigned request whose only record belongs to no period", "reconcile", bundle((missing, receipt)), {"refund": "0.000000", "requests": [], "codes": ["LINE_UNPLACED"]}, "R-8.3")
+    add("R-9.2", "A countersigned request whose only record belongs to no period", "reconcile", bundle((missing, receipt)), {"refund": "0.000000", "requests": [], "codes": ["LINE_UNPLACED"]}, "R-8.3")
     add("R-8.1", "An integer of 5,000 digits can be read, and has no canonical form", "canonicalize", {"json": "[" + "9" * 5000 + "]"}, refuse("2^53"))
     for title, odd in (("no end", {"not_before": "9999-06-01T00:00:00.000000000Z", "not_after": None}), ("an end before it", {"not_before": "9999-12-31T23:59:59.999999999Z", "not_after": jan(1)})):
-        add("R-9.19", f"An entry that begins in the year 9999 with {title} stops nothing", "reconcile", listed(buyer, {**buyer, "key_id": "ed25519:" + "0" * 64, **odd}), fault)
+        add("R-9.23", f"An entry that begins in the year 9999 with {title} stops nothing", "reconcile", listed(buyer, {**buyer, "key_id": "ed25519:" + "0" * 64, **odd}), fault)
     gone = {"revoked_at": jan(14), "invalid_from": "0001-01-01T00:00:00.000000000Z"}
-    add("R-9.19", "A loss stated for the year 1 and not proved changes nothing", "reconcile", listed({**buyer, **gone}), {"counts": {"governing": 100}, "refund": "0.000000", "codes": []}, "R-20.3")
-    add("R-9.19", "An ordinary revocation, lost and published at one moment, is no fault", "reconcile", listed({**buyer, "revoked_at": jan(14), "invalid_from": jan(14)}), {"counts": {"governing": 100}, "codes": []}, "R-20.3")
-    add("R-9.19", "A member of the list itself without a canonical form stops the settlement", "reconcile", listed(buyer, note=2**53), refuse("2^53"), "R-8.1")
+    add("R-9.23", "A loss stated for the year 1 and not proved changes nothing", "reconcile", listed({**buyer, **gone}), {"counts": {"governing": 100}, "refund": "0.000000", "codes": []}, "R-20.3")
+    add("R-9.23", "An ordinary revocation, lost and published at one moment, is no fault", "reconcile", listed({**buyer, "revoked_at": jan(14), "invalid_from": jan(14)}), {"counts": {"governing": 100}, "codes": []}, "R-20.3")
+    add("R-9.22", "A member of the list itself without a canonical form stops the settlement", "reconcile", listed(buyer, note=2**53), refuse("2^53"), "R-8.1")
     far = [{"from": "9999-06-01T00:00:00.000000000Z", "to": None, "reason": "gaming"}]
     add("R-6.11", "A suspension that begins in the year 9999", "reconcile", bundle((rec, receipt), registry=[registry(suspensions=far)]), {"counts": {"governing": 100}})
-    add("R-9.19", "A revocation in a second entry is ignored", "reconcile", listed(buyer, {**buyer, "revoked_at": jan(6), "invalid_from": jan(6)}), fault, "R-20.3")
-    add("R-9.19", "An owner that is no name makes an entry useless", "reconcile", listed({**buyer, "owner": 7}), {"counts": {"governing": 0}, "refund": "0.005400"})
-    add("R-9.19", "A later minor version may add members to the list and its entries", "reconcile", {**bundle((rec, receipt)), "keys": {**keys, "spec_version": "1.1.0", "note": "x", "keys": [{**k, "region": "x"} for k in keys["keys"]]}},
+    add("R-9.23", "A revocation in a second entry is ignored", "reconcile", listed(buyer, {**buyer, "revoked_at": jan(6), "invalid_from": jan(6)}), fault, "R-20.3")
+    add("R-9.23", "An owner that is no name makes an entry useless", "reconcile", listed({**buyer, "owner": 7}), {"counts": {"governing": 0}, "refund": "0.005400"})
+    add("R-9.23", "A later minor version may add members to the list and its entries", "reconcile", {**bundle((rec, receipt)), "keys": {**keys, "spec_version": "1.1.0", "note": "x", "keys": [{**k, "region": "x"} for k in keys["keys"]]}},
         {"counts": {"governing": 100}, "codes": []}, "R-22.3")
-    add("R-9.19", "A key list issued exactly at the settlement is used", "reconcile", listed(buyer, issued_at=SETTLED), {"counts": {"governing": 100}, "codes": []})
+    add("R-9.22", "A key list issued exactly at the settlement is used", "reconcile", listed(buyer, issued_at=SETTLED), {"counts": {"governing": 100}, "codes": []})
     # A notice written after the failed window, and dated back before it, changes nothing about that window.
     shut = label(open_weights=False)
     weak = {k: {"tested": 1000, "passed": n, "reference_passed": r} for k, n, r in (("mmlu_pro", 700, 800), ("gpqa_diamond", 500, 500), ("ifeval", 900, 900))}
     both = [registry(), registry(open_weights=False, qualified_from=jan(8))]
     for title, issued in (("after the failure", SETTLED), ("with both its dates set back", jan(6))):
-        add("R-10.6", f"A notice written {title} does not undo the failed window", "reconcile",
+        add("R-10.7", f"A notice written {title} does not undo the failed window", "reconcile",
             bundle((rec, receipt), lab=shut, registry=both, probes=[probe(scores=weak)], material_changes=[change_notice(issued_at=issued, effective_at=jan(7))]), {"counts": {"governing": 0}}, "R-6.4")
     for title, first, served in (("as the window opens is in force", registry(qualified_from=DAY0), 0), ("a nanosecond later is not", registry(qualified_from="2027-01-12T00:00:00.000000001Z"), 100)):
-        add("R-10.6", f"An open entry that begins {title}", "reconcile",
+        add("R-10.7", f"An open entry that begins {title}", "reconcile",
             bundle((rec, receipt), lab=shut, registry=[first, registry(open_weights=False)], probes=[probe(scores=weak)]), {"counts": {"governing": served}})
     sister = {**DEP, "precision": "fp4"}
     sid = deployment_id(sister)
     blank = {k: {"tested": 1000, "passed": n, "reference_passed": None} for k, n in (("mmlu_pro", 500), ("gpqa_diamond", 300), ("ifeval", 500))}
     failed = probe(deployment_id=sid, scores=blank, window={"start": jan(8), "end": jan(9)})
     for title, until, served in (("whose entry had ended suspends the Seller without a reference score", jan(7), 0), ("listed as open needs one", jan(20), 100)):
-        add("R-10.6", f"A failed window of a sister Deployment {title}", "reconcile", bundle((rec, receipt), registry=[registry(), registry(deployment=sister, deployment_id=sid, qualified_until=until)], probes=[probe(), failed]),
+        add("R-10.7", f"A failed window of a sister Deployment {title}", "reconcile", bundle((rec, receipt), registry=[registry(), registry(deployment=sister, deployment_id=sid, qualified_until=until)], probes=[probe(), failed]),
             {"counts": {"governing": served}}, "R-6.11")
     edge = request("r1", GOOD, base=DAY1)
-    add("R-9.18", "A request that arrives exactly at the period's end is not in it", "reconcile", bundle(edge), {"charged": "0.000000", "refund": "0.000000", "requests": [], "codes": []})
+    add("R-9.2", "A request that arrives exactly at the period's end is not in it", "reconcile", bundle(edge), {"charged": "0.000000", "refund": "0.000000", "requests": [], "codes": []})
     close = "2027-01-15T00:00:00.000000000Z"
-    add("R-9.18", "It is in the next one, with its countersignature", "reconcile", bundle(edge, period={"start": DAY1, "end": jan(14)}, settled_at=close, issued_at=close, probes=[]), {"charged": "0.005400", "counts": {"buyer": 100}})
+    add("R-9.2", "It is in the next one, with its countersignature", "reconcile", bundle(edge, period={"start": DAY1, "end": jan(14)}, settled_at=close, issued_at=close, probes=[]), {"charged": "0.005400", "counts": {"buyer": 100}})
     gain = request("r1", [(500, 1), (540, 1998)], got=[(540, 1), (580, 1999)])
     for title, past, codes in (("Ten periods that each lean to the Buyer by 1 token", [-1] * 9, ["ONE_SIDED_DIFFERENCES", "TOKENS_NOT_LOGGED"]), ("The same with one level period", [-1] * 8 + [0], ["TOKENS_NOT_LOGGED"])):
-        add("R-9.12", title, "reconcile", bundle(gain, prior_periods=[{"difference": d, "seller_count": 10**6} for d in past]), {"codes": codes})
+        add("R-9.14", title, "reconcile", bundle(gain, prior_periods=[{"difference": d, "seller_count": 10**6} for d in past]), {"codes": codes})
     lost = resign(rec, received_at="garbage", issued_at="garbage")
-    add("R-9.18", "A record that belongs to no period still conflicts with another of its request", "reconcile", {**bundle((rec, receipt)), "seller_log": [rec, lost]},
+    add("R-9.2", "A record that belongs to no period still conflicts with another of its request", "reconcile", {**bundle((rec, receipt)), "seller_log": [rec, lost]},
         {"refund": "0.005400", "codes": ["LINE_UNPLACED", "CONFLICTING_SELLER_RECORDS"]}, "R-9.1")
+
+
+def round20() -> None:
+    """R-9.21: one period settled twice."""
+    day = "2027-01-{:02d}T00:00:00.000000000Z".format
+    one, two = request("r1", GOOD), request("r2", GOOD)
+    first = bundle(one)
+    later = day(20)
+
+    def again(*pairs: Any, at: str = later, **over: Any) -> dict[str, Any]:
+        return {"settled_at": at, "seller_log": [r for r, _ in pairs], "buyer_log": [b for _, b in pairs if b is not None], "keys": key_list(), **over}
+
+    add("R-9.21", "A late record is settled when the period is settled again", "settle_again", {"first": first, "again": again(one, two)}, {"counts": {"governing": 200}, "charged": "0.010800", "refund": "0.000000"})
+    add("R-9.21", "A late countersignature calls for it too", "settle_again", {"first": bundle((one[0], None)), "again": again(one)}, {"counts": {"buyer": 100}})
+    for title, x, why in (("Nothing new", again(one), "no record or countersignature is new"), ("A line of the first settlement is gone", again(two), "missing"),
+                          ("A new line of another contract only", again(one, (resign(two[0], contract_id="contract-9"), None)), "no record or countersignature is new"),
+                          ("At the moment of the first settlement", again(one, two, at=SETTLED), "later than the first"), ("45 days and a nanosecond after the period", again(one, two, at="2027-02-27T00:00:00.000000001Z"), "45 days")):
+        add("R-9.21", f"{title}: the first settlement stands", "settle_again", {"first": first, "again": x}, refuse(why))
+    add("R-9.21", "45 days after the period it can still be settled again", "settle_again", {"first": first, "again": again(one, two, at="2027-02-27T00:00:00.000000000Z")}, {"counts": {"governing": 200}})
+    # A fail on an earlier window that came out after the first settlement. Settled for the first time on January 20, it would suspend the Seller.
+    bad = probe((500, 300, 500), window={"start": day(8), "end": day(9)}, issued_at=day(18))
+    add("R-9.21", "A fail that came out in between suspends the Seller where the period is first settled after it", "reconcile", bundle(one, two, probes=[probe(), bad], settled_at=later, issued_at=later), {"counts": {"governing": 0}}, "R-6.11")
+    add("R-9.21", "and is not seen where the period is only settled again", "settle_again", {"first": first, "again": {**again(one, two), "probe_log": [probe(), bad], "registry": []}}, {"counts": {"governing": 200}}, "R-9.19")
+    fresh = Ed25519PrivateKey.from_private_bytes(hashlib.sha256(b"svt test key seller-a second").digest())
+    raw = public_bytes(fresh)
+    added = {**next(k for k in key_list()["keys"] if k["role"] == "seller"), "key_id": key_id(raw), "public_key": b64(raw)}
+    signed = sign({k: v for k, v in two[0].items() if k != "signature"}, fresh)
+    add("R-9.21", "A late record signed with a newer key is read by the newer key list", "settle_again",
+        {"first": first, "again": again(one, (signed, None), keys={**key_list(), "issued_at": later, "keys": [*key_list()["keys"], added]})}, {"counts": {"governing": 200}})
 
 
 def strict() -> None:
@@ -1822,7 +1851,7 @@ def strict() -> None:
                      ("the neutral point, written above the field's prime", p25519 + 1), ("no point on the curve", 2)):
         raw = y.to_bytes(32, "little")
         add("R-8.2", f"A public key that is {title} is refused", "check_key_list",
-            {**key_list(), "keys": [{**key_entry("seller-a", "seller"), "public_key": b64(raw), "key_id": key_id(raw)}]}, refuse("prime order"), "R-9.19")
+            {**key_list(), "keys": [{**key_entry("seller-a", "seller"), "public_key": b64(raw), "key_id": key_id(raw)}]}, refuse("prime order"), "R-9.22")
     names = ("mmlu_pro", "gpqa_diamond", "ifeval")
 
     def scores(tested: int, *passed: int) -> dict[str, Any]:
@@ -1830,15 +1859,15 @@ def strict() -> None:
     short = scores(1000, 700, 500, 900)
     short["ifeval"] = {"tested": 999, "passed": 900, "reference_passed": 900}
     add("R-6.6", "999 items on one suite do not qualify", "qualification", {"grade": "G2", "scores": short}, False)
-    add("R-10.7", "1,000 on two suites and 999 on the third: no verdict", "floor_verdict", probe(scores={**short, "mmlu_pro": {"tested": 1000, "passed": 500, "reference_passed": 500}}), "insufficient")
+    add("R-10.8", "1,000 on two suites and 999 on the third: no verdict", "floor_verdict", probe(scores={**short, "mmlu_pro": {"tested": 1000, "passed": 500, "reference_passed": 500}}), "insufficient")
     rec, receipt = request("r1", GOOD)
     for title, over in (("A classifier right every time is possible, and the set is easy to spot", {"blind_test": {"correct": 2000, "samples": 2000}}),
                         ("A window in which every request is a probe", {"requests_observed": 3000})):
         add("R-10.1", title, "reconcile", bundle((rec, receipt), probes=[probe(**over)]), {"counts": {"governing": 100}})
     same = {"reference_probe": [824, 867], "reference_control": [824, 867]}
     for title, run in (("fewer than none", {"probe": [-1, 867], "control": [824, 867]}), ("more than all, in the other arm", {"probe": [824, 867], "control": [868, 867]})):
-        add("R-10.8", f"An arm that passed {title} is refused", "gaming", {"runs": [{**run, **same}]}, refuse("cannot pass more"))
-    add("R-10.8", "Arms that passed all and none", "gaming", {"runs": [{"probe": [867, 867], "control": [0, 867], **same}]}, {"runs": [{"valid": True, "flagged": True}]})
+        add("R-10.9", f"An arm that passed {title} is refused", "gaming", {"runs": [{**run, **same}]}, refuse("cannot pass more"))
+    add("R-10.9", "Arms that passed all and none", "gaming", {"runs": [{"probe": [867, 867], "control": [0, 867], **same}]}, {"runs": [{"valid": True, "flagged": True}]})
     add("R-17.11", "A shortfall of exactly 0.000002 is rounding", "input_price",
         {"label_price": "20.000000", "charged": "0.099998", "refund": "0.000000", "additional_charge": "0.000000", "net_charge": "0.100000"}, "20.000000")
     add("R-17.11", "More paid than owed does not raise the price", "input_price",
@@ -1853,7 +1882,7 @@ def round10() -> None:
     def stops(title: str, why: str, **over: Any) -> None:
         b = bundle((rec, receipt))
         b["terms"].update(over.pop("terms", {}))
-        add("R-9.19", title, "reconcile", {**b, **over}, refuse(why))
+        add("R-9.22", title, "reconcile", {**b, **over}, refuse(why))
     usual = label()
     stops("A label whose price was changed after signing", "signature does not match", terms={"price_label": {**usual, "price_per_msvt": "40.000000"}})
     stops("A label signed by the Buyer", "belongs to a buyer", terms={"price_label": sign({k: v for k, v in usual.items() if k != "signature"}, KEYS["buyer-b"])})
@@ -1863,8 +1892,8 @@ def round10() -> None:
     for title, bad in (("changed after signing", {**good, "probes_sent": 3001}), ("signed by the Seller", sign({k: v for k, v in good.items() if k != "signature"}, KEYS["seller-a"])),
                        ("with more items scored than probes sent", probe(probes_sent=2999)),
                        ("of a window of 31 days and a nanosecond", probe(window={"start": "2026-12-12T23:59:59.999999999Z", "end": DAY1}))):
-        add("R-9.19", f"A probe result {title} is not used", "reconcile", bundle((rec, receipt), probes=[bad]), IGNORED)
-        add("R-9.19", f"A probe result {title}, beside a good one", "reconcile", bundle((rec, receipt), probes=[good, bad]), BESIDE)
+        add("R-9.24", f"A probe result {title} is not used", "reconcile", bundle((rec, receipt), probes=[bad]), IGNORED)
+        add("R-9.24", f"A probe result {title}, beside a good one", "reconcile", bundle((rec, receipt), probes=[good, bad]), BESIDE)
     stops("A label whose identifier is not the hash of its fields", "deployment_id", terms={"price_label": label(deployment={**DEP, "precision": "fp4"})})
     stops("A registry identifier that is not the hash of its fields", "hash of its six", terms={"registry": [registry(deployment={**DEP, "precision": "fp4"})]})
     other = {**DEP, "precision": "fp4"}
@@ -1876,7 +1905,7 @@ def round10() -> None:
                        ("whose Deployment is a number", resign(notice, from_deployment_id=7)),
                        ("that is a price label", usual)):
         add("R-6.4", f"A notice {title} is ignored and reported", "reconcile", bundle((rec, receipt), material_changes=[odd]),
-            {"counts": {"governing": 100}, "codes": ["MATERIAL_CHANGE_UNUSABLE"]}, "R-9.19")
+            {"counts": {"governing": 100}, "codes": ["MATERIAL_CHANGE_UNUSABLE"]}, "R-9.22")
     dated = {k: v for k, v in notice.items() if k != "effective_at"}
     for title, odd in (("without a date", dated), ("with a date that is a number", {**dated, "effective_at": 7}), ("with a date in another form", {**dated, "effective_at": "2027-01-12T01:00:00Z"})):
         add("R-6.4", f"A notice {title} takes effect as it was issued", "reconcile", bundle((rec, receipt), material_changes=[resign(odd)]),
@@ -1901,11 +1930,11 @@ def round10() -> None:
         bundle((rec, resign(receipt, issued_at="2027-01-15T00:00:00.000000001Z"))), {"codes": ["COUNTERSIGNATURE_INVALID"]})
     add("R-9.1", "A countersignature of another version is not used", "reconcile", bundle((rec, resign(receipt, spec_version="1.1.0"))), {"codes": ["COUNTERSIGNATURE_INVALID"]})
     bad = probe((597, 500, 900))
-    add("R-10.7", "1,000 items of 2,000 registered: no verdict, however bad", "floor_verdict", resign(bad, items_registered=1001), "insufficient", "R-10.2")
-    add("R-10.7", "All 1,000 registered: fail", "floor_verdict", bad, "fail", "R-10.2")
+    add("R-10.8", "1,000 items of 2,000 registered: no verdict, however bad", "floor_verdict", resign(bad, items_registered=1001), "insufficient", "R-10.2")
+    add("R-10.8", "All 1,000 registered: fail", "floor_verdict", bad, "fail", "R-10.2")
     add("R-10.2", "More items than were registered is impossible", "reconcile",
         bundle((rec, receipt), probes=[resign(probe(scores={k: {"tested": 1001, "passed": 950, "reference_passed": 950} for k in ("mmlu_pro", "gpqa_diamond", "ifeval")},
-                                                         probes_sent=3003), items_registered=1000)]), IGNORED, "R-9.19")
+                                                         probes_sent=3003), items_registered=1000)]), IGNORED, "R-9.22")
     add("R-10.2", "A Meter may not register fewer than 1,000 items", "validate", resign(probe(), items_registered=999), refuse("items_registered"))
     add("R-10.2", "or more than 10,000", "validate", resign(probe(), items_registered=10_001), refuse("items_registered"))
     for day, want in (("2027-01-12T23:59:59.999999999Z", refuse("before the window closed")), (DAY1, {"requests": 1})):
@@ -1996,25 +2025,25 @@ def edges() -> None:
         add("R-9.1", f"A record with {what} states no claim", "reconcile", {**bundle(), "seller_log": [doc]}, {"gross_charge": "0.000000", "requests": [{"claimed": 0}]})
     add("R-9.1", "1,000,000 tokens is still a claim", "reconcile", bundle(request("r1", GOOD, tokens_in=0, claimed=1_000_000, signer="stranger")),
         {"gross_charge": "20.000000", "requests": [{"claimed": 1_000_000}]})
-    add("R-9.1", "A request at the first moment of the period belongs to it", "reconcile", bundle(request("r1", GOOD, base=DAY0)), {"counts": {"governing": 100}})
+    add("R-9.2", "A request at the first moment of the period belongs to it", "reconcile", bundle(request("r1", GOOD, base=DAY0)), {"counts": {"governing": 100}})
     add("R-9.1", "A period that ends as it starts is empty", "reconcile", bundle(at_noon, period={"start": DAY0, "end": DAY0}), refuse("period is empty"))
     one, two = request("r1", GOOD)[1], request("r1", GOOD, base=DAY1)[1]
-    add("R-9.1", "Conflicting countersignatures with no record, one of this period", "reconcile", {**bundle(), "buyer_log": [one, two]}, {"codes": ["CONFLICTING_BUYER_RECORDS"]})
+    add("R-9.2", "Conflicting countersignatures with no record, one of this period", "reconcile", {**bundle(), "buyer_log": [one, two]}, {"codes": ["CONFLICTING_BUYER_RECORDS"]})
     short = request("r1", GOOD, base=NOON, got=[])
-    add("R-9.6", "A window holds the request that arrives as it opens", "reconcile", bundle(short, probes=[probe(window=noon_on)]),
-        {"counts": {"governing": 100}, "assurance_supported": ["A0", "A1"]}, "R-10.12")
-    add("R-9.6", "and not the one that arrives as it closes", "reconcile", bundle(short, probes=[probe(window=until_noon)]),
-        {"counts": {"governing": 0}, "assurance_supported": ["A0"]}, "R-10.12")
+    add("R-9.7", "A window holds the request that arrives as it opens", "reconcile", bundle(short, probes=[probe(window=noon_on)]),
+        {"counts": {"governing": 100}, "assurance_supported": ["A0", "A1"]}, "R-10.13")
+    add("R-9.7", "and not the one that arrives as it closes", "reconcile", bundle(short, probes=[probe(window=until_noon)]),
+        {"counts": {"governing": 0}, "assurance_supported": ["A0"]}, "R-10.13")
     even = request("r1", [(500 + 50 * i, 1) for i in range(10)])
-    add("R-9.3", "In overlapping windows the larger stream bias counts", "reconcile",
+    add("R-9.4", "In overlapping windows the larger stream bias counts", "reconcile",
         bundle(even, probes=[probe(stream_bias_ns=200 * MS, probe_set_version="a"), probe(probe_set_version="b")]), {"counts": {"governing": 1}})
 
-    add("R-10.12", "One request in a passing window and one outside it: only A0", "reconcile",
+    add("R-10.13", "One request in a passing window and one outside it: only A0", "reconcile",
         bundle(request("r1", GOOD), request("r2", GOOD, base=NOON), probes=[probe(window=until_noon)]),
         {"assurance_supported": ["A0"], "codes": ["ASSURANCE_NOT_SUPPORTED", "NO_PROBE_EVIDENCE"]})
     # Logged 1,100 ms, exactly the limit. Allowance: 1,000 + 10 (record) + 1 (receipt) = 1,011 ms.
     for ms, n in ((2111, 100), (2112, 0)):
-        add("R-9.3", f"The allowance holds both clocks' uncertainties: received at {ms:,} ms", "reconcile",
+        add("R-9.4", f"The allowance holds both clocks' uncertainties: received at {ms:,} ms", "reconcile",
             bundle(request("r1", [(1100, 100)], got=[(ms, 100)], uncertainty=10 * MS)), {"counts": {"buyer": n}})
     # Two conflicting records, arriving before and after noon: the earlier arrival puts the request in the first half.
     clash = {**bundle(at_noon, request("r2", [(400, 100)])), "seller_log": [request("r1", GOOD, base=T)[0], at_noon[0], request("r2", [(400, 100)], base="2027-01-12T18:00:00.000000000Z")[0]],
@@ -2026,12 +2055,12 @@ def edges() -> None:
         """This period: 2,000 sent and 1,999 received, a difference of 1."""
         return bundle(request("r1", [(500, 1), (540, 1999)], got=[(540, 1), (580, 1998)]), prior_periods=[{"difference": x, "seller_count": 2000} for x in d],
                       probes=[probe(delivery=loss(1))])
-    add("R-9.12", "A sum of exactly half the tolerance is no finding", "reconcile", lean(2, 2, 2, 2, 2, 0, 0, -1, 0), {"codes": []})
-    add("R-9.12", "One token more is", "reconcile", lean(2, 2, 2, 2, 2, 0, 0, 0, 0), {"codes": ["ONE_SIDED_DIFFERENCES"]})
+    add("R-9.14", "A sum of exactly half the tolerance is no finding", "reconcile", lean(2, 2, 2, 2, 2, 0, 0, -1, 0), {"codes": []})
+    add("R-9.14", "One token more is", "reconcile", lean(2, 2, 2, 2, 2, 0, 0, 0, 0), {"codes": ["ONE_SIDED_DIFFERENCES"]})
     wide = [{"difference": -1, "seller_count": 10**6}] * 9
-    add("R-9.12", "Ten periods in the Buyer's favor are reported too", "reconcile",
+    add("R-9.14", "Ten periods in the Buyer's favor are reported too", "reconcile",
         bundle(request("r1", [(500, 1), (540, 1999)], got=[(540, 1), (580, 2000)]), prior_periods=wide), {"codes": ["ONE_SIDED_DIFFERENCES", "TOKENS_NOT_LOGGED"]})
-    add("R-9.17", "Findings of a window that opens as the period ends are of the next one", "reconcile",
+    add("R-9.19", "Findings of a window that opens as the period ends are of the next one", "reconcile",
         bundle(request("r1", GOOD, expected=1000), probes=[probe(), probe(window={"start": DAY1, "end": "2027-01-13T12:00:00.000000000Z"},
                                                                         cache_findings=[finding("x", 2000, 0, "contract-9")])]), {"codes": ["CACHE_DISPUTED"]}, "R-5.5")
     good = probe()["scores"]
@@ -2117,7 +2146,7 @@ def example() -> None:
 
 
 def main() -> None:
-    for build in (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s20, s21, s22, edges, round9, round10, round12, round13, round14, round15, round16, round17, round18, round19, strict):
+    for build in (s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s20, s21, s22, edges, round9, round10, round12, round13, round14, round15, round16, round17, round18, round19, round20, strict):
         build()
     for old in (ROOT / "vectors").glob("*.json"):
         old.unlink()

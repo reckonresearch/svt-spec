@@ -62,14 +62,14 @@
       "evidence": "https://example.org/evidence/R-8.6"
      },
      {
-      "id": "R-9.17",
+      "id": "R-9.19",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.17"
+      "evidence": "https://example.org/evidence/R-9.19"
      },
      {
-      "id": "R-9.18",
+      "id": "R-9.20",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.18"
+      "evidence": "https://example.org/evidence/R-9.20"
      },
      {
       "id": "R-10.2",
@@ -82,19 +82,19 @@
       "evidence": "https://example.org/evidence/R-10.3"
      },
      {
-      "id": "R-10.8",
+      "id": "R-10.9",
       "met": true,
-      "evidence": "https://example.org/evidence/R-10.8"
+      "evidence": "https://example.org/evidence/R-10.9"
      },
      {
-      "id": "R-10.10",
+      "id": "R-10.11",
       "met": true,
-      "evidence": "https://example.org/evidence/R-10.10"
+      "evidence": "https://example.org/evidence/R-10.11"
      },
      {
-      "id": "R-10.15",
+      "id": "R-10.16",
       "met": true,
-      "evidence": "https://example.org/evidence/R-10.15"
+      "evidence": "https://example.org/evidence/R-10.16"
      },
      {
       "id": "R-11.4",
@@ -4882,7 +4882,7 @@
    "title": "A window with every item scored did not end for lack of time",
    "rules": [
     "R-10.1",
-    "R-9.19"
+    "R-9.22"
    ],
    "op": "reconcile",
    "input": {
@@ -5199,7 +5199,7 @@
    "title": "A window of another Grade that ended with its entry there does not stop this one",
    "rules": [
     "R-10.1",
-    "R-9.19"
+    "R-9.22"
    ],
    "op": "reconcile",
    "input": {
@@ -6915,7 +6915,7 @@
    "title": "A change minutes after a window opened: a suite with no item scored, and the refund still flows",
    "rules": [
     "R-10.1",
-    "R-9.19"
+    "R-9.22"
    ],
    "op": "reconcile",
    "input": {
@@ -7250,7 +7250,7 @@
    "title": "A window that closed before any request came",
    "rules": [
     "R-10.1",
-    "R-9.19"
+    "R-9.22"
    ],
    "op": "reconcile",
    "input": {
@@ -9391,14 +9391,14 @@
       "evidence": "https://example.org/evidence/R-8.6"
      },
      {
-      "id": "R-9.17",
+      "id": "R-9.19",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.17"
+      "evidence": "https://example.org/evidence/R-9.19"
      },
      {
-      "id": "R-9.18",
+      "id": "R-9.20",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.18"
+      "evidence": "https://example.org/evidence/R-9.20"
      },
      {
       "id": "R-10.1",
@@ -9411,19 +9411,19 @@
       "evidence": "https://example.org/evidence/R-10.3"
      },
      {
-      "id": "R-10.8",
+      "id": "R-10.9",
       "met": true,
-      "evidence": "https://example.org/evidence/R-10.8"
+      "evidence": "https://example.org/evidence/R-10.9"
      },
      {
-      "id": "R-10.10",
+      "id": "R-10.11",
       "met": true,
-      "evidence": "https://example.org/evidence/R-10.10"
+      "evidence": "https://example.org/evidence/R-10.11"
      },
      {
-      "id": "R-10.15",
+      "id": "R-10.16",
       "met": true,
-      "evidence": "https://example.org/evidence/R-10.15"
+      "evidence": "https://example.org/evidence/R-10.16"
      },
      {
       "id": "R-11.4",
@@ -9502,7 +9502,7 @@
    "title": "More items than were registered is impossible",
    "rules": [
     "R-10.2",
-    "R-9.19"
+    "R-9.22"
    ],
    "op": "reconcile",
    "input": {
@@ -9975,7 +9975,7 @@
    "title": "One suite scored one item more than registered",
    "rules": [
     "R-10.2",
-    "R-9.19"
+    "R-9.22"
    ],
    "op": "reconcile",
    "input": {
@@ -10347,14 +10347,14 @@
       "evidence": "https://example.org/evidence/R-8.6"
      },
      {
-      "id": "R-9.17",
+      "id": "R-9.19",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.17"
+      "evidence": "https://example.org/evidence/R-9.19"
      },
      {
-      "id": "R-9.18",
+      "id": "R-9.20",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.18"
+      "evidence": "https://example.org/evidence/R-9.20"
      },
      {
       "id": "R-10.1",
@@ -10367,19 +10367,19 @@
       "evidence": "https://example.org/evidence/R-10.2"
      },
      {
-      "id": "R-10.8",
+      "id": "R-10.9",
       "met": true,
-      "evidence": "https://example.org/evidence/R-10.8"
+      "evidence": "https://example.org/evidence/R-10.9"
      },
      {
-      "id": "R-10.10",
+      "id": "R-10.11",
       "met": true,
-      "evidence": "https://example.org/evidence/R-10.10"
+      "evidence": "https://example.org/evidence/R-10.11"
      },
      {
-      "id": "R-10.15",
+      "id": "R-10.16",
       "met": true,
-      "evidence": "https://example.org/evidence/R-10.15"
+      "evidence": "https://example.org/evidence/R-10.16"
      },
      {
       "id": "R-11.4",
@@ -10777,19 +10777,14 @@
       "evidence": "https://example.org/evidence/R-8.14"
      },
      {
-      "id": "R-9.11",
-      "met": true,
-      "evidence": "https://example.org/evidence/R-9.11"
-     },
-     {
       "id": "R-9.13",
       "met": true,
       "evidence": "https://example.org/evidence/R-9.13"
      },
      {
-      "id": "R-9.16",
+      "id": "R-9.15",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.16"
+      "evidence": "https://example.org/evidence/R-9.15"
      },
      {
       "id": "R-9.18",
@@ -10797,9 +10792,14 @@
       "evidence": "https://example.org/evidence/R-9.18"
      },
      {
-      "id": "R-10.14",
+      "id": "R-9.20",
       "met": true,
-      "evidence": "https://example.org/evidence/R-10.14"
+      "evidence": "https://example.org/evidence/R-9.20"
+     },
+     {
+      "id": "R-10.15",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-10.15"
      },
      {
       "id": "R-11.4",
@@ -11073,7 +11073,7 @@
    "title": "A window that tested another Grade neither supports nor blocks this one",
    "rules": [
     "R-10.6",
-    "R-10.12"
+    "R-10.13"
    ],
    "op": "reconcile",
    "input": {
@@ -13499,7 +13499,7 @@
    "title": "Weights opened after the window does not undo a fail",
    "rules": [
     "R-10.6",
-    "R-9.19"
+    "R-9.22"
    ],
    "op": "reconcile",
    "input": {
@@ -13832,7 +13832,7 @@
    "title": "Weights opened after the window does not undo a pass",
    "rules": [
     "R-10.6",
-    "R-9.19"
+    "R-9.22"
    ],
    "op": "reconcile",
    "input": {
@@ -14470,10 +14470,10 @@
    }
   },
   {
-   "id": "V-10.6-p",
+   "id": "V-10.7-a",
    "title": "An open entry that ended says nothing about a later window",
    "rules": [
-    "R-10.6",
+    "R-10.7",
     "R-6.4"
    ],
    "op": "reconcile",
@@ -14828,10 +14828,10 @@
    }
   },
   {
-   "id": "V-10.6-q",
+   "id": "V-10.7-b",
    "title": "An open entry still published is in force, whatever a notice says",
    "rules": [
-    "R-10.6",
+    "R-10.7",
     "R-6.4"
    ],
    "op": "reconcile",
@@ -15186,10 +15186,10 @@
    }
   },
   {
-   "id": "V-10.6-r",
+   "id": "V-10.7-c",
    "title": "A notice written after the failure does not undo the failed window",
    "rules": [
-    "R-10.6",
+    "R-10.7",
     "R-6.4"
    ],
    "op": "reconcile",
@@ -15544,10 +15544,10 @@
    }
   },
   {
-   "id": "V-10.6-s",
+   "id": "V-10.7-d",
    "title": "A notice written with both its dates set back does not undo the failed window",
    "rules": [
-    "R-10.6",
+    "R-10.7",
     "R-6.4"
    ],
    "op": "reconcile",
@@ -15902,10 +15902,10 @@
    }
   },
   {
-   "id": "V-10.6-t",
+   "id": "V-10.7-e",
    "title": "An open entry that begins as the window opens is in force",
    "rules": [
-    "R-10.6"
+    "R-10.7"
    ],
    "op": "reconcile",
    "input": {
@@ -16231,10 +16231,10 @@
    }
   },
   {
-   "id": "V-10.6-u",
+   "id": "V-10.7-f",
    "title": "An open entry that begins a nanosecond later is not",
    "rules": [
-    "R-10.6"
+    "R-10.7"
    ],
    "op": "reconcile",
    "input": {
@@ -16560,10 +16560,10 @@
    }
   },
   {
-   "id": "V-10.6-v",
+   "id": "V-10.7-g",
    "title": "A failed window of a sister Deployment whose entry had ended suspends the Seller without a reference score",
    "rules": [
-    "R-10.6",
+    "R-10.7",
     "R-6.11"
    ],
    "op": "reconcile",
@@ -16956,10 +16956,10 @@
    }
   },
   {
-   "id": "V-10.6-w",
+   "id": "V-10.7-h",
    "title": "A failed window of a sister Deployment listed as open needs one",
    "rules": [
-    "R-10.6",
+    "R-10.7",
     "R-6.11"
    ],
    "op": "reconcile",
@@ -17352,10 +17352,10 @@
    }
   },
   {
-   "id": "V-10.7-a",
+   "id": "V-10.8-a",
    "title": "Items that were not answered count as not passed",
    "rules": [
-    "R-10.7"
+    "R-10.8"
    ],
    "op": "floor_verdict",
    "input": {
@@ -17427,10 +17427,10 @@
    "expect": "fail"
   },
   {
-   "id": "V-10.7-b",
+   "id": "V-10.8-b",
    "title": "One suite short of items is enough for no verdict",
    "rules": [
-    "R-10.7"
+    "R-10.8"
    ],
    "op": "floor_verdict",
    "input": {
@@ -17502,10 +17502,10 @@
    "expect": "insufficient"
   },
   {
-   "id": "V-10.7-c",
+   "id": "V-10.8-c",
    "title": "999 items give no verdict, however bad",
    "rules": [
-    "R-10.7"
+    "R-10.8"
    ],
    "op": "floor_verdict",
    "input": {
@@ -17577,10 +17577,10 @@
    "expect": "insufficient"
   },
   {
-   "id": "V-10.7-d",
+   "id": "V-10.8-d",
    "title": "A probe result issued before its window ended is impossible",
    "rules": [
-    "R-10.7"
+    "R-10.8"
    ],
    "op": "reconcile",
    "input": {
@@ -17893,10 +17893,10 @@
    }
   },
   {
-   "id": "V-10.7-e",
+   "id": "V-10.8-e",
    "title": "1,000 items of 2,000 registered: no verdict, however bad",
    "rules": [
-    "R-10.7",
+    "R-10.8",
     "R-10.2"
    ],
    "op": "floor_verdict",
@@ -17969,10 +17969,10 @@
    "expect": "insufficient"
   },
   {
-   "id": "V-10.7-f",
+   "id": "V-10.8-f",
    "title": "All 1,000 registered: fail",
    "rules": [
-    "R-10.7",
+    "R-10.8",
     "R-10.2"
    ],
    "op": "floor_verdict",
@@ -18045,10 +18045,10 @@
    "expect": "fail"
   },
   {
-   "id": "V-10.7-g",
+   "id": "V-10.8-g",
    "title": "One suite one item short of its registered count: no verdict",
    "rules": [
-    "R-10.7"
+    "R-10.8"
    ],
    "op": "floor_verdict",
    "input": {
@@ -18120,10 +18120,10 @@
    "expect": "insufficient"
   },
   {
-   "id": "V-10.7-h",
+   "id": "V-10.8-h",
    "title": "1,000 on two suites and 999 on the third: no verdict",
    "rules": [
-    "R-10.7"
+    "R-10.8"
    ],
    "op": "floor_verdict",
    "input": {
@@ -18195,10 +18195,10 @@
    "expect": "insufficient"
   },
   {
-   "id": "V-10.8-a",
-   "title": "A meter's statement that leaves out R-10.8 is refused",
+   "id": "V-10.9-a",
+   "title": "A meter's statement that leaves out R-10.9 is refused",
    "rules": [
-    "R-10.8"
+    "R-10.9"
    ],
    "op": "conform",
    "input": {
@@ -18254,14 +18254,14 @@
       "evidence": "https://example.org/evidence/R-8.6"
      },
      {
-      "id": "R-9.17",
+      "id": "R-9.19",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.17"
+      "evidence": "https://example.org/evidence/R-9.19"
      },
      {
-      "id": "R-9.18",
+      "id": "R-9.20",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.18"
+      "evidence": "https://example.org/evidence/R-9.20"
      },
      {
       "id": "R-10.1",
@@ -18279,14 +18279,14 @@
       "evidence": "https://example.org/evidence/R-10.3"
      },
      {
-      "id": "R-10.10",
+      "id": "R-10.11",
       "met": true,
-      "evidence": "https://example.org/evidence/R-10.10"
+      "evidence": "https://example.org/evidence/R-10.11"
      },
      {
-      "id": "R-10.15",
+      "id": "R-10.16",
       "met": true,
-      "evidence": "https://example.org/evidence/R-10.15"
+      "evidence": "https://example.org/evidence/R-10.16"
      },
      {
       "id": "R-11.4",
@@ -18357,14 +18357,14 @@
    },
    "expect": {
     "error": true,
-    "reference_message": "R-10.8"
+    "reference_message": "R-10.9"
    }
   },
   {
-   "id": "V-10.8-b",
+   "id": "V-10.9-b",
    "title": "A gap of 5 points at the minimum sample is flagged",
    "rules": [
-    "R-10.8"
+    "R-10.9"
    ],
    "op": "gaming",
    "input": {
@@ -18401,10 +18401,10 @@
    }
   },
   {
-   "id": "V-10.8-c",
+   "id": "V-10.9-c",
    "title": "No gap gives z = 0",
    "rules": [
-    "R-10.8"
+    "R-10.9"
    ],
    "op": "gaming",
    "input": {
@@ -18439,10 +18439,10 @@
    }
   },
   {
-   "id": "V-10.8-d",
+   "id": "V-10.9-d",
    "title": "An arm below 867 items is refused",
    "rules": [
-    "R-10.8"
+    "R-10.9"
    ],
    "op": "gaming",
    "input": {
@@ -18473,10 +18473,10 @@
    }
   },
   {
-   "id": "V-10.8-e",
+   "id": "V-10.9-e",
    "title": "Where the reference shows the same gap, the wrapping did it",
    "rules": [
-    "R-10.8"
+    "R-10.9"
    ],
    "op": "gaming",
    "input": {
@@ -18534,10 +18534,10 @@
    }
   },
   {
-   "id": "V-10.8-f",
+   "id": "V-10.9-f",
    "title": "A reference run on fewer items is refused",
    "rules": [
-    "R-10.8"
+    "R-10.9"
    ],
    "op": "gaming",
    "input": {
@@ -18568,10 +18568,10 @@
    }
   },
   {
-   "id": "V-10.8-g",
+   "id": "V-10.9-g",
    "title": "An arm that passed more than it holds is refused",
    "rules": [
-    "R-10.8"
+    "R-10.9"
    ],
    "op": "gaming",
    "input": {
@@ -18602,10 +18602,10 @@
    }
   },
   {
-   "id": "V-10.8-h",
+   "id": "V-10.9-h",
    "title": "An arm that passed fewer than none is refused",
    "rules": [
-    "R-10.8"
+    "R-10.9"
    ],
    "op": "gaming",
    "input": {
@@ -18636,10 +18636,10 @@
    }
   },
   {
-   "id": "V-10.8-i",
+   "id": "V-10.9-i",
    "title": "An arm that passed more than all, in the other arm is refused",
    "rules": [
-    "R-10.8"
+    "R-10.9"
    ],
    "op": "gaming",
    "input": {
@@ -18670,10 +18670,10 @@
    }
   },
   {
-   "id": "V-10.8-j",
+   "id": "V-10.9-j",
    "title": "Arms that passed all and none",
    "rules": [
-    "R-10.8"
+    "R-10.9"
    ],
    "op": "gaming",
    "input": {
@@ -18708,10 +18708,10 @@
    }
   },
   {
-   "id": "V-10.9-a",
+   "id": "V-10.10-a",
    "title": "Two flagged runs in a row are a finding",
    "rules": [
-    "R-10.9"
+    "R-10.10"
    ],
    "op": "gaming",
    "input": {
@@ -18759,10 +18759,10 @@
    }
   },
   {
-   "id": "V-10.9-b",
+   "id": "V-10.10-b",
    "title": "A clean run between them resets the count",
    "rules": [
-    "R-10.9"
+    "R-10.10"
    ],
    "op": "gaming",
    "input": {
@@ -18828,10 +18828,10 @@
    }
   },
   {
-   "id": "V-10.9-c",
+   "id": "V-10.10-c",
    "title": "A clean run after them does not undo the finding",
    "rules": [
-    "R-10.9"
+    "R-10.10"
    ],
    "op": "gaming",
    "input": {
@@ -18897,10 +18897,10 @@
    }
   },
   {
-   "id": "V-10.9-d",
+   "id": "V-10.10-d",
    "title": "A run that was not valid is left out",
    "rules": [
-    "R-10.9"
+    "R-10.10"
    ],
    "op": "gaming",
    "input": {
@@ -18966,10 +18966,10 @@
    }
   },
   {
-   "id": "V-10.10-a",
-   "title": "A meter's statement that leaves out R-10.10 is refused",
+   "id": "V-10.11-a",
+   "title": "A meter's statement that leaves out R-10.11 is refused",
    "rules": [
-    "R-10.10"
+    "R-10.11"
    ],
    "op": "conform",
    "input": {
@@ -19025,14 +19025,14 @@
       "evidence": "https://example.org/evidence/R-8.6"
      },
      {
-      "id": "R-9.17",
+      "id": "R-9.19",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.17"
+      "evidence": "https://example.org/evidence/R-9.19"
      },
      {
-      "id": "R-9.18",
+      "id": "R-9.20",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.18"
+      "evidence": "https://example.org/evidence/R-9.20"
      },
      {
       "id": "R-10.1",
@@ -19050,14 +19050,14 @@
       "evidence": "https://example.org/evidence/R-10.3"
      },
      {
-      "id": "R-10.8",
+      "id": "R-10.9",
       "met": true,
-      "evidence": "https://example.org/evidence/R-10.8"
+      "evidence": "https://example.org/evidence/R-10.9"
      },
      {
-      "id": "R-10.15",
+      "id": "R-10.16",
       "met": true,
-      "evidence": "https://example.org/evidence/R-10.15"
+      "evidence": "https://example.org/evidence/R-10.16"
      },
      {
       "id": "R-11.4",
@@ -19128,14 +19128,14 @@
    },
    "expect": {
     "error": true,
-    "reference_message": "R-10.10"
+    "reference_message": "R-10.11"
    }
   },
   {
-   "id": "V-10.11-a",
+   "id": "V-10.12-a",
    "title": "A label with an unknown level is refused",
    "rules": [
-    "R-10.11"
+    "R-10.12"
    ],
    "op": "validate",
    "input": {
@@ -19201,10 +19201,10 @@
    }
   },
   {
-   "id": "V-10.11-b",
+   "id": "V-10.12-b",
    "title": "A rating that states a Grade and no Assurance Level is refused",
    "rules": [
-    "R-10.11"
+    "R-10.12"
    ],
    "op": "validate",
    "input": {
@@ -19337,10 +19337,10 @@
    }
   },
   {
-   "id": "V-10.11-c",
+   "id": "V-10.12-c",
    "title": "A figure with a passing window says which levels it supports",
    "rules": [
-    "R-10.11",
+    "R-10.12",
     "R-11.9"
    ],
    "op": "cuw",
@@ -19676,10 +19676,10 @@
    }
   },
   {
-   "id": "V-10.11-d",
+   "id": "V-10.12-d",
    "title": "A figure with no probe says which levels it supports",
    "rules": [
-    "R-10.11",
+    "R-10.12",
     "R-11.9"
    ],
    "op": "cuw",
@@ -19947,10 +19947,10 @@
    }
   },
   {
-   "id": "V-10.11-e",
+   "id": "V-10.12-e",
    "title": "A figure that states a Grade and no level is refused",
    "rules": [
-    "R-10.11"
+    "R-10.12"
    ],
    "op": "validate",
    "input": {
@@ -20116,10 +20116,10 @@
    }
   },
   {
-   "id": "V-10.12-a",
+   "id": "V-10.13-a",
    "title": "Good probes support A1",
    "rules": [
-    "R-10.12"
+    "R-10.13"
    ],
    "op": "assurance",
    "input": {
@@ -20260,10 +20260,10 @@
    }
   },
   {
-   "id": "V-10.12-b",
+   "id": "V-10.13-b",
    "title": "They do not support A2",
    "rules": [
-    "R-10.12"
+    "R-10.13"
    ],
    "op": "assurance",
    "input": {
@@ -20400,11 +20400,11 @@
    }
   },
   {
-   "id": "V-10.12-c",
+   "id": "V-10.13-c",
    "title": "Too few items support only A0",
    "rules": [
-    "R-10.12",
-    "R-10.7"
+    "R-10.13",
+    "R-10.8"
    ],
    "op": "assurance",
    "input": {
@@ -20544,10 +20544,10 @@
    }
   },
   {
-   "id": "V-10.12-d",
+   "id": "V-10.13-d",
    "title": "300 outputs checked with no failure support A2",
    "rules": [
-    "R-10.12"
+    "R-10.13"
    ],
    "op": "assurance",
    "input": {
@@ -20694,10 +20694,10 @@
    }
   },
   {
-   "id": "V-10.12-e",
+   "id": "V-10.13-e",
    "title": "One failure does not",
    "rules": [
-    "R-10.12"
+    "R-10.13"
    ],
    "op": "assurance",
    "input": {
@@ -20842,10 +20842,10 @@
    }
   },
   {
-   "id": "V-10.12-f",
+   "id": "V-10.13-f",
    "title": "A2 needs its checks in every window",
    "rules": [
-    "R-10.12"
+    "R-10.13"
    ],
    "op": "assurance",
    "input": {
@@ -21056,10 +21056,10 @@
    }
   },
   {
-   "id": "V-10.12-g",
+   "id": "V-10.13-g",
    "title": "So does A3",
    "rules": [
-    "R-10.12"
+    "R-10.13"
    ],
    "op": "assurance",
    "input": {
@@ -21269,10 +21269,10 @@
    }
   },
   {
-   "id": "V-10.12-h",
+   "id": "V-10.13-h",
    "title": "299 checked outputs are too few",
    "rules": [
-    "R-10.12"
+    "R-10.13"
    ],
    "op": "assurance",
    "input": {
@@ -21417,10 +21417,10 @@
    }
   },
   {
-   "id": "V-10.12-i",
+   "id": "V-10.13-i",
    "title": "Closed weights reach A3 by attestation, and not A2",
    "rules": [
-    "R-10.12"
+    "R-10.13"
    ],
    "op": "assurance",
    "input": {
@@ -21566,11 +21566,11 @@
    }
   },
   {
-   "id": "V-10.12-j",
+   "id": "V-10.13-j",
    "title": "An attested hash that is not the published one supports nothing",
    "rules": [
-    "R-10.12",
-    "R-10.14"
+    "R-10.13",
+    "R-10.15"
    ],
    "op": "assurance",
    "input": {
@@ -21715,10 +21715,10 @@
    }
   },
   {
-   "id": "V-10.12-k",
+   "id": "V-10.13-k",
    "title": "A report says when a label claims more than its probes support",
    "rules": [
-    "R-10.12"
+    "R-10.13"
    ],
    "op": "reconcile",
    "input": {
@@ -22031,10 +22031,10 @@
    }
   },
   {
-   "id": "V-10.12-l",
+   "id": "V-10.13-l",
    "title": "A window with too few probes for a verdict does not undo one that passed",
    "rules": [
-    "R-10.12"
+    "R-10.13"
    ],
    "op": "reconcile",
    "input": {
@@ -22410,10 +22410,10 @@
    }
   },
   {
-   "id": "V-10.12-m",
+   "id": "V-10.13-m",
    "title": "By itself it supports nothing",
    "rules": [
-    "R-10.12"
+    "R-10.13"
    ],
    "op": "reconcile",
    "input": {
@@ -22721,10 +22721,10 @@
    }
   },
   {
-   "id": "V-10.12-n",
+   "id": "V-10.13-n",
    "title": "A failed window does, beside one that passed",
    "rules": [
-    "R-10.12"
+    "R-10.13"
    ],
    "op": "reconcile",
    "input": {
@@ -23101,10 +23101,10 @@
    }
   },
   {
-   "id": "V-10.12-o",
+   "id": "V-10.13-o",
    "title": "More failures than samples is impossible",
    "rules": [
-    "R-10.12"
+    "R-10.13"
    ],
    "op": "reconcile",
    "input": {
@@ -23422,10 +23422,10 @@
    }
   },
   {
-   "id": "V-10.12-p",
+   "id": "V-10.13-p",
    "title": "One request in a passing window and one outside it: only A0",
    "rules": [
-    "R-10.12"
+    "R-10.13"
    ],
    "op": "reconcile",
    "input": {
@@ -23822,10 +23822,10 @@
    }
   },
   {
-   "id": "V-10.13-a",
+   "id": "V-10.14-a",
    "title": "Verified integrity cannot rest on A1",
    "rules": [
-    "R-10.13"
+    "R-10.14"
    ],
    "op": "assurance",
    "input": {
@@ -23962,10 +23962,10 @@
    }
   },
   {
-   "id": "V-10.13-b",
+   "id": "V-10.14-b",
    "title": "It can rest on A2",
    "rules": [
-    "R-10.13"
+    "R-10.14"
    ],
    "op": "assurance",
    "input": {
@@ -24107,10 +24107,10 @@
    }
   },
   {
-   "id": "V-10.14-a",
-   "title": "A seller's statement that leaves out R-10.14 is refused",
+   "id": "V-10.15-a",
+   "title": "A seller's statement that leaves out R-10.15 is refused",
    "rules": [
-    "R-10.14"
+    "R-10.15"
    ],
    "op": "conform",
    "input": {
@@ -24171,24 +24171,24 @@
       "evidence": "https://example.org/evidence/R-8.14"
      },
      {
-      "id": "R-9.11",
-      "met": true,
-      "evidence": "https://example.org/evidence/R-9.11"
-     },
-     {
       "id": "R-9.13",
       "met": true,
       "evidence": "https://example.org/evidence/R-9.13"
      },
      {
-      "id": "R-9.16",
+      "id": "R-9.15",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.16"
+      "evidence": "https://example.org/evidence/R-9.15"
      },
      {
       "id": "R-9.18",
       "met": true,
       "evidence": "https://example.org/evidence/R-9.18"
+     },
+     {
+      "id": "R-9.20",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-9.20"
      },
      {
       "id": "R-10.5",
@@ -24234,14 +24234,14 @@
    },
    "expect": {
     "error": true,
-    "reference_message": "R-10.14"
+    "reference_message": "R-10.15"
    }
   },
   {
-   "id": "V-10.15-a",
-   "title": "A meter's statement that leaves out R-10.15 is refused",
+   "id": "V-10.16-a",
+   "title": "A meter's statement that leaves out R-10.16 is refused",
    "rules": [
-    "R-10.15"
+    "R-10.16"
    ],
    "op": "conform",
    "input": {
@@ -24297,14 +24297,14 @@
       "evidence": "https://example.org/evidence/R-8.6"
      },
      {
-      "id": "R-9.17",
+      "id": "R-9.19",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.17"
+      "evidence": "https://example.org/evidence/R-9.19"
      },
      {
-      "id": "R-9.18",
+      "id": "R-9.20",
       "met": true,
-      "evidence": "https://example.org/evidence/R-9.18"
+      "evidence": "https://example.org/evidence/R-9.20"
      },
      {
       "id": "R-10.1",
@@ -24322,14 +24322,14 @@
       "evidence": "https://example.org/evidence/R-10.3"
      },
      {
-      "id": "R-10.8",
+      "id": "R-10.9",
       "met": true,
-      "evidence": "https://example.org/evidence/R-10.8"
+      "evidence": "https://example.org/evidence/R-10.9"
      },
      {
-      "id": "R-10.10",
+      "id": "R-10.11",
       "met": true,
-      "evidence": "https://example.org/evidence/R-10.10"
+      "evidence": "https://example.org/evidence/R-10.11"
      },
      {
       "id": "R-11.4",
@@ -24400,14 +24400,14 @@
    },
    "expect": {
     "error": true,
-    "reference_message": "R-10.15"
+    "reference_message": "R-10.16"
    }
   },
   {
-   "id": "V-10.15-b",
+   "id": "V-10.16-b",
    "title": "The classifier finds marked probes 1900 times in 2000",
    "rules": [
-    "R-10.15"
+    "R-10.16"
    ],
    "op": "floor_verdict",
    "input": {
@@ -24479,10 +24479,10 @@
    "expect": "pass"
   },
   {
-   "id": "V-10.15-c",
+   "id": "V-10.16-c",
    "title": "The classifier finds marked probes 1899 times in 2000",
    "rules": [
-    "R-10.15"
+    "R-10.16"
    ],
    "op": "floor_verdict",
    "input": {
@@ -24554,10 +24554,10 @@
    "expect": "insufficient"
   },
   {
-   "id": "V-10.15-d",
+   "id": "V-10.16-d",
    "title": "The classifier finds marked probes 1999 times in 1999",
    "rules": [
-    "R-10.15"
+    "R-10.16"
    ],
    "op": "floor_verdict",
    "input": {
@@ -24629,10 +24629,10 @@
    "expect": "insufficient"
   },
   {
-   "id": "V-10.15-e",
+   "id": "V-10.16-e",
    "title": "A control right more often than it was asked",
    "rules": [
-    "R-10.15"
+    "R-10.16"
    ],
    "op": "reconcile",
    "input": {
@@ -24945,10 +24945,10 @@
    }
   },
   {
-   "id": "V-10.15-f",
+   "id": "V-10.16-f",
    "title": "A set whose classifier fails the control is not sound, and its bias is not applied",
    "rules": [
-    "R-10.15"
+    "R-10.16"
    ],
    "op": "reconcile",
    "input": {
@@ -25231,10 +25231,10 @@
    }
   },
   {
-   "id": "V-10.15-g",
+   "id": "V-10.16-g",
    "title": "With a good control it is",
    "rules": [
-    "R-10.15"
+    "R-10.16"
    ],
    "op": "reconcile",
    "input": {
