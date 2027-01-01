@@ -64,7 +64,7 @@ def _gaming(x: dict[str, Any]) -> Any:
 OPS: dict[str, Callable[[dict[str, Any]], Any]] = {
     "classify": _classify,
     "reconcile": _reconcile,
-    "cuw": lambda x: cuw.figure(x["declaration"], **x["bundle"]),
+    "cuw": lambda x: cuw.figure(x["declaration"], **x["bundle"], task_results=x.get("task_results")),
     "compare": lambda x: cuw.compare(x["a"], x["b"]),
     "validate": lambda x: _ok(validate, x),
     "parse": lambda x: canonical.loads(x["text"]),
@@ -86,6 +86,7 @@ OPS: dict[str, Callable[[dict[str, Any]], Any]] = {
     "reference_tokens": lambda x: fmt(convert.reference_tokens(x["text"], x["band"])),
     "tokenizer_factor": lambda x: fmt(
         convert.tokenizer_factor([(p["text"], p["raw_tokens"]) for p in x["corpus"]], x["band"])),
+    "tokens_per_task": lambda x: convert.tokens_per_task(x["suites"]),
     "bond": lambda x: reconcile.bond_required(x["trailing_90_day_billings"]),
     "settleable": lambda x: _ok(reconcile.check_settleable, x["report"], x["key_list"], x["register"]),
     "round": lambda x: fmt(Fraction(x["numerator"], x["denominator"])),

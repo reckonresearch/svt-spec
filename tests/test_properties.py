@@ -68,7 +68,7 @@ def test_silicon_neutrality(silicon):
         pairs = (bv.request("r1", bv.GOOD, dep=did), bv.request("r2", [(1101, 50)], dep=did),
                  bv.request("r3", [(500, 4), (650, 4), (1300, 2)], dep=did, got=[(540, 4), (690, 4)]))
         r = reconcile(**bv.bundle(*pairs, lab=label, registry=[bv.registry(deployment=dep, deployment_id=did)],
-                                  probes=[bv.probe(deployment_id=did)]))
+                                  probes=[bv.probe(deployment_id=did, delivery=bv.loss(3))]))
         return {k: v for k, v in r.items() if k != "inputs"}
     assert settle(silicon) == settle("accelerator-class-x")
 
@@ -82,6 +82,29 @@ def test_no_receipt_a_buyer_can_sign_lowers_an_honest_bill():
         got = [(540 + late, n)] if n else []
         r = reconcile(**bv.bundle(bv.request("r1", bv.GOOD, got=got)))
         assert r["counts"]["governing"] == 100 and r["refund"] == "0.000000"
+
+
+def test_false_receipts_win_at_most_twice_the_loss_probes_saw():
+    """With a lossy probe window, a Buyer may sign anything: the gain stays under twice the loss rate."""
+    rng = random.Random(7)  # noqa: S311
+    for _ in range(60):
+        percent = rng.randrange(1, 60)
+        pairs = [bv.request(f"r{i:02d}", bv.GOOD, got=[(540, n)] if (n := rng.choice([0, 0, 50, 97, 99, 100])) else []) for i in range(12)]
+        r = reconcile(**bv.bundle(*pairs, probes=[bv.probe(delivery=bv.loss(percent))]))
+        assert 1200 - r["counts"]["meter"] <= min(100, 2 * percent) * 12
+
+
+def test_false_cache_claims_win_at_most_twice_what_probes_caught():
+    rng = random.Random(8)  # noqa: S311
+    for _ in range(40):
+        recorded = rng.randrange(0, 1001)
+        claims = [rng.randrange(0, 1001) for _ in range(8)]
+        pairs = [bv.request("p", bv.GOOD, cached=recorded), *(bv.request(f"r{i}", bv.GOOD, expected=c) for i, c in enumerate(claims))]
+        r = reconcile(**bv.bundle(*pairs, probes=[bv.probe(cache_findings=[{"request_id": "p", "cached_input_tokens": 1000}])]))
+        bound = min(Fraction(1), 2 * Fraction(1000 - recorded, 1000)) * sum(claims)
+        # Each token moved to cached input saves (0.17 - 0.017) x $20 per million.
+        won = sum(Fraction("0.005400") - Fraction(x["net_charge"]) for x in r["requests"] if x["request_id"] != "p")
+        assert won <= bound * Fraction("0.153") * 20 / 10**6 + Fraction(8, 2 * 10**6)
 
 
 def test_a_seller_cannot_bill_what_no_buyer_signed():

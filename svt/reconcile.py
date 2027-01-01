@@ -37,7 +37,11 @@ class Request:
     slack: int = 0
     bias: int = 0
     probed: bool = False
-    loss_shown: bool = False
+    loss_rate: Fraction = Fraction(0)
+    receipt_holds: bool = False  # the reconstruction follows the Buyer's receipt (R-9.6)
+    reasoning_ok: bool = True
+    tag: str | None = None
+    unlogged: int = 0  # tokens countersigned on a request the Seller never recorded
     outcomes: dict[str, list[str]] = field(default_factory=dict)
 
 
@@ -66,10 +70,14 @@ def log_digest(log: list[dict[str, Any]]) -> str:
     return digest(sorted(digest(d) for d in log))
 
 
-def one_sided(differences: list[int]) -> bool:
-    """True when the latest run of differences all fall on the same side."""
-    run = differences[-P["predominance_periods"]:]
-    return len(run) == P["predominance_periods"] and (all(d > 0 for d in run) or all(d < 0 for d in run))
+def one_sided(periods: list[dict[str, int]]) -> bool:
+    """R-9.12: ten periods all on one side, or whose sum exceeds half the tolerance."""
+    run = periods[-P["predominance_periods"]:]
+    if len(run) < P["predominance_periods"]:
+        return False
+    d = [x["difference"] for x in run]
+    return (all(x > 0 for x in d) or all(x < 0 for x in d)
+            or 2 * abs(sum(d)) * PPM > P["acceptance_tolerance_ppm"] * sum(x["seller_count"] for x in run))
 
 
 def bond_required(trailing_90_day_billings: str) -> str:
@@ -77,7 +85,8 @@ def bond_required(trailing_90_day_billings: str) -> str:
     return fmt(max(share, Fraction(P["bond_floor_usd"])))
 
 
-def charge(rec: dict[str, Any], served: int | None, label: dict[str, Any], cached: int | None = None) -> Fraction:
+def charge(rec: dict[str, Any], served: int | None, label: dict[str, Any], cached: int | None = None,
+           reasoning_ok: bool = True) -> Fraction:
     """Charge for one request. With served=None, the gross charge its record claims (R-9.8)."""
     claimed = rec["output_tokens"]
     count = claimed if served is None else served
@@ -87,7 +96,7 @@ def charge(rec: dict[str, Any], served: int | None, label: dict[str, Any], cache
     units = count + share * input_equivalents_ppm(
         rec["input_tokens"], rec["cached_input_tokens"] if cached is None else cached) * MILLION
     total = units * Fraction(label["price_per_msvt"]) * MILLION
-    if rec["reasoning"] is not None and label["reasoning_price_per_million"] is not None:
+    if reasoning_ok and rec["reasoning"] is not None and label["reasoning_price_per_million"] is not None:
         total += share * rec["reasoning"]["count"] * Fraction(label["reasoning_price_per_million"]) * MILLION
     return total
 
@@ -112,10 +121,15 @@ def check_record(rec: dict[str, Any], terms: dict[str, Any], keys: dict[str, Any
     if times != sorted(times):
         raise SvtError("record timestamps run backwards")
     auth = rec["authorization"]
-    if auth is not None:
-        for name in ("request_id", "contract_id", "deployment_id", "service_class", "input_tokens"):
-            if auth[name] != rec[name]:
-                raise SvtError(f"record {name} differs from the Buyer's signed request")
+    if auth is None:
+        return  # R-9.1 reports a missing request signature under its own code
+    for name in ("request_id", "contract_id", "deployment_id", "service_class", "input_tokens"):
+        if auth[name] != rec[name]:
+            raise SvtError(f"record {name} differs from the Buyer's signed request")
+    _check_clock(auth)
+    slack = P["transit_allowance_ns"] + auth["clock"]["uncertainty_ns"] + rec["clock"]["uncertainty_ns"]
+    if abs(times[0] - parse(auth["issued_at"])) > slack:
+        raise SvtError("arrival time is too far from the time the Buyer signed the request")
 
 
 def check_receipt(receipt: dict[str, Any], terms: dict[str, Any], keys: dict[str, Any]) -> None:
@@ -139,14 +153,28 @@ def _authorized(rec: dict[str, Any], terms: dict[str, Any], keys: dict[str, Any]
     return True
 
 
-def _by_request(log: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
-    """Distinct documents per request ID, in order of digest. Exact copies collapse."""
-    out: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
+def _distinct(log: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Exact copies count once. Order of digest, so the order of lines cannot matter."""
+    docs: dict[str, dict[str, Any]] = {}
     for doc in log:
         if not isinstance(doc, dict):
             raise SvtError("a log holds one JSON object per line")
-        out[str(doc.get("request_id"))].setdefault(digest(doc), doc)
-    return {rid: [docs[d] for d in sorted(docs)] for rid, docs in out.items()}
+        docs[digest(doc)] = doc
+    return [docs[d] for d in sorted(docs)]
+
+
+def _time(doc: dict[str, Any], name: str) -> int | None:
+    try:
+        return parse(doc[name])
+    except (SvtError, KeyError, TypeError):
+        return None
+
+
+def _by_request(docs: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    out: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    for doc in docs:
+        out[doc["request_id"]].append(doc)
+    return out
 
 
 def _readable_reasoning(doc: dict[str, Any]) -> bool:
@@ -154,116 +182,134 @@ def _readable_reasoning(doc: dict[str, Any]) -> bool:
     return "reasoning" in doc and (r is None or (isinstance(r, dict) and type(r.get("count")) is int and r["count"] >= 0))
 
 
-def _excluded(rid: str, docs: list[dict[str, Any]], terms: dict[str, Any]) -> Request | None:
-    """What unusable records claimed. None when they claim nothing from this contract and period."""
-    start, end = parse(terms["period"]["start"]), parse(terms["period"]["end"])
-    claimed, gross, at = 0, Fraction(0), None
-    kept = False
+def _excluded(rid: str, docs: list[dict[str, Any]], terms: dict[str, Any]) -> Request:
+    """What unusable records claimed."""
+    claimed, gross = 0, Fraction(0)
     for doc in docs:
-        if doc.get("contract_id") != terms["contract_id"]:
-            continue
-        try:
-            when = parse(doc["received_at"])
-        except (SvtError, KeyError, TypeError):
-            when = None
-        if when is not None and not start <= when < end:
-            continue
-        kept, at = True, when if at is None else at
         counts = [doc.get(k) for k in ("output_tokens", "input_tokens", "cached_input_tokens")]
-        if all(type(c) is int and c >= 0 for c in counts) and _readable_reasoning(doc):  # else it states no claim
+        readable = all(type(c) is int and c >= 0 for c in counts) and counts[2] <= counts[1] and _readable_reasoning(doc)
+        if readable:  # else it states no claim
             gross += charge(doc, None, terms["price_label"])
             claimed += doc["output_tokens"]
-    return Request(rid, claimed, gross, at) if kept else None
+    return Request(rid, claimed, gross, min((t for t in (_time(d, "received_at") for d in docs) if t is not None), default=None))
 
 
 def _windows(terms: dict[str, Any], probe_log: list[dict[str, Any]], keys: dict[str, Any]) -> list[dict[str, Any]]:
-    """Probe results for this Deployment, with their verdicts. Other Deployments are ignored."""
+    """Probe results on this Seller, with their verdicts. `own` marks those on this Deployment."""
     label, out = terms["price_label"], []
-    for pr in probe_log:
+    for pr in _distinct(probe_log):
         validate(pr)
         verify(pr, keys, role="meter", owner=pr["meter"]["operator_id"])
-        if pr["deployment_id"] != label["deployment_id"]:
+        if pr["seller_id"] != terms["seller_id"]:
             continue
         same_floor = pr["grade"] == label["grade"] and pr["floor_version"] == label["floor_version"]
-        d = pr["delivery"]
+        logged, got = pr["delivery"]["tokens_logged"], pr["delivery"]["tokens_received"]
+        lost = got < logged and not within_tolerance(logged, got)
         out.append({"start": parse(pr["window"]["start"]), "end": parse(pr["window"]["end"]), "doc": pr,
+                    "own": pr["deployment_id"] == label["deployment_id"],
                     "verdict": verdict(pr) if same_floor else "insufficient",
-                    "loss": not within_tolerance(d["tokens_logged"], d["tokens_received"])})
+                    "loss": Fraction(logged - got, logged) if lost else Fraction(0)})
     return out
 
 
-def _is_qualified(terms: dict[str, Any], windows: list[dict[str, Any]], at: int) -> bool:
-    """Registry status, less any entry that a failed window has since suspended (R-2.2, R-6.11)."""
+def _is_qualified(terms: dict[str, Any], windows: list[dict[str, Any]], changes: list[int], at: int) -> bool:
+    """R-2.2. A registry entry ends at a later failed window of the Seller's Grade, or at a Material Change."""
     label = terms["price_label"]
     for entry in terms["registry"]:
-        if entry["deployment_id"] == label["deployment_id"] and qualified(entry, label, at) and not any(
-                w["verdict"] == "fail" and w["end"] <= at and parse(entry["qualified_from"]) <= w["end"] for w in windows):
+        if entry["deployment_id"] != label["deployment_id"] or not qualified(entry, label, at):
+            continue
+        began = parse(entry["qualified_from"])
+        if (not any(w["verdict"] == "fail" and began <= w["end"] <= at for w in windows)
+                and not any(began < t <= at for t in changes)):
             return True
     return False
 
 
 def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: list[dict[str, Any]],
          probe_log: list[dict[str, Any]], keys: dict[str, Any]) -> Settlement:
-    """Steps 1 and 2: validate every document, pair the logs, and apply Section 2 three times."""
+    """Steps 1 to 3: validate every document, pair the logs, and apply Section 2 three times."""
     validate(terms)
     validate(keys)
     label = terms["price_label"]
     verify(label, keys, role="seller", owner=terms["seller_id"])
     check_label(label)
+    changes = []
+    for notice in terms["material_changes"]:
+        verify(notice, keys, role="seller", owner=terms["seller_id"])
+        if notice["from_deployment_id"] == label["deployment_id"]:
+            changes.append(parse(notice["effective_at"]))
     windows = _windows(terms, probe_log, keys)
+    own = [w for w in windows if w["own"]]
     start, end = parse(terms["period"]["start"]), parse(terms["period"]["end"])
-    sent = sum(w["doc"]["probes_sent"] for w in windows)
-    seen = sum(w["doc"]["requests_observed"] for w in windows)
+    sent = sum(w["doc"]["probes_sent"] for w in own)
+    seen = sum(w["doc"]["requests_observed"] for w in own)
     out = Settlement([], [], set(), Fraction(sent, seen) if seen else Fraction(0), [])
-    records, receipts = _by_request(seller_log), _by_request(buyer_log)
 
-    for rid in sorted(records):
-        docs, receipt = records[rid], None
-        if len(receipts.get(rid, [])) > 1:
+    def ours(log: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        return [d for d in _distinct(log) if d.get("contract_id") == terms["contract_id"] and isinstance(d.get("request_id"), str)]
+
+    def inside(doc: dict[str, Any], name: str) -> bool:
+        t = _time(doc, name)
+        return t is None or start <= t < end
+
+    # Documents of another contract or period leave first, so they cannot conflict with these.
+    here = ours(seller_log)
+    recorded = {d["request_id"] for d in here}
+    records = _by_request([d for d in here if inside(d, "received_at")])
+    receipts: dict[str, dict[str, Any]] = {}
+    signed = [d for d in ours(buyer_log) if d["request_id"] in records
+              or (d["request_id"] not in recorded and inside(d, "issued_at"))]
+    for rid, docs in sorted(_by_request(signed).items()):
+        if len(docs) > 1:
             out.find("CONFLICTING_BUYER_RECORDS", rid, "different documents carry this request ID")
-        elif rid in receipts:
-            receipt = receipts[rid][0]
-            try:
-                check_receipt(receipt, terms, keys)
-            except (SvtError, SignatureError) as exc:
-                out.find("COUNTERSIGNATURE_INVALID", rid, str(exc))
-                receipt = None
+            continue
+        try:
+            check_receipt(docs[0], terms, keys)
+            receipts[rid] = docs[0]
+        except (SvtError, SignatureError) as exc:
+            out.find("COUNTERSIGNATURE_INVALID", rid, str(exc))
+
+    audits = {a["request_id"]: False for w in own for a in w["doc"]["reasoning_audits"] if not a["passed"]}
+    for rid in sorted(records):
+        docs, receipt = records[rid], receipts.get(rid)
         code = note = ""
         if len(docs) > 1:
             code, note = "CONFLICTING_SELLER_RECORDS", "different documents carry this request ID"
         else:
             try:
                 check_record(docs[0], terms, keys)
-                if receipt is None and not _authorized(docs[0], terms, keys):
-                    code, note = "REQUEST_NOT_AUTHORIZED", "the Buyer signed neither the request nor a receipt"
+                if not _authorized(docs[0], terms, keys):
+                    code, note = "REQUEST_NOT_AUTHORIZED", "the Buyer did not sign this request"
             except (SvtError, SignatureError) as exc:
                 code, note = "SELLER_RECORD_INVALID", str(exc)
         if code:
-            req = _excluded(rid, docs, terms)
-            if req is not None:
-                out.find(code, rid, note)
-                out.requests.append(req)
+            out.find(code, rid, note)
+            out.requests.append(_excluded(rid, docs, terms))
             continue
         rec = docs[0]
         at = parse(rec["received_at"])
-        if rec["contract_id"] != terms["contract_id"] or not start <= at < end:
-            continue  # belongs to another settlement
         if receipt is not None and receipt["record_digest"] != digest(rec):
             out.find("RECORD_DIGEST_MISMATCH", rid, "the Buyer countersigned a different Seller record")
-        near = [w for w in windows if w["start"] <= at < w["end"]]
-        own = rec["clock"]["uncertainty_ns"]
+        near = [w for w in own if w["start"] <= at < w["end"]]
         bias = max((w["doc"]["timing_bias_ns"] for w in near), default=0)
+        if rid in audits:
+            out.find("REASONING_AUDIT_FAILED", rid, "an opened leaf did not match the signed commitment")
         out.requests.append(Request(
             rid, rec["output_tokens"], charge(rec, None, label), at, rec, receipt,
-            Context(label, _is_qualified(terms, windows, at), not any(w["verdict"] == "fail" for w in near)),
+            Context(label, _is_qualified(terms, windows, changes, at), not any(w["verdict"] == "fail" for w in near)),
             expand(rec["deliveries"]), expand(receipt["receipts"]) if receipt else [], rec["cached_input_tokens"],
-            P["transit_allowance_ns"] + own + (receipt["clock"]["uncertainty_ns"] if receipt else 0),
-            bias if bias > own else 0, bool(near), any(w["loss"] for w in near)))
+            P["transit_allowance_ns"] + rec["clock"]["uncertainty_ns"] + (receipt["clock"]["uncertainty_ns"] if receipt else 0),
+            bias if bias > P["bias_floor_ns"] else 0, bool(near), max((w["loss"] for w in near), default=Fraction(0)),
+            reasoning_ok=rid not in audits, tag=rec["authorization"]["tag"]))
     for rid in sorted(set(receipts) - set(records)):
         out.find("SELLER_RECORD_MISSING", rid, "the Buyer countersigned a request the Seller did not record")
+        got = expand(receipts[rid]["receipts"])
+        out.requests.append(Request(rid, 0, Fraction(0), got[0] if got else None, unlogged=len(got)))
+    out.requests.sort(key=lambda r: r.request_id)
 
     usable = [r for r in out.requests if r.record is not None]
-    _settle_cache(out, usable, {c["request_id"]: c["cached_input_tokens"] for w in windows for c in w["doc"]["cache_findings"]})
+    _settle_cache(out, usable, own)
+    _weigh_receipts(usable)
     for r in out.requests:
         for side in SIDES:
             r.outcomes[side] = _count(r, times_for(r, side))
@@ -273,54 +319,99 @@ def load(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: lis
     if any(not r.probed for r in usable):
         out.find("NO_PROBE_EVIDENCE", "", "some requests arrived outside every probe window")
     covered = bool(usable) and all(r.probed for r in usable)
-    out.levels = supported_levels([w["doc"] for w in windows if any(
-        w["start"] <= r.received_at < w["end"] for r in usable)] if covered else [], label)
+    near_any = [w["doc"] for w in own if any(w["start"] <= r.received_at < w["end"] for r in usable)]
+    out.levels = supported_levels(near_any if covered else [], label)
     if usable and label["assurance_level"] not in out.levels:
         out.find("ASSURANCE_NOT_SUPPORTED", "", f"label claims {label['assurance_level']}, evidence supports {sorted(out.levels)}")
     return out
 
 
-def _settle_cache(out: Settlement, usable: list[Request], truth: dict[str, int]) -> None:
-    """Correct cached input where a probe proves misreporting (R-5.5)."""
-    proven = False
+def _accept_up_to(cap: Fraction, asks: list[tuple[int, str]]) -> set[str]:
+    """Accept the smallest asks first, by size then request ID, while their sum stays within the cap."""
+    total, taken = Fraction(0), set()
+    for size, rid in sorted(asks):
+        if total + size > cap:
+            break
+        total += size
+        taken.add(rid)
+    return taken
+
+
+def _weigh_receipts(usable: list[Request]) -> None:
+    """R-9.6: believe Buyers' receipts as far as the probes' own losses bear them out."""
+    asks, cap = [], Fraction(0)
     for r in usable:
-        if r.request_id in truth and truth[r.request_id] != r.cached:
-            proven = True
-            out.find("CACHE_MISREPORTED", r.request_id, f"record says {r.cached}, a probe shows {truth[r.request_id]}")
-            r.cached = min(truth[r.request_id], r.record["input_tokens"])
+        if r.receipt is None:
+            continue
+        if not r.probed:
+            r.receipt_holds = True  # nothing independent shows delivery
+        elif r.loss_rate:
+            stands, received = (_count(r, t).count(SERVED) for t in (_stands(r), _received(r)))
+            cap += min(Fraction(1), P["loss_credit_factor"] * r.loss_rate) * stands
+            asks.append((max(0, stands - received), r.request_id))
+    taken = _accept_up_to(cap, asks)
+    for r in usable:
+        r.receipt_holds = r.receipt_holds or r.request_id in taken
+
+
+def _settle_cache(out: Settlement, usable: list[Request], own: list[dict[str, Any]]) -> None:
+    """Correct cached input where probes prove that records understate it (R-5.5)."""
+    truth: dict[str, int] = {}
+    for w in own:
+        for c in w["doc"]["cache_findings"]:  # two findings on one request: the larger holds
+            truth[c["request_id"]] = max(truth.get(c["request_id"], 0), c["cached_input_tokens"])
+    understated = known = 0
+    for r in usable:
+        if r.request_id not in truth:
+            continue
+        fact = min(truth[r.request_id], r.record["input_tokens"])
+        known, understated = known + fact, understated + max(0, fact - r.cached)
+        if fact != r.cached:
+            out.find("CACHE_MISREPORTED", r.request_id, f"record says {r.cached}, a probe shows {fact}")
+            r.cached = fact
+    asks, expected_total, disputed = [], 0, {}
     for r in usable:
         expected = r.receipt["expected_cached_input_tokens"] if r.receipt else None
-        if expected is None or expected <= r.cached or r.request_id in truth:
+        if r.request_id in truth or expected is None:
             continue
-        # One proven misreport in the period shifts the burden: the Buyer's count then governs.
-        out.find("CACHE_CORRECTED" if proven else "CACHE_DISPUTED", r.request_id,
-                 f"record says {r.cached}, the Buyer expected {expected}")
-        if proven:
-            r.cached = min(expected, r.record["input_tokens"])
+        expected = min(expected, r.record["input_tokens"])
+        if expected > r.cached:
+            disputed[r.request_id] = (r, expected)
+            asks.append((expected - r.cached, r.request_id))
+            expected_total += expected
+    rate = Fraction(understated, known) if known else Fraction(0)
+    taken = _accept_up_to(min(Fraction(1), P["loss_credit_factor"] * rate) * expected_total, asks)
+    for rid, (r, expected) in disputed.items():
+        out.find("CACHE_CORRECTED" if rid in taken else "CACHE_DISPUTED", rid, f"record says {r.cached}, the Buyer expected {expected}")
+        if rid in taken:
+            r.cached = expected
+
+
+def _received(r: Request) -> list[int]:
+    """Tokens the Buyer countersigned. Its arrival time speaks only past the transit allowance,
+    and is all there is for a token the Seller did not log."""
+    return [got if i >= len(r.seller_times) else max(r.seller_times[i] + r.bias, got - r.slack)
+            for i, got in enumerate(r.buyer_times)]
+
+
+def _stands(r: Request) -> list[int]:
+    """The Seller's log up to its claim, corrected by the measured bias, then what the Buyer signed for beyond it."""
+    logged = [t + r.bias for t in r.seller_times[: r.claimed]]
+    return logged + _received(r)[len(logged):]
 
 
 def times_for(r: Request, side: str) -> list[int]:
     """Delivery times under one set of evidence: R-9.2, R-9.3 or R-9.6."""
     if r.record is None:
         return []
-    logged = r.seller_times[: r.claimed]
     if side == "seller":
-        return logged
-    # Tokens the Buyer countersigned. Its arrival time speaks only past the transit allowance,
-    # and is all there is for a token the Seller did not log.
-    received = [got if i >= len(r.seller_times) else max(r.seller_times[i] + r.bias, got - r.slack)
-                for i, got in enumerate(r.buyer_times)]
-    if side == "buyer" or (r.receipt is not None and (r.loss_shown or not r.probed)):
-        return received
-    # Probes saw what the Seller logged arrive, so its log stands, corrected by the measured bias.
-    # Tokens beyond the claim that the Buyer itself countersigned are added.
-    stands = [t + r.bias for t in logged]
-    return stands + received[len(stands):]
+        return r.seller_times[: r.claimed]
+    return _received(r) if side == "buyer" or r.receipt_holds else _stands(r)
 
 
 def _count(r: Request, times: list[int]) -> list[str]:
     if r.record is None:
-        return [EXCLUDED] * r.claimed
+        return [EXCLUDED] * (r.claimed + r.unlogged)
     reasoning = (r.record["reasoning"] or {}).get("count", 0)
     return classify(r.received_at, r.record["input_tokens"], times, max(r.claimed, len(times)), reasoning, r.ctx)
 
@@ -331,7 +422,7 @@ def governing_side(s: Settlement) -> tuple[str, dict[str, int]]:
 
 
 def owed(r: Request, served: int, label: dict[str, Any]) -> Fraction:
-    return Fraction(0) if r.record is None else charge(r.record, served, label, r.cached)
+    return Fraction(0) if r.record is None else charge(r.record, served, label, r.cached, r.reasoning_ok)
 
 
 def reconcile(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log: list[dict[str, Any]],
@@ -362,10 +453,11 @@ def reconcile(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log
                      "governing": served, "net_charge": fmt(n)})
     prepaid, bond = terms["charges_prepaid"], Fraction(terms["bond_balance"])
     draw = min(refund, bond) if prepaid else Fraction(0)
-    difference = sum(r.outcomes["seller"].count(SERVED) - r.outcomes["buyer"].count(SERVED)
-                     for r in s.requests if r.receipt is not None)
-    if one_sided([*terms["prior_differences"], difference]):
-        s.find("ONE_SIDED_DIFFERENCES", "", f"{P['predominance_periods']} periods in a row differ in the same direction")
+    signed = [r for r in s.requests if r.receipt is not None]
+    both = {side: sum(r.outcomes[side].count(SERVED) for r in signed) for side in ("seller", "buyer")}
+    countersigned = {"difference": both["seller"] - both["buyer"], "seller_count": both["seller"]}
+    if one_sided([*terms["prior_periods"], countersigned]):
+        s.find("ONE_SIDED_DIFFERENCES", "", f"{P['predominance_periods']} periods lean to one side")
     if notes is not None:
         notes.extend(s.notes)
     return {
@@ -375,7 +467,7 @@ def reconcile(terms: dict[str, Any], seller_log: list[dict[str, Any]], buyer_log
         "assurance_claimed": label["assurance_level"], "assurance_supported": sorted(s.levels),
         "inputs": {"terms": digest(terms), "seller_log": log_digest(seller_log), "buyer_log": log_digest(buyer_log),
                    "probe_log": log_digest(probe_log), "key_list": digest(keys)},
-        "counts": {**counts, "governing": counts[basis]}, "countersigned_difference": difference,
+        "counts": {**counts, "governing": counts[basis]}, "countersigned": countersigned,
         "within_tolerance": basis == "seller", "tolerance_ppm": P["acceptance_tolerance_ppm"], "governing_record": basis,
         "reconstruction_cost_borne_by": bearer, "outcomes": {k: reasons[k] for k in OUTCOMES}, "currency": label["currency"],
         "gross_charge": fmt(gross), "net_charge": fmt(net), "refund": fmt(refund),

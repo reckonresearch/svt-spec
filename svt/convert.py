@@ -11,6 +11,13 @@ from .params import BAND_DIVISORS, PPM, P
 from .served import class_ceilings
 
 
+def tokens_per_task(suites: list[dict[str, int]]) -> str:
+    """R-12.5: served output tokens per Compliant Task, as the plain mean over the panel's suites."""
+    if not suites or any(s["compliant_tasks"] < 1 for s in suites):
+        raise SvtError("every suite needs at least one Compliant Task")
+    return fmt(sum((Fraction(s["served_tokens"], s["compliant_tasks"]) for s in suites), Fraction(0)) / len(suites))
+
+
 def reference_tokens(text: str, band: str) -> Fraction:
     """SVT-RT1: UTF-8 bytes of the NFC text over the band's divisor. Text must be public or a probe's."""
     if band not in BAND_DIVISORS:
@@ -39,9 +46,9 @@ def capacity_yield(served_tokens: int, seconds: int, units: int, accelerators_pe
 
 
 def rating_valid(rating: dict[str, Any]) -> bool:
-    """Every panel model at every shape, all measured at the interactive ceilings (R-15.1, R-15.2)."""
+    """Every panel model at every shape, all measured at the ceilings of its class (R-15.1)."""
     scores = rating["scores"]
-    if rating["service_class"] != "interactive" or rating["limits"] != class_ceilings("interactive"):
+    if rating["service_class"] not in ("interactive", "batch") or rating["limits"] != class_ceilings(rating["service_class"]):
         return False
     want = {(m["model"], s["shape"]) for m in P["rating_panel"] for s in P["rating_shapes"]}
     return {(x["model"], x["shape"]) for x in scores} == want and len(scores) == len(want)

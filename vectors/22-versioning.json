@@ -147,6 +147,11 @@
     "authorization": {
      "type": "svt.request-authorization",
      "issued_at": "2027-01-12T05:59:59.980000000Z",
+     "clock": {
+      "source": "NTP",
+      "uncertainty_ns": 1000000
+     },
+     "tag": null,
      "spec_version": "1.0.0",
      "request_id": "r1",
      "contract_id": "contract-1",
@@ -157,13 +162,13 @@
      "signature": {
       "alg": "Ed25519",
       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-      "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
+      "value": "OSE4-Bg-CJS_RHdppyZgt1rJgDqGuEbgnItcuMUa7F3UF2wTXyr5ozKRYLkAKgHpOrzcVP8PLzAxQ1K7IXvODA"
      }
     },
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-     "value": "vRFLSLZ_ygpUt0EtjePL2C48IZshvcKeTsaihH_3fvdDGfA-h3MuNsi3atiRF4mBizdGe_Q9nh17fWqOdv-JCQ"
+     "value": "3QZGGrRb8PdzvFJge-aRqpg5TlM0xbezor-_SMC3vbyCsaU2lbE7mvCNRdMzL3cL1bqxXvsF_4wUwRXs6qtPBA"
     }
    },
    "expect": {
@@ -210,6 +215,11 @@
     "authorization": {
      "type": "svt.request-authorization",
      "issued_at": "2027-01-12T05:59:59.980000000Z",
+     "clock": {
+      "source": "NTP",
+      "uncertainty_ns": 1000000
+     },
+     "tag": null,
      "spec_version": "1.0.0",
      "request_id": "r1",
      "contract_id": "contract-1",
@@ -220,13 +230,13 @@
      "signature": {
       "alg": "Ed25519",
       "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-      "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
+      "value": "OSE4-Bg-CJS_RHdppyZgt1rJgDqGuEbgnItcuMUa7F3UF2wTXyr5ozKRYLkAKgHpOrzcVP8PLzAxQ1K7IXvODA"
      }
     },
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-     "value": "vRFLSLZ_ygpUt0EtjePL2C48IZshvcKeTsaihH_3fvdDGfA-h3MuNsi3atiRF4mBizdGe_Q9nh17fWqOdv-JCQ"
+     "value": "3QZGGrRb8PdzvFJge-aRqpg5TlM0xbezor-_SMC3vbyCsaU2lbE7mvCNRdMzL3cL1bqxXvsF_4wUwRXs6qtPBA"
     }
    },
    "expect": {
@@ -249,7 +259,10 @@
     "adopted": "2027-02-01",
     "effective": "2027-02-04",
     "expires": "2027-05-05",
-    "narrows_buyer_right": false
+    "narrows_buyer_right": false,
+    "votes_for": 5,
+    "seats": 7,
+    "reasons": "A captured request could be replayed."
    },
    "expect": "ok"
   },
@@ -268,7 +281,10 @@
     "adopted": "2027-02-01",
     "effective": "2027-02-05",
     "expires": "2027-05-05",
-    "narrows_buyer_right": false
+    "narrows_buyer_right": false,
+    "votes_for": 5,
+    "seats": 7,
+    "reasons": "A captured request could be replayed."
    },
    "expect": {
     "error": true,
@@ -290,7 +306,10 @@
     "adopted": "2027-02-01",
     "effective": "2027-02-04",
     "expires": "2027-05-06",
-    "narrows_buyer_right": false
+    "narrows_buyer_right": false,
+    "votes_for": 5,
+    "seats": 7,
+    "reasons": "A captured request could be replayed."
    },
    "expect": {
     "error": true,
@@ -299,6 +318,56 @@
   },
   {
    "id": "V-22.4-d",
+   "title": "Four of seven votes",
+   "rules": [
+    "R-22.4"
+   ],
+   "op": "change",
+   "input": {
+    "kind": "emergency",
+    "version": "1.0.1",
+    "changelog": "Close a replay.",
+    "proposed": "2027-02-01",
+    "adopted": "2027-02-01",
+    "effective": "2027-02-04",
+    "expires": "2027-05-05",
+    "narrows_buyer_right": false,
+    "votes_for": 4,
+    "seats": 7,
+    "reasons": "A captured request could be replayed."
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "two-thirds"
+   }
+  },
+  {
+   "id": "V-22.4-e",
+   "title": "No published reasons",
+   "rules": [
+    "R-22.4"
+   ],
+   "op": "change",
+   "input": {
+    "kind": "emergency",
+    "version": "1.0.1",
+    "changelog": "Close a replay.",
+    "proposed": "2027-02-01",
+    "adopted": "2027-02-01",
+    "effective": "2027-02-04",
+    "expires": "2027-05-05",
+    "narrows_buyer_right": false,
+    "votes_for": 5,
+    "seats": 7,
+    "reasons": ""
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "two-thirds"
+   }
+  },
+  {
+   "id": "V-22.4-f",
    "title": "Narrowing a Buyer's right",
    "rules": [
     "R-22.4"
@@ -312,7 +381,10 @@
     "adopted": "2027-02-01",
     "effective": "2027-02-04",
     "expires": "2027-05-05",
-    "narrows_buyer_right": true
+    "narrows_buyer_right": true,
+    "votes_for": 5,
+    "seats": 7,
+    "reasons": "A captured request could be replayed."
    },
    "expect": {
     "error": true,

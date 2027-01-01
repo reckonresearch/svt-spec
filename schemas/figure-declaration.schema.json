@@ -2,21 +2,22 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/reckonresearch/svt-spec/schemas/figure-declaration.schema.json",
   "title": "Declaration made before a cost-of-useful-work measurement",
-  "description": "Scope, workload and spend basis, fixed before the window opens.",
+  "description": "Scope, groups, workload and spend basis, signed before the window opens by whoever will publish the figure.",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "type",
     "spec_version",
     "issued_at",
-    "declared_at",
+    "contract_id",
     "scope",
+    "groups",
     "workload",
     "offered_load",
     "spend_basis",
     "fixed_spend",
-    "task_results",
-    "input_provenance"
+    "input_provenance",
+    "signature"
   ],
   "properties": {
     "type": {
@@ -28,33 +29,26 @@
     "issued_at": {
       "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
     },
-    "declared_at": {
-      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+    "contract_id": {
+      "type": "string",
+      "minLength": 1
     },
     "scope": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "name",
-        "groups"
-      ],
-      "properties": {
-        "name": {
-          "type": "string",
-          "minLength": 1
-        },
-        "groups": {
-          "type": "object",
-          "minProperties": 1,
-          "additionalProperties": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "minLength": 1
-            }
-          }
+      "type": "string",
+      "minLength": 1
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "not": {
+          "const": "other"
         }
-      }
+      },
+      "uniqueItems": true,
+      "description": "Tags to report apart. A request with any other tag, or none, is in the group `other`."
     },
     "workload": {
       "type": "string",
@@ -69,32 +63,22 @@
         "settled",
         "billed"
       ],
-      "description": "`settled` counts what the Buyer pays after refunds; `billed` counts what was charged for every request."
+      "description": "`settled` counts what the Buyer owes after refunds; `billed` counts what was charged for every request."
     },
     "fixed_spend": {
       "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money",
       "description": "Reservation fees and other spend not tied to one request."
-    },
-    "task_results": {
-      "anyOf": [
-        {
-          "type": "object",
-          "additionalProperties": {
-            "type": "boolean"
-          }
-        },
-        {
-          "type": "null"
-        }
-      ],
-      "description": "Whether each request's output was acceptable. Null when the figure is stated in Served Tokens only."
     },
     "input_provenance": {
       "type": "array",
       "items": {
         "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/provenance"
       },
-      "minItems": 1
+      "minItems": 1,
+      "description": "One label for each kind of evidence behind the figure. Contract terms need none."
+    },
+    "signature": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/signature"
     }
   }
 }

@@ -17,7 +17,7 @@
     "assurance_claimed",
     "assurance_supported",
     "currency",
-    "countersigned_difference",
+    "countersigned",
     "inputs",
     "counts",
     "within_tolerance",
@@ -74,8 +74,8 @@
     "currency": {
       "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/currency"
     },
-    "countersigned_difference": {
-      "type": "integer"
+    "countersigned": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/countersigned"
     },
     "inputs": {
       "type": "object",
@@ -313,6 +313,7 @@
               "COUNTERSIGNATURE_INVALID",
               "NO_PROBE_EVIDENCE",
               "ONE_SIDED_DIFFERENCES",
+              "REASONING_AUDIT_FAILED",
               "RECEIPT_CONTRADICTS_RECORD",
               "RECORD_DIGEST_MISMATCH",
               "REQUEST_NOT_AUTHORIZED",

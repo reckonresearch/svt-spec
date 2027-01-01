@@ -90,5 +90,6 @@
   ],
   "charges_prepaid": true,
   "bond_balance": "10000.000000",
-  "prior_differences": []
+  "prior_periods": [],
+  "material_changes": []
 }

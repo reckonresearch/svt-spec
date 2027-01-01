@@ -2,24 +2,19 @@
   "type": "svt.figure-declaration",
   "spec_version": "1.0.0",
   "issued_at": "2027-01-11T00:00:00.000000000Z",
-  "declared_at": "2027-01-11T00:00:00.000000000Z",
-  "scope": {
-    "name": "all traffic on contract-1",
-    "groups": {
-      "all": [
-        "chat-1",
-        "chat-2",
-        "chat-3",
-        "chat-4"
-      ]
-    }
-  },
+  "contract_id": "contract-1",
+  "scope": "all traffic on contract-1",
+  "groups": [],
   "workload": "four synthetic chat requests, five tokens claimed each",
   "offered_load": "4 requests in 24 hours",
   "spend_basis": "billed",
   "fixed_spend": "0.000000",
-  "task_results": null,
   "input_provenance": [
     "simulated"
-  ]
+  ],
+  "signature": {
+    "alg": "Ed25519",
+    "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+    "value": "dBRnXQoj-lUCRddHMS-r63kUebrj-wM5PATpi3a_sHHvS7MdeKUB-gj2-0KU2HQN8ophxdiO91hPyDq5O8NzBQ"
+  }
 }

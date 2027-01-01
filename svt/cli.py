@@ -103,7 +103,8 @@ def cmd_reconcile(a: argparse.Namespace) -> int:
 def cmd_cuw(a: argparse.Namespace) -> int:
     from .cuw import figure
     path = pathlib.Path(a.declaration) if a.declaration else pathlib.Path(a.bundle) / "declaration.json"
-    f = figure(read_json(path), **read_bundle(a.bundle))
+    tasks = pathlib.Path(a.bundle) / "tasks.json"
+    f = figure(read_json(path), **read_bundle(a.bundle), task_results=read_json(tasks) if tasks.exists() else None)
     if a.json:
         _emit(f)
         return 0

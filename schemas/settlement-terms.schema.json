@@ -19,7 +19,8 @@
     "registry",
     "charges_prepaid",
     "bond_balance",
-    "prior_differences"
+    "prior_periods",
+    "material_changes"
   ],
   "properties": {
     "type": {
@@ -129,12 +130,19 @@
     "bond_balance": {
       "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/money"
     },
-    "prior_differences": {
+    "prior_periods": {
       "type": "array",
       "items": {
-        "type": "integer"
+        "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/countersigned"
       },
-      "description": "`countersigned_difference` of earlier periods, oldest first."
+      "description": "`countersigned` of earlier reports, oldest first."
+    },
+    "material_changes": {
+      "type": "array",
+      "items": {
+        "$ref": "https://github.com/reckonresearch/svt-spec/schemas/material-change.schema.json"
+      },
+      "description": "Every notice that names the label's Deployment as the one changed."
     }
   }
 }

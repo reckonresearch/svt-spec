@@ -3,10 +3,10 @@
   "id": "R-1.1",
   "text": "A party that claims conformance MUST publish a conformance statement for its role that lists every `declared` rule for that role, states that it meets each one, and gives evidence for each.",
   "articles": [
+   "III.3",
    "III.4",
    "III.5",
    "IV.1",
-   "IX.5",
    "X.2"
   ],
   "roles": [
@@ -98,7 +98,7 @@
  },
  {
   "id": "R-2.2",
-  "text": "(D1) A Deployment MUST count as qualified at the moment a request arrived only if some entry in the public registry lists its identifier with the label's Grade and floor version, the moment lies in `[qualified_from, qualified_until)`, and no suspension covers it (R-6.11).",
+  "text": "(D1) A Deployment MUST count as qualified at the moment a request arrived only if some entry in the public registry lists its identifier with the label's Grade and floor version, the moment lies in `[qualified_from, qualified_until)`, no published suspension covers it, and neither a Material Change (R-6.4) nor a failed window (R-6.11) has ended the entry.",
   "articles": [
    "II.1",
    "IV.1",
@@ -123,7 +123,7 @@
  },
  {
   "id": "R-2.4",
-  "text": "(D3) A token MUST meet every limit that Section 3 sets for its Service Class. A token with no delivery time cannot be tested here and passes to D4.",
+  "text": "(D3) A token MUST meet every limit that Section 3 sets for its Service Class. A token with no delivery time cannot be tested here and passes to D4, unless R-3.2 fails the whole request.",
   "articles": [
    "II.1",
    "II.2"
@@ -210,7 +210,7 @@
  },
  {
   "id": "R-3.4",
-  "text": "The aggregate TPOT of a request is `(T(n) - T(1)) / (n - 1)`. A Meter MUST use it only to report latency margins (R-11.6), and MUST NOT use it in place of R-3.3.",
+  "text": "The aggregate TPOT of a request is `(T(n) - T(1)) / (n - 1)`. A Meter MUST use it only to report latency margins (R-11.7), and MUST NOT use it in place of R-3.3.",
   "articles": [
    "II.2",
    "II.10"
@@ -331,7 +331,7 @@
  },
  {
   "id": "R-4.5",
-  "text": "On audit, the Meter MUST choose 32 leaves at random, or all if there are fewer, and check each against the signed root and count. If any opening fails, the request's Reasoning Tokens MUST NOT be billed.",
+  "text": "On audit, the Meter MUST choose 32 leaves at random, or all if there are fewer, and check each against the signed root and count. It reports each audited request under `reasoning_audits` in its probe result. If any opening fails, the request's Reasoning Tokens MUST NOT be billed, and the Meter reports `REASONING_AUDIT_FAILED`.",
   "articles": [
    "II.3"
   ],
@@ -405,7 +405,7 @@
  },
  {
   "id": "R-5.5",
-  "text": "When a probe shows that a record misstates cached input, the Meter MUST correct that record and report `CACHE_MISREPORTED`. For every other request in the period whose countersignature expects more cached input than the record states, the Buyer's figure MUST then govern (`CACHE_CORRECTED`). With no such proof, the difference MUST be reported as `CACHE_DISPUTED` and changes no charge. Corrected cached input never exceeds the request's input.",
+  "text": "When a probe shows what a request's cached input was, the Meter MUST use the probe's figure, and report `CACHE_MISREPORTED` if the record differs. Of two findings on one request, the larger holds. For other requests whose countersignature expects more cached input than the record states, the Meter MUST credit the Buyer's figure (`CACHE_CORRECTED`) up to the limit below, and report the rest as `CACHE_DISPUTED`, which changes no charge. Cached input never exceeds the request's input.",
   "articles": [
    "II.4",
    "VII.2",
@@ -468,12 +468,13 @@
  },
  {
   "id": "R-6.4",
-  "text": "A Material Change notice MUST be issued before the change takes effect, and the changed Deployment MUST requalify.",
+  "text": "A Material Change notice MUST be issued before the change takes effect, and the changed Deployment MUST requalify. Each registry entry for the Deployment named as `from_deployment_id` that began before `effective_at` MUST end at that moment.",
   "articles": [
    "IV.1"
   ],
   "roles": [
-   "seller"
+   "seller",
+   "meter"
   ],
   "check": "computed"
  },
@@ -553,7 +554,7 @@
  },
  {
   "id": "R-6.11",
-  "text": "A `fail` verdict MUST suspend the Deployment from the end of its window until it requalifies under a new registry entry that starts after that window. Every suspension MUST be published in the registry with its dates and reason. Tokens served while suspended fail D1.",
+  "text": "A `fail` verdict MUST suspend the Seller from that Grade, for every Deployment it offers in it, from the end of the failed window. The suspension ends for a Deployment when it requalifies under a new registry entry that starts after the window. Every suspension MUST be published in the registry with its dates and reason. Tokens served while suspended fail D1.",
   "articles": [
    "VII.6"
   ],
@@ -600,7 +601,7 @@
  },
  {
   "id": "R-8.1",
-  "text": "Every document MUST be hashed and signed in the canonical form of RFC 8785 (JCS). Integers above 2^53 - 1 and all money amounts MUST be strings.",
+  "text": "When a document is hashed or signed, it MUST be in the canonical form of RFC 8785 (JCS). Integers above 2^53 - 1 and all money amounts MUST be strings.",
   "articles": [
    "V.5"
   ],
@@ -632,7 +633,7 @@
   "text": "The Seller MUST sign one token record for every request it serves. It states the arrival time, the time each token left, cache status and any Reasoning Token commitment. A request the Buyer countersigned and the Seller did not record MUST be reported as `SELLER_RECORD_MISSING` and MUST NOT be billed.",
   "articles": [
    "IV.1",
-   "V.4"
+   "VII.2"
   ],
   "roles": [
    "seller",
@@ -741,7 +742,7 @@
  },
  {
   "id": "R-8.12",
-  "text": "A request ID MUST be unique within a contract. Exact copies of a document count once. Two different documents with one request ID MUST both be treated as void.",
+  "text": "A request ID MUST be unique within a contract. Exact copies of a document count once. Two different documents of one kind, contract and period with one request ID MUST both be treated as void.",
   "articles": [
    "IV.1",
    "V.5"
@@ -777,11 +778,10 @@
  },
  {
   "id": "R-9.1",
-  "text": "The Meter MUST exclude a Seller record that fails its schema, its signature or R-3.8; names another class or Deployment; differs from the signed request (R-5.6); reports more cached input than input; has times that run backwards; shares its request ID with a different record (R-8.12); or rests on a request the Buyer signed neither as a request nor as a receipt. Nothing is owed on an excluded record, and any charge on it is refunded in full.",
+  "text": "The Meter MUST exclude a Seller record that fails its schema, its signature or R-3.8; names another class or Deployment; differs from the signed request (R-5.6); arrived too far from the time the request was signed (R-8.5); reports more cached input than input; has times that run backwards, a delivery before the arrival included; shares its request ID with a different record (R-8.12); or lacks a request signed by the Buyer. Nothing is owed on an excluded record, and any charge on it is refunded in full.",
   "articles": [
    "III.1",
    "III.7",
-   "V.4",
    "VII.2"
   ],
   "roles": [
@@ -910,7 +910,7 @@
  },
  {
   "id": "R-9.12",
-  "text": "Over countersigned requests only, the Meter MUST report the Seller's count less the Buyer's. When that difference has the same sign for ten consecutive periods, it MUST report `ONE_SIDED_DIFFERENCES` to both parties. The finding changes no charge.",
+  "text": "Over countersigned requests only, the Meter MUST report the Seller's count, and that count less the Buyer's. It MUST report `ONE_SIDED_DIFFERENCES` to both parties when, over this period and the nine before it, either the differences all have the same sign, or the size of their sum exceeds half the acceptance tolerance (0.05%) of the sum of the Seller's counts. With fewer than ten periods there is no finding. The finding changes no charge.",
   "articles": [
    "VII.2",
    "X.3"
@@ -992,10 +992,12 @@
  },
  {
   "id": "R-10.3",
-  "text": "A probe MUST carry no mark, and its items MUST be sealed: new or reworded items, never the text of a published one. Items are calibrated so that the reference run scores the same on them as on the public suite. Length, parameters and arrival pattern MUST be drawn to match live traffic, using only the counts and times in token records.",
+  "text": "A probe MUST carry no mark, and its items MUST be sealed: new or reworded items, never the text of a published one. Items are calibrated so that the reference run scores the same on them as on the public suite. Length and arrival pattern MUST be drawn to match live traffic, using only the counts and times in token records. Retired items MUST be published with their answers by the next renewal of the floor.",
   "articles": [
    "III.6",
-   "IV.1"
+   "IV.1",
+   "V.5",
+   "VI.1"
   ],
   "roles": [
    "meter"
@@ -1163,17 +1165,32 @@
  },
  {
   "id": "R-11.3",
-  "text": "The scope MUST be declared before the window opens and MUST cover every request in it. Results MUST be reported for each declared group and in aggregate. Shared spend is divided among groups in proportion to attempted tokens, so that the parts add up to what was paid.",
+  "text": "A figure MUST rest on a signed `figure-declaration` issued before the window opens, and MUST cover every request in the settlement. Results MUST be reported for each group and in aggregate. Groups are the tags the declaration names, as the Buyer signed them in each request. Every other request, an excluded or unrecorded one included, is in the group `other`.",
   "articles": [
    "II.10"
   ],
   "roles": [
+   "seller",
+   "buyer",
    "meter"
   ],
   "check": "computed"
  },
  {
   "id": "R-11.4",
+  "text": "Before the window opens, the party that signs a declaration MUST give its SHA-256 to the other party to the contract or to the Meter, and keep the acknowledgment.",
+  "articles": [
+   "II.10"
+  ],
+  "roles": [
+   "seller",
+   "buyer",
+   "meter"
+  ],
+  "check": "declared"
+ },
+ {
+  "id": "R-11.5",
   "text": "Every figure MUST carry a 95% interval by the Wilson score method on the compliance rate *p* = *W* / *attempted*. The number of trials is (Σ*w*)² / Σ*w*², where *w* is the attempted work of each request. For each bound *b* on *p*, the bound on *C* is (*F* + *V*(*b*)) / (*attempted* × *b*). *F* is spend not tied to a request. *V*(*b*) is the rest: constant on the `billed` basis, and scaled by *b* / *p* on the `settled` basis.",
   "articles": [
    "II.10"
@@ -1184,7 +1201,7 @@
   "check": "computed"
  },
  {
-  "id": "R-11.5",
+  "id": "R-11.6",
   "text": "Every figure MUST carry a curve of compliance rate and cost with every limit multiplied by 0.5, 0.75, 1, 1.5 and 2. Spend at each point follows the declared basis.",
   "articles": [
    "II.10"
@@ -1195,19 +1212,8 @@
   "check": "computed"
  },
  {
-  "id": "R-11.6",
-  "text": "Every figure MUST carry the latency margin at the 50th and 99th percentiles of requests, by nearest rank on `measured / limit`: one minus that ratio, for TTFT and aggregate TPOT, or for the completion time of the last token. A request that delivered nothing ranks last, and a percentile that falls on one is null.",
-  "articles": [
-   "II.10"
-  ],
-  "roles": [
-   "meter"
-  ],
-  "check": "computed"
- },
- {
   "id": "R-11.7",
-  "text": "The window MUST be split at its midpoint by request arrival. A request that arrives at the midpoint is in the second half, and one with no readable arrival in the first. Spend not tied to a request is split equally, because it accrues with time. The window MUST be marked transient when the costs of its halves differ by more than 10% of the cost of the whole, or when either half has no cost.",
+  "text": "Every figure MUST carry the latency margin at the 50th and 99th percentiles of requests, by nearest rank on `measured / limit`: one minus that ratio, for TTFT and aggregate TPOT, or for the completion time of the last token. A request that delivered nothing ranks last for every limit, and a percentile that falls on one is null. A request that delivered one token has no TPOT and is left out of that ranking. When no request is left to rank, the figure omits that margin.",
   "articles": [
    "II.10"
   ],
@@ -1218,6 +1224,17 @@
  },
  {
   "id": "R-11.8",
+  "text": "The window MUST be split at its midpoint by request arrival. A request that arrives at the midpoint is in the second half, and one with no readable arrival in the first. Spend not tied to a request is split equally, because it accrues with time. The window MUST be marked transient when the costs of its halves differ by more than 10% of the cost of the whole, or when either half has no cost.",
+  "articles": [
+   "II.10"
+  ],
+  "roles": [
+   "meter"
+  ],
+  "check": "computed"
+ },
+ {
+  "id": "R-11.9",
   "text": "A figure MUST state the workload; the model with its version, precision and tokenizer; the placement and offered load; the service-level objective; the quality floor and the share of output tested; the window; and everything this section requires. The share tested is the probes sent over the requests observed, from the probe log. A figure that lacks any of these is not valid.",
   "articles": [
    "II.10"
@@ -1283,6 +1300,18 @@
   "check": "schema"
  },
  {
+  "id": "R-12.5",
+  "text": "The price per Compliant Task of an Index input MUST be its price per million Served Tokens × *k* / 1,000,000. *k* is the model's Served Tokens per Compliant Task: the plain mean, over the suites of the task panel, of Served Tokens delivered divided by Compliant Tasks on that suite. The print's figure is the volume-weighted median of these prices (R-17.5).",
+  "articles": [
+   "II.9"
+  ],
+  "roles": [
+   "meter",
+   "administrator"
+  ],
+  "check": "computed"
+ },
+ {
   "id": "R-13.1",
   "text": "A statement of loss MUST give all four layers, each as a rate over its own denominator with its own provenance label. A layer that was not measured is stated as unknown.",
   "articles": [
@@ -1290,8 +1319,10 @@
   ],
   "roles": [
    "seller",
+   "buyer",
    "meter",
-   "venue"
+   "venue",
+   "administrator"
   ],
   "check": "computed"
  },
@@ -1303,8 +1334,10 @@
   ],
   "roles": [
    "seller",
+   "buyer",
    "meter",
-   "venue"
+   "venue",
+   "administrator"
   ],
   "check": "computed"
  },
@@ -1324,7 +1357,7 @@
  },
  {
   "id": "R-14.2",
-  "text": "A derived figure MUST carry the weakest label among its inputs. The order, strongest first, is the order of the table.",
+  "text": "A derived figure MUST carry the weakest label among its inputs. The order, strongest first, is the order of the table. Terms of a contract, such as its price, are what the parties agreed and not measurements, so they carry no label and weaken none.",
   "articles": [
    "II.12"
   ],
@@ -1352,7 +1385,7 @@
  },
  {
   "id": "R-15.1",
-  "text": "Every offer of rented capacity MUST carry a Reference Rating: Served Tokens per unit-hour for every model on the panel at both shapes, at the interactive ceilings of Table A.2. Each score is the highest found over a sweep of offered loads, each held for at least 10 minutes. A rating with a missing cell or other limits MUST NOT be published.",
+  "text": "Every offer of rented capacity MUST carry a Reference Rating: Served Tokens per unit-hour for every model on the panel at both shapes, at the ceilings of Table A.2 for one Service Class. An offer carries one rating for the interactive class and one for the batch class. Each score is the highest found over a sweep of offered loads, each held for at least 10 minutes. A rating with a missing cell or other limits MUST NOT be published.",
   "articles": [
    "II.5"
   ],
@@ -1389,7 +1422,7 @@
  },
  {
   "id": "R-15.4",
-  "text": "The panel MUST be reviewed and rotated every year under Section 22.",
+  "text": "The panel MUST be reviewed and rotated at least every 12 months under Section 22.",
   "articles": [
    "II.5",
    "VI.6"
@@ -1439,7 +1472,7 @@
  },
  {
   "id": "R-17.2",
-  "text": "A print MUST be withheld when its inputs fall below the minimum: 10 inputs, 3 Sellers, 3 Buyers, and no Seller above 50% of volume.",
+  "text": "A print MUST be withheld when its inputs fall below the minimum: 10 inputs, 3 Sellers, 3 Buyers, and neither a Seller nor a Buyer above 50% of volume.",
   "articles": [
    "IX.3"
   ],
@@ -1565,19 +1598,20 @@
  },
  {
   "id": "R-18.4",
-  "text": "Every change to a Meter's measurement parameters MUST be an entry in a hash-chained log. Each entry holds the SHA-256 of the one before it. The Meter publishes the latest hash, and opens the log to every auditor and member.",
+  "text": "Every change to a Meter's measurement parameters, and every other change to the policy of a Meter or the Administrator, MUST be an entry in that party's hash-chained log. Each entry holds the SHA-256 of the one before it. The party publishes the latest hash, and opens the log to every auditor and member.",
   "articles": [
    "X.4",
    "XI.4"
   ],
   "roles": [
-   "meter"
+   "meter",
+   "administrator"
   ],
   "check": "computed"
  },
  {
   "id": "R-18.5",
-  "text": "Every entry MUST name at least two approvers. A change made by an automated agent needs them too.",
+  "text": "Every entry MUST name at least two approvers, and no change takes effect without both. A change made by an automated agent needs them too.",
   "articles": [
    "XI.4"
   ],
@@ -1648,7 +1682,7 @@
  },
  {
   "id": "R-19.3",
-  "text": "Audit material that holds a Buyer's content MUST be deleted 30 days after the period settles, or when any dispute or appeal over it ends, if later. The deletion is attested to the Buyer in writing.",
+  "text": "Audit material that holds a Buyer's content, opened fingerprints included, MUST be deleted 30 days after the period settles, or when any dispute or appeal over it ends, if later. The deletion is attested to the Buyer in writing.",
   "articles": [
    "III.11",
    "VII.5",
@@ -1803,7 +1837,7 @@
  },
  {
   "id": "R-22.4",
-  "text": "An emergency patch MUST take effect within 72 hours of adoption, expire within 90 days unless ratified, and narrow no right in Article III.",
+  "text": "An emergency patch MUST be adopted by two-thirds of the Steering Group with its reasons published, take effect within 72 hours of adoption, expire within 90 days unless ratified, and narrow no right in Article III.",
   "articles": [
    "XIV.1",
    "XIV.2"

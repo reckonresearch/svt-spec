@@ -36,7 +36,7 @@ This Specification makes the Served Token countable, signable, reconcilable and 
 | **Venue** | Lists offers with their labels, weights and levels unchanged (3, 5, 8, 13) |
 | **Administrator** | Publishes weights, Grades and the Index (5, 6, 17), runs change control (22) |
 
-**R-1.1** A party that claims conformance MUST publish a conformance statement for its role that lists every `declared` rule for that role, states that it meets each one, and gives evidence for each. `[III.4; III.5; IV.1; IX.5; X.2 · seller, buyer, meter, venue, administrator · computed]`
+**R-1.1** A party that claims conformance MUST publish a conformance statement for its role that lists every `declared` rule for that role, states that it meets each one, and gives evidence for each. `[III.3; III.4; III.5; IV.1; X.2 · seller, buyer, meter, venue, administrator · computed]`
 
 **R-1.2** An implementation MUST reproduce the expected result of every vector in `vectors/`. Appendix C states the format of a vector and of a report. `[V.5 · meter · computed]`
 
@@ -67,11 +67,11 @@ The count runs over each request's output tokens in order, from 1 to *n*. Here *
 | D3 | The token met the limits of its Service Class | `LATE_FIRST_TOKEN`, `SLOW_TOKEN` or `OUTSIDE_COMPLETION_WINDOW` |
 | D4 | The token was delivered to the Buyer | `REASONING_BILLED_AS_SERVED` or `UNDELIVERED` |
 
-**R-2.2** (D1) A Deployment MUST count as qualified at the moment a request arrived only if some entry in the public registry lists its identifier with the label's Grade and floor version, the moment lies in `[qualified_from, qualified_until)`, and no suspension covers it (R-6.11). `[II.1; IV.1; VII.6 · meter · computed]`
+**R-2.2** (D1) A Deployment MUST count as qualified at the moment a request arrived only if some entry in the public registry lists its identifier with the label's Grade and floor version, the moment lies in `[qualified_from, qualified_until)`, no published suspension covers it, and neither a Material Change (R-6.4) nor a failed window (R-6.11) has ended the entry. `[II.1; IV.1; VII.6 · meter · computed]`
 
 **R-2.3** (D2) Every token of a request that arrived inside a probe window whose verdict is `fail` (R-10.6) MUST fail D2. Windows are `[start, end)`. `[II.1; III.1 · meter · computed]`
 
-**R-2.4** (D3) A token MUST meet every limit that Section 3 sets for its Service Class. A token with no delivery time cannot be tested here and passes to D4. `[II.1; II.2 · meter · computed]`
+**R-2.4** (D3) A token MUST meet every limit that Section 3 sets for its Service Class. A token with no delivery time cannot be tested here and passes to D4, unless R-3.2 fails the whole request. `[II.1; II.2 · meter · computed]`
 
 **R-2.5** (D4) A token MUST have a delivery time under the evidence in use. Let *e* be the position of a token past the last delivered one. It fails as `REASONING_BILLED_AS_SERVED` when *e* is at most the request's committed Reasoning Token count, and as `UNDELIVERED` otherwise. `[II.1; II.3 · meter · computed]`
 
@@ -103,17 +103,21 @@ Let *A* be the time the complete request reached the Seller's edge, *T(i)* the t
 
 Why every token: the first token marks when the response began. If only the first token failed, an answer that began an hour late would cost the Seller one token.
 
+An answer sent all at once has one delivery time, so only its first-token limit can fail it. A Buyer that wants steady delivery states it in the contract.
+
 A known effect: a model that reasons before it answers, and does not stream the trace, spends this limit on tokens the Buyer never sees. Streaming the trace meets the limit, and then its tokens are output tokens. A Seller of long hidden reasoning can use the asynchronous class. An allowance per committed Reasoning Token was considered and left for comment ([DECISIONS](docs/DECISIONS.md), D16).
 
 **R-3.3** For the interactive class, output token *i*, for *i* of 2 or more, MUST satisfy `T(i) - T(1) ≤ (i - 1) × tpot_ns`, and otherwise fails as `SLOW_TOKEN`. `[II.2 · meter · computed]`
 
 Why a schedule and not a gap: this gives each token its own due time. Servers that send tokens in groups, such as those using speculative decoding, are late only when the tokens in the group are late. A test on each gap would charge them for the shape of their delivery and would favor some architectures (Article VI, Section 5).
 
-**R-3.4** The aggregate TPOT of a request is `(T(n) - T(1)) / (n - 1)`. A Meter MUST use it only to report latency margins (R-11.6), and MUST NOT use it in place of R-3.3. `[II.2; II.10 · meter · computed]`
+**R-3.4** The aggregate TPOT of a request is `(T(n) - T(1)) / (n - 1)`. A Meter MUST use it only to report latency margins (R-11.7), and MUST NOT use it in place of R-3.3. `[II.2; II.10 · meter · computed]`
 
 The aggregate is MLPerf's definition of TPOT. A request meets it exactly when its last token meets R-3.3.
 
 **R-3.5** For the batch and asynchronous classes, output token *i* MUST satisfy `T(i) - A ≤ window_ns`, and otherwise fails as `OUTSIDE_COMPLETION_WINDOW`. `[II.2 · meter · computed]`
+
+Article VII, Section 3 says latency scales with prompt length. The time to first token does (R-3.2). A completion window of hours does not, because reading the longest prompt takes seconds to minutes of it. A label may still declare different windows for different offers.
 
 **R-3.6** Every timestamp MUST be RFC 3339 in UTC with the suffix `Z` and exactly nine fractional digits. Second 60 is not valid. `[VII.3 · seller, buyer, meter, administrator · schema]`
 
@@ -144,11 +148,11 @@ node     = H(0x01 || left || right); an unpaired node moves up a level unchanged
 root     = H(0x02 || count as 8 bytes, big-endian || top node)
 ```
 
-`salt(i)` is 16 random bytes. `fingerprint(i)` is the token's embedding under the public model named in `embedding_model`, as little-endian IEEE 754 binary32 values in order. A record with no Reasoning Tokens carries `null`, so the count is at least 1. The construction follows CoIn (Sun et al., arXiv 2505.13778), which commits to embeddings so that an auditor can check a count without reading the tokens. The count is hashed into the root, so one root cannot stand for two counts.
+`salt(i)` is 16 random bytes. `fingerprint(i)` is the token's embedding under the public model named in `embedding_model`, as little-endian IEEE 754 binary32 values in order. A record with no Reasoning Tokens carries `null`, so the count is at least 1. The construction follows CoIn (Sun et al., arXiv 2505.13778), which commits to embeddings so that an auditor can check a count. An embedding can often be turned back into its token, so a fingerprint is treated as content: R-4.6 and R-19.3 apply to every opened leaf. The count is hashed into the root, so one root cannot stand for two counts.
 
 **R-4.4** The Seller MUST keep the salts and fingerprints for 90 days after the period settles, or until any dispute over it ends, if later. `[II.3; VII.5 · seller · declared]`
 
-**R-4.5** On audit, the Meter MUST choose 32 leaves at random, or all if there are fewer, and check each against the signed root and count. If any opening fails, the request's Reasoning Tokens MUST NOT be billed. `[II.3 · seller, meter · computed]`
+**R-4.5** On audit, the Meter MUST choose 32 leaves at random, or all if there are fewer, and check each against the signed root and count. It reports each audited request under `reasoning_audits` in its probe result. If any opening fails, the request's Reasoning Tokens MUST NOT be billed, and the Meter reports `REASONING_AUDIT_FAILED`. `[II.3 · seller, meter · computed]`
 
 **R-4.6** The Meter MUST open commitments only on its own probes, or on live requests with the Buyer's written consent or inside an attested enclave. `[III.6 · meter · declared]`
 
@@ -175,7 +179,11 @@ The hash tree proves how many leaves were committed. It does not prove that each
 
 Why: Article III, Section 1 bars billing for tokens that did not reach the Buyer within the limits. Input has value to the Buyer only through the output it led to.
 
-**R-5.5** When a probe shows that a record misstates cached input, the Meter MUST correct that record and report `CACHE_MISREPORTED`. For every other request in the period whose countersignature expects more cached input than the record states, the Buyer's figure MUST then govern (`CACHE_CORRECTED`). With no such proof, the difference MUST be reported as `CACHE_DISPUTED` and changes no charge. Corrected cached input never exceeds the request's input. `[II.4; VII.2; VII.5 · meter · computed]`
+**R-5.5** When a probe shows what a request's cached input was, the Meter MUST use the probe's figure, and report `CACHE_MISREPORTED` if the record differs. Of two findings on one request, the larger holds. For other requests whose countersignature expects more cached input than the record states, the Meter MUST credit the Buyer's figure (`CACHE_CORRECTED`) up to the limit below, and report the rest as `CACHE_DISPUTED`, which changes no charge. Cached input never exceeds the request's input. `[II.4; VII.2; VII.5 · meter · computed]`
+
+*The limit.* Over the period's usable requests that have a finding, the *understated share* is the cached input their records left out, divided by the cached input the probes show. Only understatement adds to it. The limit is that share times two, and never above 1, times the cached input the Buyer expected on all the disputed requests. Each dispute asks for the expected figure less the recorded one. The Meter takes disputes smallest first, ties by `request_id`, and credits each while the running sum stays at or below the limit. It stops at the first that would pass it.
+
+Why a limit: one probe that catches one false record is not proof of every claim a Buyer cares to make. What the Buyer can win is tied to how often the probes caught the Seller.
 
 **R-5.6** The Seller MUST publish the tokenizer, or a free way to count with it, and MUST refuse a request whose signed input length differs from its own count. A record that differs from the signed request in request ID, contract, Deployment, Service Class or input length MUST NOT be used in settlement. `[IV.1; VII.3 · seller, meter · computed]`
 
@@ -195,7 +203,9 @@ Why: Article III, Section 1 bars billing for tokens that did not reach the Buyer
 
 The Constitution's test is whether a change *could* move a measurement. The listed changes can, so the Seller does not get to judge them afterward.
 
-**R-6.4** A Material Change notice MUST be issued before the change takes effect, and the changed Deployment MUST requalify. `[IV.1 · seller · computed]`
+**R-6.4** A Material Change notice MUST be issued before the change takes effect, and the changed Deployment MUST requalify. Each registry entry for the Deployment named as `from_deployment_id` that began before `effective_at` MUST end at that moment. `[IV.1 · seller, meter · computed]`
+
+This matters most for a change that leaves the six fields alone, such as a new chat template. The identifier then stays the same, and only the notice shows that the old test no longer describes what is served.
 
 **R-6.5** Every label MUST state the model, its version, precision, tokenizer, serving system and class of silicon. `[III.2; IV.1 · seller · schema]`
 
@@ -205,8 +215,8 @@ A Grade is a set of thresholds on a public suite. Floor version 2027.1 uses thre
 
 | Grade | MMLU-Pro | GPQA Diamond | IFEval |
 | --- | --- | --- | --- |
-| G1 | 45% | 30% | 78% |
-| G2 | 65% | 45% | 85% |
+| G1 | 45% | 28% | 77% |
+| G2 | 63% | 45% | 85% |
 | G3 | 80% | 75% | 85% |
 
 **R-6.6** A Deployment qualifies for a Grade only if, on at least 1,000 distinct items per suite, every score meets the Grade's threshold and the verdict of R-10.6 is `pass`. The Meter MUST run both the qualification and the reference run, and MUST NOT register a Deployment that does not qualify. `[III.3; IV.1; VI.1 · meter · computed]`
@@ -223,7 +233,9 @@ The public suites have fewer than 1,000 items each in some cases, so the sealed 
 
 **R-6.10** A Seller MUST give 90 days' notice before it withdraws a model or Grade a Buyer uses, with a migration path at an equal or lower effective price per Served Token. `[III.9 · seller · declared]`
 
-**R-6.11** A `fail` verdict MUST suspend the Deployment from the end of its window until it requalifies under a new registry entry that starts after that window. Every suspension MUST be published in the registry with its dates and reason. Tokens served while suspended fail D1. `[VII.6 · meter · computed]`
+**R-6.11** A `fail` verdict MUST suspend the Seller from that Grade, for every Deployment it offers in it, from the end of the failed window. The suspension ends for a Deployment when it requalifies under a new registry entry that starts after the window. Every suspension MUST be published in the registry with its dates and reason. Tokens served while suspended fail D1. `[VII.6 · meter · computed]`
+
+Article VII, Section 6 suspends "a Seller", and not one Deployment. Tokens inside the failed window fail D2 only for the Deployment that was tested.
 
 ---
 
@@ -237,7 +249,7 @@ Contracts for one model count that model's own tokens. Figures that span models 
 reference_tokens(text, band) = UTF-8 bytes of the NFC-normalized text / divisor(band)
 ```
 
-The divisor of a band is 4 bytes times the median length of the band's languages relative to English, measured on the same document: the Universal Declaration of Human Rights. This removes the difference between bands. It does not remove the spread inside a band, which Table A.3 reports: from -17% to +40% at the extremes. Article VI, Section 4 asks that no language gain or lose, so bands should narrow as measured text allows.
+The divisor of a band is 4 bytes times the median length of the band's languages relative to English, measured on the same document: the Universal Declaration of Human Rights. The divisor used in every computation is the value printed in Table A.3, which has two decimals. This removes the difference between bands. It does not remove the spread inside a band, which Table A.3 reports: from -17% to +40% at the extremes. Article VI, Section 4 asks that no language gain or lose, so bands should narrow as measured text allows.
 
 **R-7.1** A figure or Index that spans models MUST count output in SVT-RT1 reference tokens. `[VI.4 · meter, administrator · computed]`
 
@@ -253,7 +265,7 @@ The divisor of a band is 4 bytes times the median length of the band's languages
 
 ### 8.1 Form and signature
 
-**R-8.1** Every document MUST be hashed and signed in the canonical form of RFC 8785 (JCS). Integers above 2^53 - 1 and all money amounts MUST be strings. `[V.5 · seller, buyer, meter, administrator · computed]`
+**R-8.1** When a document is hashed or signed, it MUST be in the canonical form of RFC 8785 (JCS). Integers above 2^53 - 1 and all money amounts MUST be strings. `[V.5 · seller, buyer, meter, administrator · computed]`
 
 **R-8.2** A signature MUST be Ed25519 over the canonical bytes of the document without its `signature` member. It names its key as `ed25519:` followed by the SHA-256 of the raw public key. `[IV.1; XI.1 · seller, buyer, meter, administrator · computed]`
 
@@ -271,7 +283,7 @@ The divisor of a band is 4 bytes times the median length of the band's languages
 | Incident report | Seller, Meter or Administrator | `incident` |
 | Probe result, reconciliation report | Meter | `probe-result`, `reconciliation-report` |
 
-**R-8.3** The Seller MUST sign one token record for every request it serves. It states the arrival time, the time each token left, cache status and any Reasoning Token commitment. A request the Buyer countersigned and the Seller did not record MUST be reported as `SELLER_RECORD_MISSING` and MUST NOT be billed. `[IV.1; V.4 · seller, meter · computed]`
+**R-8.3** The Seller MUST sign one token record for every request it serves. It states the arrival time, the time each token left, cache status and any Reasoning Token commitment. A request the Buyer countersigned and the Seller did not record MUST be reported as `SELLER_RECORD_MISSING` and MUST NOT be billed. `[IV.1; VII.2 · seller, meter · computed]`
 
 **R-8.4** A record MUST NOT hold a prompt, an output, or a hash of either. `[III.6 · seller, buyer, meter · schema]`
 
@@ -279,7 +291,9 @@ A hash of a short output can be reversed by trying likely outputs, so a hash is 
 
 **R-8.5** The Buyer's client MUST sign each request before sending it, and MUST countersign what it received: the digest of the Seller's record, and the time and number of tokens in each arrival. `[III.5; VII.2 · buyer · computed]`
 
-The signed request protects the Buyer: a request it signed neither going in nor coming out is excluded (R-9.1). It also protects the Seller: a Buyer that withholds its countersignature still owes for the request it signed (R-9.6).
+The signed request protects the Buyer: a request it did not sign is excluded (R-9.1). It also protects the Seller: a Buyer that withholds its countersignature still owes for the request it signed (R-9.6).
+
+The request is signed just before it is sent, so its time also bounds the arrival time a Seller may record. An arrival further from it than the transit allowance (1 s) plus both clocks' declared uncertainties, in either direction, is not used (R-9.1). A Seller refuses a request that is already older than that when it arrives. `tag` is the Buyer's own group name for its figures (R-11.3).
 
 A countersignature whose `record_digest` is not the digest of the Seller's logged record is reported as `RECORD_DIGEST_MISMATCH`. Its receipts still count as evidence. It means that one party showed two versions of a record, which is an incident affecting record integrity (R-20.4).
 
@@ -297,7 +311,7 @@ Contracts may settle in any currency (Article XVI, Section 4). Only the Index is
 
 **R-8.11** An incident report MUST name what it affects, when it was discovered, the Deployments, keys and window involved, and the remedy. `[IV.1; XI.2 · seller, meter, administrator · schema]`
 
-**R-8.12** A request ID MUST be unique within a contract. Exact copies of a document count once. Two different documents with one request ID MUST both be treated as void. `[IV.1; V.5 · seller, buyer, meter · computed]`
+**R-8.12** A request ID MUST be unique within a contract. Exact copies of a document count once. Two different documents of one kind, contract and period with one request ID MUST both be treated as void. `[IV.1; V.5 · seller, buyer, meter · computed]`
 
 ### 8.3 Exit and equal treatment
 
@@ -315,11 +329,17 @@ The inputs are the settlement terms, the key list, the Seller's log, the Buyer's
 
 **Step 1. Admit records.**
 
-**R-9.1** The Meter MUST exclude a Seller record that fails its schema, its signature or R-3.8; names another class or Deployment; differs from the signed request (R-5.6); reports more cached input than input; has times that run backwards; shares its request ID with a different record (R-8.12); or rests on a request the Buyer signed neither as a request nor as a receipt. Nothing is owed on an excluded record, and any charge on it is refunded in full. `[III.1; III.7; V.4; VII.2 · meter · computed]`
+**R-9.1** The Meter MUST exclude a Seller record that fails its schema, its signature or R-3.8; names another class or Deployment; differs from the signed request (R-5.6); arrived too far from the time the request was signed (R-8.5); reports more cached input than input; has times that run backwards, a delivery before the arrival included; shares its request ID with a different record (R-8.12); or lacks a request signed by the Buyer. Nothing is owed on an excluded record, and any charge on it is refunded in full. `[III.1; III.7; VII.2 · meter · computed]`
 
-A record of another contract, or whose `received_at` is readable and lies outside the period, is left out of the report: it belongs to another settlement. Periods are `[start, end)`. An invalid countersignature is treated as absent.
+*What belongs to the settlement.* This is settled first, so that a document of another contract or period cannot conflict with one of this period. Periods are `[start, end)`.
 
-**Step 2. Count three times.** Each count applies Section 2 to the same requests with different evidence of delivery. For a request, let the *bias* be the largest `timing_bias_ns` among probe results whose window holds its arrival, or zero if that does not exceed the record's declared uncertainty.
+- A line that is not of this contract, or whose `request_id` is not a string, is left out.
+- A record belongs to the period that holds its `received_at`. One with no readable `received_at` stays in.
+- A countersignature goes with the record of the same request ID. With no such record in the whole Seller's log, it belongs to the period that holds its `issued_at`.
+
+Exact copies then count once, in every log. An invalid countersignature is treated as absent, and so are two that conflict. A request is *usable* when its record is not excluded.
+
+**Step 2. Count three times.** Each count applies Section 2 to the same requests with different evidence of delivery. For a request, let the *bias* be the largest `timing_bias_ns` among the Deployment's probe results whose window holds its arrival, or zero if that is at most 1 ms. `timing_bias_ns` is how far the Seller's recorded time from arrival to delivery falls short of the truth on the Meter's own probes.
 
 **R-9.2** The **Seller's count** MUST use the Seller's delivery times, up to the number of tokens the Seller claims. `[VII.2 · meter · computed]`
 
@@ -335,16 +355,23 @@ Article VII, Section 2 makes the tolerance the test of whether a shortfall is es
 
 **R-9.5** When they do not agree, the Meter's reconstruction MUST govern. `[VII.2 · meter · computed]`
 
-**Step 4. Reconstruct.** The two logs are the interested parties' own. The probes are the only evidence that neither side wrote. A Seller cannot tell a probe from a Buyer's request, so what befell the probes is evidence of what befell the Buyer. Probes *bear out a loss* when, in a window that holds the request's arrival, the tokens the Meter received differ from the tokens the Seller logged by more than the acceptance tolerance.
+**Step 4. Reconstruct.** The two logs are the interested parties' own. The probes are the only evidence that neither side wrote. A Seller cannot tell a probe from a Buyer's request, so what befell the probes is evidence of what befell the Buyer.
+
+Two terms. The *standing log* of a request is the Seller's times up to its claim, each plus the bias, followed by any further tokens the Buyer countersigned, at the times of R-9.3. The *loss rate* of a request is the largest, among the Deployment's probe windows that hold its arrival, of (tokens logged - tokens received) / tokens logged. A window where tokens received are not below tokens logged, or are within the acceptance tolerance of them, has a rate of zero.
 
 **R-9.6** The reconstruction MUST set each request's delivery times from the first line that applies: `[VII.2 · meter · computed]`
 
-1. Countersigned, and probes bear out a loss, or no probe window holds the request: the times of R-9.3.
-2. Otherwise: the Seller's times up to its claim, each plus the bias. Tokens past the claim that the Buyer countersigned are added at the times of R-9.3.
+1. Countersigned, and no probe window holds the request: the times of R-9.3.
+2. Countersigned, and its receipt is credited: the times of R-9.3.
+3. Otherwise: the standing log.
+
+*Crediting receipts.* Take the countersigned requests whose loss rate is above zero. Each receipt asks for the Served Tokens under the standing log less those under R-9.3, or zero if that is negative. The limit is the sum, over the same requests, of the Served Tokens under the standing log times twice the loss rate, where twice the rate never counts above 1. The Meter takes receipts smallest ask first, ties by `request_id`, and credits each while the running sum stays at or below the limit. It stops at the first that would pass it.
+
+Why a limit: without one, a probe window that lost 1% would let a Buyer sign an empty receipt for everything. With it, false receipts can win at most twice what the probes show was lost, and nothing when the probes lost nothing. Small asks go first because real loss tends to be spread thin.
 
 When the Buyer's count and the reconstruction differ on a countersigned request, the Meter reports `RECEIPT_CONTRADICTS_RECORD`. The Buyer may still dispute it (Article VII, Section 5) or call an audit (Article III, Section 13). When some request lies outside every probe window, the Meter reports `NO_PROBE_EVIDENCE`. Without probes the Seller has not shown delivery, which is why line 1 then follows the Buyer.
 
-The limit of this rule: a loss that strikes one Buyer and no probe is not borne out. Section 23, problem 8, lists it.
+The limits of this rule: a loss that strikes one Buyer and no probe is not borne out, and neither is the part of a Buyer's loss above twice the probes' rate. Section 23, problem 8, lists both.
 
 **R-9.7** The party whose count lies further from the reconstruction MUST bear its cost. If both lie equally far, they share it equally. `[VII.2 · seller, buyer, meter · computed]`
 
@@ -358,9 +385,9 @@ The limit of this rule: a loss that strikes one Buyer and no probe is not borne 
 
 **R-9.11** A Seller MUST restore a drawn bond within 30 days and is suspended from its Grades if it does not. `[IV.1; VII.4 · seller · declared]`
 
-**R-9.12** Over countersigned requests only, the Meter MUST report the Seller's count less the Buyer's. When that difference has the same sign for ten consecutive periods, it MUST report `ONE_SIDED_DIFFERENCES` to both parties. The finding changes no charge. `[VII.2; X.3 · meter · computed]`
+**R-9.12** Over countersigned requests only, the Meter MUST report the Seller's count, and that count less the Buyer's. It MUST report `ONE_SIDED_DIFFERENCES` to both parties when, over this period and the nine before it, either the differences all have the same sign, or the size of their sum exceeds half the acceptance tolerance (0.05%) of the sum of the Seller's counts. With fewer than ten periods there is no finding. The finding changes no charge. `[VII.2; X.3 · meter · computed]`
 
-Why: a Seller that always overcounts by 0.09% stays inside the tolerance and still takes 0.09%. A run is a reason to look and not proof of fault, because tokens lost on the way to the Buyer also push one way. Receipts the Buyer never sent are left out for that reason.
+Why: a Seller that always overcounts by 0.09% stays inside the tolerance and still takes 0.09%. The second test catches one that breaks its run with a token the other way. A finding is a reason to look and not proof of fault, because tokens lost on the way to the Buyer also push one way. Receipts the Buyer never sent are left out for that reason.
 
 **R-9.13** A guarantee of availability MUST be a term of the reservation fee and MUST NOT be converted to Served Tokens. `[VII.1 · seller · declared]`
 
@@ -384,9 +411,13 @@ Disputes follow Article VII, Section 5.
 
 **R-10.2** The Meter MUST set probe times and items with a cryptographically secure random generator and keep the schedule secret until the window closes. `[IV.1; V.6 · meter · declared]`
 
-**R-10.3** A probe MUST carry no mark, and its items MUST be sealed: new or reworded items, never the text of a published one. Items are calibrated so that the reference run scores the same on them as on the public suite. Length, parameters and arrival pattern MUST be drawn to match live traffic, using only the counts and times in token records. `[III.6; IV.1 · meter · declared]`
+**R-10.3** A probe MUST carry no mark, and its items MUST be sealed: new or reworded items, never the text of a published one. Items are calibrated so that the reference run scores the same on them as on the public suite. Length and arrival pattern MUST be drawn to match live traffic, using only the counts and times in token records. Retired items MUST be published with their answers by the next renewal of the floor. `[III.6; IV.1; V.5; VI.1 · meter · declared]`
+
+Sampling settings are not in any record, so probes use the offer's defaults. Publishing retired items keeps the suite public and every past score reproducible.
 
 **R-10.4** Before a probe set is used, a classifier trained to tell its probes from other traffic MUST be tested on at least 2,000 samples it has not seen, half of them probes. The classifier is given everything a Seller sees, prompt text included. A set MUST NOT support a verdict if the upper end of the 95% Wilson interval on the classifier's accuracy exceeds 55%. `[IV.1; V.6 · meter · computed]`
+
+What 55% allows: a Seller that runs its best classifier, and spares whatever looks like a probe, can degrade at most about 10% of live traffic with no probe among it.
 
 The comparison traffic is public or given with consent. The Meter does not read live prompts for this test. Text is where benchmark items give themselves away, so a test on metadata alone would prove nothing. Passing this test with suite-like items is hard, and whether it can be done is an open question that the pilot study will answer (Section 23, problem 2).
 
@@ -421,7 +452,7 @@ What this can see: at 1,000 items, a shortfall of 3.5 to 4.7 points is found wit
 | Level | Evidence that qualifies the claim |
 | --- | --- |
 | **A0 Declared** | A certified Meter reconciled the period's records, so counts and latency are verified. Quality is the Seller's word. |
-| **A1 Probed** | A0, and every request in the period lies in a probe window whose verdict is `pass`. That takes the probe rate of R-10.1, a set that passed R-10.4 and the items of R-10.7. |
+| **A1 Probed** | A0, and every usable request in the period lies in a probe window, and every probe window that holds one has the verdict `pass`. That takes the probe rate of R-10.1, a set that passed R-10.4 and the items of R-10.7. |
 | **A2 Verified** | A1, and for open weights, at least 300 outputs per window checked by verifiable computation against the reference weights, with no failure. That bounds the share from other weights below 1.0% at 95% confidence. TOPLOC is one such method. The method's own false alarm rate is registered first (R-10.10). |
 | **A3 Attested** | A1, and in every window a hardware attestation report for the enclave that served the traffic, whose weight hash equals the one on the label. |
 
@@ -445,7 +476,7 @@ A3 does not require A2, so a model with closed weights can reach A3.
 C = S / W
 ```
 
-*S* is everything spent on the workload in the window. *W* is the compliant work delivered. *C* is in the contract's currency, per million Served Tokens and, when task results are given, per Compliant Task. R-11.2 to R-11.7 apply to each of the two.
+*S* is everything spent on the workload in the window. *W* is the compliant work delivered. *C* is in the contract's currency, per million Served Tokens and, when task results are given, per Compliant Task. R-11.2 to R-11.8 apply to each of the two.
 
 The *attempted* work is every output token position tested in Section 2, or every request when counting tasks.
 
@@ -455,19 +486,25 @@ The *attempted* work is every output token position tested in Section 2, or ever
 
 **R-11.2** When *W* is zero, *C* MUST be reported as undefined, and never as zero or as a large number. `[II.8 · meter · computed]`
 
-**R-11.3** The scope MUST be declared before the window opens and MUST cover every request in it. Results MUST be reported for each declared group and in aggregate. Shared spend is divided among groups in proportion to attempted tokens, so that the parts add up to what was paid. `[II.10 · meter · computed]`
+**R-11.3** A figure MUST rest on a signed `figure-declaration` issued before the window opens, and MUST cover every request in the settlement. Results MUST be reported for each group and in aggregate. Groups are the tags the declaration names, as the Buyer signed them in each request. Every other request, an excluded or unrecorded one included, is in the group `other`. `[II.10 · seller, buyer, meter · computed]`
 
-**R-11.4** Every figure MUST carry a 95% interval by the Wilson score method on the compliance rate *p* = *W* / *attempted*. The number of trials is (Σ*w*)² / Σ*w*², where *w* is the attempted work of each request. For each bound *b* on *p*, the bound on *C* is (*F* + *V*(*b*)) / (*attempted* × *b*). *F* is spend not tied to a request. *V*(*b*) is the rest: constant on the `billed` basis, and scaled by *b* / *p* on the `settled` basis. `[II.10 · meter · computed]`
+A group with no request is left out. Spend not tied to a request is divided among groups in proportion to attempted tokens, or to requests if no token was attempted, so that the parts add up to what was paid. With no request at all there is no figure. Task results come in a separate signed document, `task-results`, because nobody can sign them before the window. It names every request in the settlement and no other.
+
+**R-11.4** Before the window opens, the party that signs a declaration MUST give its SHA-256 to the other party to the contract or to the Meter, and keep the acknowledgment. `[II.10 · seller, buyer, meter · declared]`
+
+`issued_at` is the signer's own word. The digest in another party's hands is what shows that the scope was not chosen after the results.
+
+**R-11.5** Every figure MUST carry a 95% interval by the Wilson score method on the compliance rate *p* = *W* / *attempted*. The number of trials is (Σ*w*)² / Σ*w*², where *w* is the attempted work of each request. For each bound *b* on *p*, the bound on *C* is (*F* + *V*(*b*)) / (*attempted* × *b*). *F* is spend not tied to a request. *V*(*b*) is the rest: constant on the `billed` basis, and scaled by *b* / *p* on the `settled` basis. `[II.10 · meter · computed]`
 
 Requests are the trials because tokens in one request share its fate. The weights matter because one long request tells less than many short ones. With equal requests the number of trials is the number of requests. z is 1.959963984540054.
 
-**R-11.5** Every figure MUST carry a curve of compliance rate and cost with every limit multiplied by 0.5, 0.75, 1, 1.5 and 2. Spend at each point follows the declared basis. `[II.10 · meter · computed]`
+**R-11.6** Every figure MUST carry a curve of compliance rate and cost with every limit multiplied by 0.5, 0.75, 1, 1.5 and 2. Spend at each point follows the declared basis. `[II.10 · meter · computed]`
 
-**R-11.6** Every figure MUST carry the latency margin at the 50th and 99th percentiles of requests, by nearest rank on `measured / limit`: one minus that ratio, for TTFT and aggregate TPOT, or for the completion time of the last token. A request that delivered nothing ranks last, and a percentile that falls on one is null. `[II.10 · meter · computed]`
+**R-11.7** Every figure MUST carry the latency margin at the 50th and 99th percentiles of requests, by nearest rank on `measured / limit`: one minus that ratio, for TTFT and aggregate TPOT, or for the completion time of the last token. A request that delivered nothing ranks last for every limit, and a percentile that falls on one is null. A request that delivered one token has no TPOT and is left out of that ranking. When no request is left to rank, the figure omits that margin. `[II.10 · meter · computed]`
 
-**R-11.7** The window MUST be split at its midpoint by request arrival. A request that arrives at the midpoint is in the second half, and one with no readable arrival in the first. Spend not tied to a request is split equally, because it accrues with time. The window MUST be marked transient when the costs of its halves differ by more than 10% of the cost of the whole, or when either half has no cost. `[II.10 · meter · computed]`
+**R-11.8** The window MUST be split at its midpoint by request arrival. A request that arrives at the midpoint is in the second half, and one with no readable arrival in the first. Spend not tied to a request is split equally, because it accrues with time. The window MUST be marked transient when the costs of its halves differ by more than 10% of the cost of the whole, or when either half has no cost. `[II.10 · meter · computed]`
 
-**R-11.8** A figure MUST state the workload; the model with its version, precision and tokenizer; the placement and offered load; the service-level objective; the quality floor and the share of output tested; the window; and everything this section requires. The share tested is the probes sent over the requests observed, from the probe log. A figure that lacks any of these is not valid. `[II.10 · seller, buyer, meter, venue, administrator · schema]`
+**R-11.9** A figure MUST state the workload; the model with its version, precision and tokenizer; the placement and offered load; the service-level objective; the quality floor and the share of output tested; the window; and everything this section requires. The share tested is the probes sent over the requests observed, from the probe log. A figure that lacks any of these is not valid. `[II.10 · seller, buyer, meter, venue, administrator · schema]`
 
 ---
 
@@ -482,6 +519,10 @@ Requests are the trials because tokens in one request share its fate. The weight
 **R-12.3** Where the two prices rank Deployments differently, the ranking by price per Compliant Task MUST govern. `[II.9 · meter, venue, administrator · computed]`
 
 **R-12.4** An Index print MUST show the price per Compliant Task on the Grade's task panel beside the price per Served Token. `[II.9 · administrator · schema]`
+
+**R-12.5** The price per Compliant Task of an Index input MUST be its price per million Served Tokens × *k* / 1,000,000. *k* is the model's Served Tokens per Compliant Task: the plain mean, over the suites of the task panel, of Served Tokens delivered divided by Compliant Tasks on that suite. The print's figure is the volume-weighted median of these prices (R-17.5). `[II.9 · meter, administrator · computed]`
+
+Served Tokens spent on wrong answers are in *k*, so a model that fails often pays for it. *k* counts the model's own tokens, and no tokenizer factor enters, because the price is per token of the same kind. Input is left out. *k* is undefined, and the input has no price per Compliant Task and is refused, when a suite has no Compliant Task.
 
 The task panel for a Grade in v1.0 is its three suites. One item is one task, and its public answer key decides whether the output was acceptable.
 
@@ -498,9 +539,9 @@ The task panel for a Grade in v1.0 is its three suites. One item is one task, an
 | Configuration | Output forgone against the best configuration | Output of the same silicon at its best measured configuration |
 | Placement | Output per dollar forgone against a better-suited class of silicon | Output per dollar of the best-suited class of silicon |
 
-**R-13.1** A statement of loss MUST give all four layers, each as a rate over its own denominator with its own provenance label. A layer that was not measured is stated as unknown. `[II.11 · seller, meter, venue · computed]`
+**R-13.1** A statement of loss MUST give all four layers, each as a rate over its own denominator with its own provenance label. A layer that was not measured is stated as unknown. `[II.11 · seller, buyer, meter, venue, administrator · computed]`
 
-**R-13.2** The layers MUST NOT be added. A single rate MAY be given only when all four are known, only beside them, and only as `1 - (1 - r1)(1 - r2)(1 - r3)(1 - r4)` with the rule stated. `[II.11 · seller, meter, venue · computed]`
+**R-13.2** The layers MUST NOT be added. A single rate MAY be given only when all four are known, only beside them, and only as `1 - (1 - r1)(1 - r2)(1 - r3)(1 - r4)` with the rule stated. `[II.11 · seller, buyer, meter, venue, administrator · computed]`
 
 ---
 
@@ -518,7 +559,7 @@ The task panel for a Grade in v1.0 is its three suites. One item is one task, an
 
 **R-14.1** Every published figure MUST carry exactly one label. `[II.12 · seller, meter, venue, administrator · schema]`
 
-**R-14.2** A derived figure MUST carry the weakest label among its inputs. The order, strongest first, is the order of the table. `[II.12 · seller, meter, venue, administrator · computed]`
+**R-14.2** A derived figure MUST carry the weakest label among its inputs. The order, strongest first, is the order of the table. Terms of a contract, such as its price, are what the parties agreed and not measurements, so they carry no label and weaken none. `[II.12 · seller, meter, venue, administrator · computed]`
 
 **R-14.3** A comparison MAY be labeled measured only when every side was measured. Otherwise it MUST carry the weakest label among them. `[II.12 · seller, meter, venue, administrator · computed]`
 
@@ -530,9 +571,11 @@ The task panel for a Grade in v1.0 is its three suites. One item is one task, an
 
 Capacity rented by time, on which the Buyer runs its own model, may be priced by time. Its offer carries a rating, so that it can be compared on output.
 
-**R-15.1** Every offer of rented capacity MUST carry a Reference Rating: Served Tokens per unit-hour for every model on the panel at both shapes, at the interactive ceilings of Table A.2. Each score is the highest found over a sweep of offered loads, each held for at least 10 minutes. A rating with a missing cell or other limits MUST NOT be published. `[II.5 · seller, venue · computed]`
+**R-15.1** Every offer of rented capacity MUST carry a Reference Rating: Served Tokens per unit-hour for every model on the panel at both shapes, at the ceilings of Table A.2 for one Service Class. An offer carries one rating for the interactive class and one for the batch class. Each score is the highest found over a sweep of offered loads, each held for at least 10 minutes. A rating with a missing cell or other limits MUST NOT be published. `[II.5 · seller, venue · computed]`
 
 **R-15.2** A rating MUST name the unit it rates, which is whatever the listing rents by the hour: a device, a slice or a system. It MUST state the accelerators in that unit, the precision, serving system and load behind each score, and the Meter that measured it. `[II.5; VI.5 · seller, meter · schema]`
+
+Some silicon is built for many slow streams and some for few fast ones. Two ratings show both, so neither design is judged on the other's ground alone.
 
 Any precision that qualifies for a Grade may be used, and it is stated. Rating the rented unit and not "a GPU" lets one table hold a processor, a pod slice and a wafer-scale system.
 
@@ -540,7 +583,7 @@ Any precision that qualifies for a Grade may be used, and it is stated. Rating t
 
 An accelerator is one processor package as its maker sells it. The Constitution's fallback for a ceased Index multiplies an accelerator-hour benchmark by this yield. The count of accelerators says little where one package fills a rack, which is why the unit-hour stands beside it.
 
-**R-15.4** The panel MUST be reviewed and rotated every year under Section 22. `[II.5; VI.6 · administrator · declared]`
+**R-15.4** The panel MUST be reviewed and rotated at least every 12 months under Section 22. `[II.5; VI.6 · administrator · declared]`
 
 | Panel model, 2027 | What limits it |
 | --- | --- |
@@ -577,7 +620,7 @@ Both factors on the right are measured at the same load. The conversion fails ac
 
 **R-17.1** A print MUST draw first on settled transactions. It adds executed contracts only if those fall short of the minimum, and firm quotes only if the two together still do. `[IX.3 · administrator · computed]`
 
-**R-17.2** A print MUST be withheld when its inputs fall below the minimum: 10 inputs, 3 Sellers, 3 Buyers, and no Seller above 50% of volume. `[IX.3 · administrator · computed]`
+**R-17.2** A print MUST be withheld when its inputs fall below the minimum: 10 inputs, 3 Sellers, 3 Buyers, and neither a Seller nor a Buyer above 50% of volume. `[IX.3 · administrator · computed]`
 
 **R-17.3** Before inputs are weighed or priced, each MUST be restated in SVT-RT1 reference tokens: volume times the tokenizer factor of R-7.3, and price divided by it. `[VI.4 · administrator · computed]`
 
@@ -609,15 +652,16 @@ A Grade holds many models. Without this step, a tokenizer that splits text finel
 <meter> reconcile BUNDLE --json     BUNDLE holds terms.json, keys.json,
 <meter> count     BUNDLE --json     seller.jsonl, buyer.jsonl, probes.jsonl
 <meter> cuw       BUNDLE --json     and, for cuw, declaration.json
+                                    with an optional tasks.json
 ```
 
 **R-18.3** On the certifier's live reference traffic, a new Meter's count MUST agree with the reference count within the acceptance tolerance (0.1%), and a Meter in service within the maintenance tolerance (0.2%). The maintenance tolerance MUST NOT exceed twice the acceptance tolerance. Both apply equally to excess and deficiency. `[X.3 · meter · computed]`
 
 The interface test is exact because it is arithmetic. The live test has a tolerance because the Meter captures its own evidence.
 
-**R-18.4** Every change to a Meter's measurement parameters MUST be an entry in a hash-chained log. Each entry holds the SHA-256 of the one before it. The Meter publishes the latest hash, and opens the log to every auditor and member. `[X.4; XI.4 · meter · computed]`
+**R-18.4** Every change to a Meter's measurement parameters, and every other change to the policy of a Meter or the Administrator, MUST be an entry in that party's hash-chained log. Each entry holds the SHA-256 of the one before it. The party publishes the latest hash, and opens the log to every auditor and member. `[X.4; XI.4 · meter, administrator · computed]`
 
-**R-18.5** Every entry MUST name at least two approvers. A change made by an automated agent needs them too. `[XI.4 · meter, administrator · computed]`
+**R-18.5** Every entry MUST name at least two approvers, and no change takes effect without both. A change made by an automated agent needs them too. `[XI.4 · meter, administrator · computed]`
 
 **R-18.6** A Meter MUST be re-verified every 12 months by an audit chosen at random, and whenever the Oversight Committee selects it. `[X.5 · meter · declared]`
 
@@ -635,7 +679,7 @@ The interface test is exact because it is arithmetic. The live test has a tolera
 
 **R-19.2** A Meter MUST audit live content only with the Buyer's written consent, or inside a hardware-attested enclave whose code is published. `[III.6 · meter · declared]`
 
-**R-19.3** Audit material that holds a Buyer's content MUST be deleted 30 days after the period settles, or when any dispute or appeal over it ends, if later. The deletion is attested to the Buyer in writing. `[III.11; VII.5; VIII.6 · meter · declared]`
+**R-19.3** Audit material that holds a Buyer's content, opened fingerprints included, MUST be deleted 30 days after the period settles, or when any dispute or appeal over it ends, if later. The deletion is attested to the Buyer in writing. `[III.11; VII.5; VIII.6 · meter · declared]`
 
 **R-19.4** Signed and countersigned records, Index inputs and audit trails MUST be kept for 5 years, then deleted, with the deletion attested for any record tied to a Buyer. `[III.11; XII.6 · seller, meter, administrator · declared]`
 
@@ -681,7 +725,7 @@ Versions follow semantic versioning. A major version changes a numbered rule so 
 
 **R-22.3** A contract MUST keep the version it references until it expires or both parties agree to move. Every document states its version. `[VII.7 · seller, meter · schema]`
 
-**R-22.4** An emergency patch MUST take effect within 72 hours of adoption, expire within 90 days unless ratified, and narrow no right in Article III. `[XIV.1; XIV.2 · administrator · computed]`
+**R-22.4** An emergency patch MUST be adopted by two-thirds of the Steering Group with its reasons published, take effect within 72 hours of adoption, expire within 90 days unless ratified, and narrow no right in Article III. `[XIV.1; XIV.2 · administrator · computed]`
 
 **R-22.5** Every public comment MUST receive a published answer. `[III.14; XV.2 · administrator · declared]`
 
@@ -702,7 +746,7 @@ The nine problems come from the paper. Each has its current answer and its statu
 | 5 | Fungibility across models | Three Grades on three public suites, with the price per Compliant Task governing across models (Sections 6 and 12). Whether three suites capture what Buyers value is untested | **Partial** |
 | 6 | Non-text workloads | None. R-1.6 bars settling them in Served Tokens | **Open** |
 | 7 | Raw capacity rentals | A Reference Rating on four models at two shapes, in full (Section 15) | **Addressed**, panel provisional |
-| 8 | Metering without reading content | Two signed logs, with unmarked probes to judge between them (Sections 8 to 10). A loss that strikes one Buyer and no probe cannot be proved. A Buyer that disputes honest delivery costs the Meter a reconstruction. Not yet run in the field | **Partial** |
+| 8 | Metering without reading content | Two signed logs, with unmarked probes to judge between them (Sections 8 to 10). A loss that strikes one Buyer and no probe cannot be proved, nor the part of a loss above twice the probes' rate. A Buyer that disputes honest delivery costs the Meter a reconstruction. Not yet run in the field | **Partial** |
 | 9 | Reservation and readiness | A reservation fee beside the token price, with availability as a term of the fee (Section 9) | **Addressed** |
 
 ---
@@ -771,14 +815,16 @@ Used exactly as the Schedule of Parameters fixes them. This Specification cannot
 | II.2 | Asynchronous class: completion window, ceiling | 7,200 s (2 h) | Sits between interactive and batch. One large seller prices background work at a 2-hour completion window. | OpenAI, API pricing (background completion windows) | 1 |
 | VII.3 | Largest declared clock uncertainty a record may carry | 10,000,000 ns (10 ms) | 0.5% of the 2 s base limit, and reachable with ordinary network time synchronization inside a data center. My pick. | my pick | 3 |
 | VII.2 | Time allowed between the Seller's edge and the Buyer's client before the gap counts as evidence against the Seller's timestamp | 1,000,000,000 ns (1 s) | Several times a long intercontinental round trip, so an honest Seller is not charged for the Buyer's network, while backdating by more than 1 s is caught. My pick. | my pick | 3 |
+| VII.2; VII.3 | Smallest timing bias that is applied | 1,000,000 ns (1 ms) | Below this a Meter cannot tell bias from its own error. It is fixed, so a Seller cannot buy room by declaring a worse clock. My pick. | my pick | 3 |
+| VII.2 | Largest shortfall the Meter credits to Buyers' receipts (R-9.6) or expected cache (R-5.5), as a multiple of the probes' own rate | 2 times the rate the probes showed | Loss varies from Buyer to Buyer, so the probes' rate alone would be too tight. Twice that rate bounds what a false receipt can win. My pick. | my pick | 3 |
 | V.5 | Rounding of every printed quantity | 6 decimal places, half to even; 50 significant digits inside square roots | A millionth of a currency unit is below any invoice's precision, and half to even has no drift. My pick. | my pick | 3 |
 | II.10 | Latency margin: percentiles reported, 50th and 99th | stated at left | The Constitution says the Schedule fixes the margin, and the Schedule does not list it. The median shows the usual request and the 99th percentile is the one MLPerf constrains. My pick. | my pick; MLCommons loadgen configuration for the 99th | 3 |
 | VII.2; X.3 | Acceptance tolerance | 1,000 ppm (0.1%) | Ten times tighter than the 1.0% acceptance tolerance for vehicle chargers, because token counts are discrete and both parties hold the same stream. My pick. | NIST Handbook 44, Section 3.40, T.2.1 (structure only) | 1 |
 | X.3 | Maintenance tolerance for Meters in service | 2,000 ppm (0.2%) | Twice acceptance, the most the Constitution allows, and the same 1:2 ratio Handbook 44 uses for vehicle chargers. | NIST Handbook 44, Section 3.40, T.2.1 | 1 |
-| VII.2; X.3 | Run of same-sign differences that must be reported as one-sided | 10 consecutive periods | If errors fell either way with equal chance, ten in a row on one side would occur about once in 512 runs. Handbook 44 likewise treats errors predominantly in the device user's favor as improper maintenance. My pick. | NIST Handbook 44, G-UR.4.1, as applied in 8 Ill. Adm. Code 600.770 | 1 |
+| VII.2; X.3 | Periods over which one-sided differences are judged: every one on the same side, or their sum above half the acceptance tolerance | 10 periods | If errors fell either way with equal chance, ten in a row on one side would occur about once in 512 runs. The second limb catches a Seller that breaks a run on purpose. Handbook 44 treats errors predominantly in the device user's favor as improper maintenance, and Illinois sets the line at half the tolerance. My pick. | NIST Handbook 44, G-UR.4.1, as applied in 8 Ill. Adm. Code 600.770 | 1 |
 | II.4; VI.3 | Input and Cached Input weights by context band: C1 up to 200,000 input tokens, 0.17 and 0.017; C2 above, 0.34 and 0.034 | stated at left | 0.17 is the median of three sellers' published input-to-output price ratios: 0.125 (Google, Gemini 2.5 Pro), 0.167 (OpenAI, GPT-5.5) and 0.20 (Anthropic). Cached input at one tenth of input is the usual list discount. The break at 200,000 tokens and the doubling above it follow Google's published list. Touchmark's 0.20 and 0.02 is a precedent, not the basis. List prices carry margin as well as cost, so a measured prefill study should replace this. | Google, OpenAI and Anthropic published API price lists, read December 31, 2026 | 1 |
 | II.3 | Time a Seller keeps the salts and fingerprints behind a commitment | 90 days after the period settles, or until any dispute over it ends, if later | Covers a quarterly audit. My pick. | my pick | 3 |
-| VI.1 | Grade thresholds, floor version 2027.1: MMLU-Pro / GPQA Diamond / IFEval. G1 45% / 30% / 78%; G2 65% / 45% / 85%; G3 80% / 75% / 85% | stated at left | Set a few points below public anchors, so that a faithful deployment of the anchor model clears its Grade: Llama 3.1 8B (48.3 / 31.8 / 80.4) for G1 and Llama 3.1 70B (66.4 / 48.0 / 87.5) for G2. For G3: 82 to 90 on MMLU-Pro among 2025 reasoning models, and 79.2 on GPQA Diamond for DeepSeek V3.1 Terminus. G3's IFEval threshold has no anchor of its own and repeats G2's. My pick. | Meta, Llama 3.3 model card; DeepSeek-V3.2 report, Table 2; Artificial Analysis, as listed by OpenRouter | 1 |
+| VI.1 | Grade thresholds, floor version 2027.1: MMLU-Pro / GPQA Diamond / IFEval. G1 45% / 28% / 77%; G2 63% / 45% / 85%; G3 80% / 75% / 85% | stated at left | Set below public anchors, so that a faithful deployment of the anchor model clears its Grade on 1,000 items per suite at least 95% of the time: Llama 3.1 8B (48.3 / 31.8 / 80.4) for G1 and Llama 3.1 70B (66.4 / 48.0 / 87.5) for G2. For G3: 82 to 90 on MMLU-Pro among 2025 reasoning models, and 79.2 on GPQA Diamond for DeepSeek V3.1 Terminus. G3's IFEval threshold has no anchor of its own and repeats G2's. My pick. | Meta, Llama 3.3 model card; DeepSeek-V3.2 report, Table 2; Artificial Analysis, as listed by OpenRouter | 1 |
 | IV.1; VI.1 | Smallest share of the reference run's score, on the same items, that a Deployment must keep on every suite | 990,000 ppm (99%) | MLPerf's accuracy gate. A Grade threshold alone would let a strong model be degraded down to the threshold unseen. | MLCommons inference rules | 1 |
 | I.1 | Material Change: smallest relative movement in any suite score | 10,000 ppm (1%) relative | The complement of the 99% fidelity gate. | MLCommons inference rules | 1 |
 | I.1 | Material Change: smallest relative movement in the 99th percentile of time to first token or time per output token | 50,000 ppm (5%) relative | Large enough to sit above ordinary daily variation, small enough to catch a change of hardware or batching. My pick, to be replaced by measured session drift. | my pick | 3 |
@@ -789,16 +835,17 @@ Used exactly as the Schedule of Parameters fixes them. This Specification cannot
 | X.1 | Quantile for the floor verdict: one-sided, 5% across three suites | 2.128045234184984 standard normal quantile | 5% is the largest share of unchanged days the pilot allows to be flagged. Divided by three suites, each gets 1.67%. | Goodput Is Not a Unit of Account, pre-registered studies | 3 |
 | II.3 | Reasoning Token commitment: leaves opened at random on audit | 32 leaves per audited request, or all if fewer | If 10% of the leaves are false, 32 openings find one with 96.6% probability. My pick. | my pick; exact binomial | 3 |
 | IV.1 | Indistinguishability test: sample size | 2,000 samples, half of them probes | A classifier guessing at chance then has a 95% upper bound of 52.2%, clear of the 55% limit. My pick. | my pick | 3 |
-| IV.1 | Indistinguishability test: largest upper bound on a classifier's accuracy at telling probes from traffic | 550,000 ppm (55%) | 50% is a coin toss. At 55% a Seller that favors what it takes for probes gains little. My pick. | my pick | 3 |
+| IV.1 | Indistinguishability test: largest upper bound on a classifier's accuracy at telling probes from traffic | 550,000 ppm (55%) | 50% is a coin toss. At 55% on balanced samples, a Seller that spares everything its best classifier might call a probe can degrade at most about 10% of live traffic unseen. My pick. | my pick | 3 |
 | X.1 | A2: outputs checked by verifiable computation | 300 outputs per window, with no failure | With no failure in 300, the share of outputs from other weights is below 1.0% at 95% confidence, since 0.99^300 is about 0.05. My pick. | my pick; exact binomial | 3 |
 | IV.2 | Gaming test: smallest sample per arm | 867 items per arm | Finds a 5-point gap, 95% against 90%, with 94.9% power per run, and so 90% power over the two runs a finding needs, at a 1% false-positive rate per run. By the two-proportion formula. My pick. | my pick; two-proportion sample-size formula | 3 |
 | IV.2 | Gaming test: critical value, a one-sided 1% false-positive rate per run | 2.3263478740408408 standard normal quantile | The penalty is 12 months without a Grade, so the test is strict, and a finding needs two independent runs: 1 in 10,000 if the runs are independent. My pick. | my pick | 3 |
 | IV.2 | Gaming test: flagged runs a finding needs | 2 consecutive independent runs | Takes the chance of a false finding from 1 in 100 to 1 in 10,000. My pick. | my pick | 3 |
 | IV.1 | Published floor of the performance bond | 10000.000000 USD, or its equivalent in the contract's currency | Keeps refunds funded for a new Seller whose trailing billings are near zero, at a level a small Seller can post. My pick. | my pick | 3 |
-| IX.3 | Minimum inputs to an Index print: 10 inputs, 3 unaffiliated Sellers, 3 unaffiliated Buyers, no Seller above 50% of volume | stated at left | Three is the fewest Sellers with which no one of them can see the others' prices by subtraction from a published aggregate. My pick. | my pick | 3 |
+| IX.3 | Minimum inputs to an Index print: 10 inputs, 3 unaffiliated Sellers, 3 unaffiliated Buyers, no Seller and no Buyer above 50% of volume | stated at left | Three is the fewest Sellers with which no one of them can see the others' prices by subtraction from a published aggregate. The volume cap keeps one party's trades from setting the median alone. My pick. | my pick | 3 |
 | II.5 | Reference Rating panel, 2027: Llama 3.1 8B, Llama 3.1 405B, gpt-oss-120b, DeepSeek-R1 | stated at left | Open weights from three makers, all with MLPerf reference implementations, spanning 8 billion to 671 billion parameters, dense and mixture-of-experts. My pick. | MLCommons inference rules | 1 |
 | II.5 | Reference Rating shapes: 8,192 in and 256 out (compute-bound); 256 in and 2,048 out (memory-bound) | stated at left | Prefill is limited mainly by arithmetic and decode mainly by memory bandwidth, so the pair spans both limits on every panel model. My pick. | my pick | 3 |
 | II.5 | Reference Rating: shortest measurement at each offered load | 600 s at each offered load | Ten minutes, long enough for hundreds of requests of the longest shape on a small device. My pick. | my pick | 3 |
+| II.5 | Reference Rating panel: longest time between rotations | 12 months | The paper commits to an annual rotation. | Goodput Is Not a Unit of Account, open problem 7 | 3 |
 | II.7 | Attainment goal used when converting to DistServe-style goodput, where the other party states none | 900,000 ppm (90%) | The example goal in the DistServe paper. | Zhong et al., DistServe, OSDI 2024 | 2 |
 | XI.1 | Longest validity of a signing key | 366 days | The short end of the one to three years NIST suggests for private signature keys, with one day of slack for leap years. | NIST SP 800-57 Part 1 Rev. 5, Table 1 | 1 |
 | III.11 | Retention period for audit material that holds Buyer content | 30 days after the period settles, or until any dispute or appeal over it ends, if later | One monthly settlement cycle. An open dispute or appeal extends it, because deleting evidence mid-dispute would harm the party it supports. Signed records hold no content and follow the five-year rule. My pick. | my pick | 3 |
@@ -855,12 +902,16 @@ This appendix is part of R-1.2 and R-18.2.
 
 Members are those of the `reconciliation-report` schema.
 
-- **`inputs`.** `terms` and `key_list` are the SHA-256 of each document's canonical form. Each log's digest is taken so that line order cannot matter: hash every document's canonical form, sort the lowercase hex digests, and hash the canonical JSON array of them. A repeated line appears twice.
-- **`requests`.** One row per request in the report, excluded ones included, sorted by `request_id` in code point order. An excluded row has `claimed` as its records claimed, summed over conflicting records, and zero elsewhere. A record whose counts are not non-negative integers claims nothing.
-- **`counts`, `outcomes`.** Sums over those rows. `outcomes` follows the governing count.
-- **`findings`.** Objects of `request_id` and `code`, sorted by both. A finding on the whole period has an empty `request_id`.
-- **`assurance_supported`.** Every level supported, sorted. `A0` is always present. It uses the probe results whose window holds at least one usable request.
+- **`inputs`.** `terms` and `key_list` are the SHA-256 of each document's canonical form. Each log's digest is taken so that line order cannot matter: hash every document's canonical form, sort the lowercase hex digests, and hash the canonical JSON array of them. A repeated line appears twice. Lines that were left out of the settlement are in the digest too.
+- **`requests`.** One row per request in the report, excluded ones included, sorted by `request_id` in code point order. An excluded row has `claimed` as its records claimed, summed over conflicting records, and zero elsewhere. A record claims nothing, in tokens or charge, unless `output_tokens`, `input_tokens` and `cached_input_tokens` are non-negative integers, cached input is at most input, and `reasoning` is null or holds such a `count`. A request countersigned and not recorded has a row with `claimed` zero.
+- **`counts`, `outcomes`.** Sums over those rows. `outcomes` follows the governing count. Tokens of an excluded record, as claimed, and tokens countersigned on an unrecorded request, have the outcome `RECORD_EXCLUDED`. The Meter's count is always computed, also when it does not govern.
+- **`findings`.** Objects of `request_id` and `code`, sorted by both. A finding on the whole period has an empty `request_id` and appears once.
+- **`assurance_supported`.** Every level supported, sorted. `A0` is always present. It uses the Deployment's probe results whose window holds at least one usable request.
+- **Probe results.** One for another Seller is ignored. One for another Deployment of this Seller serves R-6.11 only.
 - **`issued_at`.** The `settled_at` of the terms.
+- **Arrival of an excluded request.** The earliest readable `received_at` among its records, or the first receipt time of an unrecorded request. Only R-11.8 uses it.
+- **Cost of useful work.** It uses the governing count's outcomes and delivery times. The curve re-tests those same times against scaled limits. `share_tested` sums probes sent and requests observed over the Deployment's probe results. When a record claims no output, its served share is 1.
+- **Output.** Each command prints one line of canonical JSON and one newline.
 - **`count --json`** prints an object with `counts` and `outcomes` from the report.
 
 ### C.2 Finding codes
@@ -868,18 +919,19 @@ Members are those of the `reconciliation-report` schema.
 | Code | Raised when |
 | --- | --- |
 | `SELLER_RECORD_INVALID` | A record fails R-9.1 on its own content |
-| `REQUEST_NOT_AUTHORIZED` | The Buyer signed neither the request nor a valid countersignature |
+| `REQUEST_NOT_AUTHORIZED` | The record holds no request validly signed by the Buyer, countersigned or not |
 | `CONFLICTING_SELLER_RECORDS`, `CONFLICTING_BUYER_RECORDS` | Different documents share a request ID (R-8.12) |
 | `SELLER_RECORD_MISSING` | A countersignature has no record with its request ID (R-8.3) |
 | `COUNTERSIGNATURE_INVALID` | A countersignature fails its schema, signature, contract, clock or order |
 | `RECORD_DIGEST_MISMATCH` | A countersignature names another digest (Section 8.2) |
 | `RECEIPT_CONTRADICTS_RECORD` | The Buyer's count and the reconstruction differ on a countersigned request (R-9.6) |
 | `NO_PROBE_EVIDENCE` | A usable request lies outside every probe window (R-9.6) |
+| `REASONING_AUDIT_FAILED` | An audit of the request's commitment failed (R-4.5) |
 | `CACHE_MISREPORTED`, `CACHE_CORRECTED`, `CACHE_DISPUTED` | R-5.5 |
 | `ASSURANCE_NOT_SUPPORTED` | There is a usable request, and the label claims a level its probes do not support (R-10.12) |
 | `ONE_SIDED_DIFFERENCES` | R-9.12 |
 
-An excluded record raises one code: a conflict first, then `SELLER_RECORD_INVALID`, then `REQUEST_NOT_AUTHORIZED`. A record left to another settlement raises none. An invalid price label, key list, probe result or terms document stops the settlement.
+Countersignatures are judged first and on their own, so a conflict or fault in them is reported whatever became of the record. An excluded record raises one code: a conflict first, then `SELLER_RECORD_INVALID`, then `REQUEST_NOT_AUTHORIZED`. A document left out of the settlement raises none. An invalid price label, key list, probe result, Material Change notice or terms document stops the settlement.
 
 ### C.3 Vectors
 

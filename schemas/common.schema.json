@@ -90,6 +90,25 @@
         "estimated"
       ]
     },
+    "countersigned": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "difference",
+        "seller_count"
+      ],
+      "properties": {
+        "difference": {
+          "type": "integer"
+        },
+        "seller_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "description": "Seller count less Buyer count, over countersigned requests."
+    },
     "clock": {
       "type": "object",
       "additionalProperties": false,
@@ -255,6 +274,8 @@
         "type",
         "spec_version",
         "issued_at",
+        "clock",
+        "tag",
         "request_id",
         "contract_id",
         "deployment_id",
@@ -271,7 +292,24 @@
           "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/spec_version"
         },
         "issued_at": {
-          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp",
+          "description": "When the client signed the request, just before sending it."
+        },
+        "clock": {
+          "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/clock"
+        },
+        "tag": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The Buyer's own group name for its figures. Never content."
         },
         "request_id": {
           "type": "string",

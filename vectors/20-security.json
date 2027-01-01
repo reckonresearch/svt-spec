@@ -82,6 +82,11 @@
       "evidence": "https://example.org/evidence/R-10.14"
      },
      {
+      "id": "R-11.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-11.4"
+     },
+     {
       "id": "R-19.4",
       "met": true,
       "evidence": "https://example.org/evidence/R-19.4"
@@ -238,6 +243,11 @@
      "authorization": {
       "type": "svt.request-authorization",
       "issued_at": "2027-01-12T05:59:59.980000000Z",
+      "clock": {
+       "source": "NTP",
+       "uncertainty_ns": 1000000
+      },
+      "tag": null,
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
@@ -248,13 +258,13 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
+       "value": "OSE4-Bg-CJS_RHdppyZgt1rJgDqGuEbgnItcuMUa7F3UF2wTXyr5ozKRYLkAKgHpOrzcVP8PLzAxQ1K7IXvODA"
       }
      },
      "signature": {
       "alg": "Ed25519",
       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-      "value": "vRFLSLZ_ygpUt0EtjePL2C48IZshvcKeTsaihH_3fvdDGfA-h3MuNsi3atiRF4mBizdGe_Q9nh17fWqOdv-JCQ"
+      "value": "3QZGGrRb8PdzvFJge-aRqpg5TlM0xbezor-_SMC3vbyCsaU2lbE7mvCNRdMzL3cL1bqxXvsF_4wUwRXs6qtPBA"
      }
     },
     "key_list": {
@@ -341,6 +351,11 @@
      "authorization": {
       "type": "svt.request-authorization",
       "issued_at": "2027-01-12T05:59:59.980000000Z",
+      "clock": {
+       "source": "NTP",
+       "uncertainty_ns": 1000000
+      },
+      "tag": null,
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
@@ -351,13 +366,13 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
+       "value": "OSE4-Bg-CJS_RHdppyZgt1rJgDqGuEbgnItcuMUa7F3UF2wTXyr5ozKRYLkAKgHpOrzcVP8PLzAxQ1K7IXvODA"
       }
      },
      "signature": {
       "alg": "Ed25519",
       "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-      "value": "vRFLSLZ_ygpUt0EtjePL2C48IZshvcKeTsaihH_3fvdDGfA-h3MuNsi3atiRF4mBizdGe_Q9nh17fWqOdv-JCQ"
+      "value": "3QZGGrRb8PdzvFJge-aRqpg5TlM0xbezor-_SMC3vbyCsaU2lbE7mvCNRdMzL3cL1bqxXvsF_4wUwRXs6qtPBA"
      }
     },
     "key_list": {
@@ -441,6 +456,11 @@
      "authorization": {
       "type": "svt.request-authorization",
       "issued_at": "2027-01-12T05:59:59.980000000Z",
+      "clock": {
+       "source": "NTP",
+       "uncertainty_ns": 1000000
+      },
+      "tag": null,
       "spec_version": "1.0.0",
       "request_id": "r1",
       "contract_id": "contract-1",
@@ -451,13 +471,13 @@
       "signature": {
        "alg": "Ed25519",
        "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-       "value": "q3BcguLQA26qzfRTOcmYx4L4Q2SVQwK6RSE8dIbn9ynuAUUOCKV_yUFzGxd9uk_ZUxmDnAB9i6qV1XAs2dSzDg"
+       "value": "OSE4-Bg-CJS_RHdppyZgt1rJgDqGuEbgnItcuMUa7F3UF2wTXyr5ozKRYLkAKgHpOrzcVP8PLzAxQ1K7IXvODA"
       }
      },
      "signature": {
       "alg": "Ed25519",
       "key_id": "ed25519:891eb57e1a0ba93a16e948a5e25f36935fbb9b97afeec15d391f0537d6b27ed2",
-      "value": "m4ZcOtz2bIfArZZGXuPG808pwljBAPRQDb2hPDHoMfT99LhB5NudvUOEuWGvqjV13Wj4iu_g70iz7BFKaL1xDw"
+      "value": "sMK5hteUBtFEJ4JhXv4Qzcjg40Ltu2m4voB-5P52s1UH5ls4lrouZcfqL9XfhbfW_PQIxWV_TMPl4cFIIhNSCg"
      }
     },
     "key_list": {
@@ -726,6 +746,11 @@
       "id": "R-10.10",
       "met": true,
       "evidence": "https://example.org/evidence/R-10.10"
+     },
+     {
+      "id": "R-11.4",
+      "met": true,
+      "evidence": "https://example.org/evidence/R-11.4"
      },
      {
       "id": "R-18.6",

@@ -22,6 +22,7 @@ Article VI, Section 5: "No conversion, Grade or Index shall favor a vendor, an a
 | Precision | Never ranked. A lower precision that holds the floor and 99% of the reference counts in full |
 | Grade suites | Questions and answers. No hardware term |
 | Reference Rating panel | Two dense and two mixture-of-experts models, 8 to 671 billion parameters, at a compute-bound and a memory-bound shape, all reported. See risk 3 |
+| Rating classes (R-15.1) | Every offer is rated at the interactive and the batch ceilings, so silicon built for many slow streams is not judged on few fast ones alone |
 | Rating unit (R-15.2) | Whatever is rented: device, slice or system. No device is assumed |
 | Yield per accelerator-hour (R-15.3) | Required by Article II, Section 5. See risk 6 |
 | A3 attestation | Needs a hardware enclave. See risk 4 |
@@ -36,4 +37,4 @@ Article VI, Section 5: "No conversion, Grade or Index shall favor a vendor, an a
 4. **A3 is open only to silicon that has an enclave.** The Constitution sets this (Article X). A2 offers open-weight models another route to a claim of verified integrity.
 5. **Model names.** The panel names models by several makers, and the anchors for the Grades come from two. No silicon vendor is named in any numbered rule. Section 24 names two chips because it restates a study registered in the paper.
 6. **Accelerator-hours flatter large packages.** One wafer-scale package yields more per accelerator-hour than one small device, whatever either costs. R-15.3 publishes the unit-hour beside it for that reason.
-7. **Hidden reasoning and the first-token limit.** Faster silicon can think longer inside the limit. That is speed, which the unit is meant to reward. The effect falls on architectures of models, not of chips, and is stated in Section 3.
+7. **Hidden reasoning and the first-token limit.** Faster silicon can think longer inside the limit. That is speed, which the unit is meant to reward. A system that emits an answer all at once is judged on the first-token limit only (Section 3). The effect falls on architectures of models, not of chips, and is stated in Section 3.

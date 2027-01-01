@@ -252,6 +252,26 @@
    "tier": 3
   },
   {
+   "id": "bias_floor_ns",
+   "value": 1000000,
+   "unit": "ns (1 ms)",
+   "article": "VII.2; VII.3",
+   "parameter": "Smallest timing bias that is applied",
+   "rationale": "Below this a Meter cannot tell bias from its own error. It is fixed, so a Seller cannot buy room by declaring a worse clock. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "loss_credit_factor",
+   "value": 2,
+   "unit": "times the rate the probes showed",
+   "article": "VII.2",
+   "parameter": "Largest shortfall the Meter credits to Buyers' receipts (R-9.6) or expected cache (R-5.5), as a multiple of the probes' own rate",
+   "rationale": "Loss varies from Buyer to Buyer, so the probes' rate alone would be too tight. Twice that rate bounds what a false receipt can win. My pick.",
+   "source": "my pick",
+   "tier": 3
+  },
+  {
    "id": "rounding",
    "value": "6 decimal places, half to even; 50 significant digits inside square roots",
    "article": "V.5",
@@ -296,10 +316,10 @@
   {
    "id": "predominance_periods",
    "value": 10,
-   "unit": "consecutive periods",
+   "unit": "periods",
    "article": "VII.2; X.3",
-   "parameter": "Run of same-sign differences that must be reported as one-sided",
-   "rationale": "If errors fell either way with equal chance, ten in a row on one side would occur about once in 512 runs. Handbook 44 likewise treats errors predominantly in the device user's favor as improper maintenance. My pick.",
+   "parameter": "Periods over which one-sided differences are judged: every one on the same side, or their sum above half the acceptance tolerance",
+   "rationale": "If errors fell either way with equal chance, ten in a row on one side would occur about once in 512 runs. The second limb catches a Seller that breaks a run on purpose. Handbook 44 treats errors predominantly in the device user's favor as improper maintenance, and Illinois sets the line at half the tolerance. My pick.",
    "source": "NIST Handbook 44, G-UR.4.1, as applied in 8 Ill. Adm. Code 600.770",
    "tier": 1
   },
@@ -342,12 +362,12 @@
     {
      "grade": "G1",
      "mmlu_pro_ppm": 450000,
-     "gpqa_diamond_ppm": 300000,
-     "ifeval_ppm": 780000
+     "gpqa_diamond_ppm": 280000,
+     "ifeval_ppm": 770000
     },
     {
      "grade": "G2",
-     "mmlu_pro_ppm": 650000,
+     "mmlu_pro_ppm": 630000,
      "gpqa_diamond_ppm": 450000,
      "ifeval_ppm": 850000
     },
@@ -360,8 +380,8 @@
    ],
    "unit": "ppm of items correct",
    "article": "VI.1",
-   "parameter": "Grade thresholds, floor version 2027.1: MMLU-Pro / GPQA Diamond / IFEval. G1 45% / 30% / 78%; G2 65% / 45% / 85%; G3 80% / 75% / 85%",
-   "rationale": "Set a few points below public anchors, so that a faithful deployment of the anchor model clears its Grade: Llama 3.1 8B (48.3 / 31.8 / 80.4) for G1 and Llama 3.1 70B (66.4 / 48.0 / 87.5) for G2. For G3: 82 to 90 on MMLU-Pro among 2025 reasoning models, and 79.2 on GPQA Diamond for DeepSeek V3.1 Terminus. G3's IFEval threshold has no anchor of its own and repeats G2's. My pick.",
+   "parameter": "Grade thresholds, floor version 2027.1: MMLU-Pro / GPQA Diamond / IFEval. G1 45% / 28% / 77%; G2 63% / 45% / 85%; G3 80% / 75% / 85%",
+   "rationale": "Set below public anchors, so that a faithful deployment of the anchor model clears its Grade on 1,000 items per suite at least 95% of the time: Llama 3.1 8B (48.3 / 31.8 / 80.4) for G1 and Llama 3.1 70B (66.4 / 48.0 / 87.5) for G2. For G3: 82 to 90 on MMLU-Pro among 2025 reasoning models, and 79.2 on GPQA Diamond for DeepSeek V3.1 Terminus. G3's IFEval threshold has no anchor of its own and repeats G2's. My pick.",
    "source": "Meta, Llama 3.3 model card; DeepSeek-V3.2 report, Table 2; Artificial Analysis, as listed by OpenRouter",
    "tier": 1
   },
@@ -471,7 +491,7 @@
    "unit": "ppm (55%)",
    "article": "IV.1",
    "parameter": "Indistinguishability test: largest upper bound on a classifier's accuracy at telling probes from traffic",
-   "rationale": "50% is a coin toss. At 55% a Seller that favors what it takes for probes gains little. My pick.",
+   "rationale": "50% is a coin toss. At 55% on balanced samples, a Seller that spares everything its best classifier might call a probe can degrade at most about 10% of live traffic unseen. My pick.",
    "source": "my pick",
    "tier": 3
   },
@@ -531,12 +551,13 @@
     "transactions": 10,
     "sellers": 3,
     "buyers": 3,
-    "largest_seller_ppm": 500000
+    "largest_seller_ppm": 500000,
+    "largest_buyer_ppm": 500000
    },
    "unit": "inputs per print",
    "article": "IX.3",
-   "parameter": "Minimum inputs to an Index print: 10 inputs, 3 unaffiliated Sellers, 3 unaffiliated Buyers, no Seller above 50% of volume",
-   "rationale": "Three is the fewest Sellers with which no one of them can see the others' prices by subtraction from a published aggregate. My pick.",
+   "parameter": "Minimum inputs to an Index print: 10 inputs, 3 unaffiliated Sellers, 3 unaffiliated Buyers, no Seller and no Buyer above 50% of volume",
+   "rationale": "Three is the fewest Sellers with which no one of them can see the others' prices by subtraction from a published aggregate. The volume cap keeps one party's trades from setting the median alone. My pick.",
    "source": "my pick",
    "tier": 3
   },
@@ -596,6 +617,16 @@
    "parameter": "Reference Rating: shortest measurement at each offered load",
    "rationale": "Ten minutes, long enough for hundreds of requests of the longest shape on a small device. My pick.",
    "source": "my pick",
+   "tier": 3
+  },
+  {
+   "id": "rating_review_months",
+   "value": 12,
+   "unit": "months",
+   "article": "II.5",
+   "parameter": "Reference Rating panel: longest time between rotations",
+   "rationale": "The paper commits to an annual rotation.",
+   "source": "Goodput Is Not a Unit of Account, open problem 7",
    "tier": 3
   },
   {

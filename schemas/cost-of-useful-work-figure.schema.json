@@ -9,6 +9,7 @@
     "type",
     "spec_version",
     "issued_at",
+    "declaration",
     "declared_at",
     "scope",
     "workload",
@@ -32,6 +33,10 @@
     },
     "issued_at": {
       "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp"
+    },
+    "declaration": {
+      "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/sha256",
+      "description": "Digest of the signed declaration."
     },
     "declared_at": {
       "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/timestamp",

@@ -122,6 +122,7 @@
           "buyer_group",
           "served_tokens",
           "tokenizer_factor",
+          "served_tokens_per_task",
           "price_usd_per_msvt",
           "meter_certificate",
           "evidence_digest"
@@ -148,6 +149,9 @@
             "maximum": 9007199254740991
           },
           "tokenizer_factor": {
+            "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
+          },
+          "served_tokens_per_task": {
             "$ref": "https://github.com/reckonresearch/svt-spec/schemas/common.schema.json#/$defs/decimal"
           },
           "price_usd_per_msvt": {

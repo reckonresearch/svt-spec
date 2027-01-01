@@ -27,7 +27,7 @@ Each entry says whether the choice follows from a **constraint** (the Constituti
 
 ## D5. The Buyer signs requests, not only receipts
 
-**Convention.** The Constitution requires a countersigned record. With receipts alone, a Buyer could withhold one to avoid paying, and a Seller could invent requests. A signed request closes both gaps with one more signature per request. A record with neither signature is excluded before counting, so an invented request cannot hide inside the tolerance.
+**Convention.** The Constitution requires a countersigned record. With receipts alone, a Buyer could withhold one to avoid paying, and a Seller could invent requests. A signed request closes both gaps with one more signature per request. A record without the signed request is excluded before counting, countersigned or not, so an invented request cannot hide inside the tolerance. The time of the signature also bounds the arrival time the Seller may record.
 
 ## D6. Input is charged in proportion to served output
 
@@ -35,7 +35,7 @@ Each entry says whether the choice follows from a **constraint** (the Constituti
 
 ## D7. Cache misreporting is a finding on the record, not on an output token
 
-The build brief lists it among the grounds on which a token fails. The token it misprices is an input token, and the output is unaffected, so v1.0 corrects the input charge and leaves the output served. One proven misreport shifts the burden for the rest of the period, because probes see few requests.
+The build brief lists it among the grounds on which a token fails. The token it misprices is an input token, and the output is unaffected, so v1.0 corrects the input charge and leaves the output served. One proven misreport opens the rest of the period to correction, up to twice the share of cached input that the probes found missing.
 
 ## D8. A reference tokenizer with no vocabulary
 
@@ -56,9 +56,9 @@ Article VII, Section 2 lets the Seller's record govern within tolerance. Article
 
 **Convention, and the weakest number in the table.** List prices include margin and strategy. They are public, and a prefill cost study on several classes of silicon does not exist yet. Weights from one vendor's hardware would breach neutrality. Replace them when that study exists.
 
-## D12. Ten schemas were asked for, and fourteen document schemas are here
+## D12. Ten schemas were asked for, and fifteen document schemas are here
 
-Reconciling needs the key list and the settlement terms. A valid figure needs its declaration on file before the window opens. Rules that no record can prove need a conformance statement. Each of the four is a document a third party must read to reproduce a result.
+Reconciling needs the key list and the settlement terms. A valid figure needs its declaration on file before the window opens. Rules that no record can prove need a conformance statement. Whether each answer was right is known only after the window, so task results are a document of their own. Each of the five is a document a third party must read to reproduce a result.
 
 ## D13. `computed`, `schema` and `declared` rules
 
@@ -84,7 +84,9 @@ Two implementations would test the text better than one. A second one written by
 | --- | --- |
 | The Buyer's log wins | Any Buyer, at once |
 | The Seller's log wins | Any Seller, at once |
-| Probes decide (chosen) | A Seller that can single out one Buyer and spare the probes. A Buyer gains nothing |
+| Probes decide (chosen) | A Seller that can single out one Buyer and spare the probes. A Buyer, up to twice the loss the probes saw |
+
+Why twice: loss varies from Buyer to Buyer, so a cap at the probes' own rate would turn away honest claims. A higher multiple pays more for a false receipt. When the probes lost nothing, a false receipt wins nothing. Two is my pick and is open for comment.
 
 The chosen rule leaves an honest Buyer exposed to a loss that no probe shares. Signed acknowledgments during the stream would close that gap, at the cost of a protocol change. That is the leading candidate for v1.1.
 
@@ -95,3 +97,15 @@ The chosen rule leaves an honest Buyer exposed to a loss that no probe shares. S
 ## D19. Energy fields are optional, not barred
 
 The Constitution sets when the duty to disclose begins. It does not forbid disclosing early.
+
+## D20. A failed Deployment suspends the Seller from the Grade
+
+**Constraint.** Article VII, Section 6 says "a Seller that fails a quality audit is suspended from its Grade". An earlier draft suspended the one Deployment that failed. That is milder, and it is not what the Constitution says. The cost falls on honest Deployments of the same Seller, each of which must requalify. A narrower rule needs an amendment to the Constitution.
+
+## D21. Completion windows do not scale with prompt length
+
+**Convention.** Article VII, Section 3 says latency "shall scale with declared prompt length". The first-token limit does. A window of 2 or 24 hours would have to grow by seconds, which no one could notice, and would add a parameter. If comment reads the Article as covering every limit, a per-token term in the window is the fix.
+
+## D22. Small shortfalls are credited first
+
+**Convention.** Receipts can ask for more than the limit allows. Sharing the limit in proportion would pay part of every false claim. Taking the largest first would reward the boldest. Loss in a network is usually spread thin, so the smallest go first.

@@ -19,7 +19,8 @@ def normalize(x: dict[str, Any]) -> dict[str, Any]:
     factor = Fraction(x["tokenizer_factor"])
     if x["tier"] not in TIERS or x["served_tokens"] <= 0 or factor <= 0:
         raise SvtError("an input needs a known tier, positive volume and a positive tokenizer factor")
-    return {**x, "volume": x["served_tokens"] * factor, "price": Fraction(x["price_usd_per_msvt"]) / factor}
+    return {**x, "volume": x["served_tokens"] * factor, "price": Fraction(x["price_usd_per_msvt"]) / factor,
+            "task_price": Fraction(x["price_usd_per_msvt"]) * Fraction(x["served_tokens_per_task"]) / PPM}
 
 
 def sufficient(inputs: list[dict[str, Any]]) -> bool:
@@ -27,19 +28,22 @@ def sufficient(inputs: list[dict[str, Any]]) -> bool:
     volume: dict[str, Fraction] = defaultdict(Fraction)
     for x in inputs:
         volume[x["seller_group"]] += x["volume"]
+    bought: dict[str, Fraction] = defaultdict(Fraction)
+    for x in inputs:
+        bought[x["buyer_group"]] += x["volume"]
     total = sum(volume.values())
     return (len(inputs) >= m["transactions"] and len(volume) >= m["sellers"]
-            and len({x["buyer_group"] for x in inputs}) >= m["buyers"] and total > 0
+            and len(bought) >= m["buyers"] and total > 0 and max(bought.values()) * PPM <= m["largest_buyer_ppm"] * total
             and max(volume.values()) * PPM <= m["largest_seller_ppm"] * total)
 
 
-def weighted_median(inputs: list[dict[str, Any]]) -> Fraction:
+def weighted_median(inputs: list[dict[str, Any]], key: str = "price") -> Fraction:
     """Price at which half the volume trades at or below. Robust to one extreme input."""
     half, run = sum((x["volume"] for x in inputs), Fraction(0)) / 2, Fraction(0)
-    for x in sorted(inputs, key=lambda x: x["price"]):
+    for x in sorted(inputs, key=lambda x: x[key]):
         run += x["volume"]
         if run >= half:
-            return x["price"]
+            return x[key]
     raise SvtError("no volume behind the inputs")
 
 
@@ -57,5 +61,6 @@ def price(raw: list[dict[str, Any]], certificates: list[str]) -> dict[str, Any]:
     mix = {t: fmt(sum((x["volume"] for x in used if x["tier"] == t), Fraction(0)) / total) if total else None
            for t in TIERS}
     return {"withheld": withheld, "price_usd_per_msvt": None if withheld else fmt(weighted_median(used)),
+            "price_usd_per_compliant_task": None if withheld else fmt(weighted_median(used, "task_price")),
             "inputs_used": len(used), "mix_by_volume": mix}
 

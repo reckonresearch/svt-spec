@@ -73,6 +73,8 @@ def check_change(change: dict[str, Any]) -> None:
     if change["kind"] == "emergency":
         if change["narrows_buyer_right"]:
             raise SvtError("an emergency patch may not narrow a right in Article III")
+        if 3 * change["votes_for"] < 2 * change["seats"] or not change["reasons"]:
+            raise SvtError("an emergency patch needs two-thirds of the Steering Group and published reasons")
         if not 0 <= (day["effective"] - day["adopted"]).days * 24 <= P["emergency_effect_hours"]:
             raise SvtError("an emergency patch takes effect within 72 hours of adoption")
         if (dt.date.fromisoformat(change["expires"]) - day["effective"]).days > P["emergency_expiry_days"]:

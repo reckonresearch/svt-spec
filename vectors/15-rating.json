@@ -368,6 +368,254 @@
   },
   {
    "id": "V-15.1-d",
+   "title": "The same panel at the batch ceiling: a batch rating",
+   "rules": [
+    "R-15.1"
+   ],
+   "op": "rating",
+   "input": {
+    "type": "svt.reference-rating",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "seller_id": "seller-a",
+    "listing": "listing-1",
+    "unit": "one 8-device node",
+    "accelerators_per_unit": 8,
+    "silicon_class": "accelerator-class-x",
+    "panel_year": 2027,
+    "service_class": "batch",
+    "limits": {
+     "window_ns": 86400000000000
+    },
+    "meter": {
+     "operator_id": "meter-m",
+     "certificate": "REFERENCE-UNCERTIFIED"
+    },
+    "scores": [
+     {
+      "model": "Llama 3.1 8B Instruct",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "Llama 3.1 8B Instruct",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "Llama 3.1 405B Instruct",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "Llama 3.1 405B Instruct",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "gpt-oss-120b",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "gpt-oss-120b",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "DeepSeek-R1",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "DeepSeek-R1",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     }
+    ],
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "ID6DqLfwABkYgLWOgVdHGNKODDPsIxD70SQcV9XzqfqHsXI4qO8SQKNHWpvyWgLySLfYjwQTPaMU9SKBwrKDAw"
+    }
+   },
+   "expect": true
+  },
+  {
+   "id": "V-15.1-e",
+   "title": "An interactive rating does not pass as a batch one",
+   "rules": [
+    "R-15.1"
+   ],
+   "op": "rating",
+   "input": {
+    "type": "svt.reference-rating",
+    "spec_version": "1.0.0",
+    "issued_at": "2027-01-14T00:00:00.000000000Z",
+    "seller_id": "seller-a",
+    "listing": "listing-1",
+    "unit": "one 8-device node",
+    "accelerators_per_unit": 8,
+    "silicon_class": "accelerator-class-x",
+    "panel_year": 2027,
+    "service_class": "batch",
+    "limits": {
+     "ttft_base_ns": 2000000000,
+     "ttft_per_input_token_ns": 425000,
+     "tpot_ns": 200000000
+    },
+    "meter": {
+     "operator_id": "meter-m",
+     "certificate": "REFERENCE-UNCERTIFIED"
+    },
+    "scores": [
+     {
+      "model": "Llama 3.1 8B Instruct",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "Llama 3.1 8B Instruct",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "Llama 3.1 405B Instruct",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "Llama 3.1 405B Instruct",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "gpt-oss-120b",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "gpt-oss-120b",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "DeepSeek-R1",
+      "shape": "prefill-heavy",
+      "grade": "G2",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     },
+     {
+      "model": "DeepSeek-R1",
+      "shape": "decode-heavy",
+      "grade": "G2",
+      "precision": "fp8",
+      "serving_system": "example-serve 1.4",
+      "offered_requests_per_s": "4.000000",
+      "served_tokens_per_unit_hour": "8000000.000000",
+      "served_tokens_per_accelerator_hour": "1000000.000000",
+      "provenance": "measured"
+     }
+    ],
+    "signature": {
+     "alg": "Ed25519",
+     "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
+     "value": "ID6DqLfwABkYgLWOgVdHGNKODDPsIxD70SQcV9XzqfqHsXI4qO8SQKNHWpvyWgLySLfYjwQTPaMU9SKBwrKDAw"
+    }
+   },
+   "expect": false
+  },
+  {
+   "id": "V-15.1-f",
    "title": "Measured at limits of the rater's own choice: not a rating",
    "rules": [
     "R-15.1"

@@ -14,6 +14,7 @@
      "type": "svt.cost-of-useful-work-figure",
      "spec_version": "1.0.0",
      "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "declaration": "abababababababababababababababababababababababababababababababab",
      "declared_at": "2027-01-11T00:00:00.000000000Z",
      "scope": "all traffic",
      "workload": "synthetic chat",
@@ -166,6 +167,7 @@
      "type": "svt.cost-of-useful-work-figure",
      "spec_version": "1.0.0",
      "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "declaration": "abababababababababababababababababababababababababababababababab",
      "declared_at": "2027-01-11T00:00:00.000000000Z",
      "scope": "all traffic",
      "workload": "synthetic chat",
@@ -333,6 +335,7 @@
      "type": "svt.cost-of-useful-work-figure",
      "spec_version": "1.0.0",
      "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "declaration": "abababababababababababababababababababababababababababababababab",
      "declared_at": "2027-01-11T00:00:00.000000000Z",
      "scope": "all traffic",
      "workload": "synthetic chat",
@@ -485,6 +488,7 @@
      "type": "svt.cost-of-useful-work-figure",
      "spec_version": "1.0.0",
      "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "declaration": "abababababababababababababababababababababababababababababababab",
      "declared_at": "2027-01-11T00:00:00.000000000Z",
      "scope": "all traffic",
      "workload": "synthetic chat",
@@ -651,6 +655,7 @@
      "type": "svt.cost-of-useful-work-figure",
      "spec_version": "1.0.0",
      "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "declaration": "abababababababababababababababababababababababababababababababab",
      "declared_at": "2027-01-11T00:00:00.000000000Z",
      "scope": "all traffic",
      "workload": "synthetic chat",
@@ -803,6 +808,7 @@
      "type": "svt.cost-of-useful-work-figure",
      "spec_version": "1.0.0",
      "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "declaration": "abababababababababababababababababababababababababababababababab",
      "declared_at": "2027-01-11T00:00:00.000000000Z",
      "scope": "all traffic",
      "workload": "synthetic chat",
@@ -969,6 +975,7 @@
      "type": "svt.cost-of-useful-work-figure",
      "spec_version": "1.0.0",
      "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "declaration": "abababababababababababababababababababababababababababababababab",
      "declared_at": "2027-01-11T00:00:00.000000000Z",
      "scope": "all traffic",
      "workload": "synthetic chat",
@@ -1121,6 +1128,7 @@
      "type": "svt.cost-of-useful-work-figure",
      "spec_version": "1.0.0",
      "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "declaration": "abababababababababababababababababababababababababababababababab",
      "declared_at": "2027-01-11T00:00:00.000000000Z",
      "scope": "all traffic",
      "workload": "synthetic chat",
@@ -1376,7 +1384,8 @@
       ],
       "charges_prepaid": true,
       "bond_balance": "10000.000000",
-      "prior_differences": []
+      "prior_periods": [],
+      "material_changes": []
      },
      "seller_log": [
       {
@@ -1411,6 +1420,11 @@
        "authorization": {
         "type": "svt.request-authorization",
         "issued_at": "2027-01-12T05:59:59.980000000Z",
+        "clock": {
+         "source": "NTP",
+         "uncertainty_ns": 1000000
+        },
+        "tag": null,
         "spec_version": "1.0.0",
         "request_id": "r1",
         "contract_id": "contract-1",
@@ -1421,13 +1435,13 @@
         "signature": {
          "alg": "Ed25519",
          "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-         "value": "N-Qq5d8C8gplOVZ1U2GSEIxM_YM5Ugl7gHjCuG5NkRraQ9I01uba6TxUEI6ZAqipz1AlKU8Gms9j8Y_da1ANDg"
+         "value": "XsBYychQqRkgbRE9wnb6l4n9Rt5-IhNgCMVySUofy-8KqnhuA7L3aVePcaykMOtE7Wnu4wNlKRknl-T2U7JsDg"
         }
        },
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-        "value": "jWNq4qptqrw8FecjX9bd5CyWZXvn4sW2BbDdXFOFW8m1hEXgUS2sTfm5-BOZrdDnnvCNJtLSD99LXrh_3JTmBg"
+        "value": "SeBhpK8q2ONMniQhN-MzgO5uBNJLthKDMN08MFQmn9ULM8yTN-1kYdidxTqfhKX76In1zrdYMg4yMCHgm8vbDg"
        }
       },
       {
@@ -1462,6 +1476,11 @@
        "authorization": {
         "type": "svt.request-authorization",
         "issued_at": "2027-01-12T05:59:59.980000000Z",
+        "clock": {
+         "source": "NTP",
+         "uncertainty_ns": 1000000
+        },
+        "tag": null,
         "spec_version": "1.0.0",
         "request_id": "r2",
         "contract_id": "contract-1",
@@ -1472,13 +1491,13 @@
         "signature": {
          "alg": "Ed25519",
          "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-         "value": "Wbvm0COJuyY4wZ467R-Z2qS0wRXBMY9UeylNJCdz42HyYi-GtXnaBk2QthZXV-fb9qu_Bpv4FbT0brNpA8-gCw"
+         "value": "85QbvMyNkwXW8indZbYCJjpjJR3g0LaUKxwESaKLsGbEVYBPMLDaYBw6V9u811lSP3VbCXP1gFZlnsiuAb3_DQ"
         }
        },
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-        "value": "Rr1hVuquPgQQf6hTqKx-azI_3Cshc_OZqinA0dG2fWS0l-fWrDIuohGLXPWNvZRH1tBkfazyKUBcLqF2aSE1Bw"
+        "value": "Xfi7otmtH12fFLvwwgTml-aE1Zd5sF78CsIBQg3eXJWnSOWeule8WAtOUIteeqV3ZdzIK1K0wWQZv0wgykN9AA"
        }
       },
       {
@@ -1517,6 +1536,11 @@
        "authorization": {
         "type": "svt.request-authorization",
         "issued_at": "2027-01-12T05:59:59.980000000Z",
+        "clock": {
+         "source": "NTP",
+         "uncertainty_ns": 1000000
+        },
+        "tag": null,
         "spec_version": "1.0.0",
         "request_id": "r3",
         "contract_id": "contract-1",
@@ -1527,13 +1551,13 @@
         "signature": {
          "alg": "Ed25519",
          "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-         "value": "_THXzLCrDw6cj_AteA3uqYsNIW2sdkDLqiJvzFLBpNyOLbK9_zgN_voLTGqHacf1g7vmTBnXK-8qMSd6DmB3AA"
+         "value": "47UZe29gerigTKTmFyhq8MMccjpHMNVuF3YhSD2opdrL36A3ngtM1VAUpJ6KghlYxyqHIAh0Moyz9ARjTTpiBw"
         }
        },
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:72d5460c422b76965c85abefbcefba06efd71c1c01f755d663f8df5c4eb701d7",
-        "value": "GJr3SpSdZAZ2-nFmagpPFgVQOmmrC2ICNCprMHwrzhAtYC9IcxFwZX2DaBebPQvmj9cV342DFqM2zFeMkVKRCg"
+        "value": "BBGmRGdY6fq8DliY9FKGcprQZOvobtX4zIMhvCHgsi2bdvQS3BcBbfCVXYbBOV5KtOV2V4hHLBbInYuazXPVAQ"
        }
       }
      ],
@@ -1544,7 +1568,7 @@
        "spec_version": "1.0.0",
        "request_id": "r1",
        "contract_id": "contract-1",
-       "record_digest": "88542d34da01202d01efdc30b22cd77c35f148bad61cf965714137c50e248408",
+       "record_digest": "59ef6772a14f277bafe0fd7b74a3289b8a83868aecad948a0885a8ed1a83dbb6",
        "receipts": [
         {
          "at": "2027-01-12T06:00:00.540000000Z",
@@ -1563,7 +1587,7 @@
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "pzLq8N83mNKcFo95aFaU2c58hDPutaf7sH1UW5NmOd7jbfy3ZbJJcZ0Qn630jNAhLj9batDFo4Th2qDOmD_jDg"
+        "value": "g3TiY8Io8UJtuo8sZ45hkiN44CoJLk4AZYl5e0aAru_LOq1yFQlwe8RuMiX8wimObDoGkANnP0MyNVVWF---Ag"
        }
       },
       {
@@ -1572,7 +1596,7 @@
        "spec_version": "1.0.0",
        "request_id": "r2",
        "contract_id": "contract-1",
-       "record_digest": "598d39b56bf7420af131c0398c743843a60bb156d264ab9fb511518a66c211ba",
+       "record_digest": "b41fffcc5242040366c41e9283322447c13de643e4be935dfa52c5ee3a4554db",
        "receipts": [
         {
          "at": "2027-01-12T06:00:00.540000000Z",
@@ -1591,7 +1615,7 @@
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "rZSN20GajfZIl-QEDcDoR1K69TeLlPpsKxpFm3TXtaNKNPtWwA52MpXD6yjMCDmBKKL3sh9-OQd2bezvNJbGAg"
+        "value": "qo7GWK6yLSaN7llVjllP_hLOXMcJ6b-Pxf-f457nKpsvHnM8Makjtx6fXmZQ_Ckn0GWc2-5JSNA2HpOZK-dFBQ"
        }
       },
       {
@@ -1600,7 +1624,7 @@
        "spec_version": "1.0.0",
        "request_id": "r3",
        "contract_id": "contract-1",
-       "record_digest": "ca9ebe7f65f767e954a73c449bd8241dab76f6ce32c3e57dd7d1f27cdf635372",
+       "record_digest": "791d522acd267cdbe7d8f3a7fce55f83830891bb02d48bccc27415147ecfe8c4",
        "receipts": [
         {
          "at": "2027-01-12T06:00:00.540000000Z",
@@ -1623,7 +1647,7 @@
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
-        "value": "L3T_82_dZ9fpTJHGCFlZlUp_Rs4S60OCaxJ5KnrWzEp-t0n3bqisP3Jpp-TFGwhJpZtpxkPbCiIlAyuB54ewDw"
+        "value": "3ULK62lgvjpbcYEdgTgnZXuPPnJz7xU8nSu7wbh4maXf-33m4Maio4U13hSQ5vQD4AAJIlPCU590v0jYM3xYAQ"
        }
       }
      ],
@@ -1636,6 +1660,7 @@
         "operator_id": "meter-m",
         "certificate": "REFERENCE-UNCERTIFIED"
        },
+       "seller_id": "seller-a",
        "deployment_id": "dep:adcc6b3b7e8a72d82f5c7c03ecb5bb11ae3095375c30a3632d93c7f9572c4666",
        "grade": "G2",
        "floor_version": "2027.1",
@@ -1664,6 +1689,7 @@
         }
        },
        "cache_findings": [],
+       "reasoning_audits": [],
        "timing_bias_ns": 0,
        "delivery": {
         "tokens_logged": 100000,
@@ -1678,7 +1704,7 @@
        "signature": {
         "alg": "Ed25519",
         "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-        "value": "yfygRDAJN1ByJH7HtxLBPHOEIykH5FQ0JqaTR2fCh2aWF6MLUZY6x84g6JKV8hL8M6UPXA1nsYLpIjdDK7fFDg"
+        "value": "4eBP9Bbuv55JsQjCETj4RsMzWLXFV6krPj79bBE-1rYI68OQxPucpnDhpz6qE_p42OqLnBWuObVfXrL51fxNDw"
        }
       }
      ],
@@ -1724,29 +1750,38 @@
      "type": "svt.figure-declaration",
      "spec_version": "1.0.0",
      "issued_at": "2027-01-11T00:00:00.000000000Z",
-     "declared_at": "2027-01-11T00:00:00.000000000Z",
-     "scope": {
-      "name": "all traffic on contract-1",
-      "groups": {
-       "all": [
-        "r1",
-        "r2",
-        "r3"
-       ]
-      }
-     },
+     "contract_id": "contract-1",
+     "scope": "all traffic on contract-1",
+     "groups": [],
      "workload": "synthetic chat, 100 output tokens",
      "offered_load": "4 requests in 24 hours",
      "spend_basis": "billed",
      "fixed_spend": "0.000000",
-     "task_results": {
+     "input_provenance": [
+      "simulated"
+     ],
+     "signature": {
+      "alg": "Ed25519",
+      "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+      "value": "RcW-Cp8U3sRmuv60Z_JCW_Umw2uP6CNTocpMJx6NvCbrU-S6PuNLNa5Sk0cyytq8i0JWnrRlCPTSC0s3QrPMBw"
+     }
+    },
+    "task_results": {
+     "type": "svt.task-results",
+     "spec_version": "1.0.0",
+     "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "contract_id": "contract-1",
+     "task_panel": "G2 suites, floor version 2027.1",
+     "results": {
       "r1": true,
       "r2": false,
       "r3": true
      },
-     "input_provenance": [
-      "simulated"
-     ]
+     "signature": {
+      "alg": "Ed25519",
+      "key_id": "ed25519:ea6ba92569873e3eb0cdcc3f6be77db9e830dbe9d888d19be15278ca43cdedb1",
+      "value": "8oNMUhxx2qlneWvkqOyyZmz8xSTfpsVxlvlV1Kv2ZXX6ekeJ8DrsnDHXfkZ1KPdIfojYGoJ9vQZIK2sT8-GeAw"
+     }
     }
    },
    "expect": {
@@ -1779,6 +1814,7 @@
      "type": "svt.cost-of-useful-work-figure",
      "spec_version": "1.0.0",
      "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "declaration": "abababababababababababababababababababababababababababababababab",
      "declared_at": "2027-01-11T00:00:00.000000000Z",
      "scope": "all traffic",
      "workload": "synthetic chat",
@@ -2021,6 +2057,7 @@
      "type": "svt.cost-of-useful-work-figure",
      "spec_version": "1.0.0",
      "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "declaration": "abababababababababababababababababababababababababababababababab",
      "declared_at": "2027-01-11T00:00:00.000000000Z",
      "scope": "all traffic",
      "workload": "synthetic chat",
@@ -2281,6 +2318,7 @@
      "type": "svt.cost-of-useful-work-figure",
      "spec_version": "1.0.0",
      "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "declaration": "abababababababababababababababababababababababababababababababab",
      "declared_at": "2027-01-11T00:00:00.000000000Z",
      "scope": "all traffic",
      "workload": "synthetic chat",
@@ -2523,6 +2561,7 @@
      "type": "svt.cost-of-useful-work-figure",
      "spec_version": "1.0.0",
      "issued_at": "2027-01-14T00:00:00.000000000Z",
+     "declaration": "abababababababababababababababababababababababababababababababab",
      "declared_at": "2027-01-11T00:00:00.000000000Z",
      "scope": "all traffic",
      "workload": "synthetic chat",
@@ -2801,6 +2840,7 @@
       "buyer_group": "b0",
       "served_tokens": 100,
       "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "20.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "2554fa50c486178a023cae535a25caafb256765cfc426e0e528125f1d1dd9385"
@@ -2811,6 +2851,7 @@
       "buyer_group": "b1",
       "served_tokens": 100,
       "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "21.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "b3d89656b77628e357fbd5b36447e09506b7a8b1b079b03fecda87c46185d797"
@@ -2821,6 +2862,7 @@
       "buyer_group": "b2",
       "served_tokens": 100,
       "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "22.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "a5be9993cdee4df49bd9c422ef72c30a1ceedaa622c8afcdfd909eb255a26d85"
@@ -2831,6 +2873,7 @@
       "buyer_group": "b0",
       "served_tokens": 100,
       "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "23.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "565c1c5745eee12a0676af5a23b27e51985d0967e0c1a078c82288c781591016"
@@ -2841,6 +2884,7 @@
       "buyer_group": "b1",
       "served_tokens": 100,
       "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "24.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "9c03536ec1fb1fc00044ea7e98df0de47c01fecd1e8bb393a15ee06eca145c41"
@@ -2851,6 +2895,7 @@
       "buyer_group": "b2",
       "served_tokens": 100,
       "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "25.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "5fe0b9bb6b6d8124a8335be43ffea421e6255f58482785e81c254eda5591f846"
@@ -2861,6 +2906,7 @@
       "buyer_group": "b0",
       "served_tokens": 100,
       "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "26.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "4272f39ac6dce8555774c0d2bcd8314291bc18efba5181470b94e0fa4f02a302"
@@ -2871,6 +2917,7 @@
       "buyer_group": "b1",
       "served_tokens": 100,
       "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "27.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "957ad5376314720985de1f8388404ef68af293ac96166885db0663b3e368fab7"
@@ -2881,6 +2928,7 @@
       "buyer_group": "b2",
       "served_tokens": 100,
       "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "28.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "93d14e897b2b4547fd3ca172dc8af673e08d4fa8056fcb198c932257ae77b7ee"
@@ -2891,6 +2939,7 @@
       "buyer_group": "b0",
       "served_tokens": 100,
       "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "29.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "84b1e3a84f1170477ca7e9cd3692e2d28c149072bbe76ee12b09ae965c2e8bd9"
@@ -2901,6 +2950,7 @@
       "buyer_group": "b1",
       "served_tokens": 100,
       "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "30.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "af5d14d142d66bb5b23cb832993746671989a1d13715f592e8badc530cae9ba5"
@@ -2911,6 +2961,7 @@
       "buyer_group": "b2",
       "served_tokens": 100,
       "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
       "price_usd_per_msvt": "31.000000",
       "meter_certificate": "CERT-0001",
       "evidence_digest": "d7904585b1e9f6eb3a046d1e944c2922b572c389d83d1d7819ec2e23047f4c04"
@@ -2931,12 +2982,367 @@
     "signature": {
      "alg": "Ed25519",
      "key_id": "ed25519:4d54ca53c01eb467093d57e910a4da16458f1d950f8667513b2a2ac6781883b0",
-     "value": "6_30eb7AZllGMQqJth70UI74JfcyA_awU98T4MF2P2Th8Zh9TxF1VRLmJmSFOwm50k2DSQ2F_YXgiOfPOKGDCA"
+     "value": "Zj4Ti8yz1GD6KzD9H8G5uYoQB8LBdrd7eiUX6a_fI68J33cfp5C_Hqn4hh8J3gexYZ1ic2T0K1aqGwO41u0qCQ"
     }
    },
    "expect": {
     "error": true,
     "reference_message": "price_usd_per_compliant_task"
+   }
+  },
+  {
+   "id": "V-12.5-a",
+   "title": "Tokens per task, each suite counted alike",
+   "rules": [
+    "R-12.5"
+   ],
+   "op": "tokens_per_task",
+   "input": {
+    "suites": [
+     {
+      "served_tokens": 30000,
+      "compliant_tasks": 60
+     },
+     {
+      "served_tokens": 12000,
+      "compliant_tasks": 10
+     },
+     {
+      "served_tokens": 7000,
+      "compliant_tasks": 70
+     }
+    ]
+   },
+   "expect": "600.000000"
+  },
+  {
+   "id": "V-12.5-b",
+   "title": "A suite with no Compliant Task has no price",
+   "rules": [
+    "R-12.5"
+   ],
+   "op": "tokens_per_task",
+   "input": {
+    "suites": [
+     {
+      "served_tokens": 30000,
+      "compliant_tasks": 60
+     },
+     {
+      "served_tokens": 12000,
+      "compliant_tasks": 10
+     },
+     {
+      "served_tokens": 7000,
+      "compliant_tasks": 0
+     }
+    ]
+   },
+   "expect": {
+    "error": true,
+    "reference_message": "at least one"
+   }
+  },
+  {
+   "id": "V-12.5-c",
+   "title": "The print's price per task is the median of its inputs' prices per task",
+   "rules": [
+    "R-12.5",
+    "R-12.4"
+   ],
+   "op": "index",
+   "input": {
+    "inputs": [
+     {
+      "tier": "settled",
+      "seller_group": "s0",
+      "buyer_group": "b0",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "20.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "2554fa50c486178a023cae535a25caafb256765cfc426e0e528125f1d1dd9385"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s1",
+      "buyer_group": "b1",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "21.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "b3d89656b77628e357fbd5b36447e09506b7a8b1b079b03fecda87c46185d797"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s2",
+      "buyer_group": "b2",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "22.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "a5be9993cdee4df49bd9c422ef72c30a1ceedaa622c8afcdfd909eb255a26d85"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s3",
+      "buyer_group": "b0",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "23.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "565c1c5745eee12a0676af5a23b27e51985d0967e0c1a078c82288c781591016"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s0",
+      "buyer_group": "b1",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "24.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "9c03536ec1fb1fc00044ea7e98df0de47c01fecd1e8bb393a15ee06eca145c41"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s1",
+      "buyer_group": "b2",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "25.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "5fe0b9bb6b6d8124a8335be43ffea421e6255f58482785e81c254eda5591f846"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s2",
+      "buyer_group": "b0",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "26.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "4272f39ac6dce8555774c0d2bcd8314291bc18efba5181470b94e0fa4f02a302"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s3",
+      "buyer_group": "b1",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "27.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "957ad5376314720985de1f8388404ef68af293ac96166885db0663b3e368fab7"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s0",
+      "buyer_group": "b2",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "28.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "93d14e897b2b4547fd3ca172dc8af673e08d4fa8056fcb198c932257ae77b7ee"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s1",
+      "buyer_group": "b0",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "29.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "84b1e3a84f1170477ca7e9cd3692e2d28c149072bbe76ee12b09ae965c2e8bd9"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s2",
+      "buyer_group": "b1",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "30.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "af5d14d142d66bb5b23cb832993746671989a1d13715f592e8badc530cae9ba5"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s3",
+      "buyer_group": "b2",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "31.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "d7904585b1e9f6eb3a046d1e944c2922b572c389d83d1d7819ec2e23047f4c04"
+     }
+    ],
+    "register": [
+     "CERT-0001"
+    ]
+   },
+   "expect": {
+    "price_usd_per_compliant_task": "0.015000"
+   }
+  },
+  {
+   "id": "V-12.5-d",
+   "title": "Models that need fewer tokens per task lower it",
+   "rules": [
+    "R-12.5"
+   ],
+   "op": "index",
+   "input": {
+    "inputs": [
+     {
+      "tier": "settled",
+      "seller_group": "s0",
+      "buyer_group": "b0",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "300.000000",
+      "price_usd_per_msvt": "20.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "2554fa50c486178a023cae535a25caafb256765cfc426e0e528125f1d1dd9385"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s1",
+      "buyer_group": "b1",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "300.000000",
+      "price_usd_per_msvt": "21.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "b3d89656b77628e357fbd5b36447e09506b7a8b1b079b03fecda87c46185d797"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s2",
+      "buyer_group": "b2",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "300.000000",
+      "price_usd_per_msvt": "22.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "a5be9993cdee4df49bd9c422ef72c30a1ceedaa622c8afcdfd909eb255a26d85"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s3",
+      "buyer_group": "b0",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "300.000000",
+      "price_usd_per_msvt": "23.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "565c1c5745eee12a0676af5a23b27e51985d0967e0c1a078c82288c781591016"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s0",
+      "buyer_group": "b1",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "300.000000",
+      "price_usd_per_msvt": "24.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "9c03536ec1fb1fc00044ea7e98df0de47c01fecd1e8bb393a15ee06eca145c41"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s1",
+      "buyer_group": "b2",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "300.000000",
+      "price_usd_per_msvt": "25.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "5fe0b9bb6b6d8124a8335be43ffea421e6255f58482785e81c254eda5591f846"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s2",
+      "buyer_group": "b0",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "26.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "4272f39ac6dce8555774c0d2bcd8314291bc18efba5181470b94e0fa4f02a302"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s3",
+      "buyer_group": "b1",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "27.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "957ad5376314720985de1f8388404ef68af293ac96166885db0663b3e368fab7"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s0",
+      "buyer_group": "b2",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "28.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "93d14e897b2b4547fd3ca172dc8af673e08d4fa8056fcb198c932257ae77b7ee"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s1",
+      "buyer_group": "b0",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "29.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "84b1e3a84f1170477ca7e9cd3692e2d28c149072bbe76ee12b09ae965c2e8bd9"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s2",
+      "buyer_group": "b1",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "30.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "af5d14d142d66bb5b23cb832993746671989a1d13715f592e8badc530cae9ba5"
+     },
+     {
+      "tier": "settled",
+      "seller_group": "s3",
+      "buyer_group": "b2",
+      "served_tokens": 100,
+      "tokenizer_factor": "1.000000",
+      "served_tokens_per_task": "600.000000",
+      "price_usd_per_msvt": "31.000000",
+      "meter_certificate": "CERT-0001",
+      "evidence_digest": "d7904585b1e9f6eb3a046d1e944c2922b572c389d83d1d7819ec2e23047f4c04"
+     }
+    ],
+    "register": [
+     "CERT-0001"
+    ]
+   },
+   "expect": {
+    "price_usd_per_msvt": "25.000000",
+    "price_usd_per_compliant_task": "0.007500"
    }
   }
  ]

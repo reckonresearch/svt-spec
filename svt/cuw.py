@@ -1,12 +1,14 @@
 """Sections 11 and 12: the cost of useful work, its interval, curve, margin and transient flag."""
 from __future__ import annotations
 
+from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass
 from fractions import Fraction
 from typing import Any
 
 from . import SPEC_VERSION
+from .canonical import digest
 from .errors import SvtError
 from .numbers import fmt, wilson
 from .params import MULTIPLIERS, PPM, P
@@ -14,8 +16,10 @@ from .provenance import weakest
 from .reconcile import Request, governing_side, load, owed, times_for
 from .schema import validate
 from .served import SERVED, classify, ttft_limit
+from .sign import verify
 from .timeutil import parse
 
+OTHER = "other"  # requests whose signed tag the declaration does not name
 MODEL_FIELDS = ("model", "version", "precision", "tokenizer")
 
 
@@ -50,8 +54,8 @@ def percentile(values: list[Fraction | None], pct: int) -> Fraction | None:
 def _ratios(row: Row) -> dict[str, Fraction | None]:
     """Measured latency over its limit; 1 is exactly at the limit."""
     r, times = row.req, row.times
-    if r.record is None or not times:
-        return {"first": None}
+    if not times:
+        return {"first": None, "tpot": None}
     limits = r.ctx.label["limits"]
     if "window_ns" in limits:
         return {"first": Fraction(times[-1] - r.received_at, limits["window_ns"])}
@@ -116,8 +120,8 @@ def _result(rows: list[Row], fixed: Fraction, basis: str, label: dict[str, Any],
 
     margin: dict[str, str | None] = {}
     ratios = [_ratios(x) for x in rows]
-    first = "ttft" if label["service_class"] == "interactive" else "completion"
-    for key, name in (("first", first), ("tpot", "tpot")):
+    interactive = label["service_class"] == "interactive"
+    for key, name in (("first", "ttft"), ("tpot", "tpot")) if interactive else (("first", "completion"),):
         seen = [x[key] for x in ratios if key in x]
         for pct in P["margin_percentiles"] if seen else ():
             v = percentile(seen, pct)
@@ -129,36 +133,43 @@ def _result(rows: list[Row], fixed: Fraction, basis: str, label: dict[str, Any],
 
 
 def figure(declaration: dict[str, Any], terms: dict[str, Any], seller_log: list[dict[str, Any]],
-           buyer_log: list[dict[str, Any]], probe_log: list[dict[str, Any]], keys: dict[str, Any]) -> dict[str, Any]:
+           buyer_log: list[dict[str, Any]], probe_log: list[dict[str, Any]], keys: dict[str, Any],
+           task_results: dict[str, Any] | None = None) -> dict[str, Any]:
     """Compute a complete cost-of-useful-work figure from the logs and a declaration made beforehand."""
     validate(declaration)
+    verify(declaration, keys)
     start, end = parse(terms["period"]["start"]), parse(terms["period"]["end"])
-    if parse(declaration["declared_at"]) >= start:
+    if parse(declaration["issued_at"]) >= start:
         raise SvtError("the scope must be declared before the window of measurement opens")
+    if declaration["contract_id"] != terms["contract_id"]:
+        raise SvtError("the declaration belongs to another contract")
     s = load(terms, seller_log, buyer_log, probe_log, keys)
+    if not s.requests:
+        raise SvtError("no request fell in the window, so there is no figure")
     side, _ = governing_side(s)
-    label, tasks, mid = terms["price_label"], declaration["task_results"], (start + end) // 2
-    ids = {r.request_id for r in s.requests}
-    scopes = declaration["scope"]["groups"]
-    if sorted(i for g in scopes.values() for i in g) != sorted(ids):
-        raise SvtError("the declared groups must cover every request in the window exactly once")
-    if tasks is not None and set(tasks) != ids:
-        raise SvtError("task results must cover every request in the window")
+    label, mid = terms["price_label"], (start + end) // 2
+    tasks = None
+    if task_results is not None:
+        validate(task_results)
+        verify(task_results, keys)
+        tasks = task_results["results"]
+        if task_results["contract_id"] != terms["contract_id"] or set(tasks) != {r.request_id for r in s.requests}:
+            raise SvtError("task results must cover every request in the window, and no other")
     rows = [Row(r, r.outcomes[side], times_for(r, side), r.received_at is None or r.received_at < mid,
                 tasks is None or tasks[r.request_id]) for r in s.requests]
     fixed, basis = Fraction(declaration["fixed_spend"]), declaration["spend_basis"]
-    attempted = sum(len(x.outcomes) for x in rows)
-
-    def group(members: list[str]) -> dict[str, Any]:
-        part = [x for x in rows if x.req.request_id in members]
-        # Shared cost follows attempted tokens, so the groups add up to what was paid.
-        share = Fraction(sum(len(x.outcomes) for x in part), attempted) if attempted else Fraction(0)
-        return _result(part, fixed * share, basis, label, tasks is not None)
+    groups: dict[str, list[Row]] = defaultdict(list)
+    for x in rows:
+        groups[x.req.tag if x.req.tag in declaration["groups"] else OTHER].append(x)
+    # Shared cost follows attempted tokens, or requests if none was attempted, so the groups add up to what was paid.
+    by_tokens = any(x.outcomes for x in rows)
+    weigh = {name: sum(len(x.outcomes) if by_tokens else 1 for x in part) for name, part in groups.items()}
+    total = sum(weigh.values())
 
     dep = label["deployment"]
     return {
         "type": "svt.cost-of-useful-work-figure", "spec_version": SPEC_VERSION, "issued_at": terms["settled_at"],
-        "declared_at": declaration["declared_at"], "scope": declaration["scope"]["name"],
+        "declaration": digest(declaration), "declared_at": declaration["issued_at"], "scope": declaration["scope"],
         "workload": declaration["workload"], "model": {f: dep[f] for f in MODEL_FIELDS},
         "placement": {"serving_system": dep["serving_system"], "silicon_class": dep["silicon_class"],
                       "deployment_id": label["deployment_id"]},
@@ -167,7 +178,8 @@ def figure(declaration: dict[str, Any], terms: dict[str, Any], seller_log: list[
         "quality_floor": {"grade": label["grade"], "floor_version": label["floor_version"], "share_tested": fmt(s.share_tested)},
         "window": terms["period"], "spend_basis": basis, "currency": label["currency"],
         "results": {"aggregate": _result(rows, fixed, basis, label, tasks is not None),
-                    "by_scope": {name: group(members) for name, members in sorted(scopes.items())}},
+                    "by_scope": {name: _result(part, fixed * Fraction(weigh[name], total), basis, label, tasks is not None)
+                                 for name, part in sorted(groups.items())}},
         "provenance": weakest(declaration["input_provenance"]),
     }
 
